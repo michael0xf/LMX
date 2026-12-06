@@ -93,13 +93,14 @@
   программы. Это не самосборка поколений.
 - `bootstrap(profile="selfHost")` — **полная G1/G2**, full-suite и штатные
   сравнения. Выбирается только ведущим при основаниях из
-  [to_fable2_fast_build.md](../../to_fable2_fast_build.md), не на каждом шаге.
+  [to_fable2_fast_build.md](../../to_fable2_fast_build.md), не на каждом шаге. На Windows не запускается: полные
+  самосборки идут только на WSL Ubuntu ([правило](../../AGENT_RULES.md#full-builds-on-wsl)).
 
 Для короткой сборки s5 из `HEAD` проверь занятость конвейера через `service_status` и запусти из корня LMX
 `bash dev/leaf_writer/opus/l1/start_pf_s5.sh NEW_LABEL --quick FULL_BASE`.
 `NEW_LABEL` — новая метка, `FULL_BASE` — метка завершённой полной сборки s5 на этой машине.
 [Пример PowerShell, выбор базы и журналы](../../to_fable2_fast_build.md#s5-quick)
-Если `build2/` нет, например в чистом клоне, первую полную сборку начинает отслеживаемый Си-отпечаток
+Если `build2/` нет, например в чистом клоне, первую полную сборку (на WSL Ubuntu) начинает отслеживаемый Си-отпечаток
 [`seed/`](../../seed/README.md): `bash tools/build_from_seed.sh`, затем `LW_SEED_ONLY=1` перед `start_pf_s5.sh`.
 [Чистый клон и отпечаток](../../to_fable2_fast_build.md#s5-seed)
 

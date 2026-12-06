@@ -173,10 +173,12 @@ At no moment is there a numeric registry of types, a second writer of a leaf or 
 Bytes under construction are not shown as ready records ([value records](kernel-implementation.en.md#value-record),
 [TypeRef](TYPE_REFERENCES.md#type-reference)).
 
-The same rule covers lifetime bookkeeping: canonical context, owner/supervisor relations and child counts
-are typed records of the graph. Native arena descriptors contain allocation plumbing and the link to that
-graph, not a separate semantic owner model. A minimal owner boundary does not by itself implement Thread,
-qualification, merge or garbage collection. In particular, `independent: immutable` obeys the general
+The same rule covers lifetime bookkeeping: the canonical type and name context and the state of an owner are
+typed records of the graph. Native arena descriptors contain allocation plumbing and the link to that graph,
+not a separate semantic owner model. The owner of an arena is a Message, and supervision is defined by
+`Thread.parent` and `Thread.children` alone (§7, [contract 9](#base-contracts)): no count of children and no
+supervisor link is kept beside them. The first build has these records in their smallest form, not a
+stand-in that a later stage would replace. In particular, `independent: immutable` obeys the general
 [owner rule](../../html/LMX_semantics.en.md#eternal): a borrowed branch keeps its physical address and
 original arena, and the owner retains every created occurrence until its arena is destroyed.
 

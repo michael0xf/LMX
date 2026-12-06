@@ -94,7 +94,9 @@ math:
   after the owner of the data. A group is never named after one of its methods. The names of groups are ordinary
   names of the graph; following a path through them calls nothing.
 - No group, method or place takes a name the language already uses: `node` denotes the lexical space above the
-  current method, and `length` is a method available everywhere.
+  current method, and `length` is a method available everywhere. A field of a C layout record is not such a
+  place: it keeps the name of the C field, `length` of the Lmx header included
+  ([forms of the first build](#first-build-forms)).
 - Types, names, the order of the arguments and the presence and type of the result are kept as they were.
 - A method is called by its path: `math\sdl\double\x\sqrt(81.0)`. Actuals fill the places of the group in their
   written order; a named actual is written `x := 81.0`.
@@ -201,6 +203,9 @@ tree:
   denotes the lexical space above the current method, and a declaration does not replace it; `node\x` reads
   and writes the value in the graph, not in the frame, without tracing the path to it
   ([`node`](../../html/LMX_semantics.en.md#node-context)).
+- An actual of a call does not call a method of the group that the call enters, neither directly nor through
+  other methods. The value is computed into a local first. The inner call fills the same shared places while
+  the outer call is filling them, so the outer method could start with values its own actuals did not supply.
 - A body does not assign to an input of a group unless the write is the purpose of the method. The translator
   may pass an input by value only where that keeps the place contract
   ([kernel contract](kernel-implementation.en.md#interpreter)). The inputs that no body rewrites, and that no

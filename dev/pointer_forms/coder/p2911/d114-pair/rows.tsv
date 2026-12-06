@@ -9,3 +9,6 @@ m4_merge_later_source_overlays	Wrap\five	-	Seen	value
 b1_plain_literal	Wrap\five	-	Seen	value
 b2_call_deferred_path	Wrap\five	-	Seen	value
 b3_call_bare_name	Wrap\five	-	Seen	value
+m5_method_single_copy	Wrap\five	-	Seen	value
+m6_call_of_data_record	Wrap\five	-	Seen	value
+m7_copy_read_twice	Wrap\five	-	Seen	value

@@ -3955,18 +3955,23 @@ end: lmx_graph_pointer_assign_slot
 # D-114: a record DEFINED by a composition receiver's call -- `Copied: copy(@Orig)`, `Merged: merge(@A @B)`: its only field is
 # the call -- is the composed record (L1 copy-merge: the receivers consume explicit sources through the common argument mechanism,
 # including when written inside DATA; copy transfers the addresses held in the source's slots and clones nothing, a copied method
-# keeps its original parent/DATA; merge is a deep graph copy). 1 or 0.
+# keeps its original parent/DATA; merge is a deep graph copy). Composed, the record's one slot holds its composed record -- a
+# record of the record's own name --, so a binding of the name taken before the composition still finds it. 1 or 0.
 fn: lmx_graph_record_composes (c.LmxGraph@: g; c.Lmx@: record) int
+    @: field void 0
     if: c.lmx_graph_kind(g, (cast: (@) record)) != 4 || c.lmx_graph_count(record) != 1U
         return: 0
-    return: (cast: (int) (lmx_graph_composition_field(g, c.lmx_graph_get_in(g, record, 0U)) != 0))
+    field := c.lmx_graph_get_in(g, record, 0U)
+    if: lmx_graph_composition_field(g, field) != 0
+        return: 1
+    return: (cast: (int) (c.lmx_graph_kind(g, field) = 4 && field != (cast: (@) record) && c.lmx_graph_name_of(g, (cast: (@) record)) != 0 && c.lmx_graph_name_of(g, field) = c.lmx_graph_name_of(g, (cast: (@) record))))
 end: lmx_graph_record_composes
 
 # The composition of such a record, once: by the executors the value route uses (lmx_graph_copy_group for the copy head,
 # lmx_graph_eval_merge for the merge head), in the scope of the record's own level. The composed record takes the record's
-# name and its place -- the holder's slot --, so every later read of the name or of a path into it finds the composed slots.
-# 0 and the composed record in out; or the composition's answer; 4 when the record cannot be named or stored.
-fn: lmx_graph_record_compose (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: holder; size_t: slot; c.Lmx@: record; @@: out) int
+# name and the record's one slot (the forwarding of lmx_graph_record_composes). 0 and the composed record in out; or the
+# composition's answer; 4 when the record cannot be named or stored.
+fn: lmx_graph_record_compose (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: record; @@: out) int
     @: field void c.lmx_graph_get_in(g, record, 0U)
     @: composed void 0
     char@: name c.lmx_graph_name_of(g, (cast: (@) record))
@@ -3987,18 +3992,44 @@ fn: lmx_graph_record_compose (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: holder; siz
             return: 4
         ---
     ---
-    if: c.lmx_graph_slot_store(g, holder, slot, composed) != 0
+    if: c.lmx_graph_slot_store(g, record, 0U, composed) != 0
         return: 4
     ---
     out[0] := composed
     return: 0
 end: lmx_graph_record_compose
 
-# D-114: the same for a step into such a record that is still uncomposed: its holder is the record's parent and its slot the
-# one holding the record (lmx_graph_field_limit). A record its parent does not hold stays as it is -- 0, out = the record: the
-# composed record is published only where it is stored, never returned unrooted. Else 0 and the composed record in out, or the
-# composition's answer.
+# D-114: the composed record of the record at slot of holder -- composed here when it is not yet; a record composed before
+# answers by its forwarding slot. The composed record replaces the record in the holder's slot while that slot holds the
+# record, so every later read of the name or of a path into it finds the composed slots. 0 and the record to read in out, or
+# the composition's answer.
+fn: lmx_graph_record_composed_in (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: holder; size_t: slot; c.Lmx@: record; @@: out) int
+    @: held void c.lmx_graph_get_in(g, record, 0U)
+    int: status 0
+    out[0] := (cast: (@) record)
+    if: lmx_graph_composition_field(g, held) != 0
+        status := lmx_graph_record_compose(g, scope, record, out)
+        if: status != 0
+            return: status
+        ---
+    else:
+        if: c.lmx_graph_kind(g, held) = 4 && held != (cast: (@) record)
+            out[0] := held
+        ---
+    ---
+    if: c.lmx_graph_get_in(g, holder, slot) = (cast: (@) record)
+        if: c.lmx_graph_slot_store(g, holder, slot, out[0]) != 0
+            return: 4
+        ---
+    ---
+    return: 0
+end: lmx_graph_record_composed_in
+
+# D-114: the same for a step into such a record: its holder is the record's parent and its slot the one holding the record
+# (lmx_graph_field_limit). A record its parent does not hold any more was composed before -- its forwarding slot answers; a
+# record with no forwarding slot stays as it is. 0 and the record to step into in out, or the composition's answer.
 fn: lmx_graph_record_composed_owner (c.LmxGraph@: g; c.Lmx@: record; c.Lmx@@: out) int
+    @: held void c.lmx_graph_get_in(g, record, 0U)
     c.Lmx@: holder 0
     size_t: at 0U
     out[0] := record
@@ -4007,8 +4038,12 @@ fn: lmx_graph_record_composed_owner (c.LmxGraph@: g; c.Lmx@: record; c.Lmx@@: ou
         return: 0
     at := lmx_graph_field_limit(g, holder, record)
     if: at >= c.lmx_graph_count(holder)
+        if: c.lmx_graph_kind(g, held) = 4 && held != (cast: (@) record)
+            out[0] := (cast: (c.Lmx@) held)
+        ---
         return: 0
-    return: lmx_graph_record_compose(g, holder, holder, at, record, (cast: (@@) out))
+    ---
+    return: lmx_graph_record_composed_in(g, holder, holder, at, record, (cast: (@@) out))
 end: lmx_graph_record_composed_owner
 
 # The leaf of a declaration record of the graph (a DECLARATION record with its head's TypeRef, `@[]int: p @s`, not opened by any activation): the written value is read once in the scope of the
@@ -4036,17 +4071,17 @@ fn: lmx_graph_slot_materialize (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot) int
     if: c.lmx_graph_record_class(g, raw) != c.LMX_TYPE_CTOR_DECLARATION
         # D-114: a record defined by a composition receiver's call is the composed record -- composed once, in this slot.
         if: lmx_graph_record_composes(g, (cast: (c.Lmx@) raw))
-            return: lmx_graph_record_compose(g, owner, owner, slot, (cast: (c.Lmx@) raw), @ opened)
+            return: lmx_graph_record_composed_in(g, owner, owner, slot, (cast: (c.Lmx@) raw), @ opened)
         ---
         return: 0
     ---
     if: c.lmx_graph_declaration_parts(g, raw, @ leaf, @ model, @ candidate, @ presence, @ known) = 0 || model = 0
         return: 4
     # Only a record whose written value is READY is opened: a literal or a reference atom -- what the builder could have stored as a leaf, so the opening publishes nothing new. A record whose value is a call or an
-    # expression stays a record (a path executes nothing and publishes nothing: #path-reads-no-execution; the bare-name read of a call is the frame row's, lmx_graph_work_open_declaration). D-114: the copy
-    # receiver's call is the exception -- it composes ONCE at the opening, it is not a deferred computation (L1 copy-merge: copy transfers the source slots' addresses and clones nothing; a copied method keeps
-    # its original parent/DATA); the merge head composes here the same way (a deep graph copy: a copied method uses its mapped copied DATA). 0, nothing opened.
-    if: presence != 0 && candidate != 0 && lmx_graph_computed_value(g, candidate) != 0 && lmx_graph_composition_field(g, candidate) = 0
+    # expression stays a record (a path executes nothing and publishes nothing: #path-reads-no-execution; the bare-name read of a call is the frame row's, lmx_graph_work_open_declaration). D-114: the composition
+    # heads are no exception HERE -- a place declaration `@: R merge(A; B)` keeps this reading (the first attempt to compose it at the opening changed two green rows of the corpus, merge_held and
+    # merge_nested_part, and is removed); the record DEFINED by a composition call, a plain named Structure, is composed in the branch above. 0, nothing opened.
+    if: presence != 0 && candidate != 0 && lmx_graph_computed_value(g, candidate) != 0
         return: 0
     if: presence = 0 || candidate = 0
         status := c.lmx_graph_leaf_write(g, model, 0, @ fresh)
@@ -4054,17 +4089,7 @@ fn: lmx_graph_slot_materialize (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot) int
             return: 4
         ---
     else:
-        if: lmx_graph_composition_field(g, candidate) = 1
-            status := lmx_graph_copy_group(g, owner, (cast: (c.Lmx@) candidate), 1, @ value)
-        ---
-        # The merge head: deep graph copying to a zero parent by the received-data route's own
-        # executor (L1 copy-merge: a copied method uses its mapped copied DATA/lexical owner).
-        if: lmx_graph_composition_field(g, candidate) = 2
-            status := lmx_graph_eval_merge(g, owner, (cast: (c.Lmx@) candidate), @ value)
-        ---
-        if: status = 0 && value = 0
-            status := lmx_graph_holder_value(g, owner, slot, candidate, @ value)
-        ---
+        status := lmx_graph_holder_value(g, owner, slot, candidate, @ value)
         if: status != 0
             return: status
         status := lmx_graph_leaf_from_value(g, model, value, @ fresh)
@@ -4890,7 +4915,10 @@ fn: lmx_graph_actual_assignment (c.LmxGraph@: g; c.Lmx@: scope; char@: name; @: 
     c.Lmx@: data (cast: (c.Lmx@) writes\data)
     c.Lmx@: code (cast: (c.Lmx@) writes\code)
     matched[0] := 1
-    status := lmx_graph_read_formal_value_in(g, scope, code, data, (cast: (c.Lmx@) writes\args), slot, raw, out, 1)
+    status := lmx_graph_call_actual_refused(g, data, (cast: (c.Lmx@) writes\args), slot, raw)
+    if: status = 0
+        status := lmx_graph_read_formal_value_in(g, scope, code, data, (cast: (c.Lmx@) writes\args), slot, raw, out, 1)
+    ---
     if: status != 0
         return: status
     return: lmx_graph_write_prepared_actual(g, writes, slot, out)
@@ -9311,6 +9339,33 @@ fn: lmx_graph_read_formal_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.
     return: lmx_graph_read_formal_value_in(g, scope, code, data, 0, index, raw, out, positional)
 end: lmx_graph_read_formal_value
 
+# D-113: the refusal of a written declaration at a value formal -- ONE place for every call route (the structural receiver,
+# a call of a declared callable, the selection of declarations, a named write). A declaration written in the call in its
+# RECORD spelling -- a record with a declared place name, directly or in the one-field wrapper of the parenthesized actual
+# `(int: member 1)` -- is judged by the one admission of its formal as one Structure (R157): a value formal refuses it (R158),
+# as the reader's leaf branch refuses the leaf spelling. The reader's record branch reads a record's value where a formal's
+# own written value is read (lmx_graph_read_actual_value), so the refusal stands in the call routes. 4, or 0.
+fn: lmx_graph_call_actual_refused (c.LmxGraph@: g; c.Lmx@: data; c.Lmx@: args; size_t: index; @: raw) int
+    @: given void raw
+    @: formal void 0
+    if: c.lmx_graph_kind(g, raw) != 4
+        return: 0
+    if: c.lmx_graph_declaration_place_name(g, raw) = 0
+        # a one-field wrapper without a name: its field
+        if: c.lmx_graph_name_of(g, raw) != 0 || c.lmx_graph_count((cast: (c.Lmx@) raw)) != 1U
+            return: 0
+        given := c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 0U)
+        if: (c.lmx_graph_kind(g, given) != 4 && c.lmx_graph_kind(g, given) != 10) || c.lmx_graph_declaration_place_name(g, given) = 0
+            return: 0
+        ---
+    ---
+    formal := lmx_graph_call_formal_raw(g, data, args, index)
+    if: lmx_graph_primitive_branch(g, formal, lmx_graph_scalar_pool(g, formal)) != 0
+        return: 4
+    ---
+    return: 0
+end: lmx_graph_call_actual_refused
+
 
 # The same read for the i-th formal of the data part of the callable code.
 fn: lmx_graph_read_actual_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; size_t: index; @: raw; c.LmxWalkValue@: out) int
@@ -10918,7 +10973,10 @@ fn: lmx_graph_eval_call_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: expression
         raw := c.lmx_graph_get_in(g, expression, i)
         if: c.lmx_graph_kind(g, raw) = 4 && c.lmx_graph_name_of(g, raw) = 0 && c.lmx_graph_word_text(g, c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 0U)) = state\w_assign
             raw := c.lmx_graph_get_in(g, (cast: (c.Lmx@) raw), 2U)
-        status := lmx_graph_read_formal_value_in(g, scope, code, data, args, bindings[i], raw, values + i, 1)
+        status := lmx_graph_call_actual_refused(g, data, args, bindings[i], raw)
+        if: status = 0
+            status := lmx_graph_read_formal_value_in(g, scope, code, data, args, bindings[i], raw, values + i, 1)
+        ---
         if: status = 0
             lmx_graph_record_actual_value(g, code, bindings[i], values + i)
         ---
@@ -12963,7 +13021,10 @@ fn: lmx_graph_pair_written (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx@:
                     status := lmx_graph_admit_value_in(g, code, args, compiled, bindings[i], values + i, values + i)
                 ---
             else:
-                status := lmx_graph_read_formal_value_in(g, scope, code, args, compiled, bindings[i], raw, values + i, 1)
+                status := lmx_graph_call_actual_refused(g, args, compiled, bindings[i], raw)
+                if: status = 0
+                    status := lmx_graph_read_formal_value_in(g, scope, code, args, compiled, bindings[i], raw, values + i, 1)
+                ---
             ---
         ---
         if: status = 0 && run != 0
@@ -13869,8 +13930,6 @@ fn: lmx_graph_actual_receive (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx
     # wrapper holds (the parenthesized spelling of an actual: `(int: member 1)`); given is what the receiver gets.
     @: form_record void raw
     @: given void raw
-    @: formal_node void 0
-    c.LmxPool@: formal_pool 0
     int: decl_form 0
     int: status 0
     int: form 0
@@ -13953,20 +14012,17 @@ fn: lmx_graph_actual_receive (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.Lmx
     if: input = 0 || actuals\seen[slot] != 0 || (pending[0] = 0 && actuals\named != 0)
         return: 5
     ---
-    # D-113: a declaration written in the call in its RECORD spelling -- the parenthesized `(int: member 1)`, a
-    # declaration with a computed value -- is judged by the one admission of its formal as one Structure (R157): a value
-    # formal refuses it (R158), as the leaf spelling is refused in the receiver's leaf branch. The receiver's record
-    # branch reads a record's value where a formal's own written value is read (lmx_graph_read_actual_value), so the
-    # refusal stands here, in the call only; the declared field of an expanded data source (a path) supplies its value.
-    if: decl_form != 0 && kind = 4 && path\prior = 0
-        formal_node := lmx_graph_call_formal_raw(g, data, (cast: (c.Lmx@) actuals\args), slot)
-        formal_pool := lmx_graph_scalar_pool(g, formal_node)
-        if: lmx_graph_primitive_branch(g, formal_node, formal_pool) != 0
-            return: 4
-        ---
-    ---
     if: decl_form != 0
         given := form_record
+    ---
+    # D-113: a form at positional binding is refused by its formal before the reader (lmx_graph_call_actual_refused -- the one
+    # place of the refusal for every call route); the declared field of an expanded data source (a path) is read by the contract
+    # of its formal, as before.
+    if: form != 0 && path\prior = 0
+        status := lmx_graph_call_actual_refused(g, data, (cast: (c.Lmx@) actuals\args), slot, raw)
+        if: status != 0
+            return: status
+        ---
     ---
     if: form != 0
         status := lmx_graph_read_formal_value_in(g, scope, code, data, (cast: (c.Lmx@) actuals\args), slot, given, actuals\values + actuals\used, (cast: (int) (path\prior = 0)))

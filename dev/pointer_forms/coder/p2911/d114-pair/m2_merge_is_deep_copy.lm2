@@ -2,9 +2,11 @@ Observed:
     int: entered 0
 Seen:
     int: value -1
+    int: tmp 0
 
 Orig:
     int: value 1
+    return: int
     read:
         return: value
 
@@ -14,6 +16,7 @@ Later:
 Req:
     int: value 9
     required: value
+    return: int
     read:
         Observed\entered := Observed\entered + 1
         return: value
@@ -26,6 +29,6 @@ Merged:
 
 Wrap:
     five:
-        int: first Merged\read()
+        Seen\tmp := Merged\read()
         Orig\value := 77
-        Seen\value := Merged\read() + first * 100
+        Seen\value := Merged\read() + Seen\tmp * 100

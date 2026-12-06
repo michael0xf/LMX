@@ -34,7 +34,19 @@ L2:
             return: RequiredCode\read()
         end: retained
     end: RequiredCode
-    CopiedMethods: (copy RequiredCode)
+    CopiedMethods:
+        int: value 9
+        return: int
+        read:
+            required: value
+            :=: (Observed \ entered) ((Observed \ entered) + 1)
+            return: value
+        end: read
+        retained:
+            int: first RequiredCode\read((:= value 17))
+            return: RequiredCode\read()
+        end: retained
+    end: CopiedMethods
     RequiredRecursive:
         int: value
         return: int

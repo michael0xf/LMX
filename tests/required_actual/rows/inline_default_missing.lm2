@@ -29,8 +29,9 @@ RequiredCode:
         int: first RequiredCode\read(value := 17)
         return: RequiredCode\read()
 
+# K40 (5 Dec): the whole source is passed as @Source (L1, Copy and merge); a bare name is a link the argument stream expands.
 CopiedMethods:
-    copy: RequiredCode
+    copy(@RequiredCode)
 
 RequiredRecursive:
     int: value

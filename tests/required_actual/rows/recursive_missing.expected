@@ -34,7 +34,7 @@ L2:
             return: RequiredCode\read()
         end: retained
     end: RequiredCode
-    CopiedMethods: (copy RequiredCode)
+    CopiedMethods: (copy (@ RequiredCode))
     RequiredRecursive:
         int: value
         return: int

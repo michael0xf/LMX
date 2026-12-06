@@ -271,15 +271,17 @@ A file of `src/` is refused when it contains any of the following. The gate is r
 Until the first build is accepted, `src/` uses only the forms that the bootstrap translator knows
 ([generations](CORE.md#generations)). They are the forms of the model sources named at the top of this section:
 
-- one top-level package Structure per `.lm2` file, with `include:` lines for C headers above it;
+- one top-level package Structure per `.lm2` file, with `include:` lines for C headers above it, as the current
+  L2 tests write them ([`include`](L2_spec_en.md#lowlevel-abi));
 - groups, nested subgroups, methods, `return` in DATA and `return:` in code;
 - declarations of primitives, of pointers and of Arrays in the prefix forms, and named records;
 - `:=`, the C operators with their C priorities, `=` for equality, `@x`, `\p`, `p\field`, `a[i]`;
 - `if:`, `else:`, `while:`, the cutters `---` and `end: head` where the grammar asks for them: a `return:` closes
   its method, and where the source then drops by two or more levels a `---` stands at the level of the next
   line, as in the adapters;
-- calls by path with positional and named actuals; the C door `c.name(args)`, with `c.sizeof`; `cast:` as an
-  ordinary Frame;
+- calls by path with positional and named actuals, separated by `;`: a semicolon closes a named actual, a comma
+  would leave it open ([separators](../../html/LMX_grammar.en.md#separators)); the C door `c.name(args)`, with
+  `c.sizeof`; `cast: (T) value` as an ordinary Frame ([basic operators](../../html/operators/basic.en.md));
 - typed references and `Name :: DATA`.
 
 A form that is not shown in the model sources is looked up in the [grammar](../../html/LMX_grammar.en.md) and

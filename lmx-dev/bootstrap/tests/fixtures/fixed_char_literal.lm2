@@ -1,0 +1,8 @@
+probe:
+    Seen:
+        int: first 0
+        int: last 0
+    run:
+        [3]char: text "abc"
+        Seen\first := text[0]
+        Seen\last := text[2]

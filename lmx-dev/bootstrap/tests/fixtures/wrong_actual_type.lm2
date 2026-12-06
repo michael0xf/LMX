@@ -1,0 +1,9 @@
+probe:
+    data:
+        int: x
+        return: int
+        read:
+            return: x
+    ---
+    run:
+        data\read("abc")

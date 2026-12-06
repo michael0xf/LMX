@@ -1,0 +1,5 @@
+probe:
+    data:
+        int: x
+    run:
+        data\x := 5

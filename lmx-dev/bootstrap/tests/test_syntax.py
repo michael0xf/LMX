@@ -1,0 +1,197 @@
+"""Syntax cases exercise grammar boundaries rather than generated-code output."""
+
+import importlib.util
+from pathlib import Path
+import sys
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("lmx_bootstrap_syntax", ROOT / "syntax.py")
+syntax = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = syntax
+SPEC.loader.exec_module(syntax)
+lex = syntax.lex
+parse_source = syntax.parse_source
+parse_expression = syntax.parse_expression
+BootstrapError = syntax.BootstrapError
+
+
+class LexicalTests(unittest.TestCase):
+    def test_c99_spellings_and_locations(self):
+        tokens = lex('0xffULL 0123 1.25e-3 .5 0x1.8p+2\n  L"hi" \'a\'', 'example.lm2')
+        self.assertEqual([t.text for t in tokens],
+                         ['0xffULL', '0123', '1.25e-3', '.5', '0x1.8p+2', 'L"hi"', "'a'"])
+        self.assertEqual((tokens[5].line, tokens[5].column, tokens[5].source), (2, 3, 'example.lm2'))
+
+    def test_exact_name_identity_and_comment_protection(self):
+        tokens = lex('x `x` `a # b` "# text" # comment')
+        self.assertEqual([t.text for t in tokens], ['x', '`x`', '`a # b`', '"# text"'])
+
+    def test_all_line_comments_keep_their_text_and_physical_coordinates(self):
+        source = '# header\r\n\r\nA: # head\r\n    @char: s "я # literal" # inline  \r\n# eof'
+        comments = syntax.source_comments(source, 'comments.lm2')
+        self.assertEqual([comment.text for comment in comments],
+                         ['# header', '# head', '# inline  ', '# eof'])
+        self.assertEqual([comment.line for comment in comments], [1, 3, 4, 5])
+        for comment in comments:
+            self.assertTrue(source.encode('utf-8')[comment.offset:].startswith(comment.text.encode('utf-8')))
+            self.assertEqual(comment.source, 'comments.lm2')
+        self.assertEqual(syntax.source_comments('`a # b` "# text" \'#\''), [])
+
+    def test_unimplemented_comment_forms_are_explicitly_rejected(self):
+        with self.assertRaisesRegex(BootstrapError, 'raw file comments'):
+            parse_source('***\nanything\n***\n', 'raw.lm2')
+        with self.assertRaisesRegex(BootstrapError, 'disabled source with %'):
+            parse_source('A:\n    % int: hidden 1\n', 'disabled.lm2')
+        self.assertEqual([token.text for token in lex('x % 2')], ['x', '%', '2'])
+
+    def test_composite_symbols_remain_whole(self):
+        self.assertEqual([t.text for t in lex('a := b; X :: @D; a <<= 2')],
+                         ['a', ':=', 'b', ';', 'X', '::', '@', 'D', ';', 'a', '<<=', '2'])
+
+    def test_bad_literals_do_not_reach_a_c_compiler(self):
+        for text in ['09', '0xQ', '12bad', '"unterminated', '"a""b"', '"a\nb"']:
+            with self.subTest(text=text), self.assertRaises(BootstrapError):
+                lex(text)
+
+
+class SourceTests(unittest.TestCase):
+    def test_levels_and_blank_boundary(self):
+        roots = parse_source('A:\n    B:\n        int: x 1\n\n    C:\n        int: y 2\n')
+        self.assertEqual([s.tokens[0].text for s in roots], ['A', 'C'])
+        self.assertEqual(roots[0].children[0].children[0].tokens[2].text, 'x')
+
+    def test_comment_only_line_keeps_frame(self):
+        roots = parse_source('A:\n    int: x 1\n# comment\n    int: y 2\n')
+        self.assertEqual(len(roots[0].children), 2)
+        self.assertEqual(roots[0].children[1].leading_comments, ['# comment'])
+
+    def test_multilevel_dedent_requires_trailer(self):
+        bad = 'A:\n    B:\n        C:\n            int: x 1\n    D:\n'
+        with self.assertRaisesRegex(BootstrapError, 'needs ---'):
+            parse_source(bad, 'levels.lm2')
+        good = bad.replace('    D:', '    ---\n    D:')
+        roots = parse_source(good)
+        self.assertEqual([s.tokens[0].text for s in roots[0].children], ['B', 'D'])
+
+    def test_named_trailer_closes_its_actual_head(self):
+        roots = parse_source('D:\n    Point:\n        Inner:\n            int: x 4\n    end: Point\n    int: y 2\n')
+        self.assertEqual(len(roots[0].children), 2)
+        self.assertEqual([t.text for t in roots[0].children[0].trailers], ['end', ':', 'Point'])
+        with self.assertRaisesRegex(BootstrapError, 'does not name'):
+            parse_source('D:\n    Point:\n        int: x 4\n    end: missing\n')
+
+    def test_terminal_at_opening_level_and_deeper_return(self):
+        roots = parse_source('D:\n    int: x\n    return: int\n    square:\n    return: x * x\n')
+        self.assertEqual(len(roots[0].children), 3)
+        self.assertEqual(roots[0].children[-1].children[0].tokens[0].text, 'return')
+        normal = parse_source('D:\n    square:\n        if: x\n            return: 1\n        return: 2\n')
+        self.assertEqual(len(normal[0].children[0].children), 2)
+
+    def test_bounded_continuation_and_missing_closer(self):
+        roots = parse_source('A:\n    run:\n        f(\n            1;\n            2\n        )\n')
+        tokens = roots[0].children[0].children[0].tokens
+        self.assertEqual(len(parse_expression(tokens).args), 3)
+        with self.assertRaisesRegex(BootstrapError, 'blank physical line'):
+            parse_source('A:\n    f(\n\n    )\n')
+        with self.assertRaisesRegex(BootstrapError, 'nested vertical fields'):
+            parse_source('A:\n    f(\n        a\n            b\n    )\n')
+
+    def test_mixed_indentation_rejected_with_source_location(self):
+        with self.assertRaisesRegex(BootstrapError, r'mixed.lm2:2:1: mixed spaces'):
+            parse_source('A:\n \tB:\n', 'mixed.lm2')
+
+    def test_spliced_literal_does_not_create_a_statement_boundary(self):
+        roots = parse_source('A:\n    @char: text "a\\\nb"\n    int: count 2\n')
+        self.assertEqual(len(roots[0].children), 2)
+        self.assertEqual(roots[0].children[0].tokens[-1].text, '"a\\\nb"')
+
+    def test_line_endings_keep_physical_locations(self):
+        for ending in ['\n', '\r\n', '\r']:
+            with self.subTest(ending=repr(ending)):
+                roots = parse_source(ending.join(['# header', 'A:', '    int: x 1 # inline', '    int: y 2']))
+                self.assertEqual(roots[0].children[-1].tokens[0].line, 4)
+
+    def test_author_cdoor_smoke_and_cast_frame(self):
+        path = ROOT.parents[1] / 'tests' / 'l2' / 'current' / 'cdoor' / 'c_call_one_actual.lm2'
+        roots = parse_source(path.read_text(encoding='utf-8'), str(path))
+        def walk(nodes):
+            for node in nodes:
+                yield node
+                yield from walk(node.children)
+        matching = [s for s in walk(roots) if s.tokens[0].text == 'q' and ':=' in [t.text for t in s.tokens]]
+        self.assertTrue(matching)
+        for statement in matching:
+            self.assertEqual(parse_expression(statement.tokens).value, ':=')
+
+    def test_all_first_build_probe_sources_have_a_tree(self):
+        directory = ROOT.parent / 'redesign' / 'fable' / 'bootstrap-probe'
+        paths = sorted(directory.glob('p*.lm2'))
+        self.assertEqual(len(paths), 16)
+        for path in paths:
+            with self.subTest(path=path.name):
+                roots = parse_source(path.read_text(encoding='utf-8'), str(path))
+                self.assertEqual(roots[-1].tokens[0].text, 'probe')
+
+
+class ExpressionTests(unittest.TestCase):
+    def expr(self, text):
+        return parse_expression(lex(text, 'expression.lm2'))
+
+    def test_c_precedence_and_lmx_equality(self):
+        tree = self.expr('a + b * 2 = c || d && e')
+        self.assertEqual(tree.value, '||')
+        self.assertEqual(tree.args[0].value, '=')
+        self.assertEqual(tree.args[0].args[0].value, '+')
+        self.assertEqual(tree.args[0].args[0].args[1].value, '*')
+        self.assertEqual(tree.args[1].value, '&&')
+
+    def test_call_paths_named_actuals_and_c_door(self):
+        tree = self.expr('math\\sum(b := 2; a := c.strlen("x"))')
+        self.assertEqual(tree.args[0].kind, 'path')
+        self.assertEqual(tree.args[0].value, 'sum')
+        self.assertEqual([a.value for a in tree.args[1:]], ['b', 'a'])
+        self.assertEqual(tree.args[2].args[0].args[0].value, 'strlen')
+
+    def test_comma_does_not_close_named_actual(self):
+        with self.assertRaisesRegex(BootstrapError, 'comma does not close'):
+            self.expr('f(a := 1, b := 2)')
+        self.assertEqual(len(self.expr('f(1, 2)').args), 3)
+
+    def test_grouping_is_not_flattened(self):
+        tree = self.expr('f((1 2))')
+        self.assertEqual(len(tree.args), 2)
+        self.assertEqual(tree.args[1].kind, 'group')
+        self.assertEqual(len(tree.args[1].args), 2)
+        array = self.expr('[1 2; 3 4]')
+        self.assertEqual([a.value for a in array.args], ['segment', 'segment'])
+        rows = self.expr('[[1 2 3] [4 5 6]]')
+        self.assertEqual([item.kind for item in rows.args], ['array', 'array'])
+        mixed = self.expr('[((1 2) (3 4)) (5 6 7 8)]')
+        self.assertEqual([item.kind for item in mixed.args], ['group', 'group'])
+        self.assertEqual(len(mixed.args[0].args), 2)
+
+    def test_address_path_deref_and_index(self):
+        tree = self.expr('@Record\\item')
+        self.assertEqual(tree.value, '@')
+        self.assertEqual(tree.args[0].kind, 'path')
+        deref = self.expr('\\ptr + arr[i + 1]')
+        self.assertEqual(deref.args[0].value, '\\')
+        self.assertEqual(deref.args[1].kind, 'index')
+
+    def test_cast_keeps_prefix_type_tokens(self):
+        tree = self.expr('(cast: (@char) address)')
+        cast = tree.args[0]
+        self.assertEqual(cast.kind, 'cast')
+        self.assertEqual([t.text for t in cast.value], ['@', 'char'])
+        self.assertEqual(cast.args[0].value, 'address')
+
+    def test_unsupported_forms_are_not_partially_accepted(self):
+        for text in ['a b', 'f(1;;2)', 'a[1:2]', 'a ** b', '1 +', 'a[1)']:
+            with self.subTest(text=text), self.assertRaises(BootstrapError):
+                self.expr(text)
+
+
+if __name__ == '__main__':
+    unittest.main()

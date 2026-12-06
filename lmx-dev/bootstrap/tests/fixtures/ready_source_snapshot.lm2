@@ -1,0 +1,13 @@
+probe:
+    P:
+        int: x 1
+        run:
+            P\x := 2
+            Seen\frame := x
+            Seen\graph := P\x
+    ---
+    Seen:
+        int: frame 0
+        int: graph 0
+    run:
+        P\run()

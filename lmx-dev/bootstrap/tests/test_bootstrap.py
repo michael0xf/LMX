@@ -1,0 +1,343 @@
+"""Black-box checks of the explicitly authorized temporary bootstrap translator.
+
+Expected values come from LMX contracts and the probe headers. No old compiler
+or bootstrap implementation internals are used as an oracle.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[3]
+BOOTSTRAP = ROOT / "lmx-dev/bootstrap/bootstrap.py"
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
+PROBES = ROOT / "lmx-dev/redesign/fable/bootstrap-probe"
+AUTHOR_C_CALL = ROOT / "tests/l2/current/cdoor/c_call_one_actual.lm2"
+ENTRY = "probe\\run"
+MARKER = "LMX_BOOTSTRAP_MUST_NOT_EXECUTE"
+
+PROBE_EXPECTATIONS = {
+    "p01_group_call": {"sum": 5, "product": 20, "named": 13},
+    "p02_nested_subgroup": {"fits": 3, "full": -1, "later": 3},
+    "p03_shared_frame": {"inside": 1521, "outside": 2},
+    "p04_recursion_locals": {"kept": 120, "shared": 1},
+    "p05_records_pointers": {"total": 5},
+    "p06_array_loop": {"sum": 100, "last": 41},
+    "p07_text_bytes": {"size": 5, "letters": 2},
+    "p08_typed_reference": {"by_body": 5, "by_name": 9},
+    "p09_c_door": {"size": 3},
+    "p10_step_cost": {"total": 200000, "calls": 20000},
+    "p11_lexical_uninit": {"read": 1},
+    "p12_frame_and_graph_place": {"frame": 5, "graph": 1, "written": 8},
+    "p13_single_evaluation": {"value": 14, "ticks": 1},
+    "p14_group_keeps_change": {"result": 2},
+    "p15_author_signature_reference": {"named": 5, "positional": 9},
+}
+
+FIXTURE_EXPECTATIONS = {
+    "deferred_defaults": {
+        "ticks": 1, "unused": 3, "explicit_value": 0,
+        "after_explicit": 0, "default_value": 7,
+    },
+    "author_frame_without_print": {"frame": 7, "graph": 5},
+    "signature_actual_parent": {"defaults": 7, "named": 10, "source_x": 3},
+    "pointer_place_identity": {"local": 6, "returned": 6, "graph": 2},
+    "actual_order": {"trace": 21, "result": 12},
+    "unread_uninitialized_input": {"value": 11},
+    "c_memory_door": {"first": 65, "count": 3, "char_size": 1},
+    "c_stdio_door": {"first": 65, "second": 66, "eof": 1},
+    "branch_initialized": {"value": 2},
+    "mutable_method_pointer": {"before": 1, "after": 2},
+    "sizeof_unevaluated": {"ticks": 0, "size_matches": 1},
+    "numeric_promotions": {"unsigned_positive": 1, "char_promoted": 128},
+    "array_value_copy": {"original": 1, "copy": 9},
+    "fixed_char_literal": {"first": 97, "last": 99},
+    "fixed_char_explicit_nul": {"count": 3},
+    "source_pointer_refresh": {"active": 1, "fresh": 2},
+    "array_coordinates": {"flat": 50, "coordinates": 50, "row_carry": 44},
+    "array_actual_first_call": {"received": 17, "changed": 42, "original": 17},
+    "array_pointer_actual": {"changed": 42, "original": 42},
+    "actual_immediate_receiving": {"value": 2},
+    "inactive_lexical_owner": {"inactive": 1, "active": 7},
+    "future_local_outer_binding": {"before": 5, "after": 7, "graph": 5},
+    "data_forward_explicit_path": {"value": 7},
+    "ready_source_snapshot": {"frame": 1, "graph": 2},
+    "grouped_address": {"frame": 9, "graph": 5},
+    "source_method_pointer_refresh": {"active": 1, "fresh": 2},
+    "string_array_length": {"count": 3},
+    "named_current_then_positional": {"value": 12},
+}
+
+UNSUPPORTED_SOURCES = {
+    "test": "probe:\n    run:\n        test:\n            return: 1\n",
+    "satisfies": "probe:\n    run:\n        satisfies(1; 1)\n",
+    "throw": "probe:\n    run:\n        throw: Stop()\n",
+    "catch": "probe:\n    run:\n        catch:\n            return\n",
+    "copy": "probe:\n    data:\n        int: x 1\n    run:\n        copy(@data)\n",
+    "merge": "probe:\n    data:\n        int: x 1\n    run:\n        merge(@data; @data)\n",
+    "import": "probe:\n    run:\n        import: \"unknown.lm2\"\n",
+    "dynamic": "probe:\n    dynamic: int: x\n    run:\n        x := 1\n",
+    "fn": "fn: run () int\n    return: 0\n",
+    "sub": "sub: run\n    return\n",
+    "unused_test": "probe:\n    unused:\n        test:\n            return: 1\n    run:\n        int: x 0\n",
+}
+
+
+class BootstrapTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        if not BOOTSTRAP.is_file():
+            raise RuntimeError(f"Bootstrap translator is unavailable: {BOOTSTRAP}")
+        cls.gcc = shutil.which("gcc")
+        if not cls.gcc:
+            raise RuntimeError("gcc is unavailable; native verification was not run")
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix="lmx-bootstrap-check-")
+        self.addCleanup(self.temporary.cleanup)
+        self.work = Path(self.temporary.name)
+
+    def run_process(self, argv, *, timeout=30, env=None):
+        return subprocess.run(
+            [str(arg) for arg in argv], cwd=self.work, text=True,
+            encoding="utf-8", errors="replace", capture_output=True,
+            timeout=timeout, check=False, env=env,
+        )
+
+    def translate(self, inputs, output, *, entry=ENTRY, observe=()):
+        argv = [sys.executable, "-B", BOOTSTRAP, *inputs, "--entry", entry, "-o", output]
+        for path in observe:
+            argv.extend(["--observe", path])
+        return self.run_process(argv)
+
+    def require_success(self, process, phase):
+        self.assertEqual(
+            process.returncode, 0,
+            f"{phase} failed ({process.returncode})\nstdout:\n{process.stdout}\nstderr:\n{process.stderr}",
+        )
+
+    def native(self, inputs, expected, *, entry=ENTRY, exit_code=0, stdout_prefix=(), libraries=(), compiler_flags=()):
+        output = self.work / "program.c"
+        paths = {f"probe\\Seen\\{name}": value for name, value in expected.items()}
+        translated = self.translate(inputs, output, entry=entry, observe=paths)
+        self.require_success(translated, "LMX to C translation")
+        self.assertTrue(output.is_file(), "Successful translation did not publish C")
+        executable = self.work / "program"
+        compiled = self.run_process([
+            self.gcc, "-std=c99", "-Wall", "-Wextra", "-Werror=implicit-function-declaration",
+            *compiler_flags, output, "-o", executable, *libraries,
+        ])
+        self.require_success(compiled, "C compilation")
+        runtime_env = None
+        if any(str(flag).startswith("-fsanitize=address") for flag in compiler_flags):
+            runtime_env = os.environ.copy()
+            runtime_env["ASAN_OPTIONS"] = "detect_leaks=0"
+        executed = self.run_process([executable], env=runtime_env)
+        self.assertEqual(
+            executed.returncode, exit_code,
+            f"Native execution failed\nstdout:\n{executed.stdout}\nstderr:\n{executed.stderr}",
+        )
+        self.assertEqual(executed.stderr, "")
+        self.assertEqual(
+            executed.stdout.splitlines(),
+            [*stdout_prefix, *(f"{path}={value}" for path, value in paths.items())],
+        )
+        return output.read_bytes()
+
+    def assert_rejected(self, source):
+        output = self.work / "rejected.c"
+        rejected = self.translate([source], output)
+        self.assertNotEqual(rejected.returncode, 0, "Invalid/unsupported source was accepted")
+        self.assertTrue(rejected.stderr.strip(), "Refusal did not explain the failure")
+        self.assertFalse(output.exists(), "Failed translation published a C file")
+        sentinel = b"/* previously accepted output: keep byte for byte */\n"
+        output.write_bytes(sentinel)
+        again = self.translate([source], output)
+        self.assertNotEqual(again.returncode, 0)
+        self.assertEqual(output.read_bytes(), sentinel, "Failure replaced an existing output")
+        self.assertNotIn(MARKER, rejected.stdout)
+        self.assertNotIn(MARKER, again.stdout)
+
+    def test_author_c_call_one_actual(self):
+        self.assertTrue(AUTHOR_C_CALL.is_file(), f"Missing author's source: {AUTHOR_C_CALL}")
+        self.native([AUTHOR_C_CALL], {}, entry="Check\\run", exit_code=7)
+
+    def test_cross_file_calls(self):
+        inputs = [FIXTURES / "cross_file_library.lm2", FIXTURES / "cross_file_main.lm2"]
+        self.native(inputs, {"default_value": 30, "explicit_value": 9})
+
+    def test_c_math_door(self):
+        self.native([FIXTURES / "c_math_door.lm2"], {"root": 9, "cosine": 1}, libraries=["-lm"])
+
+    def test_fixed_char_literal_asan(self):
+        self.native([FIXTURES / "fixed_char_literal.lm2"], {"first": 97, "last": 99},
+                    compiler_flags=["-fsanitize=address", "-fno-omit-frame-pointer", "-g"])
+
+    def test_fixed_char_explicit_nul_asan(self):
+        self.native([FIXTURES / "fixed_char_explicit_nul.lm2"], {"count": 3},
+                    compiler_flags=["-fsanitize=address", "-fno-omit-frame-pointer", "-g"])
+
+    def test_unknown_entry_does_not_publish_output(self):
+        output = self.work / "unknown_entry.c"
+        translated = self.translate([PROBES / "p01_group_call.lm2"], output, entry="probe\\missing")
+        self.assertNotEqual(translated.returncode, 0)
+        self.assertTrue(translated.stderr.strip())
+        self.assertFalse(output.exists())
+
+    def test_language_names_cannot_be_rebound(self):
+        for name in ("length", "node"):
+            declarations = {
+                "field": f"    int: {name} 0\n",
+                "method": f"    {name}:\n        return\n",
+                "signature": f"    {name} :: @Data\n",
+            }
+            for kind, declaration in declarations.items():
+                with self.subTest(name=name, kind=kind):
+                    source = self.work / f"reserved_{name}_{kind}.lm2"
+                    source.write_text("probe:\n    Data:\n        int: value 0\n" + declaration + "    run:\n        return\n", encoding="utf-8")
+                    output = self.work / f"reserved_{name}_{kind}.c"
+                    result = self.translate([source], output)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("cannot be rebound", result.stderr)
+                    self.assertFalse(output.exists())
+
+    def test_ambiguous_entry_requires_package(self):
+        inputs = []
+        for name, result in (("A", 11), ("B", 22)):
+            path = self.work / f"{name}.lm2"
+            path.write_text(f"{name}:\n    return: int\n    run:\n        return: {result}\n", encoding="utf-8")
+            inputs.append(path)
+        output = self.work / "ambiguous.c"
+        translated = self.translate(inputs, output, entry="run")
+        self.assertNotEqual(translated.returncode, 0)
+        self.assertTrue(translated.stderr.strip())
+        self.assertFalse(output.exists())
+        self.native(inputs, {}, entry="A\\run", exit_code=11)
+        self.native(inputs, {}, entry="B\\run", exit_code=22)
+
+    def test_manifest_distinguishes_equal_basenames(self):
+        inputs = []
+        for directory, name in (("left", "A"), ("right", "B")):
+            parent = self.work / directory
+            parent.mkdir()
+            path = parent / "unit.lm2"
+            path.write_text(f"{name}:\n    return: int\n    run:\n        return: 0\n", encoding="utf-8")
+            inputs.append(path)
+        output, manifest = self.work / "manifest.c", self.work / "manifest.json"
+        translated = self.run_process([
+            sys.executable, "-B", BOOTSTRAP, *inputs, "--entry", "A\\run",
+            "-o", output, "--manifest", manifest,
+        ])
+        self.require_success(translated, "Manifest publication")
+        record = json.loads(manifest.read_text(encoding="utf-8"))
+        self.assertEqual([item["path"] for item in record["sources"]], ["left/unit.lm2", "right/unit.lm2"])
+        self.assertEqual(record["output_sha256"], hashlib.sha256(output.read_bytes()).hexdigest())
+        self.assertEqual(record["build_checks"], [])
+
+    def test_relocation_keeps_c_and_manifest_identical(self):
+        source_text = "# Relocation keeps this source annotation.\n" + (PROBES / "p14_group_keeps_change.lm2").read_text(encoding="utf-8")
+        snapshots = []
+        for directory in ("first-checkout", "second-checkout"):
+            checkout = self.work / directory
+            checkout.mkdir()
+            source = checkout / "unit.lm2"
+            source.write_text(source_text, encoding="utf-8")
+            output, manifest = checkout / "output.c", checkout / "closure.json"
+            translated = self.run_process([
+                sys.executable, "-B", BOOTSTRAP, source, "--entry", ENTRY,
+                "-o", output, "--manifest", manifest,
+            ])
+            self.require_success(translated, "Relocated source translation")
+            snapshots.append((output.read_bytes(), manifest.read_bytes()))
+        self.assertEqual(snapshots[0], snapshots[1], "Checkout location leaked into C or closure metadata")
+
+    def test_directory_input_and_deterministic_file_order(self):
+        source_dir = self.work / "input"
+        source_dir.mkdir()
+        library = source_dir / "library.lm2"
+        main = source_dir / "main.lm2"
+        shutil.copyfile(FIXTURES / "cross_file_library.lm2", library)
+        shutil.copyfile(FIXTURES / "cross_file_main.lm2", main)
+        outputs = []
+        for number, inputs in enumerate(([library, main], [main, library], [source_dir])):
+            output = self.work / f"deterministic-{number}.c"
+            result = self.translate(inputs, output)
+            self.require_success(result, "Deterministic translation")
+            outputs.append(output.read_bytes())
+        self.assertEqual(outputs[0], outputs[1], "Input enumeration changes generated C")
+        self.assertEqual(outputs[0], outputs[2], "Directory input changes generated C")
+
+    def test_repeated_translation_is_identical(self):
+        source = PROBES / "p04_recursion_locals.lm2"
+        output = self.work / "repeat.c"
+        self.require_success(self.translate([source], output), "First translation")
+        first = output.read_bytes()
+        self.require_success(self.translate([source], output), "Repeated translation")
+        self.assertEqual(output.read_bytes(), first)
+
+    def test_translation_does_not_execute_c_call(self):
+        source = self.work / "side_effect.lm2"
+        source.write_text(
+            'include: "<stdio.h>"\n\nprobe:\n    run:\n'
+            f'        c.puts("{MARKER}")\n', encoding="utf-8",
+        )
+        output = self.work / "side_effect.c"
+        translated = self.translate([source], output)
+        self.require_success(translated, "Translation of deferred native effect")
+        self.assertNotIn(MARKER, translated.stdout)
+        self.native([source], {}, stdout_prefix=[MARKER])
+
+    def test_original_p16_remains_outside_initial_closure(self):
+        self.assert_rejected(PROBES / "p16_author_frame_autofill.lm2")
+
+
+def probe_test(stem, expected):
+    def check(self):
+        self.native([PROBES / f"{stem}.lm2"], expected)
+    return check
+
+
+def fixture_test(stem, expected):
+    def check(self):
+        self.native([FIXTURES / f"{stem}.lm2"], expected)
+    return check
+
+
+def rejected_fixture_test(stem):
+    def check(self):
+        self.assert_rejected(FIXTURES / f"{stem}.lm2")
+    return check
+
+
+def unsupported_test(stem, text):
+    def check(self):
+        source = self.work / f"unsupported_{stem}.lm2"
+        source.write_text(text, encoding="utf-8")
+        self.assert_rejected(source)
+    return check
+
+
+for _name, _expected in PROBE_EXPECTATIONS.items():
+    setattr(BootstrapTests, f"test_{_name}", probe_test(_name, _expected))
+for _name, _expected in FIXTURE_EXPECTATIONS.items():
+    setattr(BootstrapTests, f"test_{_name}", fixture_test(_name, _expected))
+for _name in ("uninitialized_graph_write", "uninitialized_read", "wrong_actual_type", "unknown_actual",
+              "branch_uninitialized", "loop_uninitialized", "recursive_pointer_uninitialized",
+              "fixed_string_extent_mismatch", "unknown_array_coordinates", "named_noncurrent_then_positional",
+              "data_forward_atom", "compact_pointer_declaration"):
+    setattr(BootstrapTests, f"test_reject_{_name}", rejected_fixture_test(_name))
+for _name, _source in UNSUPPORTED_SOURCES.items():
+    setattr(BootstrapTests, f"test_reject_unsupported_{_name}", unsupported_test(_name, _source))
+
+
+if __name__ == "__main__":
+    unittest.main()

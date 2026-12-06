@@ -1,0 +1,15 @@
+probe:
+    Seen:
+        int: frame 0
+        int: graph 0
+    program:
+        int: i 5
+        f2:
+            Seen\frame := i
+        f:
+            i += 1
+            f2()
+    ---
+    run:
+        program\f(6)
+        Seen\graph := program\i

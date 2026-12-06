@@ -1,0 +1,20 @@
+probe:
+    Seen:
+        int: trace 0
+        int: result 0
+    source:
+        int: digit
+        return: int
+        next:
+            Seen\trace := Seen\trace * 10 + digit
+            return: digit
+    ---
+    pair:
+        int: a
+        int: b
+        return: int
+        read:
+            return: a * 10 + b
+    ---
+    run:
+        Seen\result := pair\read(b := source\next(2); a := source\next(1))

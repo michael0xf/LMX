@@ -1,0 +1,40 @@
+probe:
+    inactive:
+        return: int
+        Middle:
+            int: x 1
+            return: int
+            set:
+                x := 7
+                return: x
+            Deep:
+                return: int
+                read:
+                    Middle\set()
+                    return: x
+        ---
+        run:
+            return: Middle\Deep\read()
+    ---
+    active:
+        int: x 1
+        return: int
+        set:
+            x := 7
+            return: x
+        Middle:
+            Deep:
+                return: int
+                read:
+                    active\set()
+                    return: x
+        ---
+        run:
+            return: Middle\Deep\read()
+    ---
+    Seen:
+        int: inactive 0
+        int: active 0
+    run:
+        Seen\inactive := inactive\run()
+        Seen\active := active\run()

@@ -1,0 +1,14 @@
+probe:
+    group:
+        int: x
+        int: y
+        return: int
+        f:
+            return: y
+        run:
+            return: f(x := 1; y := x + 1)
+    ---
+    Seen:
+        int: value 0
+    run:
+        Seen\value := group\run()

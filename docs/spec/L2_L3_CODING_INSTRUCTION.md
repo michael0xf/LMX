@@ -269,6 +269,7 @@ parse of a file is checked by `check:syntax` of the `lmx-dev` service.
 | An identifier of a carrier of the [ban list](CORE.md#never-in-kernel): a classifier of a type by address or pool, a row of name or place codes, a lowering function of a second program model, the former walker | The mechanism that replaces the carrier ([§0.7](#carrier-replacements)) |
 | A fixed limit of a table, a depth or a rank | Storage sized from the count |
 
+<a id="first-build-forms"></a>
 ### 0.9 The forms of the first build
 
 Until the first build is accepted, `src/` uses only the forms that the bootstrap translator knows
@@ -290,10 +291,24 @@ Until the first build is accepted, `src/` uses only the forms that the bootstrap
 A form that is not shown in the model sources is looked up in the [grammar](../../html/LMX_grammar.en.md) and
 the [semantics](../../html/LMX_semantics.en.md). If the first build needs it, it is added to the bootstrap
 translator and to this list in the same change. `test`, `throw`, `catch`, `copy`, `merge`, `import`, `dynamic`
-and the Array operations are valid LMX and enter the kernel's own sources after the first build, when the kernel
+and the remaining general Array operations are valid LMX and enter the kernel's own sources after the first build, when the kernel
 itself translates them. The bootstrap translator refuses a form outside this list; it does not pass over it. In
 particular it refuses a source that needs a check executed at build time
 ([first build](CORE.md#first-build)).
+
+The author has now ordered the temporary translator in **Python**, outside `src/`:
+[`lmx-dev/bootstrap/`](../../lmx-dev/bootstrap/README.md). Its executable subset and explicit refusals are
+listed there; [verification](../../lmx-dev/bootstrap/VERIFICATION.md) records actual results. This is the
+narrow exception authorized in the [current plan](../../work_plan.md#python-bootstrap-order-20261206),
+not a change to the language of the kernel. The translator emits C without executing LMX, and a rejected
+source does not replace an existing output.
+
+The current slice supports dense scalar/pointer Arrays, written-axis coordinate access, ordinary Array
+copying, and `length(array)` in addition to flat indexing. It does not implement all Array operations.
+Record construction is limited to plain field models; whole-record receiving and models with methods or
+computed defaults need an explicit extension. The C door uses a described symbol set and genuine C headers;
+an unknown function does not acquire an assumed return type. Complete first-build `src/` is not yet present,
+so passing these translator cases neither closes its future dependency manifest nor establishes B1/B2/B3.
 
 ### 0.10 One carried section, step by step
 

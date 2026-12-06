@@ -1,0 +1,18 @@
+include: "<stdlib.h>"
+include: "<string.h>"
+
+probe:
+    Seen:
+        int: first 0
+        size_t: count 0U
+        size_t: char_size 0U
+    run:
+        @char: p c.malloc(4U)
+        p[0] := (cast: (char) 65)
+        p[1] := (cast: (char) 66)
+        p[2] := (cast: (char) 67)
+        p[3] := (cast: (char) 0)
+        Seen\first := p[0]
+        Seen\count := c.strlen(p)
+        Seen\char_size := c.sizeof(char)
+        c.free(p)

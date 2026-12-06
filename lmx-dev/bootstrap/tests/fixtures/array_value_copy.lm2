@@ -1,0 +1,10 @@
+probe:
+    Seen:
+        int: original 0
+        int: copy 0
+    run:
+        []int: a [1 2]
+        []int: b a
+        b[0] := 9
+        Seen\original := a[0]
+        Seen\copy := b[0]

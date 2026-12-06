@@ -1,0 +1,12 @@
+probe:
+    Seen:
+        int: ticks 0
+        int: size_matches 0
+    source:
+        return: int
+        tick:
+            Seen\ticks := Seen\ticks + 1
+            return: 4
+    ---
+    run:
+        Seen\size_matches := c.sizeof(1 + source\tick()) = c.sizeof(int)

@@ -151,8 +151,8 @@ report = {
     "not_run": ["production LMX parsing", "LMX TYPE/effect admission",
                 "LMX interpretation/native execution", "native incremental P0 integration"],
 }
-(BASE / "validation/static_report.json").write_text(
-    json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+with open(BASE / "validation/static_report.json", "w", newline="\n") as report_file:
+    report_file.write(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
 print(json.dumps({k: report[k] for k in ("status", "lmx_files",
                  "project_definitions", "local_links_checked",
                  "original_files_verified", "errors")}, ensure_ascii=False, indent=2))

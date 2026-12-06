@@ -14,7 +14,7 @@ from mcp.types import TextContent
 from .incidents import record
 from .runner import Runner, public_result
 from .spec import SpecIndex
-from .server_state import ACTION, ServerState, declared_tools, relative_paths
+from .server_state import ServerState, declared_tools, relative_paths
 from .docs_audit import DocsAudit
 
 
@@ -47,8 +47,9 @@ def create_server(index: SpecIndex, runner: Runner) -> FastMCP:
                     structured_content=payload, meta={"lmx-dev/incident": note},
                     is_error=result.is_error or note["kind"] == "serverError")
             meta = dict(result.meta or {})
-            if context.message.name != "service_status" and state.status()["stale"]:
-                meta.update(serverStale=True, action=ACTION)
+            status = state.status()
+            if context.message.name != "service_status" and status["stale"]:
+                meta.update(serverStale=True, action=status["action"])
             public = relative_paths(result.structured_content, runner.root)
             result = ToolResult(content=[TextContent(type="text", text=json.dumps(public, ensure_ascii=False)),
                                          *result.content[1:]],

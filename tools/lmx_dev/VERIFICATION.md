@@ -47,7 +47,7 @@ graph export и его свежесть, queries, Markdown и diff. Лог:
 | Проверяемая область | Фактический контроль |
 | --- | --- |
 | Служба и протокол | Настоящие MCP stdio initialize/list/call; девять объявленных tools, их параметры и SHA описаний. |
-| Stale running process | Правка config, кода службы и bootstrap после старта; `_meta.serverStale` у обычного ответа; новый процесс снимает stale. |
+| Stale running process | Правка `mcp.json` и загруженного при старте кода службы после старта даёт `stale` и `action`; правка runtime-конфигурации и затравки `stale` не даёт; `_meta.serverStale` у обычного ответа; новый процесс снимает stale. |
 | Snapshot source route | Syntax/static/translate публикуют graph export именно использованного parser/Program/Backend; source SHA и producer SHA совпадают с распиской. |
 | Свежесть каталога | Изменение source или producer исключает старые строки; изменение entry/data model относится к другому замыканию. |
 | SQL и страницы | Только SELECT в свежих views, запрет обращения к скрытым main tables, лимит времени, `truncated` и `nextOffset`. |

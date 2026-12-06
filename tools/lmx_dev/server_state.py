@@ -6,9 +6,13 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import sys
 
 
-ACTION = "reconnect: /mcp → lmx-dev → Reconnect; if still stale, restart the session"
+RECONNECT_ACTION = "reconnect: /mcp → lmx-dev → Reconnect; if still stale, restart the session"
+RESTART_ACTION = ("restart the session: tools/lmx_dev/mcp.json is read once at session start, "
+                  "and Reconnect reuses the command read at start")
+INFORMATION_NOTE = "runtimeConfig and bootstrap are information only: read per call; no reconnect needed"
 
 
 def digest(data: bytes) -> str:
@@ -19,11 +23,35 @@ def file_hash(path: Path) -> str | None:
     return digest(path.read_bytes()) if path.is_file() else None
 
 
-def code_snapshot(root: Path, directory: str) -> dict:
-    files = {path.relative_to(root).as_posix(): file_hash(path)
-             for path in sorted((root / directory).glob("*.py")) if path.is_file()}
+def files_snapshot(root: Path, names: list[str]) -> dict:
+    files = {name: file_hash(root / name) for name in names}
     return {"sha256": digest(json.dumps(files, sort_keys=True, separators=(",", ":")).encode()),
             "files": files}
+
+
+def code_snapshot(root: Path, directory: str) -> dict:
+    names = [path.relative_to(root).as_posix() for path in sorted((root / directory).glob("*.py")) if path.is_file()]
+    return files_snapshot(root, names)
+
+
+def loaded_modules(root: Path) -> list[str]:
+    """Service modules imported into this process; *_worker.py files run only as child processes."""
+    base = (root / "tools/lmx_dev").resolve()
+    names = set()
+    for module in list(sys.modules.values()):
+        file = getattr(module, "__file__", None)
+        if file and file.endswith(".py"):
+            path = Path(file).resolve()
+            if path.is_relative_to(base) and not path.name.endswith("_worker.py"):
+                names.add(path.relative_to(root).as_posix())
+    return sorted(names)
+
+
+def action_for(config_changed: bool, modules_changed: bool) -> str | None:
+    """A changed mcp.json needs a new session, because Reconnect reuses the command read at start."""
+    if config_changed:
+        return RESTART_ACTION
+    return RECONNECT_ACTION if modules_changed else None
 
 
 def revision(root: Path) -> str | None:
@@ -57,30 +85,42 @@ class ServerState:
         self.runtime_config = runtime_config
         self.started_at = datetime.now(timezone.utc).isoformat()
         self.started_revision = revision(self.root)
+        self.modules = loaded_modules(self.root)
         self.started = self.snapshot()
 
     def snapshot(self) -> dict:
         return {"configSha256": file_hash(self.config),
+                "modules": files_snapshot(self.root, self.modules),
                 "runtimeConfigSha256": file_hash(self.runtime_config) if self.runtime_config else None,
-                "service": code_snapshot(self.root, "tools/lmx_dev"),
                 "bootstrap": code_snapshot(self.root, "lmx-dev/bootstrap")}
 
     def status(self, tools: list[dict] | None = None) -> dict:
         current = self.snapshot()
+        config_changed = current["configSha256"] != self.started["configSha256"]
+        modules_changed = current["modules"] != self.started["modules"]
+        runtime_changed = current["runtimeConfigSha256"] != self.started["runtimeConfigSha256"]
+        bootstrap_changed = current["bootstrap"]["sha256"] != self.started["bootstrap"]["sha256"]
         result = {"implementation": "python", "startedAt": self.started_at,
                   "startedFromRevision": self.started_revision,
                   "configPath": self.config.relative_to(self.root).as_posix(),
                   "configSha256AtStart": self.started["configSha256"],
                   "configSha256Now": current["configSha256"],
+                  "configChangedSinceStart": config_changed,
+                  "loadedModules": self.modules,
+                  "loadedModulesSha256AtStart": self.started["modules"]["sha256"],
+                  "loadedModulesSha256Now": current["modules"]["sha256"],
+                  "loadedModulesChangedSinceStart": modules_changed,
                   "runtimeConfigPath": relative_paths(str(self.runtime_config), self.root)
                       if self.runtime_config else None,
                   "runtimeConfigSha256AtStart": self.started["runtimeConfigSha256"],
                   "runtimeConfigSha256Now": current["runtimeConfigSha256"],
-                  "serviceSha256AtStart": self.started["service"]["sha256"],
-                  "serviceSha256Now": current["service"]["sha256"],
+                  "runtimeConfigChangedSinceStart": runtime_changed,
                   "bootstrapSha256AtStart": self.started["bootstrap"]["sha256"],
                   "bootstrapSha256Now": current["bootstrap"]["sha256"],
-                  "stale": current != self.started, "action": ACTION,
+                  "bootstrapChangedSinceStart": bootstrap_changed,
+                  "note": INFORMATION_NOTE,
+                  "stale": config_changed or modules_changed,
+                  "action": action_for(config_changed, modules_changed),
                   "tools": tools or []}
         return result
 

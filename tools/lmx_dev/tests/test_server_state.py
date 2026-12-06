@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import shutil
@@ -8,7 +9,7 @@ import sys
 import tempfile
 import unittest
 
-from tools.lmx_dev.server_state import ACTION, ServerState
+from tools.lmx_dev.server_state import RECONNECT_ACTION, RESTART_ACTION, ServerState
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -28,24 +29,71 @@ class ServerIdentity(unittest.IsolatedAsyncioTestCase):
         (target / "mcp.json").write_text('{}\n')
         (self.root / "lmx-dev/bootstrap").mkdir(parents=True)
         (self.root / "lmx-dev/bootstrap/bootstrap.py").write_text('# fixture producer\n')
+        self.runtime = self.root / "build2/lmx_dev/config.json"
         (self.root / "rule.md").write_text('<a id="rule"></a>\n# Rule\n\nExact rule.\n')
         (target / "catalogue.json").write_text(json.dumps({"documents": {"rule.md": "normative"},
                  "rules": [{"id": "rule", "source": "rule.md#rule"}]}))
 
-    def test_changed_config_service_and_bootstrap_are_visible(self):
-        state = ServerState(self.root)
+    def load_module(self, relative: str, name: str) -> Path:
+        """Write a fixture module under the temp tree and import it, as the server process imports its code."""
+        path = self.root / relative
+        path.write_text("VALUE = 1\n")
+        spec = importlib.util.spec_from_file_location(name, path)
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        self.addCleanup(sys.modules.pop, name, None)
+        spec.loader.exec_module(module)
+        return path
+
+    def test_runtime_config_and_bootstrap_are_information_only(self):
+        self.runtime.parent.mkdir(parents=True)
+        self.runtime.write_text('{"bootstrapSourceChecks": {"timeout": 60}}\n')
+        state = ServerState(self.root, self.runtime)
         self.assertFalse(state.status()["stale"])
-        for relative, field in (("tools/lmx_dev/server.py", "service"),
-                                ("lmx-dev/bootstrap/bootstrap.py", "bootstrap"),
-                                ("tools/lmx_dev/mcp.json", "config")):
-            state = ServerState(self.root)
-            path = self.root / relative
-            path.write_text(path.read_text() + "\n")
-            status = state.status()
-            self.assertTrue(status["stale"])
-            self.assertNotEqual(status[field + "Sha256AtStart"], status[field + "Sha256Now"])
-            self.assertEqual(status["action"], ACTION)
-            self.assertFalse(ServerState(self.root).status()["stale"])
+        self.runtime.write_text('{"bootstrapSourceChecks": {"timeout": 120}}\n')
+        (self.root / "lmx-dev/bootstrap/bootstrap.py").write_text('# changed producer\n')
+        status = state.status()
+        self.assertFalse(status["stale"])
+        self.assertIsNone(status["action"])
+        self.assertTrue(status["runtimeConfigChangedSinceStart"])
+        self.assertNotEqual(status["runtimeConfigSha256AtStart"], status["runtimeConfigSha256Now"])
+        self.assertTrue(status["bootstrapChangedSinceStart"])
+        self.assertNotEqual(status["bootstrapSha256AtStart"], status["bootstrapSha256Now"])
+        self.assertIn("no reconnect needed", status["note"])
+
+    def test_changed_loaded_module_is_stale_and_says_reconnect(self):
+        path = self.load_module("tools/lmx_dev/fixture_loaded.py", "lmx_fixture_loaded")
+        state = ServerState(self.root)
+        self.assertIn("tools/lmx_dev/fixture_loaded.py", state.status()["loadedModules"])
+        self.assertFalse(state.status()["stale"])
+        path.write_text(path.read_text() + "VALUE = 2\n")
+        status = state.status()
+        self.assertTrue(status["stale"])
+        self.assertTrue(status["loadedModulesChangedSinceStart"])
+        self.assertEqual(status["action"], RECONNECT_ACTION)
+        self.assertIn("/mcp → lmx-dev → Reconnect", status["action"])
+
+    def test_changed_worker_module_is_not_stale(self):
+        path = self.load_module("tools/lmx_dev/fixture_worker.py", "lmx_fixture_worker")
+        self.assertIn("lmx_fixture_worker", sys.modules)
+        state = ServerState(self.root)
+        self.assertNotIn("tools/lmx_dev/fixture_worker.py", state.status()["loadedModules"])
+        path.write_text(path.read_text() + "VALUE = 2\n")
+        status = state.status()
+        self.assertFalse(status["stale"])
+        self.assertIsNone(status["action"])
+
+    def test_changed_mcp_json_says_restart_the_session(self):
+        state = ServerState(self.root)
+        (self.root / "tools/lmx_dev/mcp.json").write_text('{"changed":true}\n')
+        status = state.status()
+        self.assertTrue(status["stale"])
+        self.assertTrue(status["configChangedSinceStart"])
+        self.assertFalse(status["loadedModulesChangedSinceStart"])
+        self.assertEqual(status["action"], RESTART_ACTION)
+        self.assertIn("restart the session", status["action"])
+        self.assertNotIn("/mcp → lmx-dev → Reconnect", status["action"])
+        self.assertFalse(ServerState(self.root).status()["stale"])
 
     async def test_real_stdio_declared_tools_and_stale_metadata_then_restart(self):
         from fastmcp import Client
@@ -68,13 +116,12 @@ class ServerIdentity(unittest.IsolatedAsyncioTestCase):
             self.assertIn("entry", declared["check_file"]["parameters"])
             path = self.root / "tools/lmx_dev/server.py"
             path.write_text(path.read_text() + "\n# changed after startup\n")
-            path = self.root / "tools/lmx_dev/mcp.json"
-            path.write_text('{"changed":true}\n')
             stale = (await client.call_tool("service_status", {})).data
             self.assertTrue(stale["server"]["stale"])
+            self.assertEqual(stale["server"]["action"], RECONNECT_ACTION)
             reply = await client.call_tool("get_spec_rule", {"topic": "rule"})
             self.assertTrue(reply.meta["serverStale"])
-            self.assertEqual(reply.meta["action"], ACTION)
+            self.assertEqual(reply.meta["action"], RECONNECT_ACTION)
         async with Client(transport()) as client:
             current = (await client.call_tool("service_status", {})).data
             self.assertFalse(current["server"]["stale"])

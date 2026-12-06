@@ -1,0 +1,22 @@
+# Bootstrap probe, rung 14: the discriminating example of Astra (design/astra/comparison.md, section 2.4).
+# Rule (DATA frames): the active shared DATA keeps a change made by a method of the group; a call of another
+# method of the same active group does not take the initializer again.
+# Entry: probe\run. Expected by the rule: Seen\result 2; the run answers 0. A value 1 would show a fresh DATA
+# with the old initializer for every call.
+probe:
+    Group:
+        int: x 1
+        return: int
+        set:
+            x := 2
+            return: x
+        read:
+            return: x
+        run:
+            set()
+            return: read()
+    ---
+    Seen:
+        int: result 0
+    run:
+        Seen\result := Group\run()

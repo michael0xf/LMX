@@ -1,0 +1,19 @@
+# Bootstrap probe, rung 11: a place of the active group that has no value in the source.
+# Rule (DATA frames, binding): the source record of `int: a` holds no value; a bare write fills the place of the
+# active frame, and a method of the same active group called without an actual reads that place.
+# Entry: probe\run. Expected by the rule: Seen\read 1; the run answers 0.
+probe:
+    area:
+        a:
+            int: a
+            return: int
+            read:
+                return: a
+            fill:
+                a := 1
+                return: read()
+    ---
+    Seen:
+        int: read 0
+    run:
+        Seen\read := area\a\fill()

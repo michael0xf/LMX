@@ -1,0 +1,21 @@
+# Bootstrap probe, rung 8: the public name of a method: a named signature and a typed reference.
+# Rule: `Name :: DATA` names the signature of a group; a typed reference declares the public name and points at
+# the body; the reference keeps the actual parent of the body, so the DATA of the call is still the group.
+# Entry: probe\run. Expected by the rule: Seen\by_body 5, Seen\by_name 9; the run answers 0.
+probe:
+    calc:
+        a_b:
+            int: a
+            int: b
+            return: int
+            add:
+                return: a + b
+        ---
+        Pair :: probe\calc\a_b
+        @Pair: plus probe\calc\a_b\add
+    Seen:
+        int: by_body 0
+        int: by_name 0
+    run:
+        Seen\by_body := calc\a_b\add(2; 3)
+        Seen\by_name := calc\plus(4; 5)

@@ -1,0 +1,28 @@
+# Bootstrap probe, rung 4: recursion, the locals of a body and the shared input.
+# Rule (DATA frames): a recursive call with the same DATA reuses it, so a new actual replaces the input of the
+# suspended call; the value an invocation needs after a nested call is kept in a local of the body.
+# Entry: probe\run. Expected by the rule: Seen\kept 120 (the input kept in the local `mine`), Seen\shared 1
+# (the input read after the nested call is the one the deepest call stored); the run answers 0.
+# A value 120 for Seen\shared would show a private copy of DATA for every call.
+probe:
+    math:
+        n:
+            int: n
+            return: int
+            kept:
+                int: mine n
+                if: mine <= 1
+                    return: 1
+                return: mine * kept(mine - 1)
+            shared:
+                if: n <= 1
+                    return: 1
+                int: below shared(n - 1)
+                return: below * n
+    ---
+    Seen:
+        int: kept 0
+        int: shared 0
+    run:
+        Seen\kept := math\n\kept(5)
+        Seen\shared := math\n\shared(5)

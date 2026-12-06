@@ -1,0 +1,25 @@
+# Bootstrap probe, rung 3: the shared DATA frame of a group.
+# Rule (DATA frames): an explicit actual fills the shared place and a return restores nothing; without an actual
+# the ready value is kept while the frame of the group is active; another independent call is a new activation
+# and takes the default again.
+# Entry: probe\run. Expected by the rule: Seen\inside 1521 (3 * 5 = 15, then 3 * 7 = 21), Seen\outside 2;
+# the run answers 0. A value 1507 for Seen\inside would show a place restored at return.
+probe:
+    scale:
+        factor_value:
+            int: factor 1
+            int: value 0
+            return: int
+            apply:
+                return: factor * value
+            both:
+                int: first apply(3; 5)
+                int: second apply(value := 7)
+                return: first * 100 + second
+    ---
+    Seen:
+        int: inside 0
+        int: outside 0
+    run:
+        Seen\inside := scale\factor_value\both()
+        Seen\outside := scale\factor_value\apply(value := 2)

@@ -1,0 +1,35 @@
+# Bootstrap probe, rung 5: named records, typed pointers in the prefix form, recursion over a tree of records.
+# Rule: `Model: name` in DATA declares a Structure of that model; `@Model: p value` declares a typed pointer;
+# `S\p := @x` writes the address of x into the field; a nested call replaces the shared input, so the node of an
+# invocation is kept in a local.
+# Entry: probe\run. Expected by the rule: Seen\total 5 (a tree of five nodes); the run answers 0.
+probe:
+    Node:
+        @Node: left 0
+        @Node: right 0
+    tree:
+        item:
+            @Node: item
+            return: int
+            count:
+                @Node: here item
+                int: total 1
+                if: here\left != 0
+                    total := total + count(here\left)
+                if: here\right != 0
+                    total := total + count(here\right)
+                return: total
+    ---
+    Node: n1
+    Node: n2
+    Node: n3
+    Node: n4
+    Node: n5
+    Seen:
+        int: total 0
+    run:
+        n1\left := @n2
+        n1\right := @n3
+        n2\left := @n4
+        n3\right := @n5
+        Seen\total := tree\item\count(@n1)

@@ -56,6 +56,7 @@ the kernel implements.
 | 6 | **The Lmx header is flat:** `parent`, `length`, `storage`. Native descriptors and the reserve of a dynamic Array live in arena tables found by address. The compiler adds nothing to a compiled Structure. | §2.3 · [Lmx](kernel-implementation.en.md#lmx) · [native](kernel-implementation.en.md#native) |
 | 7 | **Sizes come from counts.** Fields, formals, methods, paths, depths and ranks have no fixed limit. | [obligation K09 of the plan reference](../../work_plan.md#clean-gate) |
 | 8 | **The sources are L2 and L3.** L1 and C are generated. C declarations are printed by receivers from records written in LMX. | [L2 machine contract](L2_spec_en.md#lowlevel-abi) · [§0.5](#c-declarations) |
+| 9 | **One owner of memory and one root.** One logical arena belongs to a Message. R0 is the root method of an L3 Thread under the supervising stub: it has no DATA and no user arguments, and the pointer to the graph is its local. The first build has this owner and this root in their smallest form; mail, scheduling, saving of a Thread and collection extend them and replace nothing. | §7 · [program entry](../../html/LMX_semantics.en.md#root-entry) · [arena](kernel-implementation.en.md#arena) |
 
 The author's final check of 18 November 2026 states the same in five conditions. The parse is one. The graph is
 one and clean. An Lmx node is an array of void pointers whose `parent` and `length` follow from the source, with
@@ -83,7 +84,9 @@ only to serve one of them is dropped, not carried over.
 - Expansion of the DATA receivers of the source into stored fields.
 - The P0 tree kept as a second input of the translator.
 - A second model of the program inside the translator: a frontend that keeps its own description of the program,
-  lowers it by its own functions and emits code that builds a graph by constructor calls at start.
+  lowers it by its own functions and feeds an execution route of its own. The loader that the translator
+  generates is not such a model: it builds the same clean graph through the constructors of `graph`
+  ([builder and consumers](kernel-implementation.en.md#contract)).
 
 <a id="source-tree"></a>
 ### 0.3 The source tree
@@ -112,34 +115,59 @@ seed/                   the tracked C snapshot that starts a self-build on a cle
 <a id="components"></a>
 ### 0.4 Components
 
-A component is one folder of `src/kernel/`. It implements the named sections of the contracts and depends only on
-the components above it in the table. The table is also the order in which the components are written.
+A component is one folder of `src/kernel/`. It implements the named sections of the contracts. The table gives the
+order in which the first-build part of each component is written. It is not a strict order of dependencies:
+`arena`, `types`, `records` and `names` are one base ([below](#base-bring-up)), and a later stage extends a
+component that an earlier stage opened. A component uses another one through its public groups and records, by
+path.
 
 | Component | Holds | Contract |
 | --- | --- | --- |
-| `arena` | Chunks, the one stream of records, stable addresses, mark and revert, attachment of a donor arena, the interval index that tells ownership only, the table of dynamic reserves. | [arena](kernel-implementation.en.md#arena) |
+| `arena` | The arena of a Message: chunks, the one stream of records, stable addresses, mark and revert, attachment of a donor arena, the interval index that tells ownership only, the table of dynamic reserves. | [arena](kernel-implementation.en.md#arena) |
 | `types` | Canonical type descriptions as system Structures, the one interner of a complete normalized requirement, TypeRef, primitive profiles, the conversion table, the table of completed directed TYPE pairs. | [value records](kernel-implementation.en.md#value-record) · [TypeRef](TYPE_REFERENCES.md#type-reference) · [Array TYPE](ARRAY_STORAGE.en.md#type-descriptor) |
-| `records` | The one writer and the one restorer of a leaf, `uninit` as a TypeRef alone, the flat Lmx header, storage of Structures and Arrays, fixed and dynamic allocation, resize. | [value records](kernel-implementation.en.md#value-record) · [Lmx](kernel-implementation.en.md#lmx) · [Array storage](ARRAY_STORAGE.en.md) |
+| `records` | The one writer and the one restorer of a leaf, `uninit` of a scalar or a pointer as a TypeRef alone, the instance descriptor an Array has from its declaration, the flat Lmx header, storage of Structures and Arrays, fixed and dynamic allocation, resize. | [value records](kernel-implementation.en.md#value-record) · [Lmx](kernel-implementation.en.md#lmx) · [Array storage](ARRAY_STORAGE.en.md) |
 | `names` | Canonical identifier strings, the table `{slot address → name}`, the table `{Structure address → slot address}`. | [names](kernel-implementation.en.md#names) · [tables](kernel-implementation.en.md#tables) |
 | `parser` | P0: one parser with the square subparser and Mix documents, literals, levels and trailers. It keeps every Frame, group and boundary as written. | [grammar](../../html/LMX_grammar.en.md) · [square contract](BRACKET_SUBPARSER.en.md) |
 | `graph` | The builder of the clean graph, the constructors shared with the generated loader, `sys\toLmx` and `sys\fromLmx`. The builder checks the grammar only and resolves no names. | [builder and consumers](kernel-implementation.en.md#contract) · [codec](kernel-implementation.en.md#codec) |
 | `expression` | The one semantic grouper, operator shapes and priorities, consumption by the operation's contract. | §5 · [grouping algorithm](EXPRESSION_ALGORITHM.md) |
 | `binding` | The namespace walker, visibility, resolution of the target, DATA frames, the one actual sequence, admission by `satisfies`, `required`, `dynamic`, logical places. Both consumers use it. | §3, §4 · [call and DATA](kernel-implementation.en.md#call-receivers) · [DATA frames](kernel-implementation.en.md#retained-data-frame) |
-| `translator` | The same graph to L1: native methods that take a node of the clean graph, direct C entries of machine L2 methods, native descriptors and their table, `sys\check`, `sys\translate`, `sys\compile`. | §8 · [native](kernel-implementation.en.md#native) · [crossings](kernel-implementation.en.md#interpreter) |
+| `translator` | The same graph to L1: the general entry of a native method that takes a node of the clean graph, direct C entries for known calls and for machine L2 methods, native descriptors and their table, `sys\check`, `sys\translate`, `sys\compile`. | §8 · [native](kernel-implementation.en.md#native) · [crossings](kernel-implementation.en.md#interpreter) |
 | `l1` | The translation of generated L1 to C. | [L1 specification](L1_spec_en.md) |
 | `cdoor` | The records of the C interface and the receivers that print C declarations from them. | [§0.5](#c-declarations) |
 | `interpreter` | Execution of reached operations on the clean graph: the three writes, control forms, `catch` and `throw` on the common call model, copy, merge, import, pointers, Arrays, the `sys` receivers. | §2–§6 · [interpreter](kernel-implementation.en.md#interpreter) |
-| `thread` | Message, Thread, mail, the start of R0, `sys\endturn`, collection. | §7 · [collection](kernel-implementation.en.md#arena) |
+| `thread` | Message as the owner of an arena, Thread, the start of R0 under the stub, roots; then mail, `sys\endturn`, saving of a Thread, collection. The first build has the first four in their smallest form: one Thread, one Message, the roots its own run needs. | §7 · [collection](kernel-implementation.en.md#arena) |
 
-`src/tool/` holds the build tool. Its recipe is LMX data: the list of components, their order and their products.
+<a id="base-bring-up"></a>
+#### The base is brought up in one finite sequence
+
+A type description is itself a Structure of records, a record carries a TypeRef, and the service tables of the
+arena are ordinary Lmx data. So `arena`, `types` and `records` cannot be finished one after another.
+
+1. The arena of the first Message gives the first chunk.
+2. The primary descriptions are placed at stable addresses before any other record: those that describe a type
+   description itself, the Lmx header and the records of the service tables. Their set is fixed and is listed
+   in the component.
+3. Their fields are filled, and the references between them are linked. The cycle is finite because the set is
+   fixed.
+4. The invariants are checked: every primary record has its TypeRef, and sizes and alignments equal those of
+   the descriptions.
+5. Only then the first ordinary record is issued.
+
+At no moment is there a numeric registry of types, a second writer of a leaf or a separate world of C metadata.
+Bytes under construction are not shown as ready records ([value records](kernel-implementation.en.md#value-record),
+[TypeRef](TYPE_REFERENCES.md#type-reference)).
+
+`src/tool/` holds the build tool. Its recipe is LMX data: the list of components, their order, their products
+and the checks of the build.
 The tool reads the recipe; it does not carry texts of headers or of generated code inside itself.
 
 <a id="c-declarations"></a>
 ### 0.5 Native code and C declarations
 
-- A native method is a C function that takes a node of the clean graph. A known native-to-native call is a direct
-  C call with the actual values and the hidden place arguments it needs. An eligible machine L2 method also has a
-  direct C-compatible entry with explicit arguments.
+- The general entry of a native method is a C function that takes a node of the clean graph. The node is not a
+  parameter of every variant: a known native-to-native call is a direct C call with the actual values and the
+  hidden place arguments its contract needs, and an eligible machine L2 method also has a direct C-compatible
+  entry with explicit arguments ([native](kernel-implementation.en.md#native)).
 - A group of methods shares its DATA ([coding instruction](L2_L3_CODING_INSTRUCTION.md#uniform-argument-groups)).
   An active DATA frame is reused at any depth, so a DATA input is not always a fresh native local. The translator
   passes an input by value only where that keeps the place contract; otherwise it passes the place
@@ -161,8 +189,16 @@ The tool reads the recipe; it does not carry texts of headers or of generated co
 | 3 | Generation 2 | The proof of the fixed point. |
 
 The bootstrap translator is the only code of the new line that stands outside `src/`. It translates only the forms
-that `src/` uses for the first build, it is never an input of generations 2 and 3, and it is removed when the
-first build is accepted. From then on a clean clone starts from `seed/`, the C snapshot of generation 2.
+that `src/` uses for the first build, and it is never an input of generations 2 and 3. "Throwaway" names how long
+generation 1 is used; it allows no other semantics in it. The tools of the former line cannot produce
+generation 1: its interpreter executes no C door, and its translators emit no machine code for the methods of a
+group ([probe of 6 December 2026](../../lmx-dev/redesign/fable/bootstrap-probe/REPORT.md)). The language of the
+bootstrap translator waits for the author's word ([project](../../design/redesign.md#bootstrap)).
+
+The seed is the C snapshot of generation 2. Before anything is removed, the seed is restored on a clean clone
+that has neither `build2/` nor the bootstrap translator nor a product of the former line, and the self-build of
+`src/` is repeated from it. Only after that the bootstrap translator and the former trees are removed, and a
+clean clone starts from `seed/`.
 
 <a id="first-build"></a>
 ### 0.7 The first build and its gates
@@ -175,11 +211,28 @@ The first build is accepted when all of the following hold.
 3. **The five conditions of the final check hold by facts:** one parse, one clean graph, the flat node with the
    reserve in an arena table, a running program that is the graph and native methods only, the graph pointer in
    a local of R0.
-4. **The base self-checks pass:** the layout and alignment of a value record, `uninit` as a TypeRef alone,
-   records of different types interleaved in one chunk, stable addresses when the arena grows, one TypeRef for
-   equal normalized requirements, rows of the name table, the reserve of a dynamic Array in its table.
+4. **The base self-checks pass:** the layout and alignment of a value record, `uninit` of a scalar and of a
+   pointer as a TypeRef alone, the instance descriptor of an Array declared without an initializer, records of
+   different types interleaved in one chunk, stable addresses when the arena grows, one TypeRef for equal
+   normalized requirements, rows of the name table, the reserve of a dynamic Array in its table.
 5. **The tests are written in the current forms only**, and every expected result is derived from a rule of the
    documents, never fitted to a run. The observations of the former kernel are not a criterion.
+6. **The call semantics of the kernel's own code is checked on generation 1 and on generation 2.** A translator
+   that makes a fresh DATA for every call can still reproduce itself, so the equality of generations does not
+   show this. Short programs whose result differs between the shared DATA frame and any other model are run:
+   a place without a value in the source that is filled in the active frame and read by a call without an
+   actual; a change of the shared DATA that a return does not restore; another independent call as a new
+   activation; recursion with the input kept in a local; a reference that keeps the actual parent of the body;
+   the place of a frame against the place of the graph; an actual evaluated once
+   ([first cases](../../lmx-dev/redesign/fable/bootstrap-probe/REPORT.md)).
+7. **No check of a build is passed over.** Compilation has a phase after the L1/C generation and before machine
+   compilation that interprets the accepted graph and runs the checks the build requires
+   ([explicit compilation](../../html/LMX_semantics.en.md#explicit-compilation)). The forms of the first build
+   contain no `test` and no other form whose translation needs execution, so the list of such checks of the
+   first closure is empty, and the recipe of the build tool records the empty list explicitly. The first
+   translator refuses a source that needs an executed check; it never skips the check and never hands it to
+   the former runtime. The phase itself enters the build chain with the interpreter.
+8. **The seed restores on a clean clone** ([§0.6](#generations)).
 
 After the first build every extension stage is accepted by the evidence table of the
 [kernel contract](kernel-implementation.en.md#transition) for the area it adds.

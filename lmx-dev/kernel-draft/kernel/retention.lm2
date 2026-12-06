@@ -264,6 +264,19 @@ Retention:
                     row := (cast: (@c.lmx) \link\next)
                 index += 1U
             return: 0
+    run:
+        @c.KernelArena: arena
+        return: int
+        open:
+            if: arena = 0 || arena\ready = 0
+                return: 1
+            arena\run += 1
+            return: 0
+        close:
+            if: arena = 0 || arena\run <= 0
+                return: 1
+            arena\run -= 1
+            return: 0
     qualified:
         @c.KernelArena: arena
         @c.lmx: branch

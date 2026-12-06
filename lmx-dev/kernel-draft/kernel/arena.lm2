@@ -13,6 +13,9 @@ Arena:
                 return: 0
             arena\first := 0
             arena\last := 0
+            arena\eternal_first := 0
+            arena\eternal_last := 0
+            arena\run := 0
             arena\chunk_size := chunk_size
             arena\root := 0
             arena\ready := 0
@@ -28,8 +31,11 @@ Arena:
                 return: 0
             if: (alignment & (alignment - 1U)) != 0U
                 return: 0
-            if: arena\last != 0
-                @byte: available room\take(arena\last)
+            @c.KernelChunk: tail arena\last
+            if: arena\run != 0
+                tail := arena\eternal_last
+            if: tail != 0
+                @byte: available room\take(tail)
                 if: available != 0
                     return: available
             ---
@@ -56,10 +62,17 @@ Arena:
                 c.free(bytes)
                 c.free(chunk)
                 return: 0
-            if: arena\last = 0
+            if: arena\run != 0
+                if: tail = 0
+                    c.__atomic_store_n(@arena\eternal_first; chunk; c.__ATOMIC_RELEASE)
+                else:
+                    c.__atomic_store_n(@tail\next; chunk; c.__ATOMIC_RELEASE)
+                arena\eternal_last := chunk
+                return: result
+            if: tail = 0
                 c.__atomic_store_n(@arena\first; chunk; c.__ATOMIC_RELEASE)
             else:
-                c.__atomic_store_n(@arena\last\next; chunk; c.__ATOMIC_RELEASE)
+                c.__atomic_store_n(@tail\next; chunk; c.__ATOMIC_RELEASE)
             arena\last := chunk
             return: result
         ---
@@ -84,8 +97,12 @@ Arena:
             if: arena = 0
                 return
             @c.KernelChunk: chunk c.__atomic_load_n(@arena\first; c.__ATOMIC_ACQUIRE)
+            @c.KernelChunk: sealed c.__atomic_load_n(@arena\eternal_first; c.__ATOMIC_ACQUIRE)
             arena\first := 0
             arena\last := 0
+            arena\eternal_first := 0
+            arena\eternal_last := 0
+            arena\run := 0
             arena\root := 0
             arena\ready := 0
             while: chunk != 0
@@ -93,6 +110,11 @@ Arena:
                 c.free(chunk\bytes)
                 c.free(chunk)
                 chunk := next_chunk
+            while: sealed != 0
+                @c.KernelChunk: next_sealed sealed\next
+                c.free(sealed\bytes)
+                c.free(sealed)
+                sealed := next_sealed
             c.free(arena)
     ---
     span:
@@ -103,8 +125,23 @@ Arena:
         owns:
             if: arena = 0 || address = 0
                 return: 0
+            if: Arena\span\eternal(arena; address; count) != 0
+                return: 1
             uintptr_t: candidate (cast: (uintptr_t) address)
             @c.KernelChunk: chunk c.__atomic_load_n(@arena\first; c.__ATOMIC_ACQUIRE)
+            while: chunk != 0
+                uintptr_t: beginning (cast: (uintptr_t) chunk\bytes)
+                if: candidate >= beginning
+                    size_t: offset (cast: (size_t) (candidate - beginning))
+                    if: offset <= chunk\capacity && count <= chunk\capacity - offset
+                        return: 1
+                chunk := c.__atomic_load_n(@chunk\next; c.__ATOMIC_ACQUIRE)
+            return: 0
+        eternal:
+            if: arena = 0 || address = 0
+                return: 0
+            uintptr_t: candidate (cast: (uintptr_t) address)
+            @c.KernelChunk: chunk c.__atomic_load_n(@arena\eternal_first; c.__ATOMIC_ACQUIRE)
             while: chunk != 0
                 uintptr_t: beginning (cast: (uintptr_t) chunk\bytes)
                 if: candidate >= beginning

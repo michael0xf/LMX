@@ -67,6 +67,9 @@ layout:
     KernelArena:
         @c.KernelChunk: first
         @c.KernelChunk: last
+        @c.KernelChunk: eternal_first
+        @c.KernelChunk: eternal_last
+        int: run
         size_t: chunk_size
         @c.lmx: root
         int: ready

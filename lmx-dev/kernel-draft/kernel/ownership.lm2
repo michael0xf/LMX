@@ -66,12 +66,20 @@ Ownership:
                 else:
                     c.__atomic_store_n(@destination\last\next; source\first; c.__ATOMIC_RELEASE)
                 destination\last := source\last
+            if: source\eternal_first != 0
+                if: destination\eternal_last = 0
+                    c.__atomic_store_n(@destination\eternal_first; source\eternal_first; c.__ATOMIC_RELEASE)
+                else:
+                    c.__atomic_store_n(@destination\eternal_last\next; source\eternal_first; c.__ATOMIC_RELEASE)
+                destination\eternal_last := source\eternal_last
             retained\prepend(into\retained; from\retained)
             \from\owner := 0
             \from\thread := 0
             \from\opened := 0
             source\first := 0
             source\last := 0
+            source\eternal_first := 0
+            source\eternal_last := 0
             source\root := 0
             source\ready := 0
             return: status\ok
@@ -151,7 +159,23 @@ Ownership:
                     return: 0
                 last := chunk
                 chunk := chunk\next
-            return: last = arena\last
+            if: last != arena\last
+                return: 0
+            @c.KernelChunk: sealed_slow arena\eternal_first
+            @c.KernelChunk: sealed_fast sealed_slow
+            while: sealed_fast != 0 && sealed_fast\next != 0
+                sealed_slow := sealed_slow\next
+                sealed_fast := sealed_fast\next\next
+                if: sealed_slow = sealed_fast
+                    return: 0
+            @c.KernelChunk: sealed_last 0
+            @c.KernelChunk: sealed arena\eternal_first
+            while: sealed != 0
+                if: sealed\bytes = 0 || sealed\used > sealed\capacity
+                    return: 0
+                sealed_last := sealed
+                sealed := sealed\next
+            return: sealed_last = arena\eternal_last
         release:
             if: arena = 0
                 return: status\ok

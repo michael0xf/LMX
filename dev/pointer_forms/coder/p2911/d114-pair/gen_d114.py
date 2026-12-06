@@ -13,6 +13,9 @@
 #   b1_plain_literal (control)      a DATA record with a literal, read through the path                      -> 9 (today 9)
 #   b2_call_deferred_path (control) a root record whose value is an ordinary call, read through a path step    -> today's answer (11), unchanged
 #   b3_call_bare_name (control)     the same record read by its bare name                                 -> today's answer (11), unchanged
+#   m5_method_single_copy           a record whose only field is a composition call, CALLED (`Box\make()`)    -> 5 (today 5): by the rule such a record is data defined by the composition, and a call of a data record answers as m6
+#   m6_call_of_data_record (control) the call of a plain data record (`Box\make()`)                           -> 5 (today 5)
+#   m7_copy_read_twice              `Copied\read() + Copied\read()`                                        -> 2 (today 3): composed once, read twice
 import pathlib
 
 OUT = pathlib.Path(__file__).resolve().parent
@@ -68,6 +71,12 @@ FORMS = {
         "fn: make () int\n    Observed\\entered := Observed\\entered + 1\n    return: 7\n\nLateB: make()\n\n",
         "Seen\\value := LateB",
     ),
+    "m5_method_single_copy": ("Box:\n    make:\n        copy: Orig\n\n", "Seen\\value := Box\\make()"),
+    "m6_call_of_data_record": (
+        "Box:\n    make:\n        int: value 1\n        read:\n            return: value\n\n",
+        "Seen\\value := Box\\make()",
+    ),
+    "m7_copy_read_twice": ("Copied:\n    copy: Orig\n\n", "Seen\\value := Copied\\read() + Copied\\read()"),
 }
 for name, (records, body) in FORMS.items():
     (OUT / (name + ".lm2")).write_text(prog(records, body), encoding="utf-8", newline="\n")

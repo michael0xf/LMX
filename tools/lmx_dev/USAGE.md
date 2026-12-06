@@ -104,7 +104,8 @@
 [`seed/`](../../seed/README.md): `bash tools/build_from_seed.sh`, затем `LW_SEED_ONLY=1` перед `start_pf_s5.sh`.
 [Чистый клон и отпечаток](../../to_fable2_fast_build.md#s5-seed)
 
-Сервис открывает окно основного конвейера командой `lmx-dev permit`. При `check_file` и
+Окно основного конвейера открывает ведущий проекта командой `lmx-dev permit` на нужное время с указанием причины
+и после проверки закрывает ([правило автора](../../AGENT_RULES.md#compiler-window)). При `check_file` и
 `bootstrap` сервис проверяет срок и допуск связки, затем захватывает общую
 блокировку. Закрывает окно команда `lmx-dev close-window`. При закрытом окне эти операции возвращают `unavailable/notRun`.
 [Команды управления окном](native/README.md#общие-permit-и-lock)

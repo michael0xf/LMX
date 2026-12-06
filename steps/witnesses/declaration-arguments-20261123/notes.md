@@ -1,7 +1,7 @@
 # A declaration among the arguments of a call keeps its form (step 21.9, part (a))
 
 Written 2026-11-23 by Fable, the coordinator and the single writer of main. Step 21.9, part (a), of the plan
-section `next_core_tasks_v3.md#docs-20261121`. The code and the programs are by the peer session sonnet, under
+section `work_plan.md#docs-20261121`. The code and the programs are by the peer session sonnet, under
 Fable's token. Fable pinned the rows from the norm before the run, read the code, built the set from the tree,
 compared it with the helper's builds byte for byte, and judged the counters and the mutants; the decisions of the
 acceptance are the executor's answer Р149 in `LMX_blog/q/fable-self-answers-20261110.md`.

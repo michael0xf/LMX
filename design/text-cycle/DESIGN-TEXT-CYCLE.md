@@ -1,7 +1,7 @@
 # Текстовый цикл: печатник чистого графа, `fromLmx`, сравнение графов, носитель комментариев — дизайн последнего шага грамматики
 
-coder, 4 декабря 2026. Постановка — план [обязательная проверка после общего парсера](../../next_core_tasks_v3.md#source-roundtrip-after-parser-20261129)
-и [критерий перехода к ядру](../../next_core_tasks_v3.md#grammar-complete-20261127) (п. 5 этапа). Норма — книга:
+coder, 4 декабря 2026. Постановка — план [обязательная проверка после общего парсера](../../work_plan.md#source-roundtrip-after-parser-20261129)
+и [критерий перехода к ядру](../../work_plan.md#grammar-complete-20261127) (п. 5 этапа). Норма — книга:
 [вывод текущего графа](../../docs/spec/LMX_semantics.ru.md#source-codec),
 [построение чистого графа из текста](../../docs/spec/LMX_semantics.ru.md#from-lmx-contract); ядро:
 [сериализация и восстановление графа](../../docs/spec/kernel-implementation.ru.md#codec); грамматика:

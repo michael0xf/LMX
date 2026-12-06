@@ -6,7 +6,7 @@ Request ID: CODER-HELPER-S3-SQUARE-20261204-S3. Helper, 4 Dec 2026. Read-only + 
 
 | # | Norm | Source |
 | --- | --- | --- |
-| 1 | Plan item 2 of the square slice orders exactly this comparison: "Отдельно сравнить варианты с пустой строкой и с избыточным `---` перед ней." | [next_core_tasks_v3.md :454](../../next_core_tasks_v3.md) |
+| 1 | Plan item 2 of the square slice orders exactly this comparison: "Отдельно сравнить варианты с пустой строкой и с избыточным `---` перед ней." | [work_plan.md :454](../../work_plan.md) |
 | 2 | A one-level drop closes the previous block without a closing word; "Пустая физическая строка даёт полное закрытие на виртуальном уровне −1, поэтому на этой границе не нужен дополнительный видимый отсекатель." | [LMX_grammar.ru.md, «Закрытие блоков»](../../docs/spec/LMX_grammar.ru.md) |
 | 3 | The empty line outside protected payload = a closing fence `---` at virtual level −1: completes all open short and vertical forms regardless of indent; repeated, leading and root-level empty lines are idempotent; "Событие не создаёт поле, анонимную Structure, call, исполняемую инструкцию, return или значение"; the next line is checked from the reset root context | LMX_grammar.ru.md, blank-line paragraph |
 | 4 | BLANK_LINE: repeated boundaries idempotent, "не синтезирует разделитель", and "Исходные диапазоны фиксируют фактическую границу, а не `---`, вставленный в текст" | LMX_grammar.ru.md, BLANK_LINE paragraph |

@@ -1,7 +1,7 @@
 # A blank line is the full border of a block (step 21.3 of the edition of 2026-11-21)
 
 Written 2026-11-21 by Fable, the coordinator and the single writer of main. This is step 21.3 of the plan section
-`next_core_tasks_v3.md#docs-20261121`. The change of the parser, the removal of blank lines from the self-build
+`work_plan.md#docs-20261121`. The change of the parser, the removal of blank lines from the self-build
 sources, the 29 parser cases, the divergence records and the ten mutants are by the peer session sonnet, on the
 pipeline token; the first list of blank lines inside blocks was made by the peer session haiku. Fable set the
 bounds before the code (the executor's answer Р118 in `LMX_blog/q/fable-self-answers-20261110.md`), read the

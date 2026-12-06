@@ -149,7 +149,7 @@ The mandatory ordinary gate remains produce()->double → identity(double) twice
 independent decimal epsilon oracle and os-walk-witness identity=2. Then add actual snapshot/GC, wrong ABI before
 the next actual/body, and whole-argument cases. Do not mark these from a machine owner or helper-only result.
 Canonical manifest update, whole G1/G2 quick, docs render/check/index, commit and push397 remain pending.
-All producers are terminal. Continue the [main v3](../../../next_core_tasks_v3.md).
+All producers are terminal. Continue the [main v3](../../../work_plan.md).
 
 ## Formal working values and escaped addresses, 2026-11-15
 

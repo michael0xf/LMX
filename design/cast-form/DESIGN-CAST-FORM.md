@@ -1,6 +1,6 @@
 # `cast` — одна форма `cast: T value`: дизайн багфикса D-97
 
-coder, 4 декабря 2026. Постановка — [багфикс в плане](../../next_core_tasks_v3.md#cast-form-bugfix-20261204),
+coder, 4 декабря 2026. Постановка — [багфикс в плане](../../work_plan.md#cast-form-bugfix-20261204),
 [D-97](../../steps/defects.md#cast-form-d97-20261204). Опись мест, писателей, счёта и деревьев P0 — helper,
 [CAST-FORM-INVENTORY.md](../../dev/pointer_forms/helper/p2911/CAST-FORM-INVENTORY.md). Норма — [L2, §20](../../docs/spec/L2_spec_ru.md#lowlevel-abi)
 (`cast: (T) value` — машинное приведение), [формы типов](../../docs/spec/TYPE_DECLARATION_FORMS.md).

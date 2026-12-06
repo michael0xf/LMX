@@ -1,7 +1,7 @@
 # The idiom `@: shared data[0]` of R0 is translated (slice M1 of step 21.7)
 
 Written 2026-11-23 by Fable, the coordinator and the single writer of main. Slice M1 of step 21.7 of the plan
-section `next_core_tasks_v3.md#docs-20261121`. The rule, the scripts and the census are by the peer session opus;
+section `work_plan.md#docs-20261121`. The rule, the scripts and the census are by the peer session opus;
 Fable decided that the programs are translated before the kernel slice (the executor's answers Р145 and Р147 in
 `LMX_blog/q/fable-self-answers-20261110.md`), found that the first form of the rule does not hold on the accepted
 set, applied the second, compared the files with the helper's hashes and ran the whole list of witness rows.

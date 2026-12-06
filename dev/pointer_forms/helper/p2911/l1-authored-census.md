@@ -115,7 +115,7 @@ Generated in the same window: the seed generated snapshots, `dev/linux_bootstrap
 | `docs/spec/LMX_semantics.en.md:74` (ru :18) | «The current source profiles are `.lm2` for L2 and `.lm3` for L3; L1 is the generated intermediate stage before C99. **Historical wrapperless `.lm1` input belongs to a separately selected former profile, not a required current source path.**» |
 | `docs/spec/L2_spec_en.md:36` (ru :29) | «The target chain is L3 with L2 insertions → generated L1 → C99. **L1 is an intermediate language.**» |
 | `docs/spec/L1_spec_en.md:8, :13` (ru :8, :13) | «L1 is the generated intermediate representation … «transitional hand-written L1» … **L1 remains intermediate.**» |
-| `next_core_tasks_v3.md:6941-6946` | Критерий конца плана (автор 2026-11-17; LMX_blog/2026-11-17.md `#no-code-outside-l2-l3`, `#everything-is-lmx`): «в проекте не остаётся кода вне L2 и L3 … вставки L1 убираются … все скрипты проекта переписываются на L3» |
+| `work_plan.md:6941-6946` | Критерий конца плана (автор 2026-11-17; LMX_blog/2026-11-17.md `#no-code-outside-l2-l3`, `#everything-is-lmx`): «в проекте не остаётся кода вне L2 и L3 … вставки L1 убираются … все скрипты проекта переписываются на L3» |
 | `steps/current.md:1406` | «конец плана — нет кода вне L2 и L3» |
 | author, 5 Dec | «старайтесь не писать на lm1 -- надо сразу писать на lm2 либо сразу делать переход на lm2» |
 

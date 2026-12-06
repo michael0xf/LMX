@@ -1,7 +1,7 @@
 # The terminal return by the head, the token `::`, the generated list of receiver words (step 21.7, parse part)
 
 Written 2026-11-23 by Fable, the coordinator and the single writer of main. The parse part of step 21.7 and of
-step 22.5 of the plan (`next_core_tasks_v3.md#docs-20261121`, `#docs-20261122`). The design, the code, the parser
+step 22.5 of the plan (`work_plan.md#docs-20261121`, `#docs-20261122`). The design, the code, the parser
 cases and the mutants are by the peer session sonnet. Fable reviewed the cases before the run, read the code,
 built the set from the tree step by step and compared it with the helper's. The decisions are the executor's
 answers Р134, Р135, Р143, Р152 (item 4), Р156 (item 5) and Р159 in `LMX_blog/q/fable-self-answers-20261110.md`.

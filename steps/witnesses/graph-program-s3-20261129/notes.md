@@ -1,6 +1,6 @@
 # S3 структурного вызова: подкоманда `graph-program` — расписка
 
-Срез S3 первого приоритета v3 ([структурные вызовы](../../../next_core_tasks_v3.md#call-semantics-first-20261129)),
+Срез S3 первого приоритета v3 ([структурные вызовы](../../../work_plan.md#call-semantics-first-20261129)),
 дизайн — `dev/structural_call/opus/DESIGN-STRUCTURAL-CALL.md`, раздел 6 (согласован Fable, раздел 10 проверки
 `dev/structural_call/fable/REVIEW-DESIGN-STRUCTURAL-CALL.md`). Код — Sonnet по заданию opus
 (`dev/structural_call/opus/SONNET-S3-GRAPH-PROGRAM-TASK.md`; патч `dev/structural_call/sonnet/s3/graph-program.patch`,

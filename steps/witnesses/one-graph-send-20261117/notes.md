@@ -10,7 +10,7 @@ decisions and ran the acceptance gates. Base: the slice of place signs, `000db4a
 The author, 2026-11-17 (`LMX_blog/2026-11-17.md#one-graph`, `#only-graph-and-native`): the graph is not duplicated;
 a running program holds the clean graph and native methods and nothing else. The former path of execution is removed,
 and the rows of the full suite move to the clean graph in groups by a common mechanism
-(`next_core_tasks_v3.md#one-graph-plan`). Group G1 is the mail; its first measurable step is a program with
+(`work_plan.md#one-graph-plan`). Group G1 is the mail; its first measurable step is a program with
 `send: exit(...)` that answers with its own code in the three modes.
 
 Until this slice the clean graph had no `send`. The builder kept `send: exit(...)` as a Frame headed `send`; neither
@@ -39,7 +39,7 @@ the interpreter nor the emitter acted on it, and the scan of the free inputs of 
 The clean graph, the native methods and the values of a call. A letter is objects of the kernel in an arena of its
 own handed to the service; the step adds no C array, no row beside the graph and no record outside it. One new datum
 of the state: the word `send`, one more of the interned words of the language, which move into a Structure of the
-clean graph together with the others (`next_core_tasks_v3.md#one-graph-plan`, the source of the tables).
+clean graph together with the others (`work_plan.md#one-graph-plan`, the source of the tables).
 
 ## Recorded and not done here
 

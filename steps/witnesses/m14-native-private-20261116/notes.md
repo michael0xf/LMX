@@ -215,4 +215,4 @@ frontend M10 consumer: struct_call_operands still treats its first operand as
 code and second as data. The main v3 records the exact remaining work; the row
 has not been disabled and its expectations have not been weakened.
 
-All remaining work stays in the [main v3](../../../next_core_tasks_v3.md#private-binding-plan).
+All remaining work stays in the [main v3](../../../work_plan.md#private-binding-plan).

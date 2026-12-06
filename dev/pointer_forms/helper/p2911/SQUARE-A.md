@@ -3,10 +3,10 @@
 Request ID: CODER-HELPER-S3-SQUARE-20261204-S3. Helper, 4 December 2026. Section A of the square-forms inventory;
 sections B–G are other workers' files; SQUARE-INVENTORY.md is assembled later.
 
-Norm: [next_core_tasks_v3.md#square-bracket-receiver-20261128](../../../next_core_tasks_v3.md) (:527-536) and
+Norm: [work_plan.md#square-bracket-receiver-20261128](../../../work_plan.md) (:527-536) and
 :447-448, :453-454; [docs/spec/BRACKET_SUBPARSER.ru.md](../../../docs/spec/BRACKET_SUBPARSER.ru.md)
 (#square-receiver §9, #square-acceptance §10, #square-rejections); plan §29.9
-(next_core_tasks_v3.md :1699-1724, the six forms); docs/spec/TENSOR_EXPRESSIONS.md.
+(work_plan.md :1699-1724, the six forms); docs/spec/TENSOR_EXPRESSIONS.md.
 Where the norm is silent this file says «норма молчит».
 
 ## 0. Active copies

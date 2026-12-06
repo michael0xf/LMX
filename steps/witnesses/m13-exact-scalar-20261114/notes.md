@@ -16,7 +16,7 @@ Value carries owned storage plus explicit scalar ABI, physical profile and sourc
 these do not replace its Model, references or referent. Physical family40 is not a source-row id.
 The ordinary Graph.kind fallback still gives0 for this family; typed Source facts inspect proven
 metadata first. Public primitive-name resolution and ordinary working-value integration are separate
-required tasks in the [main v3](../../../next_core_tasks_v3.md#flat-lmx-descriptor).
+required tasks in the [main v3](../../../work_plan.md#flat-lmx-descriptor).
 
 Mutable capture/load/materialize preserves an exact owned C object. Immutable materialization keeps
 its physical identity and qualification. Known source-pool ABI/stride mismatch is refused before copy.

@@ -145,7 +145,7 @@ stage-copy, manifest и stage-copy `inputs.list`, manifest, verify, verify об�
 Найдено и не исправлено: тело с машинной операцией (например cast) не имеет обхода. Запись кода
 сбрасывает `native` выше по кодовым связям, и такое тело после неё даёт `walk error: UNSUPPORTED` при
 следующем вызове, хотя само не менялось. Это пункт U5 плана
-([«если изменённое тело содержит L2…»](../../../next_core_tasks_v3.md#code-data-occurrences)).
+([«если изменённое тело содержит L2…»](../../../work_plan.md#code-data-occurrences)).
 Рядом: `lmx_implements_receive_cell` отвечает `UNSUPPORTED`, если строка модели есть, а самой модели в
 арене нет; такого случая в свидетелях нет.
 

@@ -1,6 +1,6 @@
 # INVENTORY-A: withdrawn pointer forms (docs and meta, read only)
 
-Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/, dev/ documentation files (designs, controls, reviews, executors' notes, automation scripts). Sources and tests (.lm2/.lm1/.lm3/.c/.h/.expected) are part B (haiku).
+Scope: docs/, work_plan.md, steps/current.md, READ.ME, to_*.md, tools/, dev/ documentation files (designs, controls, reviews, executors' notes, automation scripts). Sources and tests (.lm2/.lm1/.lm3/.c/.h/.expected) are part B (haiku).
 
 ## Withdrawn shapes, counts
 
@@ -21,7 +21,7 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 | docs/spec/patterns/examples/perl_comparison/library_comparisons/PI07_comparision.md | 74 |
 | docs/spec/patterns/LMX_regression_examples.to_fable.en.md | 72 |
 | dev/structural_call/opus/s2-kernel/make_s2.py | 70 |
-| next_core_tasks_v3.md | 68 |
+| work_plan.md | 68 |
 | dev/physical_write/opus/kernel/make_pw.py | 64 |
 | dev/physical_write/opus/kernel2/make_pw2.py | 60 |
 | steps/current.md | 60 |
@@ -739,7 +739,7 @@ Scope: docs/, next_core_tasks_v3.md, steps/current.md, READ.ME, to_*.md, tools/,
 | docs/spec/TENSOR_EXPRESSIONS.md | 56 |
 | docs/com.mtk.map/validation/java_method_inventory.json | 55 |
 | docs/spec/patterns/LMX_Fn_Receivers/tests/uploaded_spec_acceptance.json | 53 |
-| next_core_tasks_v3.md | 51 |
+| work_plan.md | 51 |
 | docs/spec/LMX_grammar.en.md | 49 |
 | docs/spec/LMX_grammar.ru.md | 48 |
 | docs/spec/LMX_semantics_guide.en.md | 46 |
@@ -1459,7 +1459,7 @@ total 636
 | docs/spec/patterns/examples/perl_comparison/library_comparisons/PI04_comparision.md | 1 |
 | docs/spec/validation/type_declaration_checks.json | 1 |
 | docs/tasks/30-Nov-2026-5/docs/short/SEMANTICS.md | 1 |
-| next_core_tasks_v3.md | 1 |
+| work_plan.md | 1 |
 
 ## History flag heuristic
 

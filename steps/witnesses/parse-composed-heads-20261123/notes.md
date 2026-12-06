@@ -1,7 +1,7 @@
 # Composed heads, the square group and the postfix reference in the parser (step 23.3)
 
 Written 2026-11-23 by Fable, the coordinator and the single writer of main. Step 23.3 of the plan section
-`next_core_tasks_v3.md#docs-20261122-2`. The design, the code, the parser cases and the mutants are by the peer
+`work_plan.md#docs-20261122-2`. The design, the code, the parser cases and the mutants are by the peer
 session sonnet. Fable derived the expected trees independently before the run, read the code, built the set from
 the tree step by step and compared it with the helper's. The decisions are the executor's answers Р152, Р156 and
 Р160 in `LMX_blog/q/fable-self-answers-20261110.md`.

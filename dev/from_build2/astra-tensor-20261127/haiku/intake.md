@@ -52,7 +52,7 @@
 
 | Файл | Отличие | Что изменено |
 | --- | --- | --- |
-| `docs/ARRAY_EXPRESSION_INTEGRATION.md` | 3 / 1 / 4 | стр. 10 переписана; стр. 42–43 новая ссылка `../next_core_tasks_v3.md#grammar-complete-20261127`; стр. 57 якорь `проверка-общей-границы-p0` |
+| `docs/ARRAY_EXPRESSION_INTEGRATION.md` | 3 / 1 / 4 | стр. 10 переписана; стр. 42–43 новая ссылка `../work_plan.md#grammar-complete-20261127`; стр. 57 якорь `проверка-общей-границы-p0` |
 | `docs/TENSOR_UPDATE_2026-11-27.md` | 4 / 15 / 4 | стр. 3, 15, 67 переписаны, ссылка на план теперь `TENSOR_IMPLEMENTATION_PLAN.md`; **стр. 81–92 заменены**: из раздела «Применение архива обновления» пропала команда `apply_tensor_documentation_patch.py` и абзац «Распакуйте обновление…» |
 | `docs/spec/CORE.md` | 1 / 0 / 3 | вставка в стр. 2–4 (абзац про одно ядро, Message, `satisfies`, `test`) |
 | `docs/spec/EXPRESSION_ALGORITHM.md` | 1 / 0 / 19 | вставка в стр. 17–35 (раздел `expression-notation`) |
@@ -70,7 +70,7 @@
 ## 6. Прочие расхождения (вне манифеста)
 
 - **План.** Поставка: `docs/tasks/LMX_tensor_implementation_plan_2026-11-27.md`, 41675 байт, `sha256 fc52cc81…`. В рабочем дереве: `docs/TENSOR_IMPLEMENTATION_PLAN.md`, 46661 байт, 192 строки, `sha256 48eb5f1d…`, не отслеживается git, в манифесте отсутствует. Заголовков в поставке 15, в рабочем дереве 16; лишний: `## Как применять предложение в плане v3`. Ссылка в `TENSOR_UPDATE` (стр. 67) теперь ведёт на новый путь.
-- **Корневой план** `next_core_tasks_v3.md`: `M` относительно HEAD, вне манифеста. Якорь `grammar-complete-20261127` есть в рабочем дереве (2 вхождения), в базе — нет (0). Ссылка из `ARRAY_EXPRESSION_INTEGRATION.md:42` разрешается только через эту незафиксированную версию.
+- **Корневой план** `work_plan.md`: `M` относительно HEAD, вне манифеста. Якорь `grammar-complete-20261127` есть в рабочем дереве (2 вхождения), в базе — нет (0). Ссылка из `ARRAY_EXPRESSION_INTEGRATION.md:42` разрешается только через эту незафиксированную версию.
 - **Устаревшие ссылки после применения.** `docs/spec/validation/assignment_forms_examples_20261126.json` (30310 байт, 26 ноября, вне манифеста, не удаляется) ссылается на `spec/examples/assignment_forms/negative/019_depth_mismatch.lm3` (стр. 630) и `…/023_scalar_to_row.lm3` (стр. 672) — оба пути после поставки удалены. Архивы `docs/tasks/26-Nov-2026-2` и `-3` тоже содержат старые имена; это история, не активные файлы.
 - **ID без переименования.** `doc_examples/index.tsv` и `places.tsv` сохраняют `assignment_forms__019_depth_mismatch` и `…023_scalar_to_row`, а файлы в `negative/` переименованы в `*_frame_mismatch` и `*_broadcast_mismatch`. Это не битый путь, но расхождение имён.
 - **Лишний файл.** `docs/tasks/ffgg.txt` (2615 байт, 141 строка, начинается с BOM и `Around:`), не отслеживается, не связан с поставкой.

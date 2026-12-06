@@ -1,7 +1,7 @@
 # A structural call runs over the parent of its code (step 21.7, slice K1a)
 
 Written 2026-11-23 by Fable, the coordinator and the single writer of main. Slice K1a of step 21.7 of the plan
-section `next_core_tasks_v3.md#docs-20261121`. The design, the code, the programs, the counters and the mutants
+section `work_plan.md#docs-20261121`. The design, the code, the programs, the counters and the mutants
 are by the peer session opus, in a private stage. Fable pinned the rows from the norm before the run, read the
 code and simplified it in two places, built the set from the tree and ran the whole list of witness rows on it.
 The decisions are the executor's answers Р146, Р148 and Р150 in `LMX_blog/q/fable-self-answers-20261110.md`.

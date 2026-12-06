@@ -16,8 +16,8 @@ compatible artifacts and runs targeted checks. Whole G1/G2/fixedpoint and the fu
 in that guide; neither is required merely for another edit, slice or commit. `bootstrap quick` still builds
 whole generations. Dated receipts below record past runs, not a mandatory checklist for every new change.
 
-**2026-11-15 target change:** [M13](../next_core_tasks_v3.md#flat-lmx-descriptor) and
-[M14](../next_core_tasks_v3.md#explicit-compilation-plan) require unified data, independent locals without
+**2026-11-15 target change:** [M13](../work_plan.md#flat-lmx-descriptor) and
+[M14](../work_plan.md#explicit-compilation-plan) require unified data, independent locals without
 write-back, variable arrays, parent/length/storage and arena tables for capacity/call-native descriptors.
 ToLmx(Thread) saves its arena tables. Known native calls are direct C calls. Explicit sys\compile
 replaces edit tracking/native reset; mandatory executable-code snapshots are cancelled.
@@ -200,7 +200,7 @@ G2 repeat21 gave20 PASS/1 FAIL only root_occurrence_index in interp/native/force
 Normal G2 render semantics and docs-check01 PASS35/14/27/44/615, links/LF27962; grammar unchanged.
 Final index-check02 PASS, links/LF28021; commit/push388 to main follow.
 No all21 PASS or full M11.7/8/M13/M14 claim. [Witness388](../steps/witnesses/m11-selector-encoding-20261114/notes.md);
-continue the [main v3 plan](../next_core_tasks_v3.md), goal ACTIVE.
+continue the [main v3 plan](../work_plan.md), goal ACTIVE.
 
 Previous continuation (2026-11-14, slice387; accepted/pushed9897c99fd55408cab3531af809bb885dab5ea85e): Graph73 declaration_view reports default
 presence without evaluation; Run54/shared binding separates pure source-known shape from the existing runtime guards.
@@ -223,7 +223,7 @@ G2 render semantics35 paired/14 cases/both snapshots and docs-check01 PASS35/14/
 grammar unchanged. Final index-check02 PASS, links/LF27961;387 was accepted and pushed as9897c99f, preserving the two foreign files.
 Full implements/test/dynamic/path/group contracts,
 quoted selector and M11.8/M13/M14 remain OPEN. [Witness387](../steps/witnesses/m11-construction-shape-20261114/notes.md);
-continue the [main v3 plan](../next_core_tasks_v3.md), goal ACTIVE.
+continue the [main v3 plan](../work_plan.md), goal ACTIVE.
 
 Previous continuation (2026-11-14, slice386; bounded code acceptance passed, base385/9edf9666): admit_paths applies one local
 target(model/candidate) before its existing kind4 gate/used-path checks. Resolver, returned actual and snapshot identity stay unchanged;
@@ -236,7 +236,7 @@ Genuine G2 rebuilt graph-tool SHA908154b9bbcefb94eddf238f0d93248087f171abbec9fee
 G2 repeat10 triple/6 negative full AFTER PASS. Working code tuple: boot-m11-admission-values-01/g2 + graph-m11-admission-values-g2-01.
 Render35/14, docs-check35/14/27/44/615, final index02 and diff-check passed;386 was accepted and pushed as713af718.
 Static preflight, full implements/test, quoted selector and M11.8/M13/M14 remain OPEN.
-[Witness386](../steps/witnesses/m11-admission-values-20261114/notes.md); continue the [main v3 plan](../next_core_tasks_v3.md), goal ACTIVE.
+[Witness386](../steps/witnesses/m11-admission-values-20261114/notes.md); continue the [main v3 plan](../work_plan.md), goal ACTIVE.
 
 Previous continuation (2026-11-14, slice385; bounded implementation, acceptance passed): generated primitive-profile data and
 the common declaration view preserve physical cells and data/receiver pseudoformals; Graph72/Run53 layouts stay unchanged.
@@ -247,7 +247,7 @@ G2 repeat15 in three modes/21 negative full AFTER PASS. The working code tuple i
 boot-m11-formal-declarations-01/g2 + graph-m11-formal-declarations-g2-01. Render35/14 and docs-check35/14/27/44/615 passed;
 final index02 and diff-check passed;385 was accepted and pushed as9edf9666.
 Array runtime and full M11.7/8/M13/M14 remain OPEN; goal ACTIVE.
-[Witness385](../steps/witnesses/m11-formal-declarations-20261114/notes.md); continue the [main v3 plan](../next_core_tasks_v3.md).
+[Witness385](../steps/witnesses/m11-formal-declarations-20261114/notes.md); continue the [main v3 plan](../work_plan.md).
 
 Previous continuation (2026-11-14, slice383; code acceptance passed): base382 is d0e384c1.
 The resolver shares pure query and consuming-read contexts, with caller-local status.
@@ -482,13 +482,13 @@ Group normalization remains enabled. General whole-argument selection, declarati
 migration and the P0 switch remain open.
 [Evidence and continuation](../steps/witnesses/m8-structure-values-20261113/notes.md).
 The approved flat Lmx/descriptor work is recorded separately as open
-[M13](../next_core_tasks_v3.md#flat-lmx-descriptor); its code is not implemented yet.
+[M13](../work_plan.md#flat-lmx-descriptor); its code is not implemented yet.
 The latest M13 target has parent/length/storage, capacity/call-native tables in the arena, variable
 arrays, three descriptor addresses and no-argument getters from current data. Explicit native
 compilation and sys\endturn are specified at the top and in the main plan. The following dirty/cache
 paragraphs are historical requirements superseded by the 2026-11-15 model, not pending coding tasks.
 
-[M14](../next_core_tasks_v3.md#native-structures) adds ordinary Structure native emission through
+[M14](../work_plan.md#native-structures) adds ordinary Structure native emission through
 the existing method/frame mechanism, without data = code. Dirty code/data publication and walker/native
 continuation must agree. This dependent execution work remains open; no implementation is claimed here.
 M14 separates frame-local working values from a transparent direct-access cache shared by all calls
@@ -552,7 +552,7 @@ The slice descriptions below keep the names and forms of their day. The norm sin
 2026-11-10 and 2026-11-11 is the book ([roles `data` and `code`](../docs/spec/LMX_semantics.en.md#data-code-roles)): the
 parts of a callable are `args`, `return`, `data` and `code` (formerly `var` and `body`), the two-argument launch is
 `call: data code` (formerly `call: code data`), and several forms the slices describe are withdrawn there. Which
-translator reads what is told in the entries of slices 353 and 354 and in [plan M11](../next_core_tasks_v3.md#m11).
+translator reads what is told in the entries of slices 353 and 354 and in [plan M11](../work_plan.md#m11).
 
 The method slice graph10/tool11/rt07 passed 24 execution checks and 18 graph-mutation checks.
 Point/take, reordered candidate fields, used-field-only candidates, int defaults and nested calls execute in
@@ -831,7 +831,7 @@ yet (step 5): it binds the atom of a mention when the declaration is executed, r
 declaration, skips the declarations of a Structure in an executed root and prints what an atom points to as nested in
 the dump. The working frontend and its fixtures read the former names and order and execute none of the new rules
 (step 8). 113 graph-check rows pass in the three modes (339 `PASS`; the full suite of the working frontend: 162 rows,
-0 failures). [Plan M11](../next_core_tasks_v3.md#m11);
+0 failures). [Plan M11](../work_plan.md#m11);
 [sources, receipts and limits](../steps/witnesses/data-code-names-order-20261111/notes.md).
 
 This is the selected repository source root for the existing language-owned
@@ -853,7 +853,7 @@ names a formal by that Frame only), while `f(a: 5)` and `f(a(5))` are the ordina
 positional result (NAMED-BINDING-BY-HEAD closed; the `table:` receiver's parts use the same binder in its `by_head` mode); a
 `merge` operand written name first, `(a: int: 5)` and `a: int: 5`, is the typed field the declaration form `(int: a 5)` is
 (the name-first spelling is withdrawn by the author's decision of 2026-11-10 -- a place is declared only by
-`receiver: arguments`; the translators accepted it until slice 351 -- plan step M9, `next_core_tasks_v3.md#m9`).
+`receiver: arguments`; the translators accepted it until slice 351 -- plan step M9, `work_plan.md#m9`).
 Fixtures `assign_known`, `assign_unknown_refused`, `assign_in_structure_refused`, `assign_method_name_refused`,
 `named_assign_actuals`, `named_assign_unknown_refused`, `named_assign_positional_after_refused`,
 `merge_named_field_operand`; five fixtures that asserted the by-head binding moved to `:=`. The whole argument Structure
@@ -1311,5 +1311,5 @@ return) are not closed by this result.
 Publishing these bytes removes their sole residence in ignored WIP. It does
 not by itself provide a clean-clone platform G0, prove every consumed include
 or close S8.6, the clean/native/admission/source-profile debts, or the mail
-API. Those remain the current [plan](../next_core_tasks_v3.md) and
+API. Those remain the current [plan](../work_plan.md) and
 [handoff](../to_opus.md).

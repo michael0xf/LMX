@@ -5,7 +5,7 @@
 [объявление, а не присваивание](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-10.md#colon-declares-not-assigns),
 [место объявляет только `ресивер: аргументы`](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-10.md#receiver-args-only); книга —
 [объявление Structure](../../../docs/spec/LMX_semantics.ru.md#colon-declares). План — раздел
-[M7](../../../next_core_tasks_v3.md#m7), шаги 2–4, и шаг 3 раздела [M9](../../../next_core_tasks_v3.md#m9), оба только
+[M7](../../../work_plan.md#m7), шаги 2–4, и шаг 3 раздела [M9](../../../work_plan.md#m9), оба только
 для чистого графа: построителя, интерпретатора и эмиттера. Понижение L3, машинный путь L2 и обходчик не менялись.
 
 ## Что изменено

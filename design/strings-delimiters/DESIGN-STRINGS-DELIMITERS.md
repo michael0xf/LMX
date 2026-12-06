@@ -2,7 +2,7 @@
 
 coder, 4 декабря 2026. Норма — [грамматика](../../docs/spec/LMX_grammar.ru.md#raw-quotes) (разделы о многострочном
 тексте в кавычках, [блочном тексте](../../docs/spec/LMX_grammar.ru.md#block-text), [комментариях](../../docs/spec/LMX_grammar.ru.md#comments)
-и маркерах уровня); постановка и таблица приёмки — [первая задача плана](../../next_core_tasks_v3.md#triple-quotes-parser-first-20261204);
+и маркерах уровня); постановка и таблица приёмки — [первая задача плана](../../work_plan.md#triple-quotes-parser-first-20261204);
 дефект — [D-96](../../steps/defects.md#triple-quotes-d96-20261204). Опись мест и проверок — helper,
 [TRIPLE-QUOTES-INVENTORY.md](../../dev/pointer_forms/helper/p2911/TRIPLE-QUOTES-INVENTORY.md). Код — helper
 (CODER-HELPER-TRIPLE-QUOTES-IMPL-20261204-15).

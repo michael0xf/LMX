@@ -1,6 +1,6 @@
 # Срез 279 — записанная форма остаётся исходным вхождением (P1-SOURCE-OCCURRENCE, третья часть U2/U3)
 
-Опубликован 2026-11-04, Opus, по ревью Codex `CODEX-OPUS-278-REVIEW-SOURCE-OCCURRENCE-20261104T133624Z-01`, [дословно](records/pins/codex-278-review-source-occurrence.txt). Часть U2/U3 [плана N4-U](../../../next_core_tasks_v3.md#code-data-occurrences).
+Опубликован 2026-11-04, Opus, по ревью Codex `CODEX-OPUS-278-REVIEW-SOURCE-OCCURRENCE-20261104T133624Z-01`, [дословно](records/pins/codex-278-review-source-occurrence.txt). Часть U2/U3 [плана N4-U](../../../work_plan.md#code-data-occurrences).
 
 Нормы, [книга](../../../docs/spec/LMX_semantics.ru.md): «В Structure, рассматриваемой как `data`, `s\[N]field` с нулевым `N` выбирает N-е исходное вхождение головы `field:` коренного уровня»; план: «Физическая позиция исходного вхождения сохраняется». Норма не менялась, менялась реализация.
 

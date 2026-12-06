@@ -1,7 +1,7 @@
 # TEXT-CYCLE G — the size of the «актуальный синтаксический корпус»
 
 Helper (C/G/H worker), 4 December 2026. Request ID: **CODER-HELPER-S5-TEXTCYCLE-20261204-S5**.
-Norm: plan `next_core_tasks_v3.md` #source-roundtrip-after-parser-20261129 (:483–501) — «для всего актуального
+Norm: plan `work_plan.md` #source-roundtrip-after-parser-20261129 (:483–501) — «для всего актуального
 синтаксического корпуса» (:481). All counts taken on the working tree at HEAD 6b13169a2+ (4 Dec 2026), `bash` `find`/`ls`
 + `python -I`; every command is reproducible as written. All paths absolute-rooted at `C:\Nyasha_Planet\LMX\`.
 

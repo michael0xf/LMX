@@ -2,7 +2,7 @@
 
 ## Актуальное дополнение 2026-11-15 — OPEN
 
-[ТЗ](../../add_all_struct_fields.md) и [M13](../../next_core_tasks_v3.md#flat-lmx-descriptor)
+[ТЗ](../../add_all_struct_fields.md) и [M13](../../work_plan.md#flat-lmx-descriptor)
 задают parent/length/storage, capacity в таблице арены, native-дескрипторы в таблицах call той же арены.
 Все массивы переменного размера используют общий механизм; Structure и Array<@> взаимозаменяемы.
 Числовые массивы хранят T, parent сохраняется. Descriptor возвращает три адреса.
@@ -13,7 +13,7 @@ ToLmx(Thread) сохраняет все таблицы его арены и по
 
 Ниже сохранена прежняя постановка и результаты 2026-10-19. Её фиксированные backing/слоты,
 header-native и проверка его пригодности при правке отменены; она не задаёт новую приёмку.
-[Явная компиляция и sys\endturn](../../next_core_tasks_v3.md#explicit-compilation-plan).
+[Явная компиляция и sys\endturn](../../work_plan.md#explicit-compilation-plan).
 
 ## Историческое состояние 2026-10-19
 

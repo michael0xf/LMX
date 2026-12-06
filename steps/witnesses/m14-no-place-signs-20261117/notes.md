@@ -64,7 +64,7 @@ machine row): the record of the first provider stays whole around the place that
   write of a value into the array, without checks.
 - A place declared without a value keeps its record of the type without initialization after an assignment:
   after `a := 9` the dump prints `int: a`, a later read gives 9. By the author's decision of the same day an
-  assignment changes the type of the record; a separate slice does it (`next_core_tasks_v3.md#typed-nil-plan`).
+  assignment changes the type of the record; a separate slice does it (`work_plan.md#typed-nil-plan`).
 - A reference local under `private:` in a function answered 3 natively and 9 in the other modes before the
   slice; it answers 9 in the three modes now (edit 1c).
 - `lm_graph_emit_model_kind` takes the field of the model whole, so a formal under `private:` loses the
@@ -74,7 +74,7 @@ machine row): the record of the first provider stays whole around the place that
   than the next block, and a drop of two levels needs a closer.
 - The sign in the former path of execution (rows `LmxSourceName` of the graph built by generated code, the
   walker, the frontend) is not touched: that path is removed whole by the author's order of the same day
-  (`LMX_blog/2026-11-17.md#one-graph`, `next_core_tasks_v3.md#one-graph-plan`).
+  (`LMX_blog/2026-11-17.md#one-graph`, `work_plan.md#one-graph-plan`).
 
 ## Acceptance on the frozen sources
 

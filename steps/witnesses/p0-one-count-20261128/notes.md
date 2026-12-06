@@ -3,7 +3,7 @@
 Ведущий `coder`. Граница согласована Sol и Astra: `CODER-SOL-DESIGN-G1C-20261128-01` (факты и вопросы —
 `build2/coder-grammar-20261127/DESIGN-G1-1c.md`). База: набор `coder-g1b01` среза 1b (`417aee7aa`).
 План: этап 1, переходный критерий (5)
-([очередь](../../../next_core_tasks_v3.md#grammar-complete-20261127)).
+([очередь](../../../work_plan.md#grammar-complete-20261127)).
 
 ## Что сделано
 

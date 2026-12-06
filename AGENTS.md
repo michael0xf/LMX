@@ -2,13 +2,15 @@
 
 In project prose, write the full language name as `Lingvamyxa (LMX)`. The short form `LMX` can stand alone.
 
+**The kernel is written from scratch.** By the author's order of 6 December 2026 the kernel is written anew in the source tree `src/`, with `lmx-dev/` as the working directory of the new line, directly in the current semantics: one arena stream of `{type value}` records, no function or procedure definitions, the clean graph only. Code is carried over from the former kernel section by section and rewritten on the way by one set of rules. [Work plan](work_plan.md#stages) · [project](design/redesign.md) · [architecture](docs/spec/CORE.md#kernel-from-scratch) · [coding instruction](docs/spec/L2_L3_CODING_INSTRUCTION.md#from-c-scheme)
+
 **Approve the general rule, then apply it to every case.** Use examples to derive a general rule during approval. Once approved, the rule governs the specification, implementation, and tests. Use later examples to check the rule. Do not change the rule or add a special case to match an example. If a test or implementation disagrees, record the applicable rule, the expected outcome, and the observed outcome. Explain any required grouping with the exact source and the boundary it establishes or the ambiguity it resolves. Reopen the rule with the author only if its requirements contradict each other and cannot be implemented together. Explain the conflicting requirements and use a minimal example to demonstrate the contradiction.
 
 **Merge incoming task packages by content.** Follow your personal instructions for delegation when inventorying a package, auditing the proposed merge, and checking the result. Compare each affected working file to the package base before editing. Preserve later changes and update the canonical sources for generated documentation. Keep task documents in `docs/tasks`; working documentation and plans link to the integrated contracts, never to their task copies.
 
 **Check MCP after documentation edits.** Call `service_status` on the running `lmx-dev` MCP server. Use `get_spec_rule` for each affected catalogue section and compare its text and `sectionHash` with the current Markdown. For an unindexed edit, smoke-test an indexed rule. [Stdio catalogue check](tools/lmx_dev/USAGE.md#docs-mcp-check)
 
-**Startup.** Read your personal `to_*.md` instructions and the [shared agent rules](AGENT_RULES.md), then wait for an assignment. For a plan v3 assignment, consult the [current first task](next_core_tasks_v3.md#grammar-first-20261126).
+**Startup.** Read your personal `to_*.md` instructions and the [shared agent rules](AGENT_RULES.md), then wait for an assignment. For a plan assignment, consult the [stages of the work plan](work_plan.md#stages).
 
 Read and follow [the mandatory guide for all models](READ.ME), then [current working instructions](steps/current.md) and the mandatory [component build policy](to_fable2_fast_build.md). This policy supersedes older requirements for a whole bootstrap or full suite on every slice. Archive in `LMX_blog/` only the author’s technical language clarifications that directly affect the specification; exclude organizational messages. Follow the quotation rules in READ.ME.
 

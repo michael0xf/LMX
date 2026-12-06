@@ -63,7 +63,7 @@ ordinary named Structure is a structural value, not a call». В порождё�
 
 ## Противоречие, которое надо снять до закрепления контроля
 
-План (`next_core_tasks_v3.md`, первый приоритет, пункт 2): «Тело явно читает
+План (`work_plan.md`, первый приоритет, пункт 2): «Тело явно читает
 поле своих DATA через `parent()`». Книга
 (`docs/spec/LMX_semantics.ru.md`, таблица `#parent-receiver`, строка 172):
 `parent()` без аргумента — это `parent(D)`, где `D = parent(C)`. По книге

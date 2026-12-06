@@ -1,7 +1,7 @@
 # S2 структурного вызова: имя по объявлению и code.parent = data — расписка
 
-Срез S2 первого приоритета v3 ([структурные вызовы](../../../next_core_tasks_v3.md#call-semantics-first-20261129); три
-общих правила — [начало плана](../../../next_core_tasks_v3.md#three-general-rules-20261129)). Дизайн —
+Срез S2 первого приоритета v3 ([структурные вызовы](../../../work_plan.md#call-semantics-first-20261129); три
+общих правила — [начало плана](../../../work_plan.md#three-general-rules-20261129)). Дизайн —
 `dev/structural_call/opus/DESIGN-STRUCTURAL-CALL.md`, раздел 5 (черновик 14, `3327081c…`). Fable согласовал механизм и
 патч в разделах 21–24 своего ревью `dev/structural_call/fable/REVIEW-DESIGN-STRUCTURAL-CALL.md`. Условия Codex:
 `LMX-OPUS-S2-FABLE-PUBLISHED-CHECK-20261129-01`, `LMX-OPUS-S2-EXPORT-DECISION-20261129-01`,

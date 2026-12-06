@@ -4,7 +4,7 @@
 CODEX-OPUS-331-REVIEW-REPLY-20261109T052831Z-01 (п. 1: «обычный языковой корень tools/l2trans.lm2 с явным runtime,
 существующие frontend-модули и CLI, без отдельного compiler и без нового ручного C main… Сначала проверь сохранность CLI
 на старом P0 lowering, затем тот же F переводит lmx_schedule через чистый граф, без Lmx->P0 адаптера»); kernel §11 п. 3;
-план — [next_core_tasks_v3.md](../../../next_core_tasks_v3.md). Режим работы — [steps/current.md](../../current.md).
+план — [work_plan.md](../../../work_plan.md). Режим работы — [steps/current.md](../../current.md).
 
 ## Изменение
 

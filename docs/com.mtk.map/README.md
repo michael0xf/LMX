@@ -7,7 +7,7 @@
 [Проверки и их запуск](validation/README.md) ·
 [полная сверка 1323 исходных объявлений](validation/coverage_summary.json) ·
 [договор интеграции P0](p0/README.md).
-Расширенный план прежнего этапа — `next_core_tasks_v3.md`, раздел
+Расширенный план прежнего этапа — `work_plan.md`, раздел
 `mix-python-message-after-kernel`; этот внешний файл не входит в текущий
 документационный снимок.
 

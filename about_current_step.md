@@ -26,7 +26,7 @@ Codex после моей передачи (`ada2d322c`, 2 декабря 20:54)
   - Эмиттер: `dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_emit.lm2`, `dev/pointer_forms/sonnet/s5/tools/build.lm2`.
   - Контроль: `dev/pointer_forms/codex/p2911/compiled-pointer-argument-contract.lm3`, проверка
     `check_compiled_return_contract.py`.
-  - Записи: 7 строк в `next_core_tasks_v3.md` и раздел `#compiled-pointer-argument` в
+  - Записи: 7 строк в `work_plan.md` и раздел `#compiled-pointer-argument` в
     `steps/witnesses/expression-grouping-20261203/README.md`.
 - **Что записано в индексе о результате.** Указательный формал над примитивами (указатель на скаляр, на Array
   фиксированной формы, сигнатура с указателем и скаляром) берёт полный TypeRef, имя и позицию из `args` выбранного
@@ -34,14 +34,14 @@ Codex после моей передачи (`ada2d322c`, 2 декабря 20:54)
   статические требования к DATA.
 - **Последняя сборка** — `build2/opus-lw/s5-pointer-formal-abi-v2-20261204-051134`. Время в метке — UTC, это 02:11 по
   местному. Самопроверки: `SUITE 19 rows, 0 failures`. Набора у этой метки нет.
-- **Пункт плана**: «явная компиляция» (`next_core_tasks_v3.md#explicit-compilation-plan`) и связанный шаг 404 (OPEN,
+- **Пункт плана**: «явная компиляция» (`work_plan.md#explicit-compilation-plan`) и связанный шаг 404 (OPEN,
   `:6841`): вход и скомпилированная сигнатура выбираются одной парой до связывания актуалов, ABI не перечитывается из
   изменяемого кода.
 
 ## 3. Что записано как следующий шаг
 
 - `from_astra.md:69` (передача Astra → Sol): «Продолжи `29.11.1` по пункту плана о компиляции выбранного вызова и
-  дизайну проверки объявлений» (`next_core_tasks_v3.md#expression-composition-20261203`,
+  дизайну проверки объявлений» (`work_plan.md#expression-composition-20261203`,
   `design/revision-20261201/STEP1-REDECLARATION.md`).
 - `from_opus.md:14` (раздел «Текущая передача на 3 декабря», его дописал Codex): «Следующий долг ядра в 29.11.1 —
   ограничить проверку объявлений DATA и CODE затронутыми вызовами».
@@ -57,13 +57,13 @@ Codex после моей передачи (`ada2d322c`, 2 декабря 20:54)
 
 | Пункт | Состояние | Где записано |
 | --- | --- | --- |
-| 29.12 шаги 1–4 и PNX | приняты на `a4e` (2 декабря) | `STEP4-POINTER-ASSIGN.md`, `next_core_tasks_v3.md:1657` |
-| 29.12 шаг 5 (lmx-link) | проведён на частных стадиях `c5*` (последняя `c5source1`, 414 из 665 с 35 проверенными миграциями, все 394 прежних PASS `a4e` сохранены), перенесён в общую s5; **приёмка открыта** | `next_core_tasks_v3.md:1689–1692`, `design/revision-20261202/STEP5-LMX-LINK.md`, `dev/pointer_forms/codex/p2912/STEP5-SITES.md` |
+| 29.12 шаги 1–4 и PNX | приняты на `a4e` (2 декабря) | `STEP4-POINTER-ASSIGN.md`, `work_plan.md:1657` |
+| 29.12 шаг 5 (lmx-link) | проведён на частных стадиях `c5*` (последняя `c5source1`, 414 из 665 с 35 проверенными миграциями, все 394 прежних PASS `a4e` сохранены), перенесён в общую s5; **приёмка открыта** | `work_plan.md:1689–1692`, `design/revision-20261202/STEP5-LMX-LINK.md`, `dev/pointer_forms/codex/p2912/STEP5-SITES.md` |
 | 29.12 шаг 6 (П1.2) | подготовлена редакция проекта | `design/names-p1-2/DESIGN-P1-2-rev2.md` |
 | 29.11 шаг 1 (повторное объявление) | принят на `r1a`; область проверки объявлений — долг (см. раздел 3) | `STEP1-REDECLARATION.md` |
 | 29.11 шаг 2 (поверхностная копия) | проведён на частных `c1*`, `scscope*`; перенесён в общую s5 | `design/revision-20261201/STEP2-SHALLOW-COPY.md`, `dev/pointer_forms/codex/p2911/INTEGRATION.md` |
 | 29.11.1 (выбранный вызов, `sys\compile`, машинная сигнатура) | **в работе** | раздел 2 |
-| Выражения и группировка (уточнение автора 3 декабря) | реализованы по общему алгоритму Expression, проверены в трёх режимах | `next_core_tasks_v3.md#expression-composition-20261203` |
+| Выражения и группировка (уточнение автора 3 декабря) | реализованы по общему алгоритму Expression, проверены в трёх режимах | `work_plan.md#expression-composition-20261203` |
 
 ## 5. Общая линия s5
 

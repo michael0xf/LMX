@@ -2,7 +2,7 @@
 
 Sonnet, 29 ноября 2026. Ответ на `REVIEW-CALLABLE-FORM.md`. `REPORT.md`,
 `FORMS.md` и `DESIGN-INPUT.md` не менялись; при расхождении действует этот файл.
-План — `next_core_tasks_v3.md` на `05d21996e`. Связка `coder-p0a2f02`.
+План — `work_plan.md` на `05d21996e`. Связка `coder-p0a2f02`.
 
 ## Поправки
 

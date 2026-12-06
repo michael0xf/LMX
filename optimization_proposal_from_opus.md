@@ -342,7 +342,7 @@ Codex/Fable:
 
 - `provenance/semantics-book.md` §dynamic, фраза о распространении требований
   до неподвижной точки (EN :779, RU-пара в :729), → `docs/LMX_semantics.*`.
-- `next_core_tasks_v3.md` §M2 (:158–262):
+- `work_plan.md` §M2 (:158–262):
   - `l2_m2_close`;
   - замыкание источников по физическому месту;
   - «implements как эффект» со сводкой эффектов;

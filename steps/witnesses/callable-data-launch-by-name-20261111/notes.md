@@ -6,7 +6,7 @@
 [части описания вызываемого видят друг друга](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#callable-parts-visibility),
 [роли `data` и `code`](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#data-code-roles),
 [`data` перед `code`](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#data-before-code). План — раздел
-[M11](../../../next_core_tasks_v3.md#m11), шаг 5, подшаг 5б, первая часть. Чтения исполнителя — Р16 и Р20–Р23 в
+[M11](../../../work_plan.md#m11), шаг 5, подшаг 5б, первая часть. Чтения исполнителя — Р16 и Р20–Р23 в
 [ответах](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/fable-self-answers-20261110.md).
 
 Срез меняет только чистый граф (интерпретатор, выпускаемый `native`) и его фикстуры. Рабочий frontend этих правил не

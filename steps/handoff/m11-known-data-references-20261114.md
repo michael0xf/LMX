@@ -137,7 +137,7 @@ branch contract2/live kind6 должен вызывать **тот же** helper
 её опубликованной ячейкой. Обычная CODE-запись использует site/token389 и его dirty;
 construction field получает физическое хранилище обычным constructor/writer.
 Изменения опубликованного графа должны соблюдать общую invalidation/publication
-[M14](../../next_core_tasks_v3.md#native-structures), включая active native continuation;
+[M14](../../work_plan.md#native-structures), включая active native continuation;
 сырой `graph_put` не является способом обойти этот контракт. Полный shared direct
 cache и языковой flush остаются OPEN; helper не должен вводить журнал присваиваний.
 

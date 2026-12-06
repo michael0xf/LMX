@@ -5,7 +5,7 @@
 2026-11-11: [роли `data` и `code`](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#data-code-roles),
 [`data` перед `code`](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#data-before-code),
 [упоминание известного имени не раскрывается](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#known-name-not-expanded). План — раздел
-[M11](../../../next_core_tasks_v3.md#m11), шаг 5, подшаг 5в (перевод фикстур; кодовая часть подшага — отдельным
+[M11](../../../work_plan.md#m11), шаг 5, подшаг 5в (перевод фикстур; кодовая часть подшага — отдельным
 срезом). Ответы исполнителя на вопросы и предложения помощника — Р26 в
 [ответах](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/fable-self-answers-20261110.md).
 

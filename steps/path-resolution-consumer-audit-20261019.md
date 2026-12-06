@@ -4,7 +4,7 @@ Status: OPEN implementation audit, 2026-10-19. Source inspected: working R2/M1
 frontend SHA256 ea5457d8bdc3bd1587e766a8e1e7625f511ca15c1c5d797dfb9fb1a8cb1750d0,
 canonical blob afe025054992260ecf6aa5cc251b1e3e60672817, over main 4f4216b4.
 This is not a specification or a claim that the path algorithm is unified.
-The [author's requirement](../READ.ME) and [v3 plan](../next_core_tasks_v3.md)
+The [author's requirement](../READ.ME) and [v3 plan](../work_plan.md)
 remain unchanged. Fable is stopped; Codex is sole writer/build.
 
 ## Confirmed call-site rereads

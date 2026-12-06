@@ -1,7 +1,7 @@
 # The typed notation of a type in L2: path and group bases, the bare reference (step 23.6, second slice)
 
 Written 2026-11-23 by Fable, the coordinator and the single writer of main. The second slice of step 23.6 of the
-plan section `next_core_tasks_v3.md#docs-20261122-2`; the first is
+plan section `work_plan.md#docs-20261122-2`; the first is
 [witnessed here](../l2-typed-notation-20261123/notes.md). The design, the code, the parser cases, the pair and the
 mutants are by the peer session sonnet. Fable read every pair of the new cases, derived their expected results
 with the accepted parser before any run of the new code, built the set from the tree step by step and ran the

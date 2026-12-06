@@ -4,7 +4,7 @@ helper, 4 декабря 2026. Только чтение и пробы-прог�
 `build2/opus-lw/stage-coder-ptrfix01/opus-coder-ptrfix01-graph02/graph_trans-prod.exe`: P0-режим `0 entry 0 -- p0 ФАЙЛ`,
 полная программа — `run_programs.py … --op run --entry none ФАЙЛ` (журналы песочницы в `square-cases/out/…`).
 Норма: `docs/spec/BRACKET_SUBPARSER.ru.md` #square-rejections (прочитан целиком, классы перечислены все: пять строк
-таблицы «Проверка отказов по продукции и позиции») и next_core_tasks_v3.md:495-503.
+таблицы «Проверка отказов по продукции и позиции») и work_plan.md:495-503.
 
 Действующие копии проверены `shadow_check.py` по ОБОИМ деревьям `strings-check/tree-win` и `tree-linux` — SAME:
 `dev/pointer_forms/sonnet/src/l2src/p0_parser.lm2`, `dev/pointer_forms/sonnet/s5/src/l2src/p0_scan.lm2`,

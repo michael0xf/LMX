@@ -1,6 +1,6 @@
 # §21.18, второй дизайн: запись в чистый граф и физическая запись без проверки модификаторов — расписка
 
-Пункт плана — [§21.18](../../../next_core_tasks_v3.md). Дизайн — `dev/physical_write/opus/DESIGN-PHYSICAL-WRITE-2.md`,
+Пункт плана — [§21.18](../../../work_plan.md). Дизайн — `dev/physical_write/opus/DESIGN-PHYSICAL-WRITE-2.md`,
 черновик 5 с долгами (`ab3e891af`). Ревью Fable — `dev/physical_write/fable/REVIEW-DESIGN-PHYSICAL-WRITE.md`, разделы
 9.14–9.21 (`c57c0190d`); первый дизайн отозван (`FABLE-OPUS-PW-STOP-20261130-01`). Ресурсы — Opus по слову автора
 (`opus-manages-memory`, `FABLE-OPUS-RESOURCES-AUTHOR-20261130-01`). Исполнители: дизайн, счётчики, код, сборки — opus;

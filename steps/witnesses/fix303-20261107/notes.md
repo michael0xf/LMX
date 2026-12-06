@@ -194,7 +194,7 @@ observe `4e3fc11a68706feab90af250a594212451abaff260a76921ce7c81c13560ada6` (driv
 Записаны: [реестр дефектов](../../defects.md) — NAMED-BINDING-BY-HEAD и ASSIGN-KNOWN-OPERATOR закрыты срезом 303 (абзацы
 «Срез 303»), MERGE-OPERAND-FORMS — формы «имя: тип: значение» закрыты, `f\args` удержано, CALL-WHOLE-ARGUMENTS-STRUCTURE —
 удержано до решения автора; абзац 303 в [steps/current.md](../../current.md); [selfbuild/README.md](../../../selfbuild/README.md) —
-247 входов и абзац Slice303; [план M5](../../../next_core_tasks_v3.md#m5-assign-operators) — статус `:=` реализован, составные
+247 входов и абзац Slice303; [план M5](../../../work_plan.md#m5-assign-operators) — статус `:=` реализован, составные
 OPEN; строка 40 [чек-листа](../../../next_core_tasks_v3_checklist.md); [заметки о реализации](../../../docs/spec/implementation-notes.ru.md#assign-named-merge)
 4.2 RU и EN — что сделано срезом и что удержано; книга [provenance/semantics-book.md](../../../provenance/semantics-book.md)
 (RU и EN, раздел whole-arguments) — фраза о статусе: `:=` и краткая форма реализованы, пример `merge` по-прежнему

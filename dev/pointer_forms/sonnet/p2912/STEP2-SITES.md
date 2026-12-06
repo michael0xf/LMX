@@ -1,6 +1,6 @@
 # Plan 29.12, step 2: where the kernel makes and reads an Array declared without a value
 
-Sonnet, 2 December 2026, for Opus's design of step 2 ("An Array declaration creates its instance; no `uninit:Array`"; `next_core_tasks_v3.md#revision-20261202`).
+Sonnet, 2 December 2026, for Opus's design of step 2 ("An Array declaration creates its instance; no `uninit:Array`"; `work_plan.md#revision-20261202`).
 Read-only: nothing here changes a file of s5. Lines are those of the stage `build2/opus-lw/stage-r1a/src/l2src` (equal to the editable source of each module at
 head 21b0183d2: `lmx_graph`, `l2_graph_build`, `l2_graph_tool`, `lmx_types`, `lmx_checks` in `dev/pointer_forms/sonnet/s5/src/l2src`; `lmx_graph_run` in
 `dev/pointer_forms/helper/s5/src/l2src`; `lmx_walk_values` in `dev/pointer_forms/haiku/s5/src/l2src`; the others are tree files). The probes ran on `l14d`.

@@ -98,7 +98,7 @@ declaration without a written or implicit candidate is skipped before any store:
 candidate means no body write, including the first declaration.` The released Lower (source89) skipped only a
 repeat (`own_decl_cell[0][oi] != stmt`, `# A candidate-free repeat retains the existing pointer value.`), so the
 first declaration wrote its typed 0 ([diff](lower-candidate-free.diff), release `a/` → stage98 `b/`). This is M3
-(`next_core_tasks_v3.md` "M3 — Первое объявление и повторная форма"). The first `@: ptr` "не обещает начального
+(`work_plan.md` "M3 — Первое объявление и повторная форма"). The first `@: ptr` "не обещает начального
 адреса", only `@: ptr 0` explicitly writes zero, and "Однополевая форма без кандидата при уже известном месте только
 сверяет требование и ничего не записывает". The local's 0 at activation entry stays: the hoisted `@: T l2_qN_x 0` is
 in both generations.

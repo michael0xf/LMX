@@ -5,10 +5,11 @@
 
 Действующие правила — [семантика](../docs/spec/LMX_semantics.ru.md), [грамматика](../docs/spec/LMX_grammar.ru.md),
 [L2](../docs/spec/L2_spec_ru.md), [спецификация ядра](../docs/spec/kernel-implementation.ru.md).
-Задачи и готовность реализации — [план v3](../next_core_tasks_v3.md).
+Задачи и готовность реализации — [план v3](../work_plan.md).
 
 Записи журнала:
 
+- 6 декабря — [ядро пишется заново; методы объединяются в группы единых аргументов](2026-12-06-kernel-redesign.md);
 - 5 декабря — [satisfies, test, кеш и наследование таблиц конвертации](2026-12-05-satisfies-and-conversions.md);
 - 4 декабря — [структурное закрытие, формы Expression, текстовые ограничители, трейлеры и скобки вокруг аргументов `cast`](2026-12-04-structural-close-and-expression.md);
 - 3 декабря — [нетипизированный массив, разделитель harvest, parent Inner, имена и moveField, термин «метод»](2026-12-03-grammar-graph-methods.md);

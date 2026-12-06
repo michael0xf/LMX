@@ -53,7 +53,7 @@ locals are visible in their own activation and its nested control blocks»; «A 
 
 ## 3. Стиль — STOP
 
-Автор (5 декабря; [план](../../../next_core_tasks_v3.md#required-explicit-actual-20261205), пункт 6;
+Автор (5 декабря; [план](../../../work_plan.md#required-explicit-actual-20261205), пункт 6;
 [К36](../../../LMX_blog/q/coder-self-answers-20261205.md)): «иначе Си подобный код получается ужасен. Изучи как там адаптеры
 переделали LMX\docs\core_catalog\bindings\math.lm2». Прототип — та самая форма: касты в каждой строке (`(cast: (char@) "…")`),
 `p[0]`, `p := p + 1U`, адрес локали `@ used`, пятнадцать локалей-указателей в одной функции, `append` из пяти аргументов,

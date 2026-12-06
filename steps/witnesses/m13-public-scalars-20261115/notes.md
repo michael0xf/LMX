@@ -104,6 +104,6 @@ Gate result annotations are added as outputs after the check, not as new semanti
 Both working/index diff checks pass; commit/push396 follow directly in main. Semantics source and grammar are unchanged.
 No implementation-wide success is claimed.
 
-Continue the [main v3](../../../next_core_tasks_v3.md) and [common pipeline](../../current.md).
+Continue the [main v3](../../../work_plan.md) and [common pipeline](../../current.md).
 Owned public scalar actual/result snapshots and ABI-checked ordinary receiving remain the next connected
 work, followed by typed Run/FFI/Foreign-Array and shared cache/flush. Complete M11/M13/M14 remain OPEN.

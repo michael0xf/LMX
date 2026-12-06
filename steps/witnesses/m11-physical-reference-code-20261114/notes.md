@@ -22,7 +22,7 @@ AFTER36/mutation24 прошли. Полный bootstrap G1/G2/fixedpoint13 и п
   выполняются при каждом достижении строки. Источник — текущее содержимое её
   source slot; при запуске над собой source и место могут совпадать, а публикация
   предыдущего запуска меняет значение следующего чтения.
-- [M11, physical reference records](../../../next_core_tasks_v3.md): named kind5/6
+- [M11, physical reference records](../../../work_plan.md): named kind5/6
   проверяют тип назначения, затем принимают текущую literal reference из source
   field через прежний store. Kind8/9 проверяют соответственно primitive family5/6
   без чтения непредъявленного payload и без записи в принимающее место.

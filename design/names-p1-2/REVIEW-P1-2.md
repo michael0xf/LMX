@@ -80,7 +80,7 @@ unavailable extent does not pass. The result is not cached as a proof for the pa
 **O2. The relation is one kernel function, not code written inside the branch.**
 The norm calls it "directed ordinary admission between complete descriptions" (`ARRAY_STORAGE.en.md:318`).
 Plan §29.8.2 asks to check canonical identity separately from the directed admission
-(`next_core_tasks_v3.md:1045`).
+(`work_plan.md:1045`).
 The owner of the descriptions is the module of types. I prefer one function there that takes two descriptions
 and a length and answers admitted or refused. `lmx_graph_admit_field` calls it for a formal of own kind 10.
 Reasons, from the code:
@@ -103,7 +103,7 @@ stricter.**
 - The norm: "Type-sensitive readers, `sys\typeof`, admission, copying and GC follow TypeRef. Former
   type-by-range helpers cannot classify types by ownership intervals" (`kernel-implementation.en.md:185-186`).
 - Today's kernel already keeps the description before the header of every ordinary Array: the first checked step
-  of §29.8.2 (`next_core_tasks_v3.md:1048-1049`). `lmx_types_record_reference` reads it
+  of §29.8.2 (`work_plan.md:1048-1049`). `lmx_types_record_reference` reads it
   (`lmx_types.lm2:830-844`). The base, the depth, the rank and the axes come from
   `lmx_types_reference_details`. So the actual's "is an Array, and of what" is fully in its record.
 - The test `lmx_range_type_of(actual) = ARRAY_OF_INT || = ARRAY_OF_CHAR` adds nothing to that. It would be one
@@ -217,7 +217,7 @@ Run every row in the three modes of a graph row. The emitted code calls the same
 - The norm: `TYPE_DECLARATION_FORMS.md` whole; `ARRAY_STORAGE.en.md` 255-354, 376-407, 596-665 and the Russian
   170-199; `CORE_SEQUENCES_REGEX.en.md` 140-249; `kernel-implementation.en.md` 120-229 and 262-301;
   `LMX_semantics.en.md` 276, 2736-2740, 2810 and the names rule (`syntax.name_keys` through lmx-dev);
-  `LMX_grammar.en.md` 1540-1562; the plan `next_core_tasks_v3.md` 17-27 and 1030-1051; `projects/graph-input.md`
+  `LMX_grammar.en.md` 1540-1562; the plan `work_plan.md` 17-27 and 1030-1051; `projects/graph-input.md`
   14-35; `from_coder.md` 500-528 and 574-603.
 - The code: `lmx_graph_run.lm2` 1064-1077, 1328-1345, 4500-4750, 5840-5919, 6013-6065, 6130-6269, 6425-6494,
   6590-6622, 9717-9754, 11120-11219, 11440-11480; `lmx_types.lm2` 700-890; `lmx_range.lm2` 40-79 and 440-529;

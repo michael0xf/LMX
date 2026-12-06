@@ -1,7 +1,7 @@
 # A private declaration the callee sees lexically is not replaced dynamically (slice 3 of «binding and callables»)
 
 Written 2026-11-21 by Fable, the coordinator and the single writer of main. This is step 21.2 of the plan section
-`next_core_tasks_v3.md#docs-20261121`, step 3 of `#binding-callables-20261119`. The change of the kernel, seven rows
+`work_plan.md#docs-20261121`, step 3 of `#binding-callables-20261119`. The change of the kernel, seven rows
 and the three re-pins are by the peer session opus (2026-11-20); the author kept them in main as the commit
 `30001e04`, marked `[wip]`. The peer session sonnet finished the slice on 2026-11-21: the Graph tool on the
 candidate runtime, the row on the place of the write, the runs, the mutants, the probes, the chain from the final

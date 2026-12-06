@@ -1,7 +1,7 @@
 # Общий квадратный подпарсер: один вход, один возврат, продукции — дизайн шага грамматики
 
-coder, 4 декабря 2026. Постановка — план [общий P0: квадратные формы и точный ресивер](../../next_core_tasks_v3.md#square-bracket-receiver-20261128)
-(четыре пункта) и пункты 1–2 [этапа грамматики](../../next_core_tasks_v3.md#grammar-complete-20261127). Норма —
+coder, 4 декабря 2026. Постановка — план [общий P0: квадратные формы и точный ресивер](../../work_plan.md#square-bracket-receiver-20261128)
+(четыре пункта) и пункты 1–2 [этапа грамматики](../../work_plan.md#grammar-complete-20261127). Норма —
 [подпарсер квадратных форм](../../docs/spec/BRACKET_SUBPARSER.ru.md) (§1–§10), [грамматика, §14 ограниченные
 формы](../../docs/spec/LMX_grammar.ru.md#bounded), [тензорные выражения](../../docs/spec/TENSOR_EXPRESSIONS.md).
 Опись действующей реализации — helper, `dev/pointer_forms/helper/p2911/SQUARE-INVENTORY.md` (разделы A–G).

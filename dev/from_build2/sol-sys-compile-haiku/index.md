@@ -6,7 +6,7 @@
 
 - `b27c79936` существует, но меняет плотные массивы в `l2_graph_tool.lm2`, `expression-grouping-20261203/README.md` и `dense-array/*`. `sys\compile` он не трогает. Отметка в запросе как «база» — по смыслу совпадает с текущим `main` только для этих файлов.
 - `from_astra.md`, строки 7–11 и 69: требования к контролям `keep`, `select`, повторам и `Run`.
-- `next_core_tasks_v3.md` строка 363 (`expression-composition-20261203`): сообщение о записи `sol-selected-admission-20261203-200541` — `@Case\keep` и `p` дали 117 в interp, native и forced; оба входа с `sys\compile` дошли до отказа в разрешении имени `sys` до связывания аргументов (это пересказ плана, сам журнал по `sys` в этой папке не найден).
+- `work_plan.md` строка 363 (`expression-composition-20261203`): сообщение о записи `sol-selected-admission-20261203-200541` — `@Case\keep` и `p` дали 117 в interp, native и forced; оба входа с `sys\compile` дошли до отказа в разрешении имени `sys` до связывания аргументов (это пересказ плана, сам журнал по `sys` в этой папке не найден).
 - `design/revision-20261201/STEP1-REDECLARATION.md`, раздел «Приёмка»: чистый граф с повторами строится и читается по индексу; два объявления одной переменной на одном уровне исполняемого CODE — ошибка; `p0 FILE nodes` и `graph_trans-prod.exe 0 entry 2 -- check FILE` дают код 2.
 
 ## 2. Существующие входы (`dev/pointer_forms/codex/p2911/`)

@@ -10,7 +10,7 @@ Counts of rows were made by a helper session (haiku) with a script and checked b
 (552 programs), Y is `selfbuild/tests/dyn` (177 programs); `selfbuild/tests/parser` does not exist.
 
 Verdicts: **conforms**, **differs**, **not expressible** (the form is refused or cannot be written today). Steps are
-those of the [plan](../../../next_core_tasks_v3.md#docs-20261121). «decided by opus» marks a reading derived from
+those of the [plan](../../../work_plan.md#docs-20261121). «decided by opus» marks a reading derived from
 the norm during the map; fable confirmed the readings of A2.
 
 Requirements: [binding](../../../docs/spec/LMX_semantics.en.md#binding-decisions) (B-TZ),

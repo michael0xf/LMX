@@ -7,6 +7,14 @@ MemoryCheck:
         @c.KernelArena: canonical Message\process\open(1024U)
         if: canonical = 0
             return: 1
+        @c.KernelRootFields: canonical_roots (cast: (@c.KernelRootFields) canonical\root\storage)
+        @c.lmx: canonical_owner (cast: (@c.lmx) \canonical_roots\owner)
+        @c.MessageFields: canonical_message Message\reference\fields(canonical_owner)
+        if: canonical_message = 0
+            return: 5
+        @c.lmx: canonical_graph (cast: (@c.lmx) \canonical_message\graph)
+        if: canonical_graph = 0 || canonical_graph = canonical\root || canonical_graph\length != 0U || canonical_graph\parent != 0 || Records\address\type_of((cast: (@byte) canonical_graph)) != Types\owner\structure(canonical)
+            return: 6
         @c.KernelArena: arena Message\canonical_chunk_size\open(canonical; 1024U)
         @c.KernelArena: scratch Message\canonical_chunk_size\open(canonical; 1024U)
         if: arena = 0 || scratch = 0

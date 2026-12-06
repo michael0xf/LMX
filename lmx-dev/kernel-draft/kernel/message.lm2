@@ -9,7 +9,11 @@ Message:
             if: Types\arena\start(arena) != 0
                 Arena\owner\release(arena)
                 return: 0
-            @c.lmx: owner arena_graph\plain(arena; arena\root)
+            @c.lmx: graph Graph\shape\create(arena; 0; 0U)
+            if: graph = 0
+                Arena\owner\release(arena)
+                return: 0
+            @c.lmx: owner arena_graph\plain(arena; graph)
             if: owner = 0
                 Arena\owner\release(arena)
                 return: 0

@@ -102,6 +102,15 @@ pointer или dense composite возвращает partial до pruning/sweep. 
 Новая retained-публикация или активный execution token после mark запрещают revert;
 успешный откат не перезаписывает эти головы.
 
+## Message канонической арены
+
+Message, который создаёт `Message\process\open`, — владелец контекста типов и имён, а не Message программы. Его граф —
+отдельная пустая Structure `lmx` длины 0 в той же арене с обычным заголовком (`parent` 0, `length` 0, `storage`),
+созданная `Graph\shape\create(arena; 0; 0U)`. Служебный корень арены (`arena\root`: таблицы, первичные описания)
+остаётся полем арены и не служит графом ни одного Message: граф Message — корень языка
+([CORE §7](../../docs/spec/CORE.md)). `MemoryCheck\run` (случай `memory`) утверждает, что граф такого Message — Structure
+длины 0, а не `arena\root`.
+
 ## Как проверить
 
 Сначала создайте [отдельную конфигурацию приёмки](VERIFICATION.md#reproduce)

@@ -48,11 +48,30 @@ initializer. A declaration supplied as an argument is a DATA Structure: ordinary
 Structure without calling it, as explained [below](#declaration-arguments).
 See [call frames](LMX_semantics.en.md#call-frame-20261115).
 
+<a id="source-level-completion"></a>
+## Reading indentation and return
+
+P0 places each written form by its indentation and the common structural boundaries. A dedent to any established level completes the intervening blocks in both DATA and CODE. An explicit closing word or fence is optional, even after several nested levels. In a method body, if, else and a following return at the same indentation are siblings; the return executes after either branch.
+
+A return in DATA describes the result contract. A return inside CODE performs the return from that callable:
+
+```lmx
+SquareData:
+    int: x
+    return: int
+    square:
+        return: x * x
+```
+
+The outer `return: int` describes the result, and the inner `return: x * x` produces it. Each occurrence has the role of its own written context. A headed form in CODE calls its target, so a return following that call at the same body level acts in the enclosing callable.
+
+`end` is an ordinary source occurrence; its optional closing meaning is handled semantically. A fence of 3–80 dashes remains an explicit boundary. Blank lines, paired delimiters and protected text retain their own structural rules. See the [complete positive example](LMX_semantics.en.md#completion-semantics) and [parser boundary](LMX_grammar.en.md#parser-semantic-boundary).
+
 <a id="blank-line-blocks"></a>
 ## Blank lines are full block boundaries
 
 A blank physical line outside shielded content completes the current syntax block to the current document root,
-using the same P0 completion mechanism as other admitted closers. It acts at virtual level −1; its indentation is
+using the same P0 mechanism as other structural boundaries. It acts at virtual level −1; its indentation is
 irrelevant. It creates no field, anonymous Structure, executable instruction, or return.
 
 ~~~lmx

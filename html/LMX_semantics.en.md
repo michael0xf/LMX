@@ -250,7 +250,7 @@ A terminal primitive record has a compact representation. In `int: count 7`, the
 
 Forms used as calls, modifiers, `import`, `copy` and `merge` remain written Structures after their results have been obtained. Execution changes working places or produces explicit result values while preserving the program’s source graph.
 
-Source boundaries also matter when reading or printing a graph. A blank physical line closes all open blocks and resets the level to 0, as `---` does at level 0. It is therefore not inserted as formatting inside a continuing block. Protected text and paired delimiters follow the grammar rules for [trailers](LMX_grammar.en.md#levels).
+Source boundaries also matter when reading or printing a graph. A blank physical line closes all open blocks and resets the level to 0, as `---` does at level 0. It is therefore not inserted as formatting inside a continuing block. Protected text and paired delimiters follow the grammar rules for [structural boundaries](LMX_grammar.en.md#levels).
 
 The selected method assigns a role to each field of the constructed Structure and determines which fields to evaluate.
 
@@ -1155,6 +1155,28 @@ The normal positional-counter rule still applies. A present empty body differs f
 <a id="declaration-observations"></a>
 Executing the supplied declaration creates a local place; the associated body uses it under the receiving method's rules. The source declaration and its parent remain unchanged until an explicit graph write.
 
+<a id="completion-semantics"></a>
+### Source levels, return and end
+
+The source parser builds nesting from indentation and explicit structural boundaries. A decrease through any number of established levels completes the intervening blocks and places the next field under the indicated parent. This is sufficient in both DATA and CODE; an explicit closing word or fence is optional. `return`, `end` and `until` remain ordinary written occurrences at their source levels.
+
+In CODE, a return at the same body level as `if` and `else` is the next statement of the enclosing method. Both branches in the following valid body fragment reach the final return:
+
+```lmx
+@size_t: place reserve_query\find(arena; item)
+if: place = 0
+    \result := item.length
+else:
+    \result := \place
+return: 0
+```
+
+A headed Structure in CODE is a call; Structure declarations belong to DATA. The following sibling return therefore acts in the enclosing callable. In DATA, a return field describes the result contract for methods using that DATA. To execute a return in a method, write it inside that method's CODE. The written context determines the role of each return occurrence.
+
+The semantic handler interprets an optional `end: head` against the complete head, source position and applicable context. Stored data can retain end as an ordinary field, and a local Mix document uses the same source parser with the Mix handler's meaning for end.
+
+[Parser and semantic boundary](LMX_grammar.en.md#parser-semantic-boundary) · [return and end](LMX_grammar.en.md#close). A fence of 3–80 dashes, blank physical lines, paired delimiters and protected literals retain their structural roles.
+
 <a id="return-in-data"></a>
 ## 8. Results and return
 
@@ -1477,7 +1499,7 @@ A control method decides which parts of its argument Structure to execute and wh
 | `for` | Initialize once; then repeat condition, body, and step in that order. |
 | `each` | Consume container elements or an explicitly selected iterator. |
 
-Range shorthands and other control families keep their own explicit contracts. An anonymous `until` body runs in the current activation. A named Structure closed by `until` describes a callable whose body is that loop: construction in DATA stores it; an ordinary call executes it. The same headed form in CODE calls its head and supplies actual arguments under the common call rules.
+Range shorthands and other control families keep their own explicit contracts. An anonymous `until` body runs in the current activation. A named Structure with an `until` postcondition describes a callable whose body is that loop: construction in DATA stores it; an ordinary call executes it. The same headed form in CODE calls its head and supplies actual arguments under the common call rules.
 
 An iterator produces an element with `yield` and completes through declared `throw: Stop`. `None` may be a genuine element. Other declared failures propagate normally. A reference such as `words` and an explicit empty call `words()` have different roles.
 

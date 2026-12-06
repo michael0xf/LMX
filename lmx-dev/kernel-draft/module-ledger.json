@@ -1,0 +1,1087 @@
+{
+  "schema": "lmx-kernel-draft-module-ledger/1",
+  "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+  "scope": "All tracked .lm2 files below selfbuild/src/l2src/; excludes tools, L1, overlays and tests.",
+  "draft_root": {
+    "slot_count": 23,
+    "primary_type_slots": [0, 11],
+    "canonical_shared_head_slots": [12, 13],
+    "owner_local_table_slots": [14, 19],
+    "owner_state": [
+      {"slot": 20, "meaning": "canonical arena context", "record_type": "pointer"},
+      {"slot": 21, "meaning": "direct supervisor arena or zero", "record_type": "pointer"},
+      {"slot": 22, "meaning": "open direct child count", "record_type": "size_t"}
+    ],
+    "native_arena_fields": ["first", "last", "chunk_size", "root", "ready"],
+    "finite_seed": "Reserve 12 unpublished primary TYPE Headers; fill ordinary descriptor records, the 23-slot root, list rows and owner-state records; publish root/ready only after completion.",
+    "boundary": "Internal arena ownership foundation only; not Thread.children, qualification, merge or adopt. No canonical-specific reference-count destruction."
+  },
+  "status_meaning": {
+    "PARTIAL": "Only named mechanisms have draft implementations; not whole-module acceptance.",
+    "OPEN": "No accepted whole-module transfer.",
+    "COMPLETE": "All applicable responsibilities transferred and verified. No such modules yet."
+  },
+  "mapping_meaning": {
+    "MAPPED": "A relevant section was read; this is not completion of all callers or requirements.",
+    "NEEDS_MAP": "The proposed owner is a filename-based planning suggestion, not a verified mapping."
+  },
+  "counts": {
+    "modules": 76,
+    "transfer": {
+      "OPEN": 65,
+      "PARTIAL": 11,
+      "COMPLETE": 0
+    },
+    "mapping": {
+      "NEEDS_MAP": 60,
+      "MAPPED": 16
+    }
+  },
+  "modules": [
+    {
+      "source": "selfbuild/src/l2src/convert.lm2",
+      "source_blob": "8e4670cf2fd640bfd9502e8bcc7864243d02f416",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "types",
+        "expression"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/l1_backend_emit.lm2",
+      "source_blob": "b93360c0cbc749059da2321a072cf61f3492cd82",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "l1",
+        "cdoor"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/l1_backend_platform_posix.lm2",
+      "source_blob": "75500ff4b481d85e2bd054433b1828849ee736cf",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "l1",
+        "cdoor"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/l1_backend_platform_win.lm2",
+      "source_blob": "894ff8ad7793b8314c6da6b075543ae86fec2dcf",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "l1",
+        "cdoor"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/l1_backend_state_helpers.lm2",
+      "source_blob": "405b1d378bae7b776f8055054347d05e1cbae612",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "l1",
+        "cdoor"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/l1_backend_text.lm2",
+      "source_blob": "f8e04e90cfdca7e179046a32014699d291751c1e",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "l1",
+        "cdoor"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/l2_consumer_uses.lm2",
+      "source_blob": "b98f416cd01bf1b1d7c83954a61c82d469efa461",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "binding",
+        "types"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/l2_copy_uses.lm2",
+      "source_blob": "7ad194cce6e88e060ec1ba0ef55075379f8ee4d2",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "binding",
+        "translator"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/l2_driver.lm2",
+      "source_blob": "3ce3074af9c46e5ae3f361329627fe2757719b2c",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "tool",
+        "translator"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/l2_frontend_alloc.lm2",
+      "source_blob": "892dda2aa3e4194b3190ee4f816c7091879b45ee",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "translator",
+        "binding",
+        "expression"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/l2_frontend_context.lm2",
+      "source_blob": "f8a6c69ba38d456a38796e24c9153f54a2eadb3a",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "translator",
+        "binding",
+        "expression"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/l2_frontend_coords.lm2",
+      "source_blob": "15851e57be8c9367874035c6e00399d3e416775b",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "translator",
+        "binding",
+        "expression"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/l2_frontend_core.lm2",
+      "source_blob": "8a07eb1dcaf187d85809a247206023b6c8d7462c",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "translator",
+        "binding",
+        "expression"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/l2_frontend_emit.lm2",
+      "source_blob": "cfc6793e5af3554d0f85fee0045a0863a7b01511",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "translator",
+        "binding",
+        "expression"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/l2_frontend_graph.lm2",
+      "source_blob": "77fc5330b8772adec520b369a630bb91b976e07d",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "translator",
+        "binding",
+        "expression"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/l2_frontend_helpers.lm2",
+      "source_blob": "e20bac7caa1e83c7f4773d9bff0ca039fbee865d",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "translator",
+        "binding",
+        "expression"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/l2_frontend_intern.lm2",
+      "source_blob": "441214d7a80b500017ce087271d2152b8e34c680",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "translator",
+        "binding",
+        "expression"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/l2_frontend_lower.lm2",
+      "source_blob": "64408c6a899522fbb8258a443d1633bf3479437f",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "translator",
+        "binding",
+        "expression"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/l2_frontend_resolve.lm2",
+      "source_blob": "f3c13394707ee743740539883a31fb2026b3fe5c",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "translator",
+        "binding",
+        "expression"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/l2_frontend_types.lm2",
+      "source_blob": "843c50796868bce41a38eb35eb051c0568529d98",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "translator",
+        "binding",
+        "expression"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/l2_frontend_useplan.lm2",
+      "source_blob": "b8cba095daec948afdea399ba17260956480d996",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "translator",
+        "binding",
+        "expression"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/l2_frontend_values.lm2",
+      "source_blob": "f45c223891f514d65ab92c668e75c090187191f0",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "translator",
+        "binding",
+        "expression"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/l2_frontend_views.lm2",
+      "source_blob": "49c3976203c54fb79e8fad41cc6c6b460bb633e8",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "translator",
+        "binding",
+        "expression"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/l2_graph_build.lm2",
+      "source_blob": "0fd67d066aeabefab3bb9a9b9368f718172e6c6f",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "graph"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/l2_graph_retype.lm2",
+      "source_blob": "d7d1abce7c7b2a4cab2fd9516466675e4f13b9dc",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "types",
+        "graph"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/l2_graph_tool.lm2",
+      "source_blob": "65463068ea98575e4daa66e695d7f02e606f8607",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "tool",
+        "graph"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/l2_libc.lm2",
+      "source_blob": "07b8b480d8acdf41697e89552938c5c881ea8b7e",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "cdoor"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/l2_machine_types.lm2",
+      "source_blob": "61f9552068de790d7ba00fa87f80a1829b59c062",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "types",
+        "cdoor"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/l2_receiving_source.lm2",
+      "source_blob": "ba772f801ab4fd02333329c2529d89f73ff00fce",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "binding"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_arena.lm2",
+      "source_blob": "f4b41ec83f883dcf961efe87efb89b1e554ede20",
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
+      "proposed_components": [
+        "arena"
+      ],
+      "old_symbols": [
+        "lmx_arena_take_n_profiled",
+        "lmx_arena_release"
+      ],
+      "draft_apis": [
+        "Arena\\request\\allocate",
+        "Arena\\owner\\release"
+      ],
+      "note": "Часть владения и выдачи перенесена на общий поток. Mark/revert, attach и типизированные pools не перенесены."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_arena_blocks.lm2",
+      "source_blob": "a57fd1200d6fd928f2e1516d230d4144998e019e",
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
+      "proposed_components": [
+        "arena"
+      ],
+      "old_symbols": [
+        "lmx_arena_blocks_dispose_all"
+      ],
+      "draft_apis": [
+        "Arena\\owner\\release"
+      ],
+      "note": "Сохранено отсоединение списка до освобождения. Остальные операции списка и disposer остаются открытыми."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_arena_refs.lm2",
+      "source_blob": "67ba7925a206fd47e36f5775a057acb70fe932e8",
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
+      "proposed_components": [
+        "records",
+        "graph"
+      ],
+      "old_symbols": [
+        "lmx_arena_refs_open_profiled",
+        "lmx_arena_ref_cell",
+        "lmx_arena_ref_store"
+      ],
+      "draft_apis": [
+        "Graph\\shape\\create",
+        "Records\\slot\\address",
+        "Graph\\slot\\put"
+      ],
+      "note": "Перенесены физические slots и конструкторное заполнение; старые type/pool/FN-role способы определения удалены."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_array_owned.lm2",
+      "source_blob": "fef89087c42931ffcd07f2d0fe70111d7719494f",
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
+      "proposed_components": [
+        "records/arrays"
+      ],
+      "old_symbols": [
+        "lmx_array_new_physical_profiled",
+        "lmx_array_new_child_profiled"
+      ],
+      "draft_apis": [
+        "Arrays\\creation\\create"
+      ],
+      "note": "Дескриптор, parent, плотное backing и проверка размера. Не все семейства и режимы старого модуля перенесены."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_array_ref_owned.lm2",
+      "source_blob": "9242b7b912d6d67071ca46c379959c3a05bd671c",
+      "transfer_state": "OPEN",
+      "mapping_state": "MAPPED",
+      "proposed_components": [
+        "records/arrays"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Прочитаны формы конструкторов reference Array. Полное представление структурных элементов и соответствующие операции ещё OPEN."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_call.lm2",
+      "source_blob": "d0968fc91488656fc752a4ec25883b0498630a1a",
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
+      "proposed_components": [
+        "translator/native",
+        "binding"
+      ],
+      "old_symbols": [
+        "lmx_native_table_set",
+        "lmx_native_descriptor",
+        "lmx_native_bind"
+      ],
+      "draft_apis": [
+        "Tables\\association\\lookup",
+        "Tables\\installation\\install"
+      ],
+      "note": "Только договор lookup/install обычного дескриптора. Native dispatch, variants, публикация и приёмка OPEN."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_chars.lm2",
+      "source_blob": "274d3234e6264151f29a1dfe85aa927075eaf18c",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "names",
+        "records"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_chars_owned.lm2",
+      "source_blob": "1965167849f6b7533502a08abc04066c24e8d6ac",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "records"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_checks.lm2",
+      "source_blob": "ec7ceabaad170fb23cec3cb7ca8519b975fe5f72",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "types",
+        "binding"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_child.lm2",
+      "source_blob": "3404b6d61f16717ae532a59a5fed90a0a1342b03",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "thread"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_clock.lm2",
+      "source_blob": "529d95ea5f469476e221043aeb24f3c9e362cf91",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "thread"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_gc.lm2",
+      "source_blob": "bfe439b63d2852a9ccde03821299b0ccc93626b0",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "arena",
+        "thread"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_gc_graph.lm2",
+      "source_blob": "c32676eb65a4f00b5d2b466253b6fb871fd0f2d1",
+      "transfer_state": "OPEN",
+      "mapping_state": "MAPPED",
+      "proposed_components": [
+        "arena",
+        "thread"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Прочитаны правила mark/retention. GC отсутствует; sealed pool не может заменять TypeRef квалифицированного значения."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_graph.lm2",
+      "source_blob": "429c939a9787116813db22f3e8b35403d2037fd9",
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
+      "proposed_components": [
+        "graph",
+        "names",
+        "binding"
+      ],
+      "old_symbols": [
+        "lmx_graph_lmx",
+        "lmx_graph_get",
+        "lmx_graph_put",
+        "lmx_graph_intern_find",
+        "lmx_graph_intern_in",
+        "lmx_graph_name_address",
+        "lmx_graph_name_of"
+      ],
+      "draft_apis": [
+        "Records\\header\\create",
+        "Records\\value\\read",
+        "Graph\\slot\\put",
+        "Names\\text\\intern",
+        "Names\\binding\\bind",
+        "Names\\slot\\lookup"
+      ],
+      "note": "Конструкторы и именование. Source builder, namespace, receiving, execution и codec не объявлены перенесёнными."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_graph_copy_owned.lm2",
+      "source_blob": "2ce5051dee80972d445ff20d1712663adad1204f",
+      "transfer_state": "OPEN",
+      "mapping_state": "MAPPED",
+      "proposed_components": [
+        "interpreter/composition",
+        "arena"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Прочитаны retention/qualification preflight и опорные точки graph copy. Ни единый map, ни deep copy/merge, ни квалификация не перенесены."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_graph_run.lm2",
+      "source_blob": "d07ed265eb1a2534ad46b9cc0e33c4b747fa41c1",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "interpreter"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_ids.lm2",
+      "source_blob": "6a9cc65f7e8f58a7bc4195c5e1a812048504cfdb",
+      "transfer_state": "OPEN",
+      "mapping_state": "MAPPED",
+      "proposed_components": [
+        "names"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Прочитаны order/put и старый numbered registry. Numeric identity не переносится; подготовка всего словаря и потребителей ещё OPEN."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_implements.lm2",
+      "source_blob": "4ed8c204a014d1112fab8ada817e00ada408f891",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "types",
+        "binding"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_language_words.lm2",
+      "source_blob": "593c38842f99e5f42c232eedb46041518048d19f",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "parser",
+        "names"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_list_owned.lm2",
+      "source_blob": "87723fc40ac1c5b3e4f5f1bf05b22dc27e6c7f9d",
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
+      "proposed_components": [
+        "records/arrays"
+      ],
+      "old_symbols": [
+        "lmx_list_grow"
+      ],
+      "draft_apis": [
+        "Arrays\\size_change\\resize"
+      ],
+      "note": "Адаптирован порядок prepare/copy/publish. Старые List kind, capacity в заголовке, append/remove и коэффициент роста не перенесены."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_manager.lm2",
+      "source_blob": "fd934502921e31b741467ba2389cbcc397294213",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "thread"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_manager_running.lm2",
+      "source_blob": "78b11d672bec9a49e59f467abe300a58a2c44ffe",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "thread"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_manager_running_lane.lm2",
+      "source_blob": "3b63cbc6799374b9bcde661ad898db3be5fbe2b5",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "thread"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_merge_owned.lm2",
+      "source_blob": "e2a9b54ba2b7f960d5490a52294323d521c1951d",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "interpreter/composition"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_orphan.lm2",
+      "source_blob": "6b56566d9814e019b6525bfa50ef6bafae95f2dc",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "thread"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_platform.lm2",
+      "source_blob": "a5f5fe9b35f5c553accf6cc99e3111822b86c9a0",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "thread"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_pool.lm2",
+      "source_blob": "7802dc13cff9b90f7922d469032c4989b668b390",
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
+      "proposed_components": [
+        "arena",
+        "records"
+      ],
+      "old_symbols": [
+        "lmx_pool_add_chunk",
+        "lmx_pool_record_payload"
+      ],
+      "draft_apis": [
+        "Arena\\request\\allocate",
+        "Records\\request\\write"
+      ],
+      "note": "Подготовка чанка и запись TypeRef. Типизированный pool как носитель отсутствует; остальные обязанности требуют разбора."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_post.lm2",
+      "source_blob": "8fe8b25679bce88214b2d17d5abb4b48c54094a6",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "thread"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_process_deadline.lm2",
+      "source_blob": "9fb337050196e5a7fed69026b5c03bb3162244b3",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "thread"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_range.lm2",
+      "source_blob": "8a9dee46d4b595668a0ad283616c3935b9c91c81",
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
+      "proposed_components": [
+        "arena"
+      ],
+      "old_symbols": [
+        "lmx_range_entry_at",
+        "lmx_range_home"
+      ],
+      "draft_apis": [
+        "Arena\\address\\owns"
+      ],
+      "note": "Только принадлежность интервалу владельца; новый линейный проход чанков. Старый индекс, import и qualification OPEN; type-by-range запрещён."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_reparent.lm2",
+      "source_blob": "975cc929233280291838b5503ca49c389fc7992e",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "thread"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_root.lm2",
+      "source_blob": "77cb71d70121bdd07fe11ed7a49096d238544095",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "thread"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_schedule.lm2",
+      "source_blob": "6ecf6e32cbf157e65678a7265dd81695f2dabf5a",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "thread"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_scratch.lm2",
+      "source_blob": "7c444afe5a9f27ecf71693f5004b29db527fbc0d",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "arena"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_service.lm2",
+      "source_blob": "ab797c707e6abc3d9dadc164d6d5852691f6b5ff",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "thread"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_settle.lm2",
+      "source_blob": "f82a1c6447b58ff8aa6b8fd9a8a2c3182f4bbf66",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "thread"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_source_names.lm2",
+      "source_blob": "08ce6e7681a948545abf06b395b53c5d2a32e52c",
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
+      "proposed_components": [
+        "names",
+        "binding"
+      ],
+      "old_symbols": [
+        "lmx_source_name_prepare_at",
+        "lmx_source_name_publish"
+      ],
+      "draft_apis": [
+        "Names\\binding\\bind",
+        "Names\\slot\\lookup"
+      ],
+      "note": "Подготовка до публикации применена к slot→canonical-string. Occurrence/port codes и постоянные place tables не перенесены."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_thread.lm2",
+      "source_blob": "53540b0cea43a916da7955ea45b0ceabf2c61237",
+      "transfer_state": "OPEN",
+      "mapping_state": "MAPPED",
+      "proposed_components": [
+        "thread"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Минимальная owner boundary хранит context/supervisor/child count обычными typed records root[20..22]. Она не закрывает Thread, единственный Array children, membership, mailbox, turn, stop и adopt старого модуля."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_turn.lm2",
+      "source_blob": "3c9f06d1888ade21da2441515914370261ab54f9",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "thread"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_types.lm2",
+      "source_blob": "4d0a2aa1c0cfed1bd27b483bceac9c9682dd768b",
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
+      "proposed_components": [
+        "types"
+      ],
+      "old_symbols": [
+        "lmx_types_fixed_description",
+        "lmx_types_bootstrap_references",
+        "lmx_types_composed_description",
+        "lmx_types_composed_row",
+        "lmx_types_record_reference"
+      ],
+      "draft_apis": [
+        "Types\\initialization\\start",
+        "Types\\seed\\build",
+        "Types\\composition\\intern",
+        "Records\\address\\type_of"
+      ],
+      "note": "Часть канонических описаний и составных TYPE. Числовые type codes удалены; полные модели, сигнатуры, квалификация и satisfies OPEN."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_value_owned.lm2",
+      "source_blob": "6ce6048f6d59dfa87382f90cdc7f5880cf5cceeb",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "records",
+        "binding"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/lmx_walk_values.lm2",
+      "source_blob": "5c9672f3f2d8428c5a9e5ae37919b7a28d059a26",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "binding",
+        "interpreter"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/p0_own.lm2",
+      "source_blob": "5cdbb7fc64d27ccb39a2cac2ed6ce0a6d3578382",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "parser"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/p0_parser.lm2",
+      "source_blob": "6e55ffdf3ac4cc72522f28400c9f2cf315863ac8",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "parser"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/p0_scan.lm2",
+      "source_blob": "5f2a1e0b6deaf8009f441ad345b574bea8340dba",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "parser"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/p0_text.lm2",
+      "source_blob": "7cb555997a447f8199a08f60c4cb5518fea647d6",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "parser"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    },
+    {
+      "source": "selfbuild/src/l2src/primitive.lm2",
+      "source_blob": "20cd3b260cbbdda103b032aae8da34f73f941241",
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "types",
+        "interpreter"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+    }
+  ]
+}

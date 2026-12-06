@@ -1,0 +1,208 @@
+include: "<stdio.h>"
+include: "<stdint.h>"
+
+PhysicalCheck:
+    owner:
+        @c.KernelArena: arena
+        return: int
+        primary:
+            @c.KernelHeader: meta Types\owner\meta(arena)
+            @c.KernelHeader: size_type Types\owner\size(arena)
+            @c.KernelHeader: pointer_type Types\owner\pointer(arena)
+            @c.KernelHeader: slots_type Types\owner\slots(arena)
+            @c.KernelArena: canonical Message\context\canonical(arena)
+            if: arena.ready != 1 || arena.root = 0 || canonical != arena || arena.root.parent != 0 || arena.root.length != 23U
+                return: 10
+            if: Types\description\bytes(meta) != c.sizeof(c.KernelHeader) || Types\description\alignment(meta) != c.offsetof(c.KernelHeaderAlignment; value)
+                return: 11
+            if: Types\description\bytes(size_type) != c.sizeof(size_t) || Types\description\bytes(pointer_type) != c.sizeof(@)
+                return: 12
+            if: Types\description\bytes(Types\owner\integer(arena)) != c.sizeof(int) || Types\description\bytes(Types\owner\real(arena)) != c.sizeof(double)
+                return: 13
+            @@: roots (cast: (@@) arena.root.storage)
+            size_t: i 0U
+            while: i < 12U
+                @c.KernelHeader: description (cast: (@c.KernelHeader) roots[i])
+                if: description = 0 || description.length != 6U || description.parent != arena.root
+                    return: 14
+                if: Records\address\type_of((cast: (@byte) description)) != meta
+                    return: 15
+                if: Arena\address\owns(canonical; (cast: (@byte) description)) = 0 || Arena\address\owns(canonical; (cast: (@byte) description.storage)) = 0
+                    return: 16
+                if: Records\address\type_of((cast: (@byte) description.storage)) != slots_type
+                    return: 17
+                @@: fields (cast: (@@) description.storage)
+                size_t: field_index 1U
+                while: field_index < 6U
+                    @byte: value (cast: (@byte) fields[field_index])
+                    if: value = 0 || Arena\address\owns(canonical; value) = 0
+                        return: 18
+                    @c.KernelHeader: expected pointer_type
+                    if: field_index < 3U
+                        expected := size_type
+                    if: Records\address\type_of(value) != expected
+                        return: 19
+                    field_index += 1U
+                ---
+                @c.KernelHeader: family (cast: (@c.KernelHeader) fields[0])
+                if: Records\address\type_of((cast: (@byte) family)) != Types\owner\characters(arena)
+                    return: 20
+                if: Records\address\type_of((cast: (@byte) family.storage)) != Types\owner\initial_text(arena)
+                    return: 21
+                i += 1U
+            ---
+            if: Types\description\bytes(Types\owner\root_slots(arena)) != 23U * c.sizeof(@)
+                return: 22
+            if: Records\address\type_of((cast: (@byte) roots[20])) != pointer_type || Records\address\type_of((cast: (@byte) roots[21])) != pointer_type || Records\address\type_of((cast: (@byte) roots[22])) != size_type
+                return: 23
+            if: Arena\address\owns(arena; (cast: (@byte) roots[20])) = 0 || Arena\address\owns(arena; (cast: (@byte) roots[21])) = 0 || Arena\address\owns(arena; (cast: (@byte) roots[22])) = 0
+                return: 24
+            @size_t: children Message\count\children(arena)
+            if: Message\context\supervisor(arena) != 0 || children = 0 || \children != 0U
+                return: 25
+            return: 0
+        value_records:
+            @c.KernelHeader: int_type Types\owner\integer(arena)
+            @c.KernelHeader: double_type Types\owner\real(arena)
+            @c.KernelHeader: pointer_type Types\owner\pointer(arena)
+            @c.KernelHeader: int_pointer Types\target\pointer(arena; int_type)
+            @c.KernelHeader: other_pointer Types\target\pointer(arena; double_type)
+            @c.KernelHeader: absent_int Types\target\absent(arena; int_type)
+            @c.KernelHeader: absent_pointer Types\target\absent(arena; int_pointer)
+            if: int_pointer = 0 || other_pointer = 0 || absent_int = 0 || absent_pointer = 0
+                return: 30
+            if: int_pointer != Types\target\pointer(arena; int_type) || int_pointer = other_pointer
+                return: 31
+            if: absent_int != Types\target\absent(arena; int_type) || absent_pointer != Types\target\absent(arena; int_pointer)
+                return: 32
+            if: Types\description\bytes(absent_int) != 0U || Types\description\bytes(absent_pointer) != 0U
+                return: 33
+            @: zero 0
+            @byte: aligned Records\typed\write(arena; pointer_type; @zero)
+            if: aligned = 0
+                return: 34
+            @c.KernelChunk: chunk arena.last
+            if: chunk.capacity - chunk.used < 1024U
+                return: 35
+            size_t: before chunk.used
+            @byte: no_int Records\typed\write(arena; absent_int; 0)
+            if: no_int = 0 || arena.last != chunk || chunk.used - before != c.sizeof(@)
+                return: 36
+            before := chunk.used
+            @byte: no_pointer Records\typed\write(arena; absent_pointer; 0)
+            if: no_pointer = 0 || arena.last != chunk || chunk.used - before != c.sizeof(@)
+                return: 37
+            if: Records\address\type_of(no_int) != absent_int || Records\address\type_of(no_pointer) != absent_pointer
+                return: 38
+            int: expected_int -217
+            before := chunk.used
+            @byte: integer Records\typed\write(arena; int_type; @expected_int)
+            if: integer = 0 || arena.last != chunk || chunk.used - before != c.sizeof(@) + c.sizeof(int)
+                return: 39
+            if: integer != chunk.bytes + before + c.sizeof(@) || Records\address\type_of(integer) != int_type
+                return: 40
+            double: expected_real 9.25
+            @byte: real Records\typed\write(arena; double_type; @expected_real)
+            if: real = 0 || Records\address\type_of(real) != double_type || arena.last != chunk
+                return: 41
+            if: real + c.sizeof(double) != chunk.bytes + chunk.used
+                return: 42
+            @int: integer_address (cast: (@int) integer)
+            @byte: pointer Records\typed\write(arena; int_pointer; @integer_address)
+            if: pointer = 0 || Records\address\type_of(pointer) != int_pointer || arena.last != chunk
+                return: 43
+            if: pointer + c.sizeof(@) != chunk.bytes + chunk.used
+                return: 44
+            size_t: pointer_alignment c.offsetof(c.KernelPointerAlignment; value)
+            if: ((cast: (uintptr_t) integer) % c.offsetof(c.KernelIntAlignment; value)) != 0U || ((cast: (uintptr_t) real) % c.offsetof(c.KernelDoubleAlignment; value)) != 0U || ((cast: (uintptr_t) pointer) % pointer_alignment) != 0U
+                return: 45
+            if: ((cast: (uintptr_t) (integer - c.sizeof(@))) % pointer_alignment) != 0U || ((cast: (uintptr_t) (real - c.sizeof(@))) % pointer_alignment) != 0U
+                return: 46
+            int: restored_int 0
+            double: restored_real 0.0
+            @int: restored_pointer 0
+            if: Records\restoration\read(integer; @restored_int; c.sizeof(int)) != 0 || restored_int != expected_int
+                return: 47
+            if: Records\restoration\read(real; @restored_real; c.sizeof(double)) != 0 || restored_real != expected_real
+                return: 48
+            if: Records\restoration\read(pointer; @restored_pointer; c.sizeof(@)) != 0 || restored_pointer != integer_address
+                return: 49
+            restored_int := 12345
+            if: Records\restoration\read(no_int; @restored_int; 0U) != 0 || restored_int != 12345
+                return: 50
+            if: Records\restoration\read(no_pointer; @restored_pointer; 0U) != 0 || restored_pointer != integer_address
+                return: 51
+            if: Records\restoration\read(integer; @restored_int; c.sizeof(int) - 1U) = 0 || restored_int != 12345
+                return: 52
+            before := chunk.used
+            @c.KernelHeader: rejected Records\header\create(arena; int_type; Types\owner\slots(arena); 0; 6U)
+            if: rejected != 0 || arena.last != chunk || chunk.used != before
+                return: 53
+            rejected := Records\header\create(arena; Types\owner\structure(arena); Types\owner\slots(arena); 0; 7U)
+            if: rejected != 0 || arena.last != chunk || chunk.used != before
+                return: 54
+            rejected := Records\header\create(arena; Types\owner\meta(arena); Types\owner\slots(arena); 0; 5U)
+            if: rejected != 0 || arena.last != chunk || chunk.used != before
+                return: 55
+            rejected := Records\header\create(arena; Types\owner\structure(arena); double_type; 0; 1U)
+            if: rejected != 0 || arena.last != chunk || chunk.used != before
+                return: 56
+            return: 0
+        growth:
+            @c.KernelHeader: int_type Types\owner\integer(arena)
+            @c.KernelHeader: real_type Types\owner\real(arena)
+            @c.KernelHeader: pointer_type Types\target\pointer(arena; int_type)
+            int: initial -701
+            double: fraction 3.5
+            @int: first (cast: (@int) Records\typed\write(arena; int_type; @initial))
+            @double: second (cast: (@double) Records\typed\write(arena; real_type; @fraction))
+            if: first = 0 || second = 0
+                return: 60
+            @c.KernelChunk: former_last arena.last
+            size_t: i 0U
+            @int: last first
+            while: i < 4096U
+                int: current (cast: (int) i)
+                double: number i + 0.5
+                @int: saved last
+                last := (cast: (@int) Records\typed\write(arena; int_type; @current))
+                @byte: mixed_real Records\typed\write(arena; real_type; @number)
+                @byte: mixed_pointer Records\typed\write(arena; pointer_type; @saved)
+                if: last = 0 || mixed_real = 0 || mixed_pointer = 0
+                    return: 61
+                if: Records\address\type_of((cast: (@byte) last)) != int_type || Records\address\type_of(mixed_real) != real_type || Records\address\type_of(mixed_pointer) != pointer_type
+                    return: 62
+                i += 1U
+            ---
+            if: arena.last = former_last || former_last.next = 0
+                return: 63
+            if: \first != -701 || \second != 3.5 || \last != 4095
+                return: 64
+            if: Arena\address\owns(arena; (cast: (@byte) first)) = 0 || Arena\address\owns(arena; (cast: (@byte) second)) = 0 || Arena\address\owns(arena; (cast: (@byte) last)) = 0
+                return: 65
+            if: Records\address\type_of((cast: (@byte) first)) != int_type || Records\address\type_of((cast: (@byte) second)) != real_type
+                return: 66
+            return: 0
+        check:
+            int: result primary()
+            if: result != 0
+                return: result
+            result := value_records()
+            if: result != 0
+                return: result
+            return: growth()
+    ---
+    return: int
+    run:
+        @c.KernelArena: arena Message\process\open(65536U)
+        if: arena = 0
+            return: 1
+        int: result owner\check(arena)
+        int: closed Message\owner\close(arena)
+        if: result != 0
+            c.printf("physical records: FAIL %d\n"; result)
+            return: result
+        if: closed != 0
+            return: 2
+        c.puts("physical records: PASS")
+        return: 0

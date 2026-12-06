@@ -1,3 +1,5 @@
+> С 6 декабря 2026 эта реализация временно сохранена как предыдущая. Действующий сервер — Python в родительской директории; обычные клиенты запускают `entry.py serve`. Ниже сохранено описание и команды автономной сборки предыдущей реализации.
+
 # Отдельный lmx-dev на L2
 
 Через MCP stdio доступны `get_spec_rule`, `service_status`, `check_file`
@@ -16,7 +18,7 @@ backend и их стадии. Пример для текущей связки п
 ```powershell
 $stage = "build2/coder-grammar-20261127/stage-p0a2-fu-02"
 $fe = "$stage/coder-p0a2f02-feh01"
-build2/lmx_dev/venv/Scripts/python.exe -B tools/lmx_dev/native/build.py --stage $stage --frontend "$fe/l2trans.exe" --backend "$fe/l1trans.exe" --cc gcc --cxx g++
+build2/lmx_dev/venv/Scripts/python.exe -B tools/lmx_dev/previous-lmx-implementation/build.py --stage $stage --frontend "$fe/l2trans.exe" --backend "$fe/l1trans.exe" --cc gcc --cxx g++
 ```
 
 Скрипт собирает L2 через L1 и C, используя общие модули самосборки.
@@ -26,12 +28,12 @@ build2/lmx_dev/venv/Scripts/python.exe -B tools/lmx_dev/native/build.py --stage 
 генерируются при сборке и встраиваются в бинарник. Бинарник запускается
 без Python и FastMCP.
 
-Результат по умолчанию — `build2/lmx_dev/native/lmx-dev.exe`.
+Результат по умолчанию — `build2/lmx_dev/previous-lmx-implementation/lmx-dev.exe`.
 
 ```powershell
-build2/lmx_dev/native/lmx-dev.exe spec syntax.names
-build2/lmx_dev/native/lmx-dev.exe status
-build2/lmx_dev/native/lmx-dev.exe --root C:/Nyasha_Planet/LMX serve
+build2/lmx_dev/previous-lmx-implementation/lmx-dev.exe spec syntax.names
+build2/lmx_dev/previous-lmx-implementation/lmx-dev.exe status
+build2/lmx_dev/previous-lmx-implementation/lmx-dev.exe --root C:/Nyasha_Planet/LMX serve
 ```
 
 При запуске из другого каталога укажите `--root`. Дополнительный
@@ -39,11 +41,18 @@ build2/lmx_dev/native/lmx-dev.exe --root C:/Nyasha_Planet/LMX serve
 
 ## Сверка
 
-Запустите из окружения Python действующего сервиса.
+Ниже сохранены проверки прежней пары LMX/прототип Python. Их полное побайтовое
+равенство относится к состоянию до добавления нового bootstrap-маршрута:
+нынешний Python-сервер имеет дополнительные поля статуса и параметр `entry`,
+а сообщения об инцидентах теперь есть у обоих серверов. Поэтому эти исторические
+parity-скрипты не являются воротами текущего сервера. Действующий протокол,
+старые контракты и новый маршрут проверяют `../tests/`; каталог — `../verify.py`.
+Для воспроизведения прежней пары используйте соответствующую историческую
+ревизию Python-прототипа.
 
 ```powershell
-build2/lmx_dev/venv/Scripts/python.exe -B tools/lmx_dev/native/verify.py build2/lmx_dev/native/lmx-dev.exe
-build2/lmx_dev/venv/Scripts/python.exe -B tools/lmx_dev/native/verify_runs.py build2/lmx_dev/native/lmx-dev.exe
+build2/lmx_dev/venv/Scripts/python.exe -B tools/lmx_dev/previous-lmx-implementation/verify.py build2/lmx_dev/previous-lmx-implementation/lmx-dev.exe
+build2/lmx_dev/venv/Scripts/python.exe -B tools/lmx_dev/previous-lmx-implementation/verify_runs.py build2/lmx_dev/previous-lmx-implementation/lmx-dev.exe
 ```
 
 Проверки вызывают оба сервера по MCP stdio. Сверяются схемы четырёх
@@ -78,8 +87,8 @@ Permit — файл допуска. Lock — общий каталог блок�
 новые запуски, а уже запущенные продолжаются под своим lock.
 
 ```powershell
-build2/lmx_dev/native/lmx-dev.exe permit --seconds 300 --reason "Проверка синтаксиса" --closure prefix-step-p0a2f02
-build2/lmx_dev/native/lmx-dev.exe close-window
+build2/lmx_dev/previous-lmx-implementation/lmx-dev.exe permit --seconds 300 --reason "Проверка синтаксиса" --closure prefix-step-p0a2f02
+build2/lmx_dev/previous-lmx-implementation/lmx-dev.exe close-window
 ```
 
 ## Прикладные сборки
@@ -105,7 +114,8 @@ build2/lmx_dev/native/lmx-dev.exe close-window
 Отказ исходника, закрытое окно и сбой закреплённого компилятора имеют
 свои категории и указания, что проверить.
 
-Клиентский [mcp.json](../mcp.json) запускает `lmx-dev.exe` с явным
-`--root`. При смене команды запуска дождитесь завершения активных вызовов
+Клиентский [mcp.json](../mcp.json) теперь запускает Python-сервер с явным
+`--root`. Эта предыдущая реализация запускается только по её собственной команде.
+При смене команды запуска дождитесь завершения активных вызовов
 и возобновите те же сессии через их обычные пускатели. Проверьте подключение
 на `service_status` и `get_spec_rule`.

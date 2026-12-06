@@ -471,6 +471,17 @@ Mix has a local root and still needs its terminator. A final ordinary block can 
 with or without a final LF. These rules describe the common functionality to check, not a mandate
 to rewrite a conforming parser.
 
+Indentation determines the written nesting in both DATA and CODE. A decrease to an established
+level, including a decrease through several levels, needs no closing word or fence. An explicit
+fence of 3–80 dashes remains a boundary. `return` is never a trailer: DATA describes a result and
+CODE performs a return only at its written position. A serializer must therefore keep the
+executable return inside its callable's CODE, not beside its declaration. `end` remains an
+ordinary P0 node whose optional completion role is interpreted by the semantic handler; no
+handler requires every block to have an explicit closer or changes its indentation-derived parent.
+The same division applies to future MIX integration and parser continuation. See the
+[parser/semantic boundary](LMX_grammar.en.md#parser-semantic-boundary) and
+[completion semantics](LMX_semantics.en.md#completion-semantics).
+
 Documentation checks for this packet cover the agreement of declarations/call forms, named signatures,
 parent versus lexical node, binding/write owners, source roles and stream/group boundaries,
 operand properties/results, and the preservation of memory/ABI/ownership contracts. The active

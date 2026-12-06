@@ -73,7 +73,7 @@ async def compare(left, right, name, arguments=None):
     expected = await left("tools/call", params)
     observed = native_payload(await right("tools/call", params))
     if observed != expected:
-        out_path = ROOT / "build2/lmx_dev/native/last-parity-mismatch.json"
+        out_path = ROOT / "build2/lmx_dev/previous-lmx-implementation/last-parity-mismatch.json"
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(json.dumps({
             "tool": name, "arguments": arguments, "python": expected, "l2": observed,

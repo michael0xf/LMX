@@ -1,0 +1,112 @@
+include: "<stdlib.h>"
+include: "<stdint.h>"
+
+Arena:
+    configuration:
+        size_t: chunk_size
+        return: @c.KernelArena
+        create:
+            if: chunk_size = 0U
+                return: 0
+            @c.KernelArena: arena c.calloc(1U; c.sizeof(c.KernelArena))
+            if: arena = 0
+                return: 0
+            arena.first := 0
+            arena.last := 0
+            arena.chunk_size := chunk_size
+            arena.root := 0
+            arena.ready := 0
+            return: arena
+    ---
+    request:
+        @c.KernelArena: arena
+        size_t: count
+        size_t: alignment
+        return: @byte
+        allocate:
+            if: arena = 0 || count = 0U || alignment = 0U
+                return: 0
+            if: (alignment & (alignment - 1U)) != 0U
+                return: 0
+            if: arena.last != 0
+                @byte: available room\take(arena.last)
+                if: available != 0
+                    return: available
+            ---
+            size_t: extra alignment - 1U
+            size_t: maximum (cast: (size_t) -1)
+            if: count > maximum - extra
+                return: 0
+            size_t: capacity arena.chunk_size
+            if: capacity < count + extra
+                capacity := count + extra
+            @c.KernelChunk: chunk c.calloc(1U; c.sizeof(c.KernelChunk))
+            if: chunk = 0
+                return: 0
+            @byte: bytes c.malloc(capacity)
+            if: bytes = 0
+                c.free(chunk)
+                return: 0
+            chunk.next := 0
+            chunk.capacity := capacity
+            chunk.used := 0U
+            chunk.bytes := bytes
+            @byte: result room\take(chunk)
+            if: result = 0
+                c.free(bytes)
+                c.free(chunk)
+                return: 0
+            if: arena.last = 0
+                arena.first := chunk
+            else:
+                arena.last.next := chunk
+            arena.last := chunk
+            return: result
+        ---
+        room:
+            @c.KernelChunk: chunk
+            return: @byte
+            take:
+                if: chunk.bytes = 0 || chunk.used > chunk.capacity
+                    return: 0
+                @byte: start chunk.bytes + chunk.used
+                size_t: remainder (cast: (size_t) (cast: (uintptr_t) start)) & (alignment - 1U)
+                size_t: padding (alignment - remainder) & (alignment - 1U)
+                size_t: remaining chunk.capacity - chunk.used
+                if: padding > remaining || count > remaining - padding
+                    return: 0
+                chunk.used := chunk.used + padding + count
+                return: start + padding
+    ---
+    owner:
+        @c.KernelArena: arena
+        release:
+            if: arena = 0
+                return
+            @c.KernelChunk: chunk arena.first
+            arena.first := 0
+            arena.last := 0
+            arena.root := 0
+            arena.ready := 0
+            while: chunk != 0
+                @c.KernelChunk: next_chunk chunk.next
+                c.free(chunk.bytes)
+                c.free(chunk)
+                chunk := next_chunk
+            c.free(arena)
+    ---
+    address:
+        @c.KernelArena: arena
+        @byte: address
+        return: int
+        owns:
+            if: arena = 0 || address = 0
+                return: 0
+            uintptr_t: candidate (cast: (uintptr_t) address)
+            @c.KernelChunk: chunk arena.first
+            while: chunk != 0
+                uintptr_t: beginning (cast: (uintptr_t) chunk.bytes)
+                if: candidate >= beginning && candidate - beginning < chunk.capacity
+                    return: 1
+                chunk := chunk.next
+            return: 0

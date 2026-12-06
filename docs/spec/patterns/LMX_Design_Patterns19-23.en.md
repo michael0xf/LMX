@@ -16,7 +16,7 @@ Each example is an independent program. A callable's DATA is its actual parent. 
 
 `node\` selects lexical stored data; it is not a parent operator. Explicit paths are used for state that must survive separate calls. `copy` and `merge` copy source graph material under their respective contracts. A local working value and stored graph data are distinct. Data overlays provide the settings of the copy. Activation-local values do not enter the copy automatically.
 
-A physical blank line closes the entire root syntax block. An inner `---` is used when the enclosing structure must continue after a nested structure ends. EOF can close the final block.
+A physical blank line closes the entire root syntax block. An inner `---` may mark an explicit boundary while the enclosing structure continues. An ordinary decrease to an established indentation level needs no closing word or fence, including a decrease through several levels. `return` acts at its written DATA or CODE position and is never a trailer. EOF can close the final block.
 
 [Binding rules](../LMX_semantics.en.md#binding-places) · [Import](../LMX_semantics.en.md#import-receiver) · [Block boundaries](../LMX_grammar.en.md#levels) · [Operand contract](../LMX_semantics.en.md#operand-receiver)
 
@@ -193,7 +193,7 @@ glyphs:
 
 `first` and `second` refer to the same `thin`; `third` refers to the distinct `thick` object. `render` reads the named `width` field and receives a separate position: `23 + 27 + 31 = 81`. Python uses the same named-field model through `@dataclass(frozen=True)` with `width: int`, replacing the one-element tuple.
 
-`drawing` is nested in `glyphs`, so `get` is lexically visible. The DATA of `render` and `demo` is `drawing`; the DATA of `get` is `glyphs`. There are no blank lines inside the root block. The terminal `return` at the declaration level of `demo` closes its body; `render(first 3)` supplies two positional arguments.
+`drawing` is nested in `glyphs`, so `get` is lexically visible. The DATA of `render` and `demo` is `drawing`; the DATA of `get` is `glyphs`. There are no blank lines inside the root block. The final `return` is inside `demo` CODE and returns its result; it is not a trailer and needs no closing marker. `render(first 3)` supplies two positional arguments.
 
 `immutable` protects the shared width from changes; a const binding alone does not make its contents immutable. All eight versions use two prebuilt flyweights, without dynamic caching or eviction. The `width` field stands for a potentially larger set of shared properties. This demonstrates state sharing and identity, rather than a measured memory saving. In Go, keeping shared data unchanged remains an API contract.
 

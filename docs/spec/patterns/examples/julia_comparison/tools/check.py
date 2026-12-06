@@ -5,15 +5,14 @@ sys.dont_write_bytecode = True
 from pathlib import Path
 import copy, hashlib, json, re, shutil
 from functools import reduce
-from rebuild import metrics, production, closure, COMPONENTS, R
-from lmx_style_variants import get_variants, validate_variants
 
 def check_lmx(path):
-    errors=[];stack=[];quote=None;escaped=False;last=None
+    """Bounded format checks; DATA/CODE dedents need no explicit closer."""
+    errors=[];stack=[];quote=None;escaped=False
     for number,line in enumerate(path.read_text().splitlines(),1):
         if '\t' in line:errors.append(f'{number}: tab indentation')
         if not line.strip():
-            last=None;continue
+            continue
         body=[];i=0
         while i<len(line):
             char=line[i]
@@ -38,8 +37,6 @@ def check_lmx(path):
         if not code.strip():continue
         indent=len(line)-len(line.lstrip())
         if indent%4:errors.append(f'{number}: indentation {indent}')
-        if last and indent<last[0]-4 and code.strip()!='---' and not code.lstrip().startswith('end:'):errors.append(f'{number}: multi-level decrease {last[0]}->{indent} without cutter')
-        last=(indent,number)
     if stack:errors.append('unclosed brackets '+repr(stack))
     if quote:errors.append('unclosed literal '+quote)
     return errors
@@ -114,6 +111,8 @@ def logical(ident,a):
     raise AssertionError(ident)
 
 def main():
+    from rebuild import metrics, production, closure, COMPONENTS, R
+    from lmx_style_variants import get_variants, validate_variants
     data=json.loads((R/'examples.json').read_text());errors=[];checks=[];expectations=[]
     assert len(data['examples'])==data.get('expected_client_count',24) and len(data['implementations'])==4
     current=production()
@@ -163,7 +162,7 @@ def main():
     for path in sorted(lmx_paths):
         found=check_lmx(path)
         errors.extend(str(path.relative_to(R))+': '+x for x in found)
-        checks.append({'source':path.relative_to(R).as_posix(),'check':'literal_bracket_indent_cutter','status':'FAIL' if found else 'PASS','errors':found})
+        checks.append({'source':path.relative_to(R).as_posix(),'check':'literal_bracket_indent','status':'FAIL' if found else 'PASS','errors':found})
     cases_json=json.loads((R/'validation/semantic_cases.json').read_text())
     if len(cases_json['cases'])!=len(expectations):errors.append('Cases count mismatch')
     # Check concrete local links. Root is responsible for these pending PDFs/XLSX.

@@ -56,6 +56,14 @@ class Signature:
 
 
 @dataclass
+class CLayout:
+    """Written foreign layout facts; never a second runtime object model."""
+    name: str
+    scope: Scope
+    fields: list[Field] = field(default_factory=list)
+
+
+@dataclass
 class Program:
     files: list[str] = field(default_factory=list)
     roots: list[Scope] = field(default_factory=list)
@@ -67,6 +75,11 @@ class Program:
     fields_by_node: dict[int, Field] = field(default_factory=dict)
     source_statements: dict[str, list[Statement]] = field(default_factory=dict)
     source_texts: dict[str, str] = field(default_factory=dict)
+    c_layouts: dict[str, CLayout] = field(default_factory=dict)
+    c_registry_scopes: set[Scope] = field(default_factory=set)
+    semantic_closers: set[int] = field(default_factory=set)
+    data_forms: set[int] = field(default_factory=set)
+    code_calls: dict[int, Expr] = field(default_factory=dict)
 
 
 SCALARS = frozenset({
@@ -344,15 +357,14 @@ def _collect(stmt: Statement, parent: Scope | None, index: int, program: Program
     name = _structure_name(stmt)
     if name is None:
         raise BootstrapError("expected a package or named Structure", stmt.tokens[0])
-    _declared_name(stmt.tokens[0])
     path = (name,) if parent is None else parent.path + (name,)
-    scope = Scope(name, parent, stmt, path, index=index, statements=stmt.children, program=program)
+    scope = Scope(name, parent, stmt, path, index=index, statements=list(stmt.children), program=program)
     program.scopes.append(scope)
     program.by_node[id(stmt)] = scope
     if parent is not None:
-        if name in parent.children:
-            raise BootstrapError(f"duplicate declaration {name!r}", stmt.tokens[0])
-        parent.children[name] = scope
+        # DATA declaration checks follow role discovery. Identically headed
+        # Frames can be repeated ordinary calls in an enclosing CODE context.
+        parent.children.setdefault(name, scope)
     for ordinal, child in enumerate(stmt.children):
         _reject_receiver(child)
         if _structure_name(child) is not None:
@@ -361,7 +373,7 @@ def _collect(stmt: Statement, parent: Scope | None, index: int, program: Program
 
 
 def declaration(stmt: Statement, scope: Scope, program: Program | None = None,
-                index: int = 0) -> Field | None:
+                index: int = 0, *, foreign: bool = False) -> Field | None:
     """Return a typed declaration, or None for a non-declaration statement."""
     colon = _top_index(stmt.tokens, ":")
     if colon is None or colon == 0:
@@ -374,11 +386,79 @@ def declaration(stmt: Statement, scope: Scope, program: Program | None = None,
     tail = stmt.tokens[colon + 1:]
     if not tail:
         raise BootstrapError("a typed declaration needs a name", stmt.tokens[colon])
-    name = _declared_name(tail[0])
+    name = _name(tail[0]) if foreign else _declared_name(tail[0])
     if stmt.children:
         raise BootstrapError("a nested declaration body is outside the bootstrap subset", stmt.tokens[0])
     init = parse_expression(tail[1:]) if len(tail) > 1 else None
     return Field(name, type_, init, scope, stmt, index)
+
+
+def _c_layout_receiver(stmt: Statement) -> bool:
+    return [token.text for token in stmt.tokens] == ["sys", "\\", "c", "\\", "layout", ":"]
+
+
+def _c_identifier(name: str, token: Token) -> None:
+    keywords = {"auto", "break", "case", "char", "const", "continue", "default", "do",
+                "double", "else", "enum", "extern", "float", "for", "goto", "if", "inline",
+                "int", "long", "register", "restrict", "return", "short", "signed", "sizeof",
+                "static", "struct", "switch", "typedef", "union", "unsigned", "void", "volatile",
+                "while", "_Bool", "_Complex", "_Imaginary"}
+    if not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", name) or name in keywords:
+        raise BootstrapError(f"{name!r} is not a C99 identifier", token)
+
+
+def _prepare_c_layouts(program: Program) -> None:
+    """Read the existing layout receiver's C facts in written field order."""
+    def native(typ: Type, token: Token) -> Type:
+        if typ.kind == "pointer" and isinstance(typ.target, Type):
+            return Type("pointer", "@", native(typ.target, token))
+        if typ.kind == "record" and typ.target in program.c_registry_scopes:
+            return Type("c", typ.target.name)
+        if typ.kind in ("scalar", "c", "void"):
+            return typ
+        raise BootstrapError("bootstrap C layouts take scalar, pointer and described C layout fields", token)
+
+    for description in program.c_layouts.values():
+        scope = description.scope
+        _c_identifier(description.name, scope.node.tokens[0])
+        seen = set()
+        if not scope.statements:
+            raise BootstrapError("a C99 layout needs at least one field", scope.node.tokens[0])
+        for index, stmt in enumerate(scope.statements):
+            item = declaration(stmt, scope, program, index, foreign=True)
+            if item is None or item.init is not None or stmt.children:
+                raise BootstrapError("a C layout field is a typed declaration without an initializer", stmt.tokens[0])
+            _c_identifier(item.name, stmt.tokens[0])
+            if item.name in seen:
+                raise BootstrapError(f"duplicate C field {item.name!r}", stmt.tokens[0])
+            seen.add(item.name)
+            item.type = native(item.type, stmt.tokens[0])
+            if item.type.kind == "void":
+                raise BootstrapError("a C layout field cannot have type void", stmt.tokens[0])
+            description.fields.append(item)
+            # They remain ordinary typed source fields in the clean graph;
+            # native layout printing does not replace the written declaration.
+            scope.fields[item.name] = item
+            program.fields_by_node[id(stmt)] = item
+
+    done, active = set(), []
+    def visit(name: str) -> None:
+        if name in done:
+            return
+        if name in active:
+            raise BootstrapError("by-value C layout cycle: " + " -> ".join(active + [name]),
+                                 program.c_layouts[name].scope.node.tokens[0])
+        active.append(name)
+        for item in program.c_layouts[name].fields:
+            typ = item.type
+            if typ.kind == "c":
+                if typ.name not in program.c_layouts:
+                    raise BootstrapError("by-value C layout fields need a described layout", item.node.tokens[0])
+                visit(typ.name)
+        active.pop()
+        done.add(name)
+    for name in program.c_layouts:
+        visit(name)
 
 
 def _expr_path(expr: Expr) -> str | None:
@@ -403,6 +483,8 @@ def _mark_calls(expr: Expr, scope: Scope) -> None:
                     raise BootstrapError(f"{path} is outside the bootstrap subset", expr.token)
             else:
                 if isinstance(target, Scope):
+                    if target.program is not None and target in target.program.c_registry_scopes:
+                        raise BootstrapError("C layout facts are not executable methods in this bootstrap slice", expr.token)
                     target.is_method = True
     for arg in expr.args:
         _mark_calls(arg, scope)
@@ -413,7 +495,11 @@ def _validate_block(statements: list[Statement], scope: Scope, program: Program,
     declarations: set[str] = set()
     for index, stmt in enumerate(statements):
         _reject_receiver(stmt)
-        if id(stmt) in program.by_node or _top_index(stmt.tokens, "::") is not None:
+        if (id(stmt) in program.by_node or id(stmt) in program.semantic_closers
+                or id(stmt) in program.data_forms or _top_index(stmt.tokens, "::") is not None):
+            continue
+        if id(stmt) in program.code_calls:
+            _mark_calls(program.code_calls[id(stmt)], scope)
             continue
         colon = _top_index(stmt.tokens, ":")
         head = stmt.tokens[0].text if stmt.tokens else ""
@@ -445,7 +531,7 @@ def _validate_block(statements: list[Statement], scope: Scope, program: Program,
             _validate_block(stmt.children, scope, program, direct=False)
 
 
-def analyze(sources: list[tuple[str, str]]) -> Program:
+def analyze(sources: list[tuple[str, str]], *, entry: str | None = None) -> Program:
     program = Program()
     roots_by_name: dict[str, Scope] = {}
     for path, text in sources:
@@ -456,6 +542,9 @@ def analyze(sources: list[tuple[str, str]]) -> Program:
         program.source_texts[path] = text
         statements = parse_source(text, path)
         program.source_statements[path] = statements
+        receivers = [stmt for stmt in statements if _c_layout_receiver(stmt)]
+        if len(receivers) > 1 or any(stmt.children for stmt in receivers):
+            raise BootstrapError("a C layout registry has one argument-free sys\\c\\layout: receiver", source=path)
         roots: list[Scope] = []
         for index, stmt in enumerate(statements):
             if len(stmt.tokens) >= 2 and stmt.tokens[0].text == "include" and stmt.tokens[1].text == ":":
@@ -470,6 +559,13 @@ def analyze(sources: list[tuple[str, str]]) -> Program:
                 if header not in program.includes:
                     program.includes.append(header)
                 continue
+            if _c_layout_receiver(stmt):
+                continue
+            if len(stmt.tokens) > 2 and [t.text for t in stmt.tokens[:2]] == ["end", ":"]:
+                # A root DATA Frame stays in the source graph. No parser
+                # matching or execution is inferred from its head's spelling.
+                program.data_forms.add(id(stmt))
+                continue
             root = _collect(stmt, None, index, program)
             if root.name in roots_by_name:
                 raise BootstrapError(f"duplicate package {root.name!r}", stmt.tokens[0])
@@ -478,9 +574,26 @@ def analyze(sources: list[tuple[str, str]]) -> Program:
             program.roots.append(root)
         if len(roots) != 1:
             raise BootstrapError("each bootstrap input needs one top-level package Structure", source=path)
+        if receivers:
+            root = roots[0]
+            if root.name != "layout" or len(root.children) != len(root.statements):
+                raise BootstrapError("sys\\c\\layout: takes a registry containing the layout group", source=path)
+            if not root.children:
+                raise BootstrapError("a C layout registry needs a layout description", source=path)
+            for scope in program.scopes:
+                if scope.node.source == path:
+                    program.c_registry_scopes.add(scope)
+            for scope in root.children.values():
+                if scope.name in program.c_layouts:
+                    raise BootstrapError(f"duplicate C layout {scope.name!r}", scope.node.tokens[0])
+                program.c_layouts[scope.name] = CLayout(scope.name, scope)
+
+    _prepare_c_layouts(program)
 
     # Signatures refer to already collected scopes, including a later package.
     for scope in program.scopes:
+        if scope in program.c_registry_scopes:
+            continue
         for stmt in scope.statements:
             sep = _top_index(stmt.tokens, "::")
             if sep is None:
@@ -497,28 +610,60 @@ def analyze(sources: list[tuple[str, str]]) -> Program:
             scope.signatures[name] = signature
             program.signatures["\\".join(scope.path + (name,))] = signature
 
+    from completion import prepare_roles
+    prepare_roles(program, entry)
+
     for scope in program.scopes:
+        _declared_name(scope.node.tokens[0])
+        names = set()
+        for stmt in scope.node.children:
+            child = program.by_node.get(id(stmt))
+            if child is not None:
+                if child.name in names:
+                    raise BootstrapError(f"duplicate declaration {child.name!r}", stmt.tokens[0])
+                names.add(child.name)
+
+    for scope in program.scopes:
+        if scope in program.c_registry_scopes:
+            continue
         for index, stmt in enumerate(scope.statements):
-            if id(stmt) in program.by_node or _top_index(stmt.tokens, "::") is not None:
+            if (id(stmt) in program.by_node or id(stmt) in program.semantic_closers
+                    or id(stmt) in program.data_forms or id(stmt) in program.code_calls
+                    or _top_index(stmt.tokens, "::") is not None):
                 continue
+            if stmt in scope.node.children:
+                index = scope.node.children.index(stmt)
             colon = _top_index(stmt.tokens, ":")
             head = stmt.tokens[0].text
             if colon == 1 and head == "return":
+                if scope.is_method:
+                    continue
                 try:
                     result = parse_type(stmt.tokens[2:], scope, program)
                 except BootstrapError:
-                    scope.is_method = True
+                    program.data_forms.add(id(stmt))
                 else:
                     if scope.result is not None:
                         raise BootstrapError("duplicate return declaration", stmt.tokens[0])
                     scope.result = result
                 continue
             if colon == 1 and head in CONTROL:
-                scope.is_method = True
+                if not scope.is_method:
+                    program.data_forms.add(id(stmt))
                 continue
+            if not scope.is_method and colon is not None:
+                try:
+                    parse_type(stmt.tokens[:colon], scope, program)
+                except BootstrapError:
+                    # An uninterpreted DATA Frame has no declaration contract.
+                    # Once its head is a supported TYPE, every declaration
+                    # error (including protected names) must still be reported.
+                    program.data_forms.add(id(stmt))
+                    continue
             item = declaration(stmt, scope, program, index)
             if item is None:
-                scope.is_method = True
+                if not scope.is_method:
+                    program.data_forms.add(id(stmt))
                 continue
             if _member(scope, item.name) is not None:
                 raise BootstrapError(f"duplicate declaration {item.name!r}", stmt.tokens[0])
@@ -526,6 +671,8 @@ def analyze(sources: list[tuple[str, str]]) -> Program:
             program.fields_by_node[id(stmt)] = item
 
     for scope in program.scopes:
+        if scope in program.c_registry_scopes:
+            continue
         _validate_block(scope.statements, scope, program, direct=True)
         for item in scope.fields.values():
             if item.type.kind == "pointer" and isinstance(item.type.target, Type) and item.type.target.kind == "signature" and item.init is not None:

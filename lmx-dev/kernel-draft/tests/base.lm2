@@ -1,0 +1,32 @@
+include: "<stdio.h>"
+
+DraftChecks:
+    return: int
+    run:
+        @c.KernelArena: arena Arena\configuration\create(512U)
+        if: arena = 0
+            return: 1
+        if: Types\initialization\start(arena) != 0
+            Arena\owner\release(arena)
+            return: 2
+        @size_t: children Message\count\children(arena)
+        if: arena.root.length != 23U || Message\context\canonical(arena) != arena || Message\context\supervisor(arena) != 0 || children = 0 || \children != 0U
+            Arena\owner\release(arena)
+            return: 5
+        if: Records\address\type_of((cast: (@byte) Records\value\read(arena.root; 20U))) != Types\owner\pointer(arena) || Records\address\type_of((cast: (@byte) Records\value\read(arena.root; 21U))) != Types\owner\pointer(arena) || Records\address\type_of((cast: (@byte) children)) != Types\owner\size(arena)
+            Arena\owner\release(arena)
+            return: 6
+        @c.KernelHeader: int_type Types\owner\integer(arena)
+        int: expected 81
+        @int: value (cast: (@int) Records\typed\write(arena; int_type; @expected))
+        if: value = 0 || \value != 81 || Records\address\type_of((cast: (@byte) value)) != int_type
+            Arena\owner\release(arena)
+            return: 3
+        @c.KernelHeader: a Names\text\intern(arena; "alpha"; 5U)
+        @c.KernelHeader: b Names\text\intern(arena; "alpha"; 5U)
+        if: a = 0 || a != b || a.length != 5U
+            Arena\owner\release(arena)
+            return: 4
+        c.puts("kernel base: PASS")
+        Arena\owner\release(arena)
+        return: 0

@@ -67,27 +67,41 @@ class SourceTests(unittest.TestCase):
         self.assertEqual(len(roots[0].children), 2)
         self.assertEqual(roots[0].children[1].leading_comments, ['# comment'])
 
-    def test_multilevel_dedent_requires_trailer(self):
-        bad = 'A:\n    B:\n        C:\n            int: x 1\n    D:\n'
-        with self.assertRaisesRegex(BootstrapError, 'needs ---'):
-            parse_source(bad, 'levels.lm2')
-        good = bad.replace('    D:', '    ---\n    D:')
-        roots = parse_source(good)
-        self.assertEqual([s.tokens[0].text for s in roots[0].children], ['B', 'D'])
+    def test_multilevel_dedent_builds_data_without_a_completion_word(self):
+        source = 'A:\n    B:\n        C:\n            int: x 1\n    D:\n'
+        for text in (source, source.replace('    D:', '    ---\n    D:')):
+            roots = parse_source(text, 'levels.lm2')
+            self.assertEqual([s.tokens[0].text for s in roots[0].children], ['B', 'D'])
+            self.assertEqual(roots[0].children[0].children[0].children[0].level, 3)
 
-    def test_named_trailer_closes_its_actual_head(self):
+    def test_end_is_a_written_sibling_without_parser_head_matching(self):
         roots = parse_source('D:\n    Point:\n        Inner:\n            int: x 4\n    end: Point\n    int: y 2\n')
-        self.assertEqual(len(roots[0].children), 2)
-        self.assertEqual([t.text for t in roots[0].children[0].trailers], ['end', ':', 'Point'])
-        with self.assertRaisesRegex(BootstrapError, 'does not name'):
-            parse_source('D:\n    Point:\n        int: x 4\n    end: missing\n')
+        self.assertEqual([node.tokens[0].text for node in roots[0].children], ['Point', 'end', 'int'])
+        self.assertFalse(roots[0].children[0].trailers)
+        raw = parse_source('D:\n    Point:\n        int: x 4\n    end: missing\n')
+        self.assertEqual(raw[0].children[-1].tokens[-1].text, 'missing')
 
-    def test_terminal_at_opening_level_and_deeper_return(self):
+    def test_return_occurrences_stay_at_their_written_levels(self):
         roots = parse_source('D:\n    int: x\n    return: int\n    square:\n    return: x * x\n')
-        self.assertEqual(len(roots[0].children), 3)
-        self.assertEqual(roots[0].children[-1].children[0].tokens[0].text, 'return')
+        self.assertEqual(len(roots[0].children), 4)
+        self.assertFalse(roots[0].children[-2].children)
+        self.assertEqual(roots[0].children[-1].tokens[0].text, 'return')
         normal = parse_source('D:\n    square:\n        if: x\n            return: 1\n        return: 2\n')
         self.assertEqual(len(normal[0].children[0].children), 2)
+
+    def test_if_else_and_return_are_siblings_in_code(self):
+        roots = parse_source('D:\n    run:\n        if: choice\n            value := 1\n        else:\n            value := 2\n        return: value\n')
+        statements = roots[0].children[0].children
+        self.assertEqual([node.tokens[0].text for node in statements], ['if', 'else', 'return'])
+        self.assertEqual(len(statements[1].children), 1)
+        self.assertEqual([node.level for node in statements], [2, 2, 2])
+
+    def test_return_after_call_frame_does_not_become_its_child(self):
+        roots = parse_source('D:\n    run:\n        consume:\n            int: item 1\n        return: 0\n        end\n')
+        statements = roots[0].children[0].children
+        self.assertEqual([node.tokens[0].text for node in statements], ['consume', 'return', 'end'])
+        self.assertEqual(len(statements[0].children), 1)
+        self.assertFalse(statements[-1].children)
 
     def test_bounded_continuation_and_missing_closer(self):
         roots = parse_source('A:\n    run:\n        f(\n            1;\n            2\n        )\n')
@@ -186,6 +200,20 @@ class ExpressionTests(unittest.TestCase):
         self.assertEqual(cast.kind, 'cast')
         self.assertEqual([t.text for t in cast.value], ['@', 'char'])
         self.assertEqual(cast.args[0].value, 'address')
+
+    def test_sizeof_keeps_complete_type_region(self):
+        for text in ('@', '@byte', '@(5)byte', '@[]int', '[2][]@int', '[](3)byte'):
+            with self.subTest(text=text):
+                operand = self.expr('c.sizeof(' + text + ')').args[1]
+                self.assertEqual(operand.kind, 'type_or_expression')
+                self.assertEqual([token.text for token in operand.value],
+                                 [token.text for token in lex(text, 'type.lm2')])
+
+    def test_sizeof_expression_remains_unevaluated_syntax(self):
+        operand = self.expr('c.sizeof(touch())').args[1]
+        self.assertEqual(operand.kind, 'type_or_expression')
+        self.assertEqual(operand.args[0].kind, 'call')
+        self.assertEqual(operand.args[0].args[0].value, 'touch')
 
     def test_unsupported_forms_are_not_partially_accepted(self):
         for text in ['a b', 'f(1;;2)', 'a[1:2]', 'a ** b', '1 +', 'a[1)']:

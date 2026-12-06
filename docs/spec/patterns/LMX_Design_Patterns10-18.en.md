@@ -16,7 +16,7 @@ Each example is an independent program. A callable's DATA is its actual parent. 
 
 `node\` selects lexical stored data; it is not a parent operator. Explicit paths are used for state that must survive separate calls. `copy` and `merge` copy source graph material under their respective contracts. A local working value and stored graph data are distinct. Product and snapshot examples write their intended values into the graph before copying it.
 
-A physical blank line closes the entire root syntax block. An inner `---` is used when the enclosing structure must continue after a nested structure ends. EOF can close the final block.
+A physical blank line closes the entire root syntax block. An inner `---` may mark an explicit boundary while the enclosing structure continues. An ordinary decrease to an established indentation level needs no closing word or fence, including a decrease through several levels. `return` acts at its written DATA or CODE position and is never a trailer. EOF can close the final block.
 
 [Binding rules](../LMX_semantics.en.md#binding-places) · [Import](../LMX_semantics.en.md#import-receiver) · [Block boundaries](../LMX_grammar.en.md#levels)
 

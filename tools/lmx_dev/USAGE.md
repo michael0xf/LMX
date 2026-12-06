@@ -2,7 +2,9 @@
 
 Эту инструкцию читают рабочие агенты проекта при старте. Почтальон `lmx_uds` отвечает за доставку сообщений.
 [Общие правила работы](../../AGENT_RULES.md) связывают инструкции по запуску и делегированию.
-Окном основного конвейера управляет `lmx-dev.exe`. Сервис записывает и проверяет permit.
+Действующий сервер временно работает на Python: `tools/lmx_dev/entry.py serve`.
+Он сохраняет permit прежнего конвейера. LMX-реализация лежит в
+`tools/lmx_dev/previous-lmx-implementation/`.
 
 
 Для редакции 27 ноября сервис возвращает правила `expression.notation` (приоритеты Expression), `expression.power`, `tensor.brackets`, `tensor.depth`, `tensor.assignment` и `tensor.inventory`. Порядок работы можно запросить по `plan.grammar`, `plan.kernel`, `plan.runtime_api` и `plan.after_kernel`; общие операции интерпретатора — по `kernel.interpreter_jit`. У больших разделов передайте указанный ответом `sectionTooLarge` размер в `max_chars`. Для редакции 28 ноября `syntax.names` выдаёт грамматику буквальных идентификаторов, `syntax.name_keys` — договор выбора по строке, `plan.names` — приоритет в v3. Эти запросы читают текущие файлы и возвращают хеш раздела. Проверяйте фактическую фазу и версию связки отдельно через статус сервиса.
@@ -10,7 +12,7 @@
 Проект следующего сервера описывают `runtime.agent_api`, `runtime.catalogue` и `runtime.mcp`. Это правила для реализации. Доступные сейчас инструменты и состояние связки по-прежнему показывает `service_status`. [API на LMX и переход клиентов](../../docs/runtime_server/MCP.md#development-parity).
 
 Автоматическое чтение SQLite, которую будет публиковать штатная сборка,
-запланировано как расширение действующего L2-сервера. Порядок подключения и
+запланировано как расширение сервиса. Порядок подключения и
 проверки описаны в [§3.2.1](../../docs/runtime_server/MCP.md#development-build-catalogue).
 
 ## Поиск нормы
@@ -69,13 +71,24 @@
 
 Поиск читает рабочую редакцию документов. Например, запросы `[5]type`,
 `struct\[5]type` и `type[5]: args` находят действующее правило `types.prefix`.
-`check_file` использует P0 и frontend выбранной связки. Правка грамматики в
-документах сразу видна поиску, а проверка новых форм требует связки с их реализацией.
+`check_file` выбирает producer по источнику и явному `closure`. Правка грамматики
+сразу видна поиску; поддержка формы определяется самим выбранным переводчиком.
 
 ## Проверки и сборки
 
 Сначала вызови **`service_status()`**. `configured=true` означает наличие
 адаптера; возможность запуска определяется также permit, mutex и ресурсами.
+
+**Новые исходники:** без `closure` файлы под `src/` и `lmx-dev/` автоматически
+идут в Python-затравку. `syntax` разбирает форму; `static` проверяет subset,
+включая lowering в C в памяти, и отбрасывает текст; `translate` выдаёт C и
+closure manifest. C-компилятор и программы не запускаются. Вход `entry` и
+полное замыкание задаются ближайшим `bootstrap-check.json`; для отдельной
+пробы можно передать `entry` явно. Неподдержанное расширение или отсутствующий
+вход дают `notRun`. Маршрут берёт общий lock и не меняет legacy permit;
+его состояние — `sourceChecks` в статусе. [Формат и границы](README.md#python-bootstrap-checks).
+
+**Прежние исходники и явно выбранные legacy-связки:**
 
 - `check_file(file, phase="syntax")` — только P0-разбор, без выполнения программы.
 - `check_file(file, phase="translate")` — перевод `.lm2` в L1 принятым FE;
@@ -104,11 +117,11 @@
 [`seed/`](../../seed/README.md): `bash tools/build_from_seed.sh`, затем `LW_SEED_ONLY=1` перед `start_pf_s5.sh`.
 [Чистый клон и отпечаток](../../to_fable2_fast_build.md#s5-seed)
 
-Окно основного конвейера открывает ведущий проекта командой `lmx-dev permit` на нужное время с указанием причины
-и после проверки закрывает ([правило автора](../../AGENT_RULES.md#compiler-window)). При `check_file` и
+Окно прежних producers открывает ведущий командой `python tools/lmx_dev/entry.py permit` на нужное время с указанием причины
+и после проверки закрывает ([правило автора](../../AGENT_RULES.md#compiler-window)). При legacy `check_file` и
 `bootstrap` сервис проверяет срок и допуск связки, затем захватывает общую
 блокировку. Закрывает окно команда `lmx-dev close-window`. При закрытом окне эти операции возвращают `unavailable/notRun`.
-[Команды управления окном](native/README.md#общие-permit-и-lock)
+[Команды управления окном](README.md#legacy-window)
 
 Для независимых прикладных сборок используй `lmx-dev sandbox-build`. Он
 захватывает отдельный общий слот и работает при закрытом окне основного
@@ -125,7 +138,8 @@ producers, stage и pins. Нельзя смешивать W3 runtime с W4 heade
 
 ### Явный выбор зарегистрированной связки
 
-Без параметра проверка идёт принятым комплектом — связкой `accepted`. Если ведущий
+Для прежних файлов без параметра проверка идёт связкой `accepted`; новые деревья
+автоматически используют `python-bootstrap`. Если ведущий
 зарегистрировал в конфигурации другую связку (например, кандидата нового среза) и
 допустил её именем в permit (permit с именами допускает ровно перечисленные связки: если
 `accepted` не назван, проверка без `closure` в этом окне закрыта), её можно выбрать
@@ -156,19 +170,18 @@ producers, stage и pins. Нельзя смешивать W3 runtime с W4 heade
 
 ```powershell
 $lmxDevRoot = 'C:/Nyasha_Planet/LMX'
-$lmxDev = "$lmxDevRoot/build2/lmx_dev/native/lmx-dev.exe"
-& $lmxDev --root $lmxDevRoot spec R0
-& $lmxDev --root $lmxDevRoot status
-# Резервный CLI для проверок, пока MCP недоступен.
 $lmxDevPython = "$lmxDevRoot/build2/lmx_dev/venv/Scripts/python.exe"
 $lmxDevEntry = "$lmxDevRoot/tools/lmx_dev/entry.py"
+& $lmxDevPython $lmxDevEntry --root $lmxDevRoot spec R0
+& $lmxDevPython $lmxDevEntry --root $lmxDevRoot status
+# Резервный CLI для проверок, пока MCP недоступен.
 & $lmxDevPython $lmxDevEntry check path/to/file.lm2 --phase syntax
 & $lmxDevPython $lmxDevEntry check path/to/file.lm2 --phase static --closure NAME
 ```
 
 CLI применяет ту же блокировку, permit и адаптеры. Это не обход политики.
 Не запускай bat другого агента ради подключения сервиса: так создаётся лишняя
-модельная сессия. Процесс `lmx-dev.exe` запускает сам MCP-клиент.
+модельная сессия. Python-процесс `entry.py serve` запускает сам MCP-клиент.
 
 ## Проверка подключения и отчёт
 
@@ -186,8 +199,8 @@ CLI применяет ту же блокировку, permit и адаптер�
 <a id="docs-mcp-check"></a>
 ## Проверка после правок документации
 
-Запросите `service_status` у работающего MCP. Для изменённых разделов каталога запросите `get_spec_rule` по ID. Сверьте путь, якорь, полный текст и SHA-256 раздела (`sectionHash`) с текущим файлом. Если правка затронула только файл вне каталога, проверьте одно действующее правило. Из корня LMX запустите проверку всего каталога. Команда сопоставляет ответы обоих stdio-серверов и сверяет каждый ID с файлом по пути, якорю, строкам, тексту и SHA-256.
+Запросите `service_status` у работающего MCP. Для изменённых разделов каталога запросите `get_spec_rule` по ID. Сверьте путь, якорь, полный текст и SHA-256 раздела (`sectionHash`) с текущим файлом. Если правка затронула только файл вне каталога, проверьте одно действующее правило. Команда ниже проверяет действующий Python-сервер через настоящий stdio MCP и сверяет каждый ID с файлом по пути, якорю, строкам, тексту и SHA-256. Для адресной сверки укажите повторяемый `--rule ID`.
 
 ```powershell
-build2/lmx_dev/venv/Scripts/python.exe -B tools/lmx_dev/native/verify.py build2/lmx_dev/native/lmx-dev.exe
+build2/lmx_dev/venv/Scripts/python.exe -B tools/lmx_dev/verify.py
 ```

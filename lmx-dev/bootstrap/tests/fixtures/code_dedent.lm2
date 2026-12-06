@@ -1,0 +1,20 @@
+probe:
+    Seen:
+        int: one 0
+        int: two 0
+        int: three 0
+    Select:
+        int: choice
+        return: int
+        choose:
+            if: choice = 1
+                if: choice != 0
+                    return: 11
+            if: choice = 2
+                if: choice != 0
+                    return: 22
+            return: 33
+    run:
+        probe\Seen\one := Select\choose(1)
+        probe\Seen\two := Select\choose(2)
+        probe\Seen\three := Select\choose(3)

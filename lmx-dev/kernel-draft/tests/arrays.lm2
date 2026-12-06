@@ -1,0 +1,108 @@
+ArrayCheck:
+    return: int
+    run:
+        @c.KernelArena: arena Message\process\open(512U)
+        if: arena = 0
+            return: 1
+        @c.KernelHeader: integer Types\owner\integer(arena)
+        @c.KernelHeader: shape axes\pair(arena; 1; 2U; 1; 3U)
+        @c.KernelHeader: same_shape axes\pair(arena; 1; 2U; 1; 3U)
+        @c.KernelHeader: other_shape axes\pair(arena; 1; 3U; 1; 2U)
+        @c.KernelHeader: fixed Types\array\intern(arena; integer; shape)
+        if: fixed = 0 || Types\array\intern(arena; integer; same_shape) != fixed || Types\array\intern(arena; integer; other_shape) = fixed
+            return: 2
+        @size_t: original_axis (cast: (@size_t) Records\value\read(shape; 0U))
+        \original_axis := 17U
+        if: Types\array\intern(arena; integer; same_shape) != fixed
+            return: 3
+        []int: source [1 2 3 4 5 6]
+        @c.KernelHeader: parent Graph\shape\create(arena; 0; 0U)
+        @c.KernelHeader: a Arrays\creation\create(arena; fixed; parent; 6U; @source[0])
+        @c.KernelHeader: b Arrays\creation\create(arena; fixed; 0; 6U; 0)
+        if: a = 0 || b = 0 || a = b || a.storage = b.storage || a.length != 6U
+            return: 4
+        @: old_storage b.storage
+        @c.KernelHeader: old_type Records\address\type_of((cast: (@byte) b))
+        if: Arrays\pair\assign(arena; b; a) != 0 || b.storage != old_storage || b.parent != 0 || b.length != 6U || Records\address\type_of((cast: (@byte) b)) != old_type
+            return: 5
+        @int: values (cast: (@int) b.storage)
+        if: values[0] != 1 || values[5] != 6 || (cast: (@byte) @values[1]) - (cast: (@byte) @values[0]) != c.sizeof(int)
+            return: 6
+        size_t: answer 999U
+        if: Arrays\capacity\read(arena; a; @answer) = 0 || answer != 999U || Arrays\size_change\resize(arena; a; 9U) = 0
+            return: 7
+        if: Arrays\extent\read(arena; a; 0U; @answer) != 0 || answer != 2U || Arrays\extent\read(arena; a; 1U; @answer) != 0 || answer != 3U
+            return: 8
+        @c.KernelHeader: dynamic_shape axes\pair(arena; 0; 0U; 1; 3U)
+        @c.KernelHeader: dynamic Types\array\intern(arena; integer; dynamic_shape)
+        @c.KernelHeader: d Arrays\creation\create(arena; dynamic; parent; 6U; @source[0])
+        if: d = 0 || Arrays\capacity\read(arena; d; @answer) != 0 || answer != 6U
+            return: 9
+        if: Arrays\extent\read(arena; d; 0U; @answer) != 0 || answer != 2U
+            return: 10
+        @: first_storage d.storage
+        if: Arrays\size_change\resize(arena; d; 7U) = 0 || d.length != 6U || d.storage != first_storage
+            return: 11
+        if: Arrays\size_change\resize(arena; d; 9U) != 0 || d.length != 9U || d.parent != parent || Records\address\type_of((cast: (@byte) d)) != dynamic
+            return: 12
+        values := (cast: (@int) d.storage)
+        if: values[0] != 1 || values[5] != 6 || Arrays\capacity\read(arena; d; @answer) != 0 || answer < 9U || answer % 3U != 0U
+            return: 13
+        @size_t: reserve Arrays\reserve_query\find(arena; d)
+        if: reserve = 0 || Records\address\type_of((cast: (@byte) reserve)) != Types\owner\size(arena) || Arena\address\owns(arena; (cast: (@byte) reserve)) = 0
+            return: 14
+        @: resized_storage d.storage
+        if: Arrays\size_change\resize(arena; d; 3U) != 0 || d.length != 3U || d.storage != resized_storage || Arrays\extent\read(arena; d; 0U; @answer) != 0 || answer != 1U
+            return: 15
+        @c.KernelHeader: unknown_shape axes\pair(arena; 0; 0U; 0; 0U)
+        @c.KernelHeader: unknown_type Types\array\intern(arena; integer; unknown_shape)
+        @c.KernelHeader: unknown_array Arrays\creation\create(arena; unknown_type; 0; 6U; @source[0])
+        answer := 999U
+        if: unknown_array = 0 || Arrays\extent\read(arena; unknown_array; 0U; @answer) = 0 || answer != 999U || Arrays\extent\read(arena; unknown_array; 1U; @answer) = 0
+            return: 16
+        @c.KernelHeader: zero_shape axes\pair(arena; 1; 0U; 1; 3U)
+        @c.KernelHeader: zero_type Types\array\intern(arena; integer; zero_shape)
+        @c.KernelHeader: zero Arrays\creation\create(arena; zero_type; parent; 0U; 0)
+        if: zero = 0 || zero.length != 0U || zero.parent != parent || zero.storage != 0 || Arrays\capacity\read(arena; zero; @answer) = 0
+            return: 17
+        if: Types\target\absent(arena; fixed) != 0 || Arrays\creation\create(arena; fixed; 0; 5U; 0) != 0
+            return: 18
+        @c.KernelHeader: broad Types\target\pointer(arena; dynamic)
+        if: broad = 0 || broad != Types\target\pointer(arena; dynamic)
+            return: 19
+        @c.KernelHeader: overlapping Records\header\create(arena; fixed; Types\buffer\intern(arena; 6U * c.sizeof(int); c.offsetof(c.KernelIntAlignment; value)); 0; 6U)
+        if: overlapping = 0
+            return: 20
+        overlapping.storage := a.storage
+        if: Arrays\pair\assign(arena; overlapping; a) != 0 || overlapping.storage != a.storage
+            return: 21
+        @c.KernelHeader: different Arrays\creation\create(arena; unknown_type; 0; 6U; @source[0])
+        if: Arrays\pair\assign(arena; b; different) = 0 || b.storage != old_storage || values[0] != 1
+            return: 22
+        if: Message\owner\close(arena) != 0
+            return: 23
+        return: 0
+    ---
+    axes:
+        @c.KernelArena: arena
+        int: first_known
+        size_t: first
+        int: second_known
+        size_t: second
+        return: @c.KernelHeader
+        pair:
+            @c.KernelHeader: result Graph\shape\create(arena; 0; 2U)
+            if: result = 0
+                return: 0
+            @@: fields (cast: (@@) result.storage)
+            @c.KernelHeader: first_type Types\owner\absent_size(arena)
+            @c.KernelHeader: second_type first_type
+            if: first_known != 0
+                first_type := Types\owner\size(arena)
+            if: second_known != 0
+                second_type := Types\owner\size(arena)
+            fields[0] := Records\typed\write(arena; first_type; @first)
+            fields[1] := Records\typed\write(arena; second_type; @second)
+            if: fields[0] = 0 || fields[1] = 0
+                return: 0
+            return: result

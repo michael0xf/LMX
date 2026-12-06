@@ -402,7 +402,7 @@ class GraphEmitter:
             name = f'lm_fill_scope_{index}'
             functions.append(name)
             self.line(f'Lmx *scope = {self.backend.scope_ref(scope)};')
-            for ordinal, statement in enumerate(scope.statements):
+            for ordinal, statement in enumerate(scope.node.children):
                 if id(statement) not in self.program.by_node:
                     self.statement(statement, f'scope->storage[{ordinal}]', 'scope')
             output.append(f'static void {name}(LmContext *e) {{\n' + '\n'.join(self.lines) + '\n}')
@@ -412,7 +412,7 @@ class GraphEmitter:
             parent = self.backend.scope_ref(scope.parent) if scope.parent else 'e->root'
             index = scope.index if scope.parent else self.backend.root_indices[id(scope)]
             target = f'{parent}->storage[{index}]'
-            self.line(f'{target} = lm_structure(e, e->structure_type, {parent}, {len(scope.statements)});')
+            self.line(f'{target} = lm_structure(e, e->structure_type, {parent}, {len(scope.node.children)});')
             self.line(f'lm_name(e, &{target}, {_quote(scope.name)});')
         self.line('lm_prepare_requirements(e);')
         for scope in self.program.scopes:

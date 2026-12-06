@@ -32,7 +32,9 @@ document does not report such a run.
 <a id="from-c-scheme"></a>
 ## 0. Writing the new kernel: from the C scheme to LMX
 
-The kernel is written from scratch in `src/` ([architecture](CORE.md#kernel-from-scratch)). Its code is not
+The kernel is written from scratch; its checked self-build sources belong in `src/`
+([architecture](CORE.md#kernel-from-scratch)). By the subsequent draft order, current work is in
+[`lmx-dev/kernel-draft/`](../../lmx-dev/kernel-draft/README.md) until its closure is accepted. Its code is not
 typed in anew from nothing and is not copied from the former kernel. All the code of the former kernel is carried
 over, and while a section is carried it is rewritten by the rules of this section, so that the current semantics
 holds in it at once. The rules are the same for every section of code. A case that fits no rule is a question
@@ -280,13 +282,33 @@ Until the first build is accepted, `src/` uses only the forms that the bootstrap
 - groups, nested subgroups, methods, `return` in DATA and `return:` in code;
 - declarations of primitives, of pointers and of Arrays in the prefix forms, and named records;
 - `:=`, the C operators with their C priorities, `=` for equality, `@x`, `\p`, `p\field`, `a[i]`;
-- `if:`, `else:`, `while:`, the cutters `---` and `end: head` where the grammar asks for them: a `return:` closes
-  its method, and where the source then drops by two or more levels a `---` stands at the level of the next
-  line, as in the adapters;
+- `if:`, `else:`, `while:` and the written boundaries used by the model sources. Indentation determines
+  nesting in DATA and CODE; a decrease through any number of levels requires no explicit closing marker.
+  A fence of 3–80 dashes retains its structural role. `return` and `end` are ordinary parser nodes:
+  `return` acts at its written position and `end` is interpreted by the semantic consumer. Written
+  parentheses, blank lines and fences retain their independent structural effects;
 - calls by path with positional and named actuals, separated by `;`: a semicolon closes a named actual, a comma
   would leave it open ([separators](../../html/LMX_grammar.en.md#separators)); the C door `c.name(args)`, with
-  `c.sizeof`; `cast: (T) value` as an ordinary Frame ([basic operators](../../html/operators/basic.en.md));
+  `c.sizeof` on an expression or prefix TYPE; `cast: (T) value` as an ordinary Frame
+  ([basic operators](../../html/operators/basic.en.md));
 - typed references and `Name :: DATA`.
+
+The draft adds the existing C-declaration receiver pattern to the implemented subset: a `layout:` data
+registry consumed by `sys\c\layout`. Field facts generate C declarations, including recursive pointer
+fields and alignment wrappers. A native record is addressed as `@c.Name`; its actual C fields use `.`;
+`c.sizeof(c.Name)` and `c.offsetof(c.Name; field)` provide physical layout facts. These records describe
+the native boundary; they do not replace ordinary LMX Structures or move semantic tables out of the graph.
+The implementation and tests of this subset live in the Python bootstrap. No authored C header is added
+to the draft.
+
+The same parser/checker boundary applies to the Python checks and the new kernel. The author's unfenced
+`if/else/return` example parses, translates and runs with the return in the enclosing block
+([clarification and plan](../../work_plan.md#parser-semantic-closure-20261206)).
+
+An ordinary Structure form in CODE is a call, so a following sibling `return` belongs to the enclosing
+CODE. In DATA a return describes the result. Return has no trailer role: an executable return from a
+method is written inside that method's body. Both consumers preserve the source occurrence and its
+parent. Reading a result description performs no return expression.
 
 A form that is not shown in the model sources is looked up in the [grammar](../../html/LMX_grammar.en.md) and
 the [semantics](../../html/LMX_semantics.en.md). If the first build needs it, it is added to the bootstrap
@@ -402,8 +424,9 @@ distinguishable in diagnostics and serialization.
 
 ### 2.1 Block boundaries
 
-A one-level dedent closes the ordinary open level. An explicit permitted marker
-can close the larger boundary described by the grammar.
+Indentation determines nesting. A dedent completes every level it leaves, including a decrease through
+several levels, in both DATA and CODE. Explicit closing markers are optional. A line of 3–80 dashes
+retains the fence's structural role described by the grammar.
 
 A physical blank line outside protected literal/comment content completes the
 whole current syntactic block through the root boundary. This is the common
@@ -422,19 +445,17 @@ conforming common scanner.
 
 In LMX examples, do not insert decorative blank lines inside a vertical block
 that is meant to remain open. A blank line between completed top-level Structures
-is an intentional boundary. Avoid redundant `end:` or `---` markers when a
-normal single-level dedent or a permitted terminal return already expresses the
-intended close.
+is an intentional boundary. Use a fence when that explicit grouping helps express the source;
+indentation alone is sufficient for the ordinary completion of a block.
 
-`end: head` closes an open Structure by its head: `dataset: harvest` closes
-with `end: dataset`, and `[]: matrix` with `end: []`. A name supplied in its
-body is not a closing target. The closing line's level selects the open
-occurrence of that head.
+P0 stores `end: head` at its written level. The semantic consumer gives it the completion meaning
+of the applicable context and checks the literal head: `dataset: harvest` names `dataset`, and
+`[]: matrix` names `[]`. The source level identifies the relevant occurrence. Mix handles end through
+its own semantic consumer over the same parsed graph.
 
-An explicit `end:` has its own purpose: it closes a long method body that
-does not end with `return` and, where it helps the reader, a long nested
-body even when its last statement is `return`. After a short body, or
-after a top-level body that ends with `return`, it is redundant.
+Return describes a result in DATA and performs a return in CODE, at its written position. A method's
+return action is written in its body. A sibling return after a call remains in the enclosing CODE;
+it has no trailer role for the preceding Structure.
 
 ## 3. Declarations, calls, and writable places
 

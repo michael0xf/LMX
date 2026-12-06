@@ -178,6 +178,90 @@ class BootstrapTests(unittest.TestCase):
     def test_c_math_door(self):
         self.native([FIXTURES / "c_math_door.lm2"], {"root": 9, "cosine": 1}, libraries=["-lm"])
 
+    def test_described_native_c_layout(self):
+        self.native([FIXTURES / "c_layout_registry.lm2", FIXTURES / "c_layout_use.lm2"],
+                    {"value": 11, "address": 1, "offsets": 1, "recursive": 1},
+                    compiler_flags=["-fsanitize=undefined", "-fno-sanitize-recover=all"])
+
+    def test_numeric_address_comparison(self):
+        self.native([FIXTURES / "pointer_numeric_comparison.lm2"],
+                    {"nulls": 1, "addresses": 1, "calls": 1},
+                    compiler_flags=["-Werror", "-Wno-unused-function", "-Wno-unused-variable",
+                                    "-Wno-unused-parameter", "-Wno-unused-but-set-variable"])
+
+    def test_sizeof_prefix_types(self):
+        self.native([FIXTURES / "sizeof_prefix_types.lm2"],
+                    {"raw_pointer": 1, "typed_pointers": 1, "arrays": 1, "unevaluated_place": 1})
+
+    def test_sibling_return_after_both_branches_and_a_call(self):
+        self.native([FIXTURES / "sibling_return.lm2"],
+                    {"first": 11, "second": 22, "first_exit": 0, "second_exit": 0, "after_call": 23})
+
+    def test_return_stays_in_its_written_data_or_code(self):
+        self.native([FIXTURES / "return_scope.lm2"], {"square": 49, "calls": 1, "after": 1})
+
+    def test_empty_and_inline_colon_calls_keep_the_following_return(self):
+        self.native([FIXTURES / "colon_calls.lm2"],
+                    {"calls": 2, "total": 36, "after_empty": 17, "after_inline": 19})
+
+    def test_code_multilevel_dedent_without_closing_forms(self):
+        self.native([FIXTURES / "code_dedent.lm2"], {"one": 11, "two": 22, "three": 33})
+
+    def test_typed_actual_and_result_establish_callable_roles(self):
+        self.native([FIXTURES / "reference_roles.lm2"], {"actual": 11, "returned": 22})
+
+    def test_unconsumed_body_has_graph_but_no_activation_getters(self):
+        self.native([FIXTURES / "unconsumed_body.lm2"], {"calls": 0, "result": 23})
+
+    def test_end_is_an_ordinary_data_name_and_path(self):
+        self.native([FIXTURES / "end_data_name.lm2"], {"value": 7, "invoked": 23, "raw": 19})
+
+    def test_c_layout_rejections(self):
+        invalid_layouts = {
+            "duplicate": "    Box:\n        int: value\n        int: value\n",
+            "computed": "    Box:\n        int: value c.puts(\"must not run\")\n",
+            "cycle": "    Box:\n        c.Box: self\n",
+            "indirect_cycle": "    Box:\n        c.Other: other\n    Other:\n        c.Box: box\n",
+            "unknown_value": "    Box:\n        c.Unknown: value\n",
+            "empty": "    Box:\n",
+            "void": "    Box:\n        void: value\n",
+            "array": "    Box:\n        [2]int: values\n",
+            "exact_name": "    Box:\n        int: `not a C member`\n",
+        }
+        probe = self.work / "probe.lm2"
+        probe.write_text("probe:\n    run:\n        return\n", encoding="utf-8")
+        for name, body in invalid_layouts.items():
+            with self.subTest(name=name):
+                registry = self.work / "layout.lm2"
+                registry.write_text("layout:\n" + body + "end: layout\nsys\\c\\layout:\n", encoding="utf-8")
+                output = self.work / "refused.c"
+                output.unlink(missing_ok=True)
+                result = self.translate([registry, probe], output)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertNotIn("Traceback", result.stderr)
+                self.assertFalse(output.exists())
+
+    def test_c_layout_unknown_fields_and_by_value_are_rejected(self):
+        cases = {
+            "member": "        @c.BootstrapHeader: p 0\n        p.absent := 1\n",
+            "offset": "        size_t: x c.offsetof(c.BootstrapHeader; absent)\n",
+            "offset_value": "        size_t: x c.offsetof(7; length)\n",
+            "value": "        c.BootstrapHeader: p\n",
+            "unknown_base": "        @c.FILE: p 0\n        p.absent := 1\n",
+            "uninitialized_pointer": "        @c.BootstrapHeader: p\n        p.length := 1\n",
+            "executed_facts": "        layout\\BootstrapHeader()\n",
+        }
+        for name, body in cases.items():
+            with self.subTest(name=name):
+                probe = self.work / "probe.lm2"
+                probe.write_text("probe:\n    run:\n" + body, encoding="utf-8")
+                output = self.work / "refused.c"
+                output.unlink(missing_ok=True)
+                result = self.translate([FIXTURES / "c_layout_registry.lm2", probe], output)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertNotIn("Traceback", result.stderr)
+                self.assertFalse(output.exists())
+
     def test_fixed_char_literal_asan(self):
         self.native([FIXTURES / "fixed_char_literal.lm2"], {"first": 97, "last": 99},
                     compiler_flags=["-fsanitize=address", "-fno-omit-frame-pointer", "-g"])

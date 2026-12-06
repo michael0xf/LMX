@@ -2,19 +2,18 @@
 """Conservative structural-level audit for NEW LMX source files.
 
 This is not P0, a grammar validator, a type checker, or an execution test.
-It checks visible indentation transitions and missing multi-level tail cuts.
+Indentation completes vertical blocks in DATA and CODE, including deep dedents.
+Return/end/until/throw are ordinary source forms; this audit does not infer
+semantic roles or attach a return to a preceding body. It never inserts fences.
+An explicit fence of 3--80 dashes keeps its structural role.
+
 C strings/chars (including splices), triple-quoted raw literals, exact names,
 block text (= fences) and raw file comments (* fences) are shielded. Ordinary
 # comments do not create structural items. Blank lines inside shields do not
-close a block. Multiline bounded forms are reported for manual review; they
-are never rewritten. Canonical dotted levels are audited but not rewritten.
-
-end/return/until/throw may have profile-dependent terminal meanings. They are
-reported as review items, not rejected as proved syntax errors. --fix inserts
---- only at unambiguous ordinary multi-level cuts. --body-terminals also allows
-that insertion before return/until/throw in newly generated ordinary bodies;
-it is an explicit author-intent option, not a general terminal-role inference.
-Never use --fix indiscriminately on pre-existing examples or unknown sources.
+close a block. Multiline bounded forms are reported for manual review.
+Canonical dotted levels and established indentation columns are audited.
+--fix and --body-terminals remain accepted as compatibility options; the audit
+is read-only with either option.
 """
 from __future__ import annotations
 import argparse,json,re
@@ -102,9 +101,8 @@ def audit(path: Path, fix=False, body_terminals=False):
     if '{' in masked or '}' in masked:
         issues.append({'line':1,'kind':'mix_document_manual_review','fixable':False})
     complex_source=bool(issues)
-    can_rewrite=fix and not complex_source
     rawlines=text.splitlines(keepends=True); codelines=masked.splitlines(keepends=True)
-    cols=[0]; previous=0; depth=0; insert={}; bounded=[]; multiline_bounded=set()
+    cols=[0]; previous=0; bounded=[]; multiline_bounded=set()
     for ln,(raw,code) in enumerate(zip(rawlines,codelines),1):
         # Quotes on an ordinary line are safe; lines which start inside a
         # multiline payload can have a completely masked body and are ignored.
@@ -112,7 +110,7 @@ def audit(path: Path, fix=False, body_terminals=False):
         if not raw.strip() and ln not in protected:
             if bounded:
                 issues.append({'line':ln,'kind':'blank_inside_bounded_form','fixable':False})
-            cols=[0];previous=0;depth=0
+            cols=[0];previous=0
             continue
         if not stripped:
             continue
@@ -139,28 +137,14 @@ def audit(path: Path, fix=False, body_terminals=False):
                 if col!=cols[-1]:
                     issues.append({'line':ln,'kind':'unknown_indent_column','fixable':False})
             level=len(cols)-1
-        item=code[len(lead):].strip()
-        cutter=bool(re.fullmatch(r'-{3,80}',item)) or item.startswith('end:')
-        terminal=bool(re.match(r'(return|until|throw)(?:\s|:|$)',item))
-        if previous-level>1 and not cutter:
-            kind='terminal_cut_review' if terminal else 'missing_tail_cut'
-            can_fix=not dotted and (not terminal or body_terminals)
-            issues.append({'line':ln,'kind':kind,'from_level':previous,'to_level':level,'fixable':can_fix})
-            if can_rewrite and can_fix: insert[ln]=lead+'---\n'
         if level-previous>1:
             issues.append({'line':ln,'kind':'level_increase_jump','fixable':False})
-        previous=level;depth=level
+        previous=level
     for _,line in bounded:
         issues.append({'line':line,'kind':'unclosed_bounded_form','fixable':False})
     for line in sorted(multiline_bounded):
         issues.append({'line':line,'kind':'multiline_bounded_manual_review','fixable':False})
-    if fix and multiline_bounded:
-        insert.clear()
-    if fix and insert:
-        # The scan never rewrites tokens, strings or lines. Only inserted cuts.
-        result=''.join(insert.get(i,'')+line for i,line in enumerate(rawlines,1))
-        path.write_text(result,encoding='utf-8')
-    return {'file':str(path),'inserted_cuts':len(insert),'observations':issues,
+    return {'file':str(path),'inserted_cuts':0,'observations':issues,
             'rewrite_blocked_for_complex_source':complex_source or bool(multiline_bounded),
             'scope':'visible-level audit only; no P0/type/runtime validation'}
 
@@ -168,8 +152,8 @@ def audit(path: Path, fix=False, body_terminals=False):
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('paths',nargs='+',type=Path)
-    ap.add_argument('--fix',action='store_true')
-    ap.add_argument('--body-terminals',action='store_true')
+    ap.add_argument('--fix',action='store_true',help='compatibility option; the audit is read-only')
+    ap.add_argument('--body-terminals',action='store_true',help='compatibility option; no terminal-role inference')
     ap.add_argument('--json',type=Path)
     args=ap.parse_args()
     paths=[]

@@ -1,0 +1,145 @@
+include: "<string.h>"
+include: "<stdint.h>"
+
+Records:
+    request:
+        @c.KernelArena: arena
+        @c.KernelHeader: description
+        size_t: bytes
+        size_t: alignment
+        @: source
+        return: @byte
+        write:
+            if: arena = 0 || alignment = 0U || (alignment & (alignment - 1U)) != 0U
+                return: 0
+            if: arena.ready != 0
+                if: description = 0 || description.length != 6U
+                    return: 0
+                @@: fields (cast: (@@) description.storage)
+                @size_t: size_place (cast: (@size_t) fields[1])
+                @size_t: align_place (cast: (@size_t) fields[2])
+                if: bytes != \size_place || alignment != \align_place
+                    return: 0
+            ---
+            size_t: pointer_size c.sizeof(@)
+            size_t: record_alignment alignment
+            if: record_alignment < c.offsetof(c.KernelPointerAlignment; value)
+                record_alignment := c.offsetof(c.KernelPointerAlignment; value)
+            size_t: before (record_alignment - (pointer_size % record_alignment)) % record_alignment
+            size_t: prefix_span before + pointer_size
+            if: bytes > (cast: (size_t) -1) - prefix_span
+                return: 0
+            @byte: base Arena\request\allocate(arena; prefix_span + bytes; record_alignment)
+            if: base = 0
+                return: 0
+            @byte: value base + prefix_span
+            @@: prefix (cast: (@@) (value - pointer_size))
+            \prefix := description
+            if: bytes != 0U && source != 0
+                c.memcpy(value; source; bytes)
+            return: value
+    ---
+    typed:
+        @c.KernelArena: arena
+        @c.KernelHeader: description
+        @: source
+        return: @byte
+        write:
+            if: description = 0 || description.length != 6U
+                return: 0
+            @@: fields (cast: (@@) description.storage)
+            @size_t: size_place (cast: (@size_t) fields[1])
+            @size_t: align_place (cast: (@size_t) fields[2])
+            return: request\write(arena; description; \size_place; \align_place; source)
+    ---
+    address:
+        @byte: value
+        return: @c.KernelHeader
+        type_of:
+            if: value = 0
+                return: 0
+            @@: prefix (cast: (@@) (value - c.sizeof(@)))
+            return: (cast: (@c.KernelHeader) \prefix)
+    ---
+    header:
+        @c.KernelArena: arena
+        @c.KernelHeader: description
+        @c.KernelHeader: backing_type
+        @c.KernelHeader: parent
+        size_t: count
+        return: @c.KernelHeader
+        create:
+            if: description = 0
+                return: 0
+            if: Types\description\bytes(description) != c.sizeof(c.KernelHeader) || Types\description\alignment(description) != c.offsetof(c.KernelHeaderAlignment; value)
+                return: 0
+            @c.KernelHeader: family (cast: (@c.KernelHeader) value\read(description; 0U))
+            size_t: element_size c.sizeof(@)
+            size_t: element_alignment c.offsetof(c.KernelPointerAlignment; value)
+            if: family.length = 5U && c.memcmp(family.storage; "array"; 5U) = 0
+                @@: target_place (cast: (@@) value\read(description; 3U))
+                @c.KernelHeader: target (cast: (@c.KernelHeader) \target_place)
+                if: target = 0
+                    return: 0
+                element_size := Types\description\bytes(target)
+                element_alignment := Types\description\alignment(target)
+            else:
+                int: graph family.length = 9U && c.memcmp(family.storage; "structure"; 9U) = 0
+                int: meta family.length = 11U && c.memcmp(family.storage; "description"; 11U) = 0
+                if: graph = 0 && meta = 0
+                    return: 0
+                if: meta != 0 && count != 6U
+                    return: 0
+            ---
+            @byte: backing 0
+            if: count != 0U
+                if: backing_type = 0 || element_size = 0U || count > (cast: (size_t) -1) / element_size
+                    return: 0
+                @c.KernelHeader: backing_family (cast: (@c.KernelHeader) value\read(backing_type; 0U))
+                if: backing_family.length != 13U || c.memcmp(backing_family.storage; "native-buffer"; 13U) != 0
+                    return: 0
+                if: Types\description\bytes(backing_type) < count * element_size || Types\description\alignment(backing_type) < element_alignment
+                    return: 0
+                backing := typed\write(arena; backing_type; 0)
+                if: backing = 0
+                    return: 0
+            ---
+            @c.KernelHeader: result (cast: (@c.KernelHeader) typed\write(arena; description; 0))
+            if: result = 0
+                return: 0
+            result.parent := parent
+            result.length := count
+            result.storage := backing
+            return: result
+    ---
+    slot:
+        @c.KernelHeader: owner
+        size_t: index
+        return: @@
+        address:
+            @@: fields (cast: (@@) owner.storage)
+            return: @fields[index]
+    ---
+    value:
+        @c.KernelHeader: owner
+        size_t: index
+        return: @
+        read:
+            @@: fields (cast: (@@) owner.storage)
+            return: fields[index]
+    ---
+    restoration:
+        @byte: value
+        @: destination
+        size_t: capacity
+        return: int
+        read:
+            if: value = 0
+                return: 1
+            @c.KernelHeader: description address\type_of(value)
+            size_t: bytes Types\description\bytes(description)
+            if: bytes > capacity || (bytes != 0U && destination = 0)
+                return: 1
+            if: bytes != 0U
+                c.memmove(destination; value; bytes)
+            return: 0

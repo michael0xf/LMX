@@ -1,0 +1,77 @@
+include: "<string.h>"
+
+Graph:
+    shape:
+        @c.KernelArena: arena
+        @c.KernelHeader: parent
+        size_t: count
+        return: @c.KernelHeader
+        create:
+            if: arena = 0 || arena.ready = 0 || count > (cast: (size_t) -1) / c.sizeof(@)
+                return: 0
+            @c.KernelHeader: backing_type 0
+            if: count != 0U
+                backing_type := Types\buffer\intern(arena; count * c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value))
+                if: backing_type = 0
+                    return: 0
+            ---
+            @c.KernelHeader: result Records\header\create(arena; Types\owner\structure(arena); backing_type; parent; count)
+            if: result = 0 || count = 0U
+                return: result
+            @c.KernelHeader: absent_type Types\target\absent(arena; Types\owner\pointer(arena))
+            if: absent_type = 0
+                return: 0
+            @@: fields (cast: (@@) result.storage)
+            size_t: index 0U
+            while: index < count
+                fields[index] := Records\typed\write(arena; absent_type; 0)
+                if: fields[index] = 0
+                    return: 0
+                index += 1U
+            return: result
+    ---
+    slot:
+        @c.KernelArena: arena
+        @c.KernelHeader: owner
+        size_t: index
+        @byte: value
+        return: int
+        put:
+            if: arena = 0 || arena.ready = 0 || owner = 0 || value = 0
+                return: 1
+            if: Arena\address\owns(arena; (cast: (@byte) owner)) = 0 || index >= owner.length
+                return: 1
+            if: Records\address\type_of((cast: (@byte) owner)) != Types\owner\structure(arena)
+                return: 1
+            @@: fields (cast: (@@) owner.storage)
+            fields[index] := value
+            return: 0
+    ---
+    span:
+        @c.KernelArena: arena
+        @c.KernelHeader: source
+        size_t: source_index
+        @c.KernelHeader: destination
+        size_t: destination_index
+        size_t: count
+        return: int
+        copy_slots:
+            if: arena = 0 || arena.ready = 0 || source = 0 || destination = 0
+                return: 1
+            if: Arena\address\owns(arena; (cast: (@byte) source)) = 0 || Arena\address\owns(arena; (cast: (@byte) destination)) = 0
+                return: 1
+            @c.KernelHeader: structure_type Types\owner\structure(arena)
+            if: Records\address\type_of((cast: (@byte) source)) != structure_type || Records\address\type_of((cast: (@byte) destination)) != structure_type
+                return: 1
+            if: source_index > source.length || destination_index > destination.length
+                return: 1
+            if: count > source.length - source_index || count > destination.length - destination_index
+                return: 1
+            if: count > (cast: (size_t) -1) / c.sizeof(@)
+                return: 1
+            if: count = 0U
+                return: 0
+            @@: from (cast: (@@) source.storage)
+            @@: into (cast: (@@) destination.storage)
+            c.memmove(@into[destination_index]; @from[source_index]; count * c.sizeof(@))
+            return: 0

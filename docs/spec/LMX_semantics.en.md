@@ -633,7 +633,7 @@ interns descriptions and relocates references. Native modules must use this
 TypeRef ABI. Earlier four-byte-code runtime listings and acceptance receipts are
 historical until migrated; production implementation of this change is **NOT_RUN**.
 
-Ordinary indentation and explicit trailers close forms according to the [grammar](LMX_grammar.en.md#levels). A blank physical line outside escaped content closes **all** open vertical and short forms to the current document root, as a terminator at virtual level −1. Its indentation is irrelevant; a single newline between nonblank lines is not this event. The root survives and subsequent forms begin there. A blank line creates no field, empty Structure, executable instruction or return; it does not synthesize missing paired delimiters. Within Mix it closes the local Mix document's block, not the surrounding document or its `}`. EOF still closes a completed ordinary block. Generated source must put blank lines only at intended full boundaries.
+Ordinary indentation and explicit structural boundaries close forms according to the [grammar](LMX_grammar.en.md#levels). A blank physical line outside escaped content closes **all** open vertical and short forms to the current document root, as a terminator at virtual level −1. Its indentation is irrelevant; a single newline between nonblank lines is not this event. The root survives and subsequent forms begin there. A blank line creates no field, empty Structure, executable instruction or return; it does not synthesize missing paired delimiters. Within Mix it closes the local Mix document's block, not the surrounding document or its `}`. EOF still closes a completed ordinary block. Generated source must put blank lines only at intended full boundaries.
 
 Constructing a body description does not execute it. A named Structure is declared in a data context; a headed form in code calls its resolved head. An anonymous body executes only under its receiving contract. Lexical parenthood follows written structure and the explicit copying/qualification rules, independently of storage ownership. No hidden procedure, second authoritative graph or persistent namespace is created. Names and retained comments follow [§4](#fields); comments do not execute.
 
@@ -1197,7 +1197,7 @@ Only declarations introduce names into the namespace, including named Structure 
 
 The compiler checks declarations at each level of the DATA and CODE of a call. One source declaration may execute repeatedly. [Declaration levels](#shadowing-levels).
 
-If `A: B` occurs before the declaration of `B` in the same DATA, the earlier `B` can denote an already visible outer name. If the consumer requires a reference and there is no visible name, lookup fails. An atom stored as a word does not acquire a link to a later declaration. In CODE `K()` and `K: ...` call the visible `K`. A local place becomes visible when execution reaches its declaring method. Parentheses and trailers preserve this order.
+If `A: B` occurs before the declaration of `B` in the same DATA, the earlier `B` can denote an already visible outer name. If the consumer requires a reference and there is no visible name, lookup fails. An atom stored as a word does not acquire a link to a later declaration. In CODE `K()` and `K: ...` call the visible `K`. A local place becomes visible when execution reaches its declaring method. Parentheses and structural boundaries preserve this order.
 
 The clean graph is built once. Mutual references between Structures at construction are expressed only by direct paths through the fields or slots of an already available base. From an already available Structure `S`, `S[i]` selects a physical slot and `S\[i]field` selects an occurrence of the field `field`. A named first path segment must itself already be visible. The path addresses the stored field and preserves its identity. Reading it through the path does not execute a computed RHS.
 
@@ -1235,7 +1235,7 @@ Neither call entry nor a graph write clears native. A local write changes only t
 
 An executable body is a structural expression. A declaration does not run it; a name in a whole-value position denotes its reference. Explicit `A()` or `call(@A)` executes it under common argument selection, while a node reached by CODE/Expression traversal follows the [name/parent guard](#expression-structure-parent-guard). `A()` has no written actual, whereas `A: ()` contains one empty Structure and follows the receiving contract. A result is described by the parent's `return` field; without that description the call supplies no result value. Declared throws and other call restrictions remain those of the candidate, not policies transferred from a signature template.
 
-Bare `return` exits without a value; `return: value` is admitted only where the result is described by the `return` field of the data ([`return` in data](#return-in-data)). At the opening level, `return` may also be a trailer for any callable Structure under the general grammar rule; it is not a closer for a non-callable Structure. Explicit `end: Head` is optional; Head is the written head of the Structure being closed. Reaching the end of a body without `return` does not synthesize a return node.
+Bare `return` exits without a value; `return: value` is admitted where DATA describes the result. A return inside CODE acts at its written level; a return in DATA describes that DATA's result contract. A written `end: Head` has only the optional completion meaning assigned by its semantic handler. Ordinary body completion supplies no return value. [Completion semantics](#completion-semantics).
 
 A path through a Structure reads a field without adding an invocation of the selected Structure or callable. A computed declaration is not executed by a path either: the path reads its record ([explicit path](#path-reads-no-execution)). A path from the data -- `D\x` with `D = parent(M)` -- addresses the source graph; bare `x` and `@x` in a call address the logical place selected by binding ([binding](#binding-places)). The call's own place and a graph field are different places even when their initial values match.
 
@@ -1496,6 +1496,28 @@ In CODE, `chosen(text := "x"; count := 3)` maps text to position 2 (`s`) and cou
 A `dynamic: x` declaration in the actual DATA/parent is included in the ordinary number and order of formals. Its type is computed by the normal rules from admitted actuals or the selected source in the original declaration context. Signature/reflection/partial retain that source declaration and position; they must not omit the input or substitute a universal `@` TypeRef. If the type is not yet determined, the ordinary demand/selection rules govern; no fabricated resolved signature is reported. Receiving permission does not become a new component of callable type identity. There is no separate non-dynamic form of this computed-type declaration; explicitly typed value computation and ordinary type expressions remain distinct.
 
 Signature matching extracts a type shape; it transfers no defaults, requiredness, throws or execution policy from the template. `StepSignature :: (int: step 1)` describes one int input and no result, but its 1 does not become a default of the candidate. A compatible candidate with a required input can reject an omitted actual despite positive signature match; hidden autofill cannot rescue it during selection. After explicit supply, implicit binding uses the candidate's real names, declarations and receiving dynamic policy, not the signature labels. A positive signature comparison never proves identical algorithms or admissibility of every future actual set.
+
+<a id="completion-semantics"></a>
+### Source levels, return and end
+
+The source parser builds nesting from indentation and explicit structural boundaries. A decrease through any number of established levels completes the intervening blocks and places the next field under the indicated parent. This is sufficient in both DATA and CODE; an explicit closing word or fence is optional. `return`, `end` and `until` remain ordinary written occurrences at their source levels.
+
+In CODE, a return at the same body level as `if` and `else` is the next statement of the enclosing method. Both branches in the following valid body fragment reach the final return:
+
+```lmx
+@size_t: place reserve_query\find(arena; item)
+if: place = 0
+    \result := item.length
+else:
+    \result := \place
+return: 0
+```
+
+A headed Structure in CODE is a call; Structure declarations belong to DATA. The following sibling return therefore acts in the enclosing callable. In DATA, a return field describes the result contract for methods using that DATA. To execute a return in a method, write it inside that method's CODE. The written context determines the role; return is not a trailer for a preceding Structure.
+
+The semantic handler interprets an optional `end: head` against the complete head, source position and applicable context. Stored data can retain end as an ordinary field, and a local Mix document uses the same source parser with the Mix handler's meaning for end.
+
+[Parser and semantic boundary](LMX_grammar.en.md#parser-semantic-boundary) · [return and end](LMX_grammar.en.md#close). A fence of 3–80 dashes, blank physical lines, paired delimiters and protected literals retain their structural roles.
 
 <a id="return-in-data"></a>
 #### `return` in data
@@ -2164,7 +2186,7 @@ Control methods determine how their structural bodies are consumed. Membership i
 
 `match` selects a suitable branch using expressed patterns. Branches can be pattern/body pairs or explicit Structures according to the profile; `default` is a profile-defined pattern, not a universal effect of an arbitrary name. Pattern union and exhaustive-coverage requirements belong to the contract. There is no automatic fallthrough unless explicitly defined.
 
-`while` checks its condition before each iteration and can execute its body zero times. Closing `until` establishes a postcondition: the body executes at least once and repeats while the condition is false. An anonymous body closed by `until` is such a loop in the current activation, as any control body; a named Structure closed by `until` is an ordinary named Structure whose executable body is that loop: a form of data declares it, and declaring it does not run the loop -- a call does (by the method `call` or by a form calling it by name in code: `S()`, `S(args)`; see [structural call](#call-receivers)); in code the same form is a call of its head, not a declaration: the fields after the head are actual arguments, and it is an error when the head names neither a callable nor a Structure, or when these fields are not accepted by the general [choice of the declaration](#declaration-selection) ([the roles `data` and `code`](#data-code-roles)). Core `for` contains initialization, condition, step and body; initialization runs once, followed by condition, body and step. Range shorthands require a separately selected profile and do not alter this core form.
+`while` checks its condition before each iteration and can execute its body zero times. `until` establishes a semantic postcondition: the body executes at least once and repeats while the condition is false. An anonymous body with that `until` postcondition is such a loop in the current activation, as any control body; a named Structure with that `until` postcondition is an ordinary named Structure whose executable body is that loop: a form of data declares it, and declaring it does not run the loop -- a call does (by the method `call` or by a form calling it by name in code: `S()`, `S(args)`; see [structural call](#call-receivers)); in code the same form is a call of its head, not a declaration: the fields after the head are actual arguments, and it is an error when the head names neither a callable nor a Structure, or when these fields are not accepted by the general [choice of the declaration](#declaration-selection) ([the roles `data` and `code`](#data-code-roles)). Core `for` contains initialization, condition, step and body; initialization runs once, followed by condition, body and step. Range shorthands require a separately selected profile and do not alter this core form.
 
 `each` consumes a container's elements or an explicitly selected iterator. The iterator produces an element through `yield` and indicates completion by declared `throw: Stop`; `None` can be an ordinary element and does not replace end-of-stream. Other exceptions propagate under their declarations. A source reference `words` differs from `words()`: the latter explicitly invokes the expression with no arguments.
 

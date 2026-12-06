@@ -297,11 +297,6 @@ rebuild frontend вызывает build-frontend-host. rebuild runtime соби�
    полный прогон идёт без ссылки, с frontend отпечатка в роли FE0:
    `FE0_OVERRIDE=<frontend отпечатка> LW_SKIP_PARTS=1 bash dev/leaf_writer/opus/l1/start_pf_s5.sh LABEL` (на WSL —
    `bash dev/pointer_forms/coder/p2911/wsl_s5_full.sh LABEL`), широкий набор — отдельным запуском `wsl_wide_run.sh`.
-   На Windows, пока отпечаток win-цели старше линии ([D-110](steps/defects.md#windows-chain-at-old-generation-d110-20261205)),
-   — та же форма с frontend отпечатка win-цели: база, `T1` и `RT0` берутся из `build2/` (стадия `s3-01`), а `build-self`
-   идёт инструментом HEAD первым — он печатает в стадию свежие заголовки, и ядро переводится против них
-   (5 декабря 2026: `win-s5-15-r2`, [свидетельство](steps/witnesses/wsl-acceptance-20261204/README.md), часть 7). После
-   неё на Windows возможна короткая сборка `--quick win-s5-15-r2`.
 5. Свидетельство `steps/witnesses/<шаг>-<дата>/README.md` с хешами и расписками; `steps/current.md` называет
    принятую сборку и дату.
 

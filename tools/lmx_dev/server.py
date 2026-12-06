@@ -16,6 +16,10 @@ from .runner import Runner, public_result
 from .spec import SpecIndex
 from .server_state import ServerState, declared_tools, relative_paths
 from .docs_audit import DocsAudit
+# Imported at start, not inside tool bodies: runner.py and graph_tools.py reach new_sources and
+# source_catalogue lazily, and the start snapshot (server_state.loaded_modules) must cover them.
+from . import new_sources, source_catalogue
+from .graph_tools import GraphTools
 
 
 def create_server(index: SpecIndex, runner: Runner) -> FastMCP:
@@ -118,7 +122,6 @@ def create_server(index: SpecIndex, runner: Runner) -> FastMCP:
             raise
 
     async def graph_operation(name, *arguments):
-        from .graph_tools import GraphTools
         stop = Event()
         method = getattr(GraphTools(runner.root, runner.config, cancel=stop), name)
         task = asyncio.create_task(asyncio.to_thread(method, *arguments))
@@ -161,7 +164,6 @@ def create_server(index: SpecIndex, runner: Runner) -> FastMCP:
         read-only connection with a read authorizer and a time limit. INSERT, ATTACH and PRAGMA are
         refused. Results report stale-file counts and explicit pagination.
         """
-        from .graph_tools import GraphTools
         return await asyncio.to_thread(GraphTools(runner.root, runner.config).query_catalogue,
                                        query, parameters, sql, offset, limit, timeout_ms)
 

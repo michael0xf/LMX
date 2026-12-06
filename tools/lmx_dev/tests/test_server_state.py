@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import ast
 import hashlib
 import importlib.util
 import json
@@ -9,10 +10,28 @@ import sys
 import tempfile
 import unittest
 
-from tools.lmx_dev.server_state import RECONNECT_ACTION, RESTART_ACTION, ServerState
+from tools.lmx_dev.server_state import RECONNECT_ACTION, RESTART_ACTION, ServerState, loaded_modules
 
 
 ROOT = Path(__file__).resolve().parents[3]
+
+
+def package_closure() -> set[str]:
+    """Modules of tools/lmx_dev reachable from server.py by any import statement, function bodies included."""
+    package = ROOT / "tools/lmx_dev"
+    names, pending = set(), ["server"]
+    while pending:
+        name = pending.pop()
+        if name in names:
+            continue
+        names.add(name)
+        for node in ast.walk(ast.parse((package / f"{name}.py").read_text(encoding="utf-8"))):
+            if isinstance(node, ast.ImportFrom) and node.level == 1:
+                if node.module:
+                    pending.append(node.module.split(".")[0])
+                else:
+                    pending.extend(alias.name for alias in node.names)
+    return names
 
 
 class ServerIdentity(unittest.IsolatedAsyncioTestCase):
@@ -82,6 +101,15 @@ class ServerIdentity(unittest.IsolatedAsyncioTestCase):
         status = state.status()
         self.assertFalse(status["stale"])
         self.assertIsNone(status["action"])
+
+    def test_start_snapshot_covers_every_module_the_server_can_import(self):
+        import tools.lmx_dev.server  # noqa: F401  (imports the modules tools use at start)
+        closure = package_closure()
+        # The lazily imported modules must be reached by the walk, or the check below proves nothing.
+        self.assertTrue({"graph_tools", "new_sources", "source_catalogue"} <= closure, closure)
+        for name in sorted(closure):
+            self.assertIn(f"tools.lmx_dev.{name}", sys.modules, name)
+        self.assertTrue({f"tools/lmx_dev/{name}.py" for name in closure} <= set(loaded_modules(ROOT)))
 
     def test_changed_mcp_json_says_restart_the_session(self):
         state = ServerState(self.root)

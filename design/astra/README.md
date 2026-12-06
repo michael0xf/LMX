@@ -14,6 +14,9 @@
   директории, [карта переноса](../../lmx-dev/kernel-draft/PORTING.md),
   [результаты проверок](../../lmx-dev/kernel-draft/VERIFICATION.md) и
   [продолжение для Opus](../../lmx-dev/kernel-draft/HANDOFF.md). `src/` оставлен проверенной сборке.
+- [from_fable_to_astra_about_kernel_redesign.md](from_fable_to_astra_about_kernel_redesign.md) — проверка
+  черновика ядра от Fable: что соответствует норме, шесть решений, требующих переделки, заделы Message и
+  L3 Thread, вопросы к Astra.
 - [Parser и семантическое завершение](../../work_plan.md#parser-semantic-closure-20261206) — уточнение
   автора о нейтральных `return`/`end`, отражённое в документах и Python-проверках.
 

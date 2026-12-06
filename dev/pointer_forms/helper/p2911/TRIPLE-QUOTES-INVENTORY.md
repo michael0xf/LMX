@@ -84,8 +84,8 @@ L1 (бэкенд)
 - l2src/tests/entry_puts_triple_lead_sq.lm2 | `''''hello'''` — то же в одинарных; печатает 'hello (harness :2963; :230,272).
 - l2src/tests/entry_puts_triple_long.lm2 | 100 знаков x между """…""" — полная длина без усечения (harness :2964, Says 'x'*100; :231,273).
 - l2src/tests/entry_puts_triple_runs.lm2 | `a"b""c""""d` — смешанные серии 1/2/4 кавычек внутри; печатает a"b""c"""d (harness :2965; :232,274).
-- l2src/tests/entry_puts_triple_seven.lm2 | `"""""""x"""` (семь слева, три справа) — печатает """x; по next_core_tasks_v3.md:22 НЕ проверяет поддержку N=7: прежний результат получен разбором первых трёх кавычек как ограничителя (harness :2966; steps/generated-diagnostic-migration-20260930.md:233,275).
-- l2src/tests/entry_puts_triple_seven_sq.lm2 | `'''''''x'''` — та же форма в одинарных; печатает '''x; та же оговорка (harness :2967; :234,276; next_core_tasks_v3.md:22).
+- l2src/tests/entry_puts_triple_seven.lm2 | `"""""""x"""` (семь слева, три справа) — печатает """x; по work_plan.md:22 НЕ проверяет поддержку N=7: прежний результат получен разбором первых трёх кавычек как ограничителя (harness :2966; steps/generated-diagnostic-migration-20260930.md:233,275).
+- l2src/tests/entry_puts_triple_seven_sq.lm2 | `'''''''x'''` — та же форма в одинарных; печатает '''x; та же оговорка (harness :2967; :234,276; work_plan.md:22).
 - l2src/tests/entry_puts_triple_single.lm2 | `a''''b'''` — внутренняя длинная серия в одинарной форме; печатает a'''b (harness :2968; :235,276).
 Контекст: 15 фикстур c.puts «не прогоняются нигде» на момент замера — steps/gate-measure-20260927.md:35; сейчас они закейтированы строками harness G4 (tools/l2_harness.ps1:2946,2956–2968). Прежний replay: steps/witnesses/l2tools170-20261023/replay-results.tsv:21–29 (fence4: 0:1 0:1, diag none/same, SAME). Список имён также в steps/critical-graph-pointer-fix-20261002.md:1602–1609.
 
@@ -118,9 +118,9 @@ L1 (бэкенд)
 - Самопроверка корпуса строк (побайтное сравнение кандидата с базой по всем .lmx корпуса; CORPUS=$R/tests/parser/current, a2_checks.sh:20), a2_checks.sh:34:
   «python -I "$T/p0_same.py" "$BGRAPH" "$GRAPH" "$CORPUS" "$EXPB" > p0-same.out 2>&1» (скрипт steps/handoff/coder-20261129/coder-tools-20261129/p0_same.py; рядом p0_same_tree.py).
 - Прогон entry_puts-фикстур (включая все D-96): «powershell -NoProfile -ExecutionPolicy Bypass -File tools\l2_harness.ps1» (tools/l2_harness.ps1:37); строки ожиданий — tools/l2_harness.ps1:2960–2968.
-Упоминания числа случаев: next_core_tasks_v3.md:5022 («Обновлённый parser-suite прошёл 140 случаев»); текущая база 715 — steps/current.md:293, witness steps/witnesses/p0-graph-parts-20261129/notes.md:85–86.
+Упоминания числа случаев: work_plan.md:5022 («Обновлённый parser-suite прошёл 140 случаев»); текущая база 715 — steps/current.md:293, witness steps/witnesses/p0-graph-parts-20261129/notes.md:85–86.
 
-Норма для D-96: правило ограничителей 3–80 — steps/defects.md:15, docs/spec/LMX_grammar.ru.md#raw-quotes (якорь из defects.md:6326,15); первая задача плана с таблицей приёмки — next_core_tasks_v3.md:3–31 (пункт 3 на :22; таблица «Проверки приёмки» на :24–31).
+Норма для D-96: правило ограничителей 3–80 — steps/defects.md:15, docs/spec/LMX_grammar.ru.md#raw-quotes (якорь из defects.md:6326,15); первая задача плана с таблицей приёмки — work_plan.md:3–31 (пункт 3 на :22; таблица «Проверки приёмки» на :24–31).
 
 ## B3 — серии из 4+ одинаковых знаков в корпусе
 

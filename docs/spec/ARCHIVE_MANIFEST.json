@@ -82,8 +82,8 @@
     },
     {
       "path": "CORE.md",
-      "bytes": 49438,
-      "sha256": "973e684add1cb00ffad620906bbb139a61323bbbeebb36eea217f3f74c7013e0"
+      "bytes": 63383,
+      "sha256": "b7c861b983f84dc10d6a16b14745334d28b1b28454c8eac72c79cc0552c8d15a"
     },
     {
       "path": "CORE_FUNCTIONS.md",
@@ -162,8 +162,8 @@
     },
     {
       "path": "L2_L3_CODING_INSTRUCTION.md",
-      "bytes": 54263,
-      "sha256": "9000a55ea8cbd100144b789b8fc7aeac7dc9087cc0a6dada9d7898ff64df4ebd"
+      "bytes": 66596,
+      "sha256": "61cc63d07e5bc64d77beee37033adf547d5ecb0e94f4321dbeaed02d4e583293"
     },
     {
       "path": "L2_spec_en.md",
@@ -237,8 +237,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 21249,
-      "sha256": "0effd7a245c0f1f790a845623c6162fcb266e5ba5cad38d3aabf07a43907db75"
+      "bytes": 22032,
+      "sha256": "81ecadd715208558c723e7a60e00f2e9ba5a346e499b73b8606491795b968d5b"
     },
     {
       "path": "RESTORATION_2026-11-23.md",

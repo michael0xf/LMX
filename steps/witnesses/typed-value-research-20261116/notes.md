@@ -24,7 +24,7 @@ typed chunks of the arena may stay; arenas attach other arenas within a Message 
 never accessed from several threads. The norm is written in
 [L2 §3–§4](../../../docs/spec/L2_spec_en.md#value-record) and in
 [the kernel specification §2.0](../../../docs/spec/kernel-implementation.en.md#value-record); the order
-of work is [plan M15](../../../next_core_tasks_v3.md#typed-value-records). The language does not
+of work is [plan M15](../../../work_plan.md#typed-value-records). The language does not
 change.
 
 Revision studied: `main` b795a69d with slice 410 (published as a0d5705a). Host: AMD Ryzen 7 5800H

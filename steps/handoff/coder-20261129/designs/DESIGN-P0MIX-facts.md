@@ -1,7 +1,7 @@
 # The resumable input of the common P0 for Cursor/MIX: the facts read before the design (coder, 14:15 SP 2026-11-28)
 
 Not a design. The order: Sol, SOL-CODER-P0-MIX-PYTHON-PRIORITY-20261128 (the author raised the priority of the
-preparatory common P0); the plan `next_core_tasks_v3.md#p0-mix-python-priority-20261128`; the draft contract
+preparatory common P0); the plan `work_plan.md#p0-mix-python-priority-20261128`; the draft contract
 `docs/com.mtk.map/p0/README.md` (a DRAFT: its API is not to be invented into the acting P0).
 
 ## 1. Where the P0 lives

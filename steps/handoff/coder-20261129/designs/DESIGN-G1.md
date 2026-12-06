@@ -6,7 +6,7 @@
 База: HEAD `cb1690bcd` = origin/main. Принятая связка: `build2/sol-address-array-type-20261127/stage`
 (Graph `pointer02` 1e32e163, tool05 62345daf, runtime12 2fbd1e7d / ea4cb85b; frontend
 `CF/sol-k4-build-17/sol-k4-feh01/l2trans.exe` 8c60899a). Расписка: `pointer02-parser` — PARSER-SUITE 477 cases, 0 failed.
-Норма: `docs/spec/BRACKET_SUBPARSER.ru.md`; план — `next_core_tasks_v3.md`, этап 1, пункты 1, 2, 5.
+Норма: `docs/spec/BRACKET_SUBPARSER.ru.md`; план — `work_plan.md`, этап 1, пункты 1, 2, 5.
 
 ## 1. Факты о текущем механизме
 

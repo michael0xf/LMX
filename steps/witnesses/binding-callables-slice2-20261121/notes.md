@@ -1,7 +1,7 @@
 # One contract of a place: own place, the caller's transparent place, the former binding (slice 2 of «binding and callables»)
 
 Written 2026-11-21 by Fable, the coordinator and the single writer of main. This is step 21.4 of the plan section
-`next_core_tasks_v3.md#docs-20261121`, step 2 of `#binding-callables-20261119`. The design, the change of the kernel
+`work_plan.md#docs-20261121`, step 2 of `#binding-callables-20261119`. The design, the change of the kernel
 and of the emitter, the 46 rows, the kernel self-test, the six re-pins and the 22 mutants are by the peer session
 opus, on the pipeline token. Fable set the bounds before the code (the executor's answers Р110 and Р114 in
 `LMX_blog/q/fable-self-answers-20261110.md`), read the design and the final diff, stopped the second candidate for

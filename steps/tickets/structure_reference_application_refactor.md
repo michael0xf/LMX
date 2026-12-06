@@ -2,7 +2,7 @@
 
 Date: 2026-10-02; revised under the author's 2026-10-13 receiver rule. Status: **SUPERSEDED 2026-10-14 — historical, not an implementation contract**. Owner: none.
 Dependency: close critical_graph_bug, then critical_pointer_to_struct_bug.
-The 2026-10-14 one-name-per-level and repeated-form-assignment decision supersedes the same-name-occurrence and assignment direction claims below. The active contract and gate are in [unique-name-reference-migration-20261014.md](unique-name-reference-migration-20261014.md) and [next_core_tasks_v3.md](../../next_core_tasks_v3.md). Do not implement or test the old acceptance list here. In particular, with both `A` and `b` known, `A: b` assigns the value of `b` to `A`, not the reverse; `@: b B` writes the existing `b` place if `b` is known.
+The 2026-10-14 one-name-per-level and repeated-form-assignment decision supersedes the same-name-occurrence and assignment direction claims below. The active contract and gate are in [unique-name-reference-migration-20261014.md](unique-name-reference-migration-20261014.md) and [work_plan.md](../../work_plan.md). Do not implement or test the old acceptance list here. In particular, with both `A` and `b` known, `A: b` assigns the value of `b` to `A`, not the reverse; `@: b B` writes the existing `b` place if `b` is known.
 
 ## Historical rules (superseded where conflicting)
 

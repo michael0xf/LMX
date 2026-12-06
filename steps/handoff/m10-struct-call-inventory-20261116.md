@@ -133,8 +133,8 @@ end: anon
   Замечание «Standalone `---` там теперь DATA» (to_fable.md, срез409) для кода отменено. Следствия: var_own_nested 89
   (`anon`) сохраняет ожидание 4 **без** `until: 1`; 251 открывающий `---` в 53 dyn-файлах и graph/post_loop
   сохраняют исполнение, переписывать их не нужно; исполнение безымянной Structure в коде — отдельная работа frontend,
-  обходчика и чистого графа ([M10](../../next_core_tasks_v3.md#m10), решения 2026-11-16, п. 4); присваивание между
-  безымянными Structure, как `(a b c) := myFn()`, — общий случай присваивания ([M6](../../next_core_tasks_v3.md#m6)).
+  обходчика и чистого графа ([M10](../../work_plan.md#m10), решения 2026-11-16, п. 4); присваивание между
+  безымянными Structure, как `(a b c) := myFn()`, — общий случай присваивания ([M6](../../work_plan.md#m6)).
 - **В2 → исполняется сама `s`.** Callable — просто Structure: `call(D s)` исполняет саму `s`, а не `s\code`; тело над
   другими данными — `call(D s\code)`, обычный вызов — `call(A s\data s\code)`
   ([журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-16.md#callable-is-structure)). Следствия: записи `call: held D` и `call: one D`, где

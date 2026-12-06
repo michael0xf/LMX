@@ -1,7 +1,7 @@
 # TEXT-CYCLE A — the graph printers: `lmx_graph_dump*`, the print modes of `l2_graph_tool.lm2`, what each loses
 
 Helper (A/B/D worker), 4 December 2026. Request ID: **CODER-HELPER-S5-TEXTCYCLE-20261204-S5**.
-Norm: plan `next_core_tasks_v3.md` #source-roundtrip-after-parser-20261129 (:483–496; the criterion :481);
+Norm: plan `work_plan.md` #source-roundtrip-after-parser-20261129 (:483–496; the criterion :481);
 `docs/spec/LMX_semantics.ru.md` #source-codec (:2667–2674) and #from-lmx-contract (:2676–2679);
 `docs/spec/kernel-implementation.ru.md` #codec (:1121–1143); `docs/spec/LMX_grammar.ru.md` #mix (:785–803);
 `steps/tolmx-receivers-20261117.md`; `projects/graph-input.md` «Существующие входы построителя» (:39–50).

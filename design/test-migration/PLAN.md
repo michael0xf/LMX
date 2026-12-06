@@ -2,8 +2,8 @@
 
 Sonnet, 29 ноября 2026. Поручения Codex `LMX-NOV29-BINDING-TEST-MIGRATION-20261129-01`,
 `-02` и `LMX-STRUCTURAL-CALL-MIGRATION-TEMPLATE-20261129-01`.
-[Порядок в плане v3](../../next_core_tasks_v3.md#test-current-semantics-20261129),
-[шаблон переноса](../../next_core_tasks_v3.md#structural-call-migration-template-20261129),
+[Порядок в плане v3](../../work_plan.md#test-current-semantics-20261129),
+[шаблон переноса](../../work_plan.md#structural-call-migration-template-20261129),
 [пункт чеклиста](../../next_core_tasks_v3_checklist.md#test-current-semantics-acceptance-20261129).
 
 ## Опись

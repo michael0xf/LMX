@@ -1,7 +1,7 @@
 # The selection of a declaration at calls: the readings W and E (step 21.5 of the edition of 2026-11-21)
 
 Written 2026-11-23 by Fable, the coordinator and the single writer of main. This is step 21.5 of the plan section
-`next_core_tasks_v3.md#docs-20261121`. The change of the kernel module, the fixtures, the expected dumps and the
+`work_plan.md#docs-20261121`. The change of the kernel module, the fixtures, the expected dumps and the
 mutants are by the peer session opus, on the pipeline token. Fable set the rules before the code (the executor's
 answers Р102, Р103, Р129, Р130 and Р144 in `LMX_blog/q/fable-self-answers-20261110.md`), pinned every new and every
 re-pinned row from the norm before the run, verified the tree against the helper's hashes, built the runtime, the

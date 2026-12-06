@@ -4,7 +4,7 @@
 [структурные формы объявляют или вызывают](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-10.md#forms-declare-or-call),
 [объявление, а не присваивание](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-10.md#colon-declares-not-assigns); поручение автора —
 «Вездев коде гдехотели присваивание в таких местах -- просто поменяй на ":="». План — раздел
-[M7](../../../next_core_tasks_v3.md#m7): шаги 1–3 для понижения L3 и обходчика — фикстуры `selfbuild/tests` вне
+[M7](../../../work_plan.md#m7): шаги 1–3 для понижения L3 и обходчика — фикстуры `selfbuild/tests` вне
 `tests/graph`. Отказ (шаг 4) не вводился: понижение L3, машинный путь L2 и обходчик принимают запись двоеточием как
 прежде.
 
@@ -80,7 +80,7 @@
   головы (`x: j`, `w: k`); объявления через `merge` (`pack: merge(...)`, `Copy: merge: Holder`,
   `b: immutable: merge(Holder)`) — вопрос П4; место под Structure в голове (`Point: p`, `Shape: p`, `Q: q`,
   `Inner: ref`, `Bad: p`) — вопрос П1; составная форма `cell: int: 1` и поле операнда `(a: int: 5)` — раздел
-  [M9](../../../next_core_tasks_v3.md#m9). Список по тексту — `records/probes/l3-residual.txt`.
+  [M9](../../../work_plan.md#m9). Список по тексту — `records/probes/l3-residual.txt`.
 - **Вторые головы в трёх фикстурах отказов**: `y: 7` в теле Structure при известном `int: y`
   (`occurrence_bare_refused`), `hits: 2` в корне (`occurrence_node_refused`), `` `x`: 5 ``
   (`quoted_colon_head_limit`). Это предмет самих фикстур; по норме такая форма — ошибка, и их пересмотрит шаг 4.

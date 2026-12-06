@@ -7,7 +7,7 @@ Owner: Codex (single writer/build slot). Work in progress, not an implementation
 
 Take this ticket **after critical_graph_bug**, before
 [structure_reference_application_refactor](structure_reference_application_refactor.md)
-and the remaining [v3 plan](../../next_core_tasks_v3.md). Preserve the current
+and the remaining [v3 plan](../../work_plan.md). Preserve the current
 writer's source and active gate; do not start a competing writer/build.
 
 The author identifies this as a pre-existing bug, independent of the later
@@ -511,4 +511,4 @@ on ownership; `DONE <sha> <UTC time>` only after all acceptance is established.
 
 Next: structure_reference_application_refactor, then the v2 dependency queue.
 
-Дальше — продолжать активный `next_core_tasks_v3.md`; прежние планы сохранены в истории Git.
+Дальше — продолжать активный `work_plan.md`; прежние планы сохранены в истории Git.

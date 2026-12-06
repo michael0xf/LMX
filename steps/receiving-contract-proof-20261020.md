@@ -2,7 +2,7 @@
 
 Ненормативный checkpoint реализации, 2026-10-20. Public dev остаётся
 `0b8c6ded`; исходники84 пока private. Цель и writer/build —
-[current.md](current.md), дальнейший маршрут — [v3](../next_core_tasks_v3.md).
+[current.md](current.md), дальнейший маршрут — [v3](../work_plan.md).
 Не считать этот локальный срез выполненной самосборкой или общим gate.
 
 ## Причина и механизм

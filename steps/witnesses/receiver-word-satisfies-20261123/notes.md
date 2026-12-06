@@ -1,7 +1,7 @@
 # The word of the receiver in the code: `implements` becomes `satisfies` (step 22.4 of the edition of 2026-11-22)
 
 Written 2026-11-23 by Fable, the coordinator and the single writer of main. This is step 22.4 of the plan section
-`next_core_tasks_v3.md#docs-20261122`. The inventory of the places is by the peer session haiku, the reviewed
+`work_plan.md#docs-20261122`. The inventory of the places is by the peer session haiku, the reviewed
 scenario of the change by the peer session sonnet; Fable found the place where a plain replacement breaks the
 kernel, decided what the step covers (the executor's answers Р141 and Р142 in
 `LMX_blog/q/fable-self-answers-20261110.md`), applied the scenario, built every component from the tree and ran the

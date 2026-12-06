@@ -18,7 +18,7 @@ Evidence:
 
 ## 0. Anchor: plan section 29.9 (an open item, not new work)
 
-This step continues next_core_tasks_v3.md section 29.9, "Перенос объявлений на префиксные типы"
+This step continues work_plan.md section 29.9, "Перенос объявлений на префиксные типы"
 (:1499-1539, the author's clarification of 26 Nov).
 - On 26 Nov it was the plan's first task (b734d0bda): prefixes in every TYPE position, then a mechanical migration of
   sources, examples and tests.

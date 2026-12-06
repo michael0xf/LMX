@@ -6,7 +6,7 @@
 [части описания вызываемого видят друг друга](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#callable-parts-visibility),
 [все трейлеры закрывают и более чем один уровень](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#trailers-close-many-levels),
 [один уровень не требует закрытия](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#one-level-needs-no-close). План — раздел
-[M11](../../../next_core_tasks_v3.md#m11), шаг 5, подшаг 5б, вторая часть, срез без парсера. Чтения исполнителя —
+[M11](../../../work_plan.md#m11), шаг 5, подшаг 5б, вторая часть, срез без парсера. Чтения исполнителя —
 Р21 (пункт 7) и Р24 в [ответах](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/fable-self-answers-20261110.md).
 
 Срез меняет чистый граф (построитель, интерпретатор, выпускаемый `native`) и его фикстуры, проверку `graph-check`

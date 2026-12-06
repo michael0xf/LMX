@@ -10,9 +10,9 @@ carrier). Verified with `python -I -B dev/pointer_forms/coder/p2911/shadow_check
 copies). `l2_frontend_values.lm2` likewise — carrier `dev/pointer_forms/sonnet/src/l2src/l2_frontend_values.lm2`,
 SAME. HEAD at measurement: 2a1123345.
 
-**Norm.** [next_core_tasks_v3.md :530](../../next_core_tasks_v3.md) — the square slice carries "удаление повторного
-сканирования"; [:532](../../next_core_tasks_v3.md) — "Устранить повторный поиск и повторный парсинг селектора в
-построителе"; [:534](../../next_core_tasks_v3.md) — the builder keeps the occurrence number as an expression and the
+**Norm.** [work_plan.md :530](../../work_plan.md) — the square slice carries "удаление повторного
+сканирования"; [:532](../../work_plan.md) — "Устранить повторный поиск и повторный парсинг селектора в
+построителе"; [:534](../../work_plan.md) — the builder keeps the occurrence number as an expression and the
 name as part of the same path step. [BRACKET_SUBPARSER.ru.md §1](../../../docs/spec/BRACKET_SUBPARSER.ru.md) —
 "Отдельные парсеры выражений, повторные сканеры делегированных областей и дублирующие группировщики удаляются";
 §3 — the helper passes the start position directly and "предварительно искать конец выражения или парную скобку

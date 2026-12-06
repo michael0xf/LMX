@@ -9,7 +9,7 @@ TAKEN main@4114628c 2026-10-03T22:30:00Z — Fable continues after the handoff
 ([archived to_fable.md](https://github.com/michael0xf/LMX/blob/0a764078/to_fable.md)), one writer/build. [Continuation evidence](../fable-continuation-20261003.md)
 does not close this ticket either.
 
-This is a concrete defect under [K10: the complete lexical graph](../../next_core_tasks_v3.md),
+This is a concrete defect under [K10: the complete lexical graph](../../work_plan.md),
 not a new language feature. It blocks a claim of complete graph preservation or
 completion of the clean-kernel/self-build goal. Take it through the existing
 single-writer/build process; do not overlap the current owner's code or gates.
@@ -129,7 +129,7 @@ Relevant symbols in [l2trans.lm1](../../dev/l2src_sandbox/l2trans.lm1):
 
 The two historical probes (`unknown_atom.lm2`, `unknown_known_atom.lm2`)
 are both refusals under the later unique-name rule in
-`next_core_tasks_v3.md` §M3:
+`work_plan.md` §M3:
 
 ```text
 A: b
@@ -310,5 +310,5 @@ graph-building paths rather than retaining fallback implementations.
 
 When taking ownership, add `TAKEN <branch>@<sha> <UTC time>` here. Close with
 `DONE <sha> <UTC time>` only after the structural and behavioral acceptance is
-met. The active plan is now `next_core_tasks_v3.md`; earlier plans remain in
+met. The active plan is now `work_plan.md`; earlier plans remain in
 Git history.

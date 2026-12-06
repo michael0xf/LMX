@@ -24,7 +24,8 @@ Helper и Haiku могут запускать субагентов по коди
 ## Рабочие документы
 
 - [Правила репозитория](AGENTS.md) и [вход для работающего агента](READ.ME) задают порядок работы с исходниками, документами и цитатами автора.
-- [Текущее состояние](steps/current.md), [план v3](next_core_tasks_v3.md) и [чек-лист](next_core_tasks_v3_checklist.md) используют для сверки назначенного шага и принятых результатов.
+- [Текущее состояние](steps/current.md) и [рабочий план](work_plan.md#stages) используют для сверки назначенного этапа и принятых результатов. Прежний план v3 и его [чек-лист](next_core_tasks_v3_checklist.md) — справочник требований.
+- Ядро пишется заново в `src/`; рабочая директория новой линии — `lmx-dev/`. [Проект](design/redesign.md), [архитектура ядра](docs/spec/CORE.md#kernel-from-scratch) и [инструкция по коду](docs/spec/L2_L3_CODING_INSTRUCTION.md#from-c-scheme) задают его договоры, правила переноса кода и ворота форм.
 - [Указатель спецификации](docs/spec/README.md), [грамматика](docs/spec/LMX_grammar.ru.md), [семантика](docs/spec/LMX_semantics.ru.md), [архитектура ядра](docs/spec/CORE.md), [L2/L3](docs/spec/L2_L3_CODING_INSTRUCTION.md), [интерпретатор и нативный путь](docs/spec/INTERPRETER_AND_NATIVE.md) и [примеры](docs/spec/patterns/README.md) помогают найти норму для конкретного поручения.
 - [Политика сборок](to_fable2_fast_build.md) и [инструкция по прикладным песочницам](dev/APPLICATION_SCRIPT_SANDBOX.md) описывают адресные проверки, оба слота и перенос скриптов на LMX.
 - [Маршрут `lmx_uds`](to_lmx_uds.md#адресаты) описывает доставку адресованных сообщений. Сохраняй отправителя, Request ID и адресата поручения.
@@ -50,7 +51,7 @@ Helper и Haiku могут запускать субагентов по коди
 
 **При вызове `area\name(...)` исполняется `name`, а DATA берутся из его родителя `area`.**
 Перед переносом найди места, где прежнее тело вызывают или передают как значение.
-[Шаблон и порядок работ в плане v3](next_core_tasks_v3.md#structural-call-migration-template-20261129)
+[Шаблон в справочнике плана](work_plan.md#structural-call-migration-template-20261129) · [правила для кода ядра](docs/spec/L2_L3_CODING_INSTRUCTION.md#from-c-scheme)
 
 1. Выбери имя области по тому, чьи это данные. В DATA объяви `area:`. Перенеси в неё
    сначала формальные аргументы в исходном порядке, затем поля прежнего блока DATA,

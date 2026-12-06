@@ -1,7 +1,7 @@
 # The L2 translator reads the typed notation of a type (step 23.6)
 
 Written 2026-11-23 by Fable, the coordinator and the single writer of main. Step 23.6 of the plan section
-`next_core_tasks_v3.md#docs-20261122-2`. The design, the code, the parser cases, the pairs and the mutants are by
+`work_plan.md#docs-20261122-2`. The design, the code, the parser cases, the pairs and the mutants are by
 the peer session sonnet. Fable derived the expected results of the cases independently before the run, read the
 code, built the set from the tree step by step, ran the pairs on its own frontend and compared the set with the
 helper's. The decisions are the executor's answers Р152, Р156, Р161 and Р163 in

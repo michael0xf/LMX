@@ -4,7 +4,7 @@ Sonnet, 29 ноября 2026. Только чтение и пробы, дере�
 `coder-p0a2f02`: транслятор L2 `coder-p0a2f02-feh01/l2trans.exe` (SHA-256
 `c31419df6dcb6d8f…`), графовый инструмент
 `coder-p0a2f02-graph02/graph_trans-prod.exe` (`0692b7df77be7668…`). Все запуски
-через `lmx-dev sandbox-build`. План: [первый приоритет v3](../../../next_core_tasks_v3.md#call-semantics-first-20261129)
+через `lmx-dev sandbox-build`. План: [первый приоритет v3](../../../work_plan.md#call-semantics-first-20261129)
 (`84e8b80bf`), пункты 21.7, 21.8, 22.5, 21.21.
 
 ## Норма

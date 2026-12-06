@@ -2,7 +2,7 @@
 
 Ведущий `coder`. Согласовано с Sol и Astra: `CODER-SOL-DESIGN-G1-20261127-01`, записка
 `build2/coder-grammar-20261127/DESIGN-G1.md`. База: `ca8d69049` (origin/main). План: этап 1, пункты 1 и 5
-([очередь](../../../next_core_tasks_v3.md#grammar-complete-20261127)).
+([очередь](../../../work_plan.md#grammar-complete-20261127)).
 
 ## Что сделано
 

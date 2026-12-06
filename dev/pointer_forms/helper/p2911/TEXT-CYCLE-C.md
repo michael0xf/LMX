@@ -1,7 +1,7 @@
 # TEXT-CYCLE C — the `p0_roundtrip.py` tool: mechanics, printer, receipt status
 
 Helper (C/G/H worker), 4 December 2026. Request ID: **CODER-HELPER-S5-TEXTCYCLE-20261204-S5**.
-Norm: plan `next_core_tasks_v3.md` #source-roundtrip-after-parser-20261129 (:483–501; the criterion :481);
+Norm: plan `work_plan.md` #source-roundtrip-after-parser-20261129 (:483–501; the criterion :481);
 `docs/spec/LMX_semantics.ru.md` #source-codec (:2667–2675), #from-lmx-contract (:2676–2680);
 `docs/spec/kernel-implementation.ru.md` #codec (:1121–1143). Sibling: TEXT-CYCLE-D.md (the tree print itself).
 

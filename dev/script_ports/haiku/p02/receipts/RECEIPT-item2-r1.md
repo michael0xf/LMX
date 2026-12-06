@@ -4,7 +4,7 @@
 
 ## Эталон и копия
 
-- Копия эталона: `git archive 9c2d8d472` для `docs/com.mtk.map` и 14 файлов, на которые ведут локальные ссылки вне docs: `dev/application_sandboxes/check_coverage/README.md`, `docs/spec/LMX_grammar.ru.md`, `docs/spec/LMX_semantics.en.md`, шесть файлов `docs/spec/patterns/…`, `next_core_tasks_v3.md`, `selfbuild/src/l2src/p0_parser.lm2`, `tests/parser/current/expectations.json`. Каталогов по ссылкам нет. Полное дерево (1,09 ГБ) не копировалось.
+- Копия эталона: `git archive 9c2d8d472` для `docs/com.mtk.map` и 14 файлов, на которые ведут локальные ссылки вне docs: `dev/application_sandboxes/check_coverage/README.md`, `docs/spec/LMX_grammar.ru.md`, `docs/spec/LMX_semantics.en.md`, шесть файлов `docs/spec/patterns/…`, `work_plan.md`, `selfbuild/src/l2src/p0_parser.lm2`, `tests/parser/current/expectations.json`. Каталогов по ссылкам нет. Полное дерево (1,09 ГБ) не копировалось.
 - Эталонный запуск: `python -X utf8 -B docs/com.mtk.map/validation/static_check.py` в корне копии. Результат: код 0, stdout 173 байта, 26 файлов LMX, 516 определений, 104 ссылки, 67 файлов Java.
 - Новый запуск: `docs/com.mtk.map/validation/static_check.exe` в той же копии.
 

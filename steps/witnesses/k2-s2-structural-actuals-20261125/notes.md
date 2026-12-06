@@ -1,6 +1,6 @@
 # K2, S2: фактические значения у структурного вызова `C(args)` — по норме, 2026-11-25
 
-План [29.4](../../../next_core_tasks_v3.md#k2-20261125); порядок S1 → S2 → S3 — Sol и Astra
+План [29.4](../../../work_plan.md#k2-20261125); порядок S1 → S2 → S3 — Sol и Astra
 (`CODER-K2-DESIGN-2-20261125-01-S1-BOUNDARY`, `…-ASTRA-ANSWER`); координаты S2 —
 `CODER-K2-S1-RESULT-20261125-01-ASTRA-ANSWER`. S1 — [свидетельство](../k2-s1-input-pass-20261125/notes.md).
 

@@ -26,6 +26,7 @@ executors (code copies, controls, counters, inventories, OUTCOMES) stay under `d
 | The author's revision of 2 Dec (plan 29.12) | [revision-20261202](revision-20261202/) | step 2 (Array instance at declaration), step 3 (assignment into existing storage), step 4 (pointer assignment by the RHS obtained), [step 5 (lmx-link and the target Structure address)](revision-20261202/STEP5-LMX-LINK.md) |
 | The fixed point of the self-build: the unit identifier of the generated C from the unit's path inside the stage (build order step 4, decision K22 rule 3) | [leaf-writer](leaf-writer/) | coder: [the design](leaf-writer/DESIGN-UNIT-IDENTIFIER.md) (5 Dec); helper's inventory is in dev/pointer_forms/helper/p2911 |
 | The hand-written L1 headers of the kernel: what is removed, what moves to L2 now, what waits for the kernel stage (the author's rule of 5 Dec, K31) | [l1-to-l2](l1-to-l2/) | coder: [the design](l1-to-l2/DESIGN-L1-TO-L2.md) (5 Dec); helper's census, the shape of the 49 headers and the form probes are in dev/pointer_forms/helper/p2911; the open question is in LMX_blog/q/current |
+| The kernel written from scratch (the author's order of 6 Dec): the decision, the map of what is carried over, the bootstrap of the first build, what waits for the author | [design/](.) | Fable: [the redesign project](redesign.md); the rules are in [CORE.md](../docs/spec/CORE.md#kernel-from-scratch) and the [coding instruction](../docs/spec/L2_L3_CODING_INSTRUCTION.md#from-c-scheme); the order is the [work plan](../work_plan.md#stages) |
 
 New designs go into the folder of their step; a new step gets a new folder and a row here.
 
@@ -46,7 +47,7 @@ supersedes conflicting rules in the earlier designs and reviews below:
 implementation and acceptance steps. The original design/review documents remain historical inputs;
 their own later corrections and the current author clarification take precedence over earlier paragraphs.
 
-Opus, 2 December: the kernel work is plan item 29.12 (`next_core_tasks_v3.md`, `#revision-20261202`), six steps
+Opus, 2 December: the kernel work is plan item 29.12 (`work_plan.md`, `#revision-20261202`), six steps
 (TYPE apart from the instance, the Array instance at declaration, Array assignment into the existing storage, pointer
 assignment by the RHS obtained, lmx-link, P1.2 rewritten). Astra's conflicts are marked where they stand: a note at
 the top of `pointer-forms/DESIGN-POINTER-FORMS.md`, `DESIGN-TYPE-CONSUMER.md`, `NIL-ITEM.md`, `DRAFT-POINTER-LEAF.md`,
@@ -58,7 +59,7 @@ corrected in the text of `leaf-writer/DESIGN-LEAF-WRITER.md` (11.1, 11.2, 11.3) 
 
 ## The author's revision of 1 December (lmx, expressions, arguments, copy/merge)
 
-The map is `docs/spec/REVISION_2026-12-01_LMX.md`; the kernel work is plan item 29.11 (`next_core_tasks_v3.md`,
+The map is `docs/spec/REVISION_2026-12-01_LMX.md`; the kernel work is plan item 29.11 (`work_plan.md`,
 `#revision-20261201`). Where a design here states a rule the revision replaces, the revision wins:
 - a repeated declaration of the same variable on one level is forbidden (it no longer uses the former place):
   corrected in `pointer-forms/DESIGN-TYPE-CONSUMER.md`;

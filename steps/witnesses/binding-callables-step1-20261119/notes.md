@@ -2,7 +2,7 @@
 
 Written 2026-11-20 by Fable, the coordinator and the single writer of main. The map below is by the peer session
 opus (2026-11-19, read-only work); the English text is a translation of its report by the peer session haiku. This
-is step 1 of the plan `next_core_tasks_v3.md#binding-callables-20261119`: no code was changed and nothing was built.
+is step 1 of the plan `work_plan.md#binding-callables-20261119`: no code was changed and nothing was built.
 
 What Fable checked:
 
@@ -618,7 +618,7 @@ Variants: (a) 5 — the copy is taken on entry; (b) 7 — at the first reading.
 ## E. What was checked and how
 
 **Read:** the TZ in full; `to_fable2_fast_build.md`; `LMX_blog/q/current/unit-root-roles-20261119.md`; Р104–Р107 in
-`LMX_blog/q/fable-self-answers-20261110.md`; `next_core_tasks_v3.md` — the start (`#one-graph-plan`, `#final-check`)
+`LMX_blog/q/fable-self-answers-20261110.md`; `work_plan.md` — the start (`#one-graph-plan`, `#final-check`)
 and the section `#binding-callables-20261119`; `steps/current.md` — the start; `docs/kernel-implementation.ru.md:14–73`;
 `steps/witnesses/one-graph-declaration-selection-20261118/notes.md`, the start of
 `steps/witnesses/one-graph-expression-analysis-20261118/notes.md`. Code: `lmx_graph_run.lm2` — lines 1–1105,

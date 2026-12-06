@@ -26,7 +26,7 @@ PHYSICAL COMPONENT (what the saved sources implement; accepted by the lead 2026-
 call/native table that maps a
 selected executable occurrence (a code `Lmx`) to an ORDINARY native descriptor, with the descriptor data held as
 ordinary graph data, the `native` word removed from the `Lmx` header, and producers and consumers moved to it
-(next_core_tasks_v3.md, W4 candidate entry).
+(work_plan.md, W4 candidate entry).
 
 NOT IN THE COMPONENT, STILL OPEN (relayed by the lead from Astra 247; her text is not in this checkout):
 - there is no language-level `sys` provider or dispatch;

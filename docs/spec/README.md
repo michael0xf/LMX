@@ -1,5 +1,15 @@
 # Lingvamyxa — current specification and examples
 
+**The author's documents.** The author maintains the English edition under [`html/`](../../html/) himself: the
+[introduction](../../html/introduction.en.md), the [grammar](../../html/LMX_grammar.en.md), the
+[semantics](../../html/LMX_semantics.en.md), the
+[semantics through examples](../../html/LMX_semantics_guide.en.md), the
+[operators](../../html/operators.en.md), the [pattern comparisons](../../html/patterns.en.md) and the
+[catalogue](../../html/catalog.en.md). The information of `docs/spec` is duplicated there. A statement of
+`docs/spec` that differs from them is reported with both places. The kernel is written from scratch by the
+design of 6 December 2026: [architecture](CORE.md#kernel-from-scratch) ·
+[coding instruction](L2_L3_CODING_INSTRUCTION.md#from-c-scheme).
+
 **3 December 2026.** An untyped `[]` uses one C byte per element. A visible Structure under `const:` keeps its physical parent for calls. The revised books also cover the harvest separator, names by address and moving a field. [Grammar](LMX_grammar.en.md) · [Semantics](LMX_semantics.en.md) · [Worked call examples](LMX_semantics_guide.en.md#data-name-and-explicit-path)
 
 **Archive v5 review — 2 December 2026:** [drafts, test migration, shared Array descriptors, matrix operations and verification scope](REVISION_2026-12-02_DRAFT_REVIEW_V5.md). The platform-dependent graph address-slot size is `LMX_POINTER_SIZE`, defined as `sizeof(TypeRef)` in the C projection; `size_t` remains the size/length type.

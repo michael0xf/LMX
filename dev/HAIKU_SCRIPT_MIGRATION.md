@@ -7,10 +7,10 @@
 `LMX-V3-SEMANTICS-FIRST-20261129-02`). До явного возобновления новые пункты не
 начинаются. Сейчас Sonnet руководит переводом тестового корпуса и
 выдаёт отдельные задания Haiku и Helper.
-[Порядок для тестов](../next_core_tasks_v3.md#test-current-semantics-20261129).
+[Порядок для тестов](../work_plan.md#test-current-semantics-20261129).
 После приёмки перехода всех исходников на действующую семантику Sonnet
 возобновляет прикладные порты .lm3 и .lm2 с точек ниже.
-[Условие возобновления](../next_core_tasks_v3.md#resume-script-migration-20261129).
+[Условие возобновления](../work_plan.md#resume-script-migration-20261129).
 
 Ниже состояние по распискам исполнителей. Sonnet сверил хэши исходников,
 прогоны повторно не выполнял. Исходники и сценарии перенесены 29 ноября в
@@ -121,7 +121,7 @@ Sonnet добавит их в эту таблицу, продолжит нуме
 
 | № | Уровень | Коммит | Что остаётся |
 | --- | --- | --- | --- |
-| 1 | L2 | `ad97d592c` | Перенос на L3 после [запуска L3 с аргументами и файлами](../next_core_tasks_v3.md#script-l3-host-io-20261129), приёмка на L3 в этапе 2. [Расписка](application_sandboxes/check_coverage/README.md) |
+| 1 | L2 | `ad97d592c` | Перенос на L3 после [запуска L3 с аргументами и файлами](../work_plan.md#script-l3-host-io-20261129), приёмка на L3 в этапе 2. [Расписка](application_sandboxes/check_coverage/README.md) |
 | 2 | L2 | `690d4f8fd` | То же. [Расписка](application_sandboxes/static_check/README.md) |
 | 3 | L2 | `3c154a5f0` | То же. [Расписка](application_sandboxes/p0_host_oracle/README.md) |
 | 4 | L2 | `72d9a45dd` | То же. [Расписка](application_sandboxes/check_lmx_sources/README.md) |

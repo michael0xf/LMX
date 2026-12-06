@@ -80,7 +80,7 @@ ordinary FP/FFI. Native emitted current/pending roots remain the next required w
 Whole G1/G2, final canonical manifest, semantics/docs/index checks and commit/push395 have not run yet.
 All current producers are terminal; diff-check PASS. The two foreign untracked files retain their prior hashes.
 
-Continue [the common pipeline](../../current.md) and [main v3](../../../next_core_tasks_v3.md#native-structures).
+Continue [the common pipeline](../../current.md) and [main v3](../../../work_plan.md#native-structures).
 
 ## Native continuation history before final Source27 acceptance
 

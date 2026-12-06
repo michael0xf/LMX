@@ -44,7 +44,7 @@ Also recorded in D5: a declaration outside the TYPE normal form (`v: [3]int 7 8 
 - **P0** stores ALL FOUR bytes: one atom, frame head `` `[]` `` (`lm_p0_scan_quoted` :3459-3508); the key distinguishes `` `[]` `` from `[]` at the token level — but no P0 route ties the atom to a receiver (for `head_is_call` it is a declarative exact name).
 - **The builder** strips the outer quote pair (`lm_graph_name_bytes`, l2_graph_build.lm2:1085-1116 — pair condition :1093-1095, folding :1103-1114): `` `[]` `` and `[]` collapse to ONE key `[]` (2 bytes, 5B 5D); the 4-byte key never reaches the clean graph. `lm_graph_index_text` (:890-911) treats a head starting with 96 or 91 as a receiver head, not a selector with an invented base.
 - **The kernel** has NO receiver with the key `` `[]` `` — neither in `lmx_language_receiver_words` nor in `lmx_graph_declaration_receiver` (whose input is already the STRIPPED name). The existing `[]` word (2 bytes, `state\w_index := intern("[]", 2U)`, lmx_graph.lm2:269-272) is the operator word of the index expression `[base, [], index]`. The §9 contract (source/index/occurrence/slice/items/base/extent/op/axisRules) is not implemented in any row: the explicit call `` `[]`(items := ()) `` builds a record named `[]` and the run answers 2; `[]: v` and `` `[]`: v `` print identically `[]: v` — one preparation, but neither has a receiver method.
-- **Status: РАСХОЖДЕНИЕ** against §9/§10 (exact key 60 5B 5D 60, four bytes in the graph). It is the inheritance of the current names step: decision K8 strips the outer pair — «of the ten acceptance checks the first passes» (next_core_tasks_v3.md:509-513). What matches: `` `[* 1:0]` `` stays one exact name and is not re-parsed (§6/§10), and the explicit call `` `[]`(…) `` parses as a call of an exact name with a named actual (§1).
+- **Status: РАСХОЖДЕНИЕ** against §9/§10 (exact key 60 5B 5D 60, four bytes in the graph). It is the inheritance of the current names step: decision K8 strips the outer pair — «of the ten acceptance checks the first passes» (work_plan.md:509-513). What matches: `` `[* 1:0]` `` stays one exact name and is not re-parsed (§6/§10), and the explicit call `` `[]`(…) `` parses as a call of an exact name with a named actual (§1).
 
 ### (e) Coverage gaps from SQUARE-C: the standalone-TYPE roles have no dated receipts
 
@@ -68,10 +68,10 @@ The acceptance record of `93c219aba` has no witness directory of its own; it con
 Request ID: CODER-HELPER-S3-SQUARE-20261204-S3. Helper, 4 December 2026. Section A of the square-forms inventory;
 sections B–G are other workers' files; SQUARE-INVENTORY.md is assembled later.
 
-Norm: [next_core_tasks_v3.md#square-bracket-receiver-20261128](../../../next_core_tasks_v3.md) (:527-536) and
+Norm: [work_plan.md#square-bracket-receiver-20261128](../../../work_plan.md) (:527-536) and
 :447-448, :453-454; [docs/spec/BRACKET_SUBPARSER.ru.md](../../../docs/spec/BRACKET_SUBPARSER.ru.md)
 (#square-receiver §9, #square-acceptance §10, #square-rejections); plan §29.9
-(next_core_tasks_v3.md :1699-1724, the six forms); docs/spec/TENSOR_EXPRESSIONS.md.
+(work_plan.md :1699-1724, the six forms); docs/spec/TENSOR_EXPRESSIONS.md.
 Where the norm is silent this file says «норма молчит».
 
 ## 0. Active copies
@@ -244,9 +244,9 @@ carrier). Verified with `python -I -B dev/pointer_forms/coder/p2911/shadow_check
 copies). `l2_frontend_values.lm2` likewise — carrier `dev/pointer_forms/sonnet/src/l2src/l2_frontend_values.lm2`,
 SAME. HEAD at measurement: 2a1123345.
 
-**Norm.** [next_core_tasks_v3.md :530](../../next_core_tasks_v3.md) — the square slice carries "удаление повторного
-сканирования"; [:532](../../next_core_tasks_v3.md) — "Устранить повторный поиск и повторный парсинг селектора в
-построителе"; [:534](../../next_core_tasks_v3.md) — the builder keeps the occurrence number as an expression and the
+**Norm.** [work_plan.md :530](../../work_plan.md) — the square slice carries "удаление повторного
+сканирования"; [:532](../../work_plan.md) — "Устранить повторный поиск и повторный парсинг селектора в
+построителе"; [:534](../../work_plan.md) — the builder keeps the occurrence number as an expression and the
 name as part of the same path step. [BRACKET_SUBPARSER.ru.md §1](../../../docs/spec/BRACKET_SUBPARSER.ru.md) —
 "Отдельные парсеры выражений, повторные сканеры делегированных областей и дублирующие группировщики удаляются";
 §3 — the helper passes the start position directly and "предварительно искать конец выражения или парную скобку
@@ -339,7 +339,7 @@ assignment head `a[i] := v`:
 
 Request ID: **CODER-HELPER-S3-SQUARE-20261204-S3**. Helper, 4 декабря 2026. Только чтение плюс пробные прогоны; кода нет, сборок нет, WSL не тронут.
 
-Норма: [§29.9](../../../next_core_tasks_v3.md#prefix-types-20261126) (`next_core_tasks_v3.md:1699–1758`), запись приёмки :1726–1735; [BRACKET_SUBPARSER.ru.md](../../../docs/spec/BRACKET_SUBPARSER.ru.md); [TENSOR_EXPRESSIONS.md](../../../docs/spec/TENSOR_EXPRESSIONS.md); уточнение автора от 1 декабря — [журнал](../../../LMX_blog/2026-12-01-type-prefix-forms.md).
+Норма: [§29.9](../../../work_plan.md#prefix-types-20261126) (`work_plan.md:1699–1758`), запись приёмки :1726–1735; [BRACKET_SUBPARSER.ru.md](../../../docs/spec/BRACKET_SUBPARSER.ru.md); [TENSOR_EXPRESSIONS.md](../../../docs/spec/TENSOR_EXPRESSIONS.md); уточнение автора от 1 декабря — [журнал](../../../LMX_blog/2026-12-01-type-prefix-forms.md).
 
 ## Какие шесть форм
 
@@ -480,7 +480,7 @@ helper, 4 декабря 2026. Только чтение и пробы-прог�
 `build2/opus-lw/stage-coder-ptrfix01/opus-coder-ptrfix01-graph02/graph_trans-prod.exe`: P0-режим `0 entry 0 -- p0 ФАЙЛ`,
 полная программа — `run_programs.py … --op run --entry none ФАЙЛ` (журналы песочницы в `square-cases/out/…`).
 Норма: `docs/spec/BRACKET_SUBPARSER.ru.md` #square-rejections (прочитан целиком, классы перечислены все: пять строк
-таблицы «Проверка отказов по продукции и позиции») и next_core_tasks_v3.md:495-503.
+таблицы «Проверка отказов по продукции и позиции») и work_plan.md:495-503.
 
 Действующие копии проверены `shadow_check.py` по ОБОИМ деревьям `strings-check/tree-win` и `tree-linux` — SAME:
 `dev/pointer_forms/sonnet/src/l2src/p0_parser.lm2`, `dev/pointer_forms/sonnet/s5/src/l2src/p0_scan.lm2`,
@@ -618,7 +618,7 @@ sd_r5_index_write_first → out/sd-run-02; объявление и `length(v)` �
 
 helper, 4 декабря 2026. Только чтение и пробы-прогоны. Норма: `docs/spec/BRACKET_SUBPARSER.ru.md` #square-receiver
 (§9: «Прямой вызов использует точный ключ `60 5B 5D 60` (`` `[]` ``)»; §10: «Явный ресивер имеет ключ длиной
-четыре байта»), next_core_tasks_v3.md:495-503. Инструмент и деревья — как в SQUARE-D.md; все перечисленные копии
+четыре байта»), work_plan.md:495-503. Инструмент и деревья — как в SQUARE-D.md; все перечисленные копии
 проверены `shadow_check.py` по tree-win и tree-linux — SAME.
 
 ## E0. Вердикт трёх слоёв (коротко)
@@ -658,7 +658,7 @@ helper, 4 декабря 2026. Только чтение и пробы-прог�
 
 | факт | файл:строка действующей копии | чем проверено |
 | --- | --- | --- |
-| `lm_graph_name_bytes`: снимает внешнюю пару кавычек, сворачивает внутреннюю двойную — `` `[]` `` (60 5B 5D 60) → intern("[]", 2) | l2_graph_build.lm2:1085-1116 (условие пары 1093-1095, свёртка 1103-1114) | код; решение К8 (next_core_tasks_v3.md:509-513) |
+| `lm_graph_name_bytes`: снимает внешнюю пару кавычек, сворачивает внутреннюю двойную — `` `[]` `` (60 5B 5D 60) → intern("[]", 2) | l2_graph_build.lm2:1085-1116 (условие пары 1093-1095, свёртка 1103-1114) | код; решение К8 (work_plan.md:509-513) |
 | `lm_graph_p0_name_word` = name_bytes по тексту P0 — та же снятая форма | l2_graph_build.lm2:1119-1123 | код |
 | `lm_graph_build_selector`: любой байт 96 в тексте → `lm_graph_build_indexed` (переразбор P0 + один строитель выражений) | l2_graph_build.lm2:940-954 (условие 944-946) | код |
 | `lm_graph_index_text`: голова, начинающаяся с 96 или 91 — НЕ селектор с присоединённым индексом (комментарий: «[]/[][] are receiver heads, not selectors with an invented empty base») | l2_graph_build.lm2:890-911 (проверка 897-899) | код |
@@ -694,7 +694,7 @@ helper, 4 декабря 2026. Только чтение и пробы-прог�
 
 | требование нормы | наблюдение | статус |
 | --- | --- | --- |
-| Ключ явного вызова — точный `60 5B 5D 60`, длина 4 байта в графе (§9, §10) | построитель снимает пару: ключ в графе `[]`, 2 байта; `` `[]` `` и `[]` неразличимы от построителя и выше | **РАСХОЖДЕНИЕ** (наследие текущего шага имён: К8 снимает внешнюю пару; «из десяти проверок приёмки проходит первая», next_core_tasks_v3.md:509-513) |
+| Ключ явного вызова — точный `60 5B 5D 60`, длина 4 байта в графе (§9, §10) | построитель снимает пару: ключ в графе `[]`, 2 байта; `` `[]` `` и `[]` неразличимы от построителя и выше | **РАСХОЖДЕНИЕ** (наследие текущего шага имён: К8 снимает внешнюю пару; «из десяти проверок приёмки проходит первая», work_plan.md:509-513) |
 | Квадратная и явная записи проходят одну подготовку, один метод (§9) | на примере `[]: v` vs `` `[]`: v `` — подготовка действительно одна (отпечатки совпадают), но метода-ресивера нет ни у какой из двух | подготовка совпадает; договор отсутствует |
 | `` `[* 1:0]` `` остаётся одним точным именем и не переразбирается (§6, §10) | P0 держит атом целиком; построитель intern'ит `[* 1:0]` как имя (name_bytes без пар внутри) | соответствует |
 | Явный вызов начинается с одного идентификатора (§1) | `` `[]`(items := ()) `` P0 читает как вызов точного имени с именованным actual | синтаксически проходит |
@@ -716,7 +716,7 @@ P0 — `T 0 entry 0 -- p0 FILE`; полные программы — `python -I 
 Деревья: `dev/pointer_forms/helper/p2911/square-cases/sf-p0-*.txt`; журналы прогонов: `square-cases/run-*/`.
 Пробы других работников (`sa_*`, `sg_*`) не тронуты.
 
-Норма: `next_core_tasks_v3.md` :448 (пункт 2, перечисленные продукции) и :495–503;
+Норма: `work_plan.md` :448 (пункт 2, перечисленные продукции) и :495–503;
 `docs/spec/BRACKET_SUBPARSER.ru.md` (далее Б, ссылки по строкам). Определение дефекта задания:
 два написания, которые норма держит ОДНОЙ продукцией, дают разные P0-деревья или разные записи графа.
 
@@ -909,7 +909,7 @@ Request ID: CODER-HELPER-S3-SQUARE-20261204-S3. Helper, 4 Dec 2026. Read-only + 
 
 | # | Norm | Source |
 | --- | --- | --- |
-| 1 | Plan item 2 of the square slice orders exactly this comparison: "Отдельно сравнить варианты с пустой строкой и с избыточным `---` перед ней." | [next_core_tasks_v3.md :454](../../next_core_tasks_v3.md) |
+| 1 | Plan item 2 of the square slice orders exactly this comparison: "Отдельно сравнить варианты с пустой строкой и с избыточным `---` перед ней." | [work_plan.md :454](../../work_plan.md) |
 | 2 | A one-level drop closes the previous block without a closing word; "Пустая физическая строка даёт полное закрытие на виртуальном уровне −1, поэтому на этой границе не нужен дополнительный видимый отсекатель." | [LMX_grammar.ru.md, «Закрытие блоков»](../../docs/spec/LMX_grammar.ru.md) |
 | 3 | The empty line outside protected payload = a closing fence `---` at virtual level −1: completes all open short and vertical forms regardless of indent; repeated, leading and root-level empty lines are idempotent; "Событие не создаёт поле, анонимную Structure, call, исполняемую инструкцию, return или значение"; the next line is checked from the reset root context | LMX_grammar.ru.md, blank-line paragraph |
 | 4 | BLANK_LINE: repeated boundaries idempotent, "не синтезирует разделитель", and "Исходные диапазоны фиксируют фактическую границу, а не `---`, вставленный в текст" | LMX_grammar.ru.md, BLANK_LINE paragraph |

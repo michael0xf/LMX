@@ -2,7 +2,7 @@
 
 Request ID: **CODER-HELPER-S3-SQUARE-20261204-S3**. Helper, 4 декабря 2026. Только чтение плюс пробные прогоны; кода нет, сборок нет, WSL не тронут.
 
-Норма: [§29.9](../../../next_core_tasks_v3.md#prefix-types-20261126) (`next_core_tasks_v3.md:1699–1758`), запись приёмки :1726–1735; [BRACKET_SUBPARSER.ru.md](../../../docs/spec/BRACKET_SUBPARSER.ru.md); [TENSOR_EXPRESSIONS.md](../../../docs/spec/TENSOR_EXPRESSIONS.md); уточнение автора от 1 декабря — [журнал](../../../LMX_blog/2026-12-01-type-prefix-forms.md).
+Норма: [§29.9](../../../work_plan.md#prefix-types-20261126) (`work_plan.md:1699–1758`), запись приёмки :1726–1735; [BRACKET_SUBPARSER.ru.md](../../../docs/spec/BRACKET_SUBPARSER.ru.md); [TENSOR_EXPRESSIONS.md](../../../docs/spec/TENSOR_EXPRESSIONS.md); уточнение автора от 1 декабря — [журнал](../../../LMX_blog/2026-12-01-type-prefix-forms.md).
 
 ## Какие шесть форм
 

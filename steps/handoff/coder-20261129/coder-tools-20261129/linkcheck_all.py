@@ -14,7 +14,7 @@ from pathlib import Path
 
 REPO = Path("C:/Nyasha_Planet/LMX")
 ROOTS = ["docs/spec"]
-EXTRA = ["tests/doc_examples/README.md", "steps/docs-edits-log.md", "next_core_tasks_v3.md", "steps/current.md"]
+EXTRA = ["tests/doc_examples/README.md", "steps/docs-edits-log.md", "work_plan.md", "steps/current.md"]
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 LINK_REF = re.compile(r"^\[[^\]]+\]:\s*(\S+)")
 ANCHOR = re.compile(r'<a\s+(?:id|name)="([^"]+)"')

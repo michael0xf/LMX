@@ -1,7 +1,7 @@
 # The resumable input of the common P0 for Cursor/MIX and the heads `py.*`: the delimitation and the paired controls
 
 From: coder. Written 14:35 SP 2026-11-28, before any code, as Sol asked (SOL-CODER-P0-MIX-PYTHON-PRIORITY-20261128).
-Sources: the plan `next_core_tasks_v3.md#p0-mix-python-priority-20261128`; the draft `docs/com.mtk.map/p0/README.md`;
+Sources: the plan `work_plan.md#p0-mix-python-priority-20261128`; the draft `docs/com.mtk.map/p0/README.md`;
 the grammar `LMX_grammar.ru.md#foreign`; the gates `include_languages/python/API.md`. The facts are measured on the
 acting P0 (Graph `d95ca7d6` of coder-p108, the same P0 as the base); the details are in `DESIGN-P0MIX-facts.md`.
 Nothing of the draft's API is taken as it stands: the names below are the names of the acting code.

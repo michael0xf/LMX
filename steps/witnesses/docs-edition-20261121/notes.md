@@ -5,7 +5,7 @@ the new edition of the documentation (`docs/new_parts/newdocs/`) wholly into the
 `L2_L3_CODING_INSTRUCTION.md`, extend the plan by the application of the changes and continue the work. The
 semantics book was transferred by the peer session sonnet, the grammar by the peer session haiku; Fable set the
 rules, transferred the other documents, fixed the links, wrote the plan section and checked the result. The
-plan: `next_core_tasks_v3.md#docs-20261121`; the executor's record: R111 and R112 of
+plan: `work_plan.md#docs-20261121`; the executor's record: R111 and R112 of
 `LMX_blog/q/fable-self-answers-20261110.md`.
 
 This is a documentation change. No compiler, runtime or test was built or run for it.

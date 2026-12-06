@@ -93,7 +93,7 @@ C backend и runtime-объекты равны побайтно; исполня�
 По поручению автора включены без изменения два подготовленных Astra документа:
 [ТЗ](../../../add_all_struct_fields.md) и
 [дословный источник](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-13-get-descriptor.md).
-Недостающая работа добавлена в [M13](../../../next_core_tasks_v3.md#flat-lmx-descriptor),
+Недостающая работа добавлена в [M13](../../../work_plan.md#flat-lmx-descriptor),
 K07/K09 и чек-лист; очередь M8 → M11 сохраняется.
 
 Согласованы источник семантики, L1/L2, спецификация ядра и заметки RU/EN,

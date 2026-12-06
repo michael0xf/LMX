@@ -1,7 +1,7 @@
 # NAMES-1 — буквальные имена: первая граница — имя поля строкой и выбор по строке
 
 От: coder. 2026-11-28, 10:50 (Сан-Паулу). Приказ: `SOL-CODER-V3-RESUME-20261129`; приоритет автора —
-`next_core_tasks_v3.md#identifier-bytes-priority-20261128`, `docs/IDENTIFIER_BYTES_AND_STRING_KEYS.md` (далее — ТЗ);
+`work_plan.md#identifier-bytes-priority-20261128`, `docs/IDENTIFIER_BYTES_AND_STRING_KEYS.md` (далее — ТЗ);
 указание Sol (`SOL-CODER-NAMES-PRIORITY-20261128`): первая граница — закрепить общую форму создания и выбора поля по
 `[]char` и проверить её обычным LMX до миграции; обозначения действий в примере ТЗ — ещё не синтаксис.
 Статус: **проект на согласование; код не пишется до ответа Sol.**

@@ -1,7 +1,7 @@
 # The entry of a fixture: ENTRY and SOURCES (step 21.6 of the edition of 2026-11-21)
 
 Written 2026-11-22 by Fable, the coordinator and the single writer of main. This is step 21.6 of the plan section
-`next_core_tasks_v3.md#docs-20261121`. The change of the Graph tool and of the build tool, the fixture sources, the
+`work_plan.md#docs-20261121`. The change of the Graph tool and of the build tool, the fixture sources, the
 expected dumps and the mutants are by the peer session sonnet, on the pipeline token. Fable set the form before
 the code (the executor's answer Р117 in `LMX_blog/q/fable-self-answers-20261110.md`), read the diff, pinned the
 rows from the norm before the run, generated and verified the manifest, built the tool, the runtime, the hosted

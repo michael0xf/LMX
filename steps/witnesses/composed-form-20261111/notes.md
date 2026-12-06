@@ -4,7 +4,7 @@
 [место объявляет только `ресивер: аргументы`](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-10.md#receiver-args-only),
 [суть ошибки составной формы](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-10.md#composed-form-breaks-structure); книга —
 [объявление места](../../../docs/spec/LMX_semantics.ru.md#receiver-args-only). План — раздел
-[M9](../../../next_core_tasks_v3.md#m9), шаги 1–3 для рабочего frontend (понижение L3 и обходчик) и первое
+[M9](../../../work_plan.md#m9), шаги 1–3 для рабочего frontend (понижение L3 и обходчик) и первое
 измерение шага 4. В чистом графе шаг 3 сделан срезом 346.
 
 ## Что изменено

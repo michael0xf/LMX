@@ -4,7 +4,7 @@
 [роли `data` и `code`](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#data-code-roles) (особое имя данных запуска и часть
 вызываемого называются `data`, прежде `var`; часть с исполняемыми записями — `code`, прежде `body`) и
 [`data` перед `code`](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#data-before-code) (двухаргументная запись — `call: data code`).
-План — раздел [M11](../../../next_core_tasks_v3.md#m11), шаг 4.
+План — раздел [M11](../../../work_plan.md#m11), шаг 4.
 
 Срез меняет только чистый граф — построитель, ядро, интерпретатор, выпускаемый `native` — и его фикстуры. Рабочий
 frontend и его фикстуры (`tests/dyn`, `tests/os_twins`) читают прежние имена `var`, `body` и прежний порядок

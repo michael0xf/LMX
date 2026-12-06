@@ -2,7 +2,7 @@
 
 **Запрос:** FABLE-HAIKU-P12-NORM-20261129-01 (от fable_pc). **Исполнитель:** haiku. **Только чтение.** Правок проекта, сборок, lmx-dev и git-записей нет.
 
-**Корпус.** `docs/spec/*.md` (55 файлов), `docs/spec/reference/*.md` и `docs/spec/reference/operation_forms`, `projects/*.md`, `LMX_blog/2026-11-25…28*.md` (все подходящие файлы), `next_core_tasks_v3.md` (по диапазонам попаданий). Английский текст нормативен; русские пары указаны, где есть расхождение, проверены две пары.
+**Корпус.** `docs/spec/*.md` (55 файлов), `docs/spec/reference/*.md` и `docs/spec/reference/operation_forms`, `projects/*.md`, `LMX_blog/2026-11-25…28*.md` (все подходящие файлы), `work_plan.md` (по диапазонам попаданий). Английский текст нормативен; русские пары указаны, где есть расхождение, проверены две пары.
 
 **Метод.** Четыре читателя (только Read/Grep) искали по набору формулировок на русском и английском. Каждая цитата затем проверена скриптом: файл существует, полная цитата (нормализованные пробелы) есть в окне ±3 строки от указанной. Всего 300 записей; по полной проверке 298 совпали, из них 8 — перенос строки внутри цитаты. Две записи ссылались на неверный файл или строку, исправлены в таблице (помечены «ИСПРАВЛЕНО»).
 
@@ -79,9 +79,9 @@
 | `docs/spec/SIGNATURE_EXPRESSION_REVIEW.md` | 111 | При установленном `satisfies = 0` атом-ссылка на Structure в Expression передаёт один целый Array. | OK |
 | `docs/spec/SIGNATURE_EXPRESSION_REVIEW.md` | 120 | Допуск группы как полного TYPE проверяется отдельно. | OK |
 | `docs/spec/kernel-implementation.en.md` | 265 | with unknown extents; `[][3]int` derives 2 from six elements and rejects five. | OK |
-| `next_core_tasks_v3.md` | 1075 | При установленном `0` сохранить один целый Array (`[]@`), | OK |
-| `next_core_tasks_v3.md` | 2123 | при установленном `satisfies = 0` графовый | OK |
-| `next_core_tasks_v3.md` | 548 | массив — без записи и без допуска; | OK |
+| `work_plan.md` | 1075 | При установленном `0` сохранить один целый Array (`[]@`), | OK |
+| `work_plan.md` | 2123 | при установленном `satisfies = 0` графовый | OK |
+| `work_plan.md` | 548 | массив — без записи и без допуска; | OK |
 | `projects/kernel-runtime.md` | 34 | различить точное равенство TypeRef и направленный допуск; | OK |
 
 ### (б) Тождество типов `[]T` и `[N]T`; открытая и фиксированная ось; длина значения
@@ -182,7 +182,7 @@
 | `docs/spec/kernel-implementation.en.md` | 1166 | Own places or immediate transparent caller aliases, with no graph publication (§6.3–6.6) | OK |
 | `docs/spec/kernel-implementation.en.md` | 330 | are interchangeable in common indexing, named paths where names exist, admission, copying, and | OK |
 | `docs/spec/kernel-implementation.en.md` | 521 | reference is required; suitable existing storage is reused. This does not require a union, mandatory argument copies, or universal value wrappers. | OK |
-| `next_core_tasks_v3.md` | 2123 | при установленном `satisfies = 0` графовый | OK |
+| `work_plan.md` | 2123 | при установленном `satisfies = 0` графовый | OK |
 | `projects/kernel-runtime.md` | 41 | Принятый готовый вход с более полным типом сохраняет свой TYPE. | OK |
 | `projects/tensor-expressions.md` | 115 | готовый Array и VALUE `[arr2]` сохраняют контейнер, идентичность и размерность. | OK |
 
@@ -288,7 +288,7 @@
 | `docs/spec/kernel-implementation.en.md` | 332 | A category label alone is not grounds for refusal. | OK |
 | `docs/spec/kernel-implementation.en.md` | 515 | a dense numeric Array is never cast to Array<@>. | OK |
 | `docs/spec/reference/operation_forms/translator_reference.py` | 62 | # The existing lowering owns roles, argument admission, effects and scope. | OK |
-| `next_core_tasks_v3.md` | 2114 | а допуск заполняет только место `int` | OK |
+| `work_plan.md` | 2114 | а допуск заполняет только место `int` | OK |
 | `projects/tensor-expressions.md` | 236 | snapshot и admission выполняются до первого store по договору bulk-записи. | OK |
 
 ### (е) `sys\place` и `sys\field`: сигнатуры и тип ключа
@@ -360,13 +360,13 @@
 | `docs/spec/kernel-implementation.en.md` | 1382 | The following traversal checks belong to the selected standard Array profile, not universal argument transport. | OK |
 | `docs/spec/kernel-implementation.en.md` | 336 | Native L2 indexing emits its offset without automatic bounds checks; interpreted L2 uses the checked wrappers. | OK |
 | `docs/spec/kernel-implementation.en.md` | 337 | adjacent indexes to one linear index and checks it against current length. | OK |
-| `next_core_tasks_v3.md` | 1078 | с двумя возможными ролями — отказ при трансляции и при подготовке интерпретируемого выражения, | OK |
-| `next_core_tasks_v3.md` | 241 | интерпретируемый L2 и оба L3 (нативный и интерпретируемый) используют один и тот же код обёрток L3 — | OK |
-| `next_core_tasks_v3.md` | 249 | проверки Array и указателей в L3 и интерпретируемом L2 остаются, полностью без проверок — только нативный L2. | OK |
-| `next_core_tasks_v3.md` | 282 | Интерпретатор сохраняет существующие общие проверки L3 — соразмерные, не полный аудит и не доказательство корректности. | OK |
-| `next_core_tasks_v3.md` | 285 | снимаются проверки нативного L2, интерпретируемый L2 и L3 идут через общий проверяемый код L3. | OK |
-| `next_core_tasks_v3.md` | 454 | Native L2 использует raw read/store/reference; checked Array проверяет полный индекс до адресации. | OK |
-| `next_core_tasks_v3.md` | 6841 | категорию не выбирает, CHECK допускает приём, как у уровня Array, native и обходчик вызывают приёмник | OK |
+| `work_plan.md` | 1078 | с двумя возможными ролями — отказ при трансляции и при подготовке интерпретируемого выражения, | OK |
+| `work_plan.md` | 241 | интерпретируемый L2 и оба L3 (нативный и интерпретируемый) используют один и тот же код обёрток L3 — | OK |
+| `work_plan.md` | 249 | проверки Array и указателей в L3 и интерпретируемом L2 остаются, полностью без проверок — только нативный L2. | OK |
+| `work_plan.md` | 282 | Интерпретатор сохраняет существующие общие проверки L3 — соразмерные, не полный аудит и не доказательство корректности. | OK |
+| `work_plan.md` | 285 | снимаются проверки нативного L2, интерпретируемый L2 и L3 идут через общий проверяемый код L3. | OK |
+| `work_plan.md` | 454 | Native L2 использует raw read/store/reference; checked Array проверяет полный индекс до адресации. | OK |
+| `work_plan.md` | 6841 | категорию не выбирает, CHECK допускает приём, как у уровня Array, native и обходчик вызывают приёмник | OK |
 
 ## Не найдено
 
@@ -407,15 +407,15 @@
 - **(д)** 
   - Просмотрено: Refusal or response specific to an array-type mismatch when an argument is admitted: grepped scope files for mismatch, incompatib, not admitted, does not admit, rejected, refus, reject, отказ, несоответств, диагност, combined with Array/array/тип/TypeRef/extent/length/admission/допуск. Only general admission-stage and shape-diagnostic statements were found (recorded above); no array-argument-specific refusal text.
 - **(е)** 
-  - Просмотрено: sys\place, sys\field, sys\\place, sys\\field, bare place/field and key/ключ terms in: docs/spec/CORE_SEQUENCES_REGEX.en.md, CORE_SEQUENCES_REGEX.ru.md, GENERIC_EQUALITY.md, MONADIC_OPERATIONS.md, REVISION_2026-11-24.md, REVIEW_NOTES.md, SIGNATURE_EXPRESSION_REVIEW.md; all docs/spec/*.md at top level (sys place/field pattern: no files); LMX_blog 2026-11-25..28 (no 25 file exists; 26-28 files have no sys\place or sys\field); next_core_tasks_v3.md (0 hits). No signature or key type for sys\place or sys\field found in scope.
+  - Просмотрено: sys\place, sys\field, sys\\place, sys\\field, bare place/field and key/ключ terms in: docs/spec/CORE_SEQUENCES_REGEX.en.md, CORE_SEQUENCES_REGEX.ru.md, GENERIC_EQUALITY.md, MONADIC_OPERATIONS.md, REVISION_2026-11-24.md, REVIEW_NOTES.md, SIGNATURE_EXPRESSION_REVIEW.md; all docs/spec/*.md at top level (sys place/field pattern: no files); LMX_blog 2026-11-25..28 (no 25 file exists; 26-28 files have no sys\place or sys\field); work_plan.md (0 hits). No signature or key type for sys\place or sys\field found in scope.
 - **(г)** 
-  - Просмотрено: a+b, a\+b, "a+b", string literal, строков литерал, char, []int, []char in the 7 spec files, LMX_blog 2026-11-26..28, next_core_tasks_v3.md. Found only: LMX string is []char (CORE en 587), char array exact length (483), literal compatibility at matching preparation (593-594), []int and []char not merged (309). No statement on admission of a string literal to a []char or []int formal, and no statement whether char satisfies int (the element relation of CORE en 220 is not resolved for char/int in scope).
+  - Просмотрено: a+b, a\+b, "a+b", string literal, строков литерал, char, []int, []char in the 7 spec files, LMX_blog 2026-11-26..28, work_plan.md. Found only: LMX string is []char (CORE en 587), char array exact length (483), literal compatibility at matching preparation (593-594), []int and []char not merged (309). No statement on admission of a string literal to a []char or []int formal, and no statement whether char satisfies int (the element relation of CORE en 220 is not resolved for char/int in scope).
 - **(в)** 
   - Просмотрено: callee, caller, вызывающ, вызываем, passed by, по ссылке, передаётся по, shared, share, mutat, writes to, write element, запись элемента, copy, копи in the 7 spec files and LMX_blog 2026-11-25..28 (no hit). No statement says whether a write to an array element made by the callee is visible to the caller after an array argument is passed; only admission-without-copy (CORE en 303) and selection-copies (CORE en 355-356) statements exist.
 - **(д)** 
   - Просмотрено: admission, admit, admiss, допуск, допуска, допускает, отвергает, отвергается, отказ, отказыва, несоответств, mismatch, refus, reject, отклон in the 7 spec files, LMX_blog 2026-11-25..28. No named error for an array type mismatch at argument admission was found; the only general wording is The ordinary LMX admission error (CORE en 642) and the SequenceElement, FxShape rows (CORE en 455, 459).
 - **(ж)** 
-  - Просмотрено: L3, L2, уровн, level, interpreted, интерпретир, interpreter, native, нативн, wrapper, обёртк, оболочк, translator, транслятор, CHECK, check, проверк in the 7 spec files, LMX_blog 2026-11-25..28 and next_core_tasks_v3.md (hit ranges). No statement says that L3 checks array admission while native L2 does not; the found statements (plan 241, 249, 285, 454, 6841) concern index and pointer checks, and REVIEW_NOTES line 124 lists admission stages without assigning arrays to a level.
+  - Просмотрено: L3, L2, уровн, level, interpreted, интерпретир, interpreter, native, нативн, wrapper, обёртк, оболочк, translator, транслятор, CHECK, check, проверк in the 7 spec files, LMX_blog 2026-11-25..28 and work_plan.md (hit ranges). No statement says that L3 checks array admission while native L2 does not; the found statements (plan 241, 249, 285, 454, 6841) concern index and pointer checks, and REVIEW_NOTES line 124 lists admission stages without assigning arrays to a level.
 
 ## Ограничения
 

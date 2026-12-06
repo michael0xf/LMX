@@ -4,7 +4,7 @@ coder, 4 декабря 2026. Код — helper (CODER-HELPER-404-PLACE-SPEC-IMP
 [SITES-PLACE-SPEC.md](../../dev/pointer_forms/helper/p2911/SITES-PLACE-SPEC.md) и
 [SITES-PLACE-SPEC-SOURCES.md](../../dev/pointer_forms/helper/p2911/SITES-PLACE-SPEC-SOURCES.md).
 
-Норма — [план, M14, п. 8 «Явная компиляция и удаление отслеживания правок»](../../next_core_tasks_v3.md#explicit-compilation-plan):
+Норма — [план, M14, п. 8 «Явная компиляция и удаление отслеживания правок»](../../work_plan.md#explicit-compilation-plan):
 «У выбранного варианта удерживать также его существующий static place_spec и передавать его явно в
 LmxCallPlaces.requirements до DATA admission. SourceName.place_spec по одному адресу code не представляет несколько
 бинарных вариантов; null spec выбранного native не означает live fallback. model_layout/place_uses/place_callable

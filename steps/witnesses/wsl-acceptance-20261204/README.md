@@ -56,7 +56,7 @@ failures**, exit 0 (`build2/opus-lw/linux-s5-09/selftests-run/selftests.log`). �
 - Набор парсера на Linux: 532 случая, 9 отказов — одни и те же поимённо на `linux-s5-02` и `linux-s5-08`
   (`t236_c04_cast_bare`, `t236_i03_sizeof_bare`, `t236_i04_const_bare`, `prefix_type_pointer_lowering`,
   `prefix_type_pointer_cast`, `prefix_type_literal_count_lowering`, `resume_escaped_crlf` ×3): ожидания старше обоих
-  продюсеров; не регрессия коммитов дня. Первые шесть снимает шаг `cast`, три CRLF — отдельная проверка ([план](../../../next_core_tasks_v3.md#grammar-complete-20261127)).
+  продюсеров; не регрессия коммитов дня. Первые шесть снимает шаг `cast`, три CRLF — отдельная проверка ([план](../../../work_plan.md#grammar-complete-20261127)).
 
 ## Недействительный прогон
 
@@ -284,7 +284,7 @@ Linux) и нормализатор набора `dt_text`, глотающий CR
 Пакет (`40289ae01` [coder], применён по слову автора): `required` требует явный actual каждого вызова, обычные входы
 сохраняют лексическое связывание, сгруппированные DATA адаптеров, просмотрщик. Его граница была названа в самом пакете:
 изменения runtime и native emitter исполнением не проверялись. Правило и проверка —
-[план](../../../next_core_tasks_v3.md#required-explicit-actual-20261205).
+[план](../../../work_plan.md#required-explicit-actual-20261205).
 
 | что | значение |
 | --- | --- |
@@ -310,7 +310,7 @@ Linux) и нормализатор набора `dt_text`, глотающий CR
 
 ## Часть 10 — проверка пакета по правилу: широкий набор `linux-s5-23`, строки `required`, `tests/required_actual`, контроль `frame_read` (5 декабря)
 
-Правило — [план](../../../next_core_tasks_v3.md#required-explicit-actual-20261205), пункты 4–5; решение —
+Правило — [план](../../../work_plan.md#required-explicit-actual-20261205), пункты 4–5; решение —
 [К37](../../../LMX_blog/q/coder-self-answers-20261205.md). Ожидения взяты из правила, не из прогона; дамп строки равен
 ожиданию пакета или правка выведена из правила.
 
@@ -408,7 +408,7 @@ DECLARATION (объявление места `@: R merge(A, B)`; строки к
 2. Один вход `full_acceptance.sh`, переносимый корень `run_controls_all.sh`. Дерево с 5 декабря одно для обоих хостов
    (часть 6); цепочка Windows собрана на нём (часть 7).
 3. Открытые строки корпуса: список интерпретатора (38), три строки на `fncall`, `declared_model_missing` (D-101) —
-   258 красных из 665 — [пункт плана](../../../next_core_tasks_v3.md#test-current-semantics-20261129).
+   258 красных из 665 — [пункт плана](../../../work_plan.md#test-current-semantics-20261129).
 4. Цепочка Windows ([D-110](../../defects.md#windows-chain-at-old-generation-d110-20261205)) закрыта (часть 7,
    [К35](../../../LMX_blog/q/coder-self-answers-20261205.md)); отпечаток win-цели — поколения 2 декабря, обновляется
    после шага 3 перехода заголовков. D-96 закрыт для переводчика; печать байтов значения — приёмка слоя значения ядра

@@ -4,4 +4,4 @@
 
 > обе эти операции должны быть вне py.\* потому что py.\* остается прямыми воротами в Python (если в спеке это не так то поправь сам принцип, ничего регистрировать не надо, обращение по аналогии с c.\*),то есть установки все ресиверами типа openPython, installPython
 
-«Обе эти операции» в вопросе — установка Python и открытие сессии. [Договор](../include_languages/python/API.md) · [План проверки](../next_core_tasks_v3.md#mix-python-message-after-kernel).
+«Обе эти операции» в вопросе — установка Python и открытие сессии. [Договор](../include_languages/python/API.md) · [План проверки](../work_plan.md#mix-python-message-after-kernel).

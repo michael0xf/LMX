@@ -1,4 +1,4 @@
-# battery-str07, item 10 — the eleven rows of the acceptance table (next_core_tasks_v3.md :26–38)
+# battery-str07, item 10 — the eleven rows of the acceptance table (work_plan.md :26–38)
 
 helper, 4 Dec 2026. Request ID: CODER-HELPER-CORPUS-MIGRATION-20261204-13.
 

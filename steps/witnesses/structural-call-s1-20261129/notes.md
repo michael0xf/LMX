@@ -1,7 +1,7 @@
 # S1 структурного вызова: имена в DATA без видимости вперёд — расписка
 
-Срез S1 первого приоритета v3 ([структурные вызовы](../../../next_core_tasks_v3.md#call-semantics-first-20261129); три
-общих правила — [начало плана](../../../next_core_tasks_v3.md#three-general-rules-20261129)). Дизайн —
+Срез S1 первого приоритета v3 ([структурные вызовы](../../../work_plan.md#call-semantics-first-20261129); три
+общих правила — [начало плана](../../../work_plan.md#three-general-rules-20261129)). Дизайн —
 `dev/structural_call/opus/DESIGN-STRUCTURAL-CALL.md`, раздел 4 (S1 согласован Fable на ревизии черновика 9,
 `92587384…`, `ef9a6ea54`, с дополнениями раздела 16; норма Astra — `a33591254`, `895ffaae4`). Независимая приёмка — Codex (`LMX-OPUS-S1-S1K04-INDEPENDENT-ACCEPTANCE-20261129-01`: все 15 штатных `p-prod.exe` из
 `.lm2`, хеши исходников и бинарников, цепочка emit → l1trans → gcc → link, свои трассы a1, a2, b1 —

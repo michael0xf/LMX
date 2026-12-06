@@ -249,6 +249,22 @@ choosing its input by position or an explicit outer label does not execute its i
 `admission_structure_values`, `grouped_actual_contract`, `received_structure_values`, `descriptor`, `merge_arguments` меняют ответ или
 печать — каждое изменение объясняется той же нормой. Исполнение — кандидат `linux-s5-27`. D-113 открыт до прогона.
 
+Вторая итерация оказалась бездействующей (coder, 21:12; кандидаты `linux-s5-27` — ядро Linux с D-113c — и `win-s5-19` — то же
+ядро Windows): проба места даёт те же 9 и 8, контроли прежние (7, 5 и четыре отказа 4). Пробы coder
+(`build2/coder-probes/ra-probe/gen_d113b.py`, `wsl-d113b-cases.sh`; одинаково на `linux-s5-25`, `-26`, `-27`): голая декларация
+без скобок фактическим аргументом входа `int` отказывает 4 (`id(int: x 7)`, `id(v := int: x 8)`), та же декларация в скобках читается
+как значение поля (`id(v := (int: x 8))` → 8, тело исполнено). Настоящая цепочка (coder, чтение до последней строки):
+`lmx_graph_actual_receive` узнаёт форму 1 по декларации и передаёт приёмнику `form_record` → `lmx_graph_read_formal_value_in`
+(:9231): ветвь листа (kind 10, :9253) отказывает для входа-значения по `lmx_graph_primitive_branch` (4); ветвь записи (kind 4, :9297)
+читает значение записи (`lmx_walk_value_cell`) и допускает его общим допуском `lmx_graph_admit_value_in` — отказа нет. Ветвь записи
+нужна и там, где читается написанное значение формала (`lmx_graph_read_actual_value`, :9319), поэтому отказ стоит в вызове.
+Исправление №4 (coder, 21:12): в `lmx_graph_actual_receive`, после проверок входа, — декларация в написании записи (kind 4,
+распознанная как форма) при позиционном связывании (`path\prior = 0`) судится по ветви своего формала (`lmx_graph_call_formal_raw`,
+`lmx_graph_primitive_branch`): вход-значение отказывает 4 — той же строкой, что ветвь листа; вход-модель допускает запись.
+`l2_check` — ok; `check_dedent` — 0. Ожидание до прогона (кандидат `linux-s5-28`): проба места — отказ 4, тело не исполнено;
+контроли 7, 5 и четыре отказа 4 не меняются; `k3` (`id(v := (int: x 8))`) → отказ 4, `k1`, `k2` → 4, `k5`, `k6`, `k14` (декларация в
+скобках для входа-модели) → 7, 7, 8. Исполнение — кандидат `linux-s5-28`. D-113 открыт до прогона.
+
 <a id="copied-method-call-answers-3-d114-20261205"></a>
 ## Вызов скопированного метода (`copy:`) отвечает 3: D-114, 5 декабря 2026
 
@@ -307,6 +323,22 @@ choosing its input by position or an explicit outer label does not execute its i
 открытия `Orig\value := 77`, затем `Merged\read()` снова — сегодня 3, по правилу 101 (запись в оригинал не видна — противоположность `copy`); запись
 в оригинал ДО открытия — по правилу 77 (копия берётся при открытии); `merge(@Orig @Later)` при `Later\value` 9 — по правилу 9. `l2_check` — ok.
 
+Вторая итерация и голова `merge` оказались бездействующими (coder, 21:12; кандидаты `linux-s5-27` — ядро Linux с D-114b и
+D-114c — и `win-s5-19` — то же ядро Windows): `a1`, `a2`, `c1`, `c2`, `b4` → 3, контроли 9, 11, 11. Причина (coder): обе правки стоят в
+ветви класса DECLARATION функции `lmx_graph_slot_materialize`, а запись, определённая вызовом ресивера (`Copied: copy: Orig`), —
+обычная именованная Structure (запись-обёртка вызова, класс не DECLARATION): до проверок головы открытие не доходит
+(`record_class(raw) != DECLARATION → return: 0`); затем `lmx_graph_step_slot` ищет `read` среди полей записи — единственное поле
+есть сам вызов `copy` — и не находит → 3. Исправление №3 (coder, 21:12): три функции перед `lmx_graph_slot_materialize`.
+`lmx_graph_record_composes`: запись, чьё единственное поле — вызов состава (голова `copy` или `merge`). `lmx_graph_record_compose`:
+составляет запись один раз теми же исполнителями, каким пользуется маршрут значения (`lmx_graph_copy_group` для `copy` — передаются
+адреса слотов источника, ничего не клонируется; `lmx_graph_eval_merge` для `merge` — глубокая копия), в области собственного уровня
+записи; составленная запись получает имя исходной (`lmx_graph_name_address`) и становится на её место — в слот держателя
+(`lmx_graph_slot_store`). `lmx_graph_record_composed_owner`: держатель — родитель записи, слот — тот, что держит запись
+(`lmx_graph_field_limit`); запись, которую родитель не держит, остаётся как есть — составленная публикуется только там, где хранится.
+Три входа: `lmx_graph_slot_materialize` (ветвь «не DECLARATION»), `lmx_graph_step_in` и `lmx_graph_step_place_in` (шаг в такую
+запись). `l2_check` — ok; `check_dedent` — 0. Ожидание до прогона (кандидат `linux-s5-28`) — как в паре: 7, 7, 77, отказ 5
+(`entered` 0), 1, 101, 77, 9; контроли 9, 11, 11 не меняются. Исполнение — кандидат `linux-s5-28`. D-114 открыт до прогона.
+
 <a id="package-census-missed-two-fixtures-d115-20261205"></a>
 ## Перепись пакета не дошла до двух фикстур широкого набора: D-115, 5 декабря 2026
 
@@ -361,6 +393,28 @@ choosing its input by position or an explicit outer label does not execute its i
 `arr[0]\x` видна через `arr[1]\x` и `Model\x`). Широкий набор `linux-s5-26` против `linux-s5-24`: 665 строк, **все одинаковы** (407 зелёных) —
 правка не задела ни одной строки корпуса. Анонимная форма `[]Model: [Model Model]` (`T06`) отвечает 3 на всех стадиях — открытая строка
 декларационных форм, не авария. **D-116 закрыт.**
+
+<a id="bare-declaration-for-model-input-answers-3-d117-20261205"></a>
+## Голая декларация фактическим аргументом входа-модели отвечает 3: D-117, 5 декабря 2026
+
+Наблюдение (coder, 21:13; интерпретаторы `linux-s5-17` (ядро до пакета), `-25`, `-26`, `-27`, одинаково; пробы
+`build2/coder-probes/ra-probe/d113b/` — `gen_d113b.py` и четыре дописанных, `wsl-d113b-cases.sh`, `wsl-k-cases.sh`; вход `Wrap\five`,
+обёртка `Seen`, место на сигнале −1). При входе-модели `@: value Q` (`Q:` с одним полем `int: x 0`):
+
+- `use(int: x 7)` — голая декларация без скобок — отвечает **3** (имя без источника), тело не исполнено;
+- `use(value := int: x 7)` — та же декларация именованным аргументом — отвечает **3**, тело исполнено (`entered` 1);
+- `use((Q))` — ссылка на запись в скобках группы — отвечает **3**; без скобок `use(Q)` и `use(value := Q)` дают 1.
+
+Та же декларация в скобках допускается: `use((int: x 7))` → 7, `use(value := (int: x 7))` → 7. При входе-значении голая декларация
+отказывает 4 (`id(int: x 7)` при `int: v`) — это правило D-113, оно не меняется.
+
+Правило. [Kernel implementation, declaration-arguments](../docs/spec/kernel-implementation.en.md#declaration-arguments): "A
+place-declaration receiver supplied in CODE arguments is read as DATA and preserves the form … The declaration is an ordinary
+Structure actual … Without an outer named assignment it is supplied at the current positional input under ordinary admission. An
+outer `formal := declaration` selects that formal and supplies the same whole form"; "Interpreter reception and native lowering
+have no found-name/absent-name branch for the declaration's internal name" — один общий допуск, без ветви по написанию. Ожидание
+из правила, до прогона: `use(int: x 7)` → 7, `use(value := int: x 7)` → 7, `use((Q))` → 1. Дефект старше пакета: те же ответы
+на `linux-s5-17`. D-117 открыт; причина — на диагнозе helper (задание D-117).
 
 <a id="multiline-value-l1-literal-d106-20261205"></a>
 ## Многострочное значение не проходит L1-маршрут: сырой перевод строки в строковом литерале L1: D-106, 5 декабря 2026

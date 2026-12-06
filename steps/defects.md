@@ -406,22 +406,32 @@ D-114c — и `win-s5-19` — то же ядро Windows): `a1`, `a2`, `c1`, `c2
 
 Наблюдение (coder, 21:13; интерпретаторы `linux-s5-17` (ядро до пакета), `-25`, `-26`, `-27`, одинаково; пробы
 `build2/coder-probes/ra-probe/d113b/` — `gen_d113b.py` и четыре дописанных, `wsl-d113b-cases.sh`, `wsl-k-cases.sh`; вход `Wrap\five`,
-обёртка `Seen`, место на сигнале −1). При входе-модели `@: value Q` (`Q:` с одним полем `int: x 0`):
+обёртка `Seen`, место на сигнале −1). При входе-модели `@: value Q` (`Q:` с одним полем `int: x 0`), тело `return: value\x + 1`:
 
-- `use(int: x 7)` — голая декларация без скобок — отвечает **3** (имя без источника), тело не исполнено;
-- `use(value := int: x 7)` — та же декларация именованным аргументом — отвечает **3**, тело исполнено (`entered` 1);
+- `use(int: x 7)` — голая декларация без скобок — отвечает **3**;
+- `use(value := int: x 7)` — та же декларация именованным аргументом — отвечает **3**;
 - `use((Q))` — ссылка на запись в скобках группы — отвечает **3**; без скобок `use(Q)` и `use(value := Q)` дают 1.
 
-Та же декларация в скобках допускается: `use((int: x 7))` → 7, `use(value := (int: x 7))` → 7. При входе-значении голая декларация
-отказывает 4 (`id(int: x 7)` при `int: v`) — это правило D-113, оно не меняется.
+Пробы-различители (coder, 21:30; то же тело без чтения `value\x` — только `entered` и `return: 1`): `use(int: x 7)` → 1, `entered` 1
+(`k17`); `use(value := int: x 7)` → 1, `entered` 1 (`k15`); `use((Q))` → 1, `entered` 1 (`k18`). Вызов во всех трёх случаях допущен и
+тело исполнено; **ответ 3 даёт само чтение `value\x` — вход-модель держит не ту Structure, которой требует правило.** При входе-значении
+именованная голая декларация отказывает до тела: `id(v := int: x 8)` при `int: v`, тело не читает `v` → **4**, `entered` 0 (`k16`).
+
+Та же декларация в скобках допускается и читается: `use((int: x 7))` → 7, `use(value := (int: x 7))` → 7. При входе-значении голая
+декларация отказывает 4 (`id(int: x 7)` при `int: v`) — это правило D-113, оно не меняется.
 
 Правило. [Kernel implementation, declaration-arguments](../docs/spec/kernel-implementation.en.md#declaration-arguments): "A
 place-declaration receiver supplied in CODE arguments is read as DATA and preserves the form … The declaration is an ordinary
 Structure actual … Without an outer named assignment it is supplied at the current positional input under ordinary admission. An
 outer `formal := declaration` selects that formal and supplies the same whole form"; "Interpreter reception and native lowering
-have no found-name/absent-name branch for the declaration's internal name" — один общий допуск, без ветви по написанию. Ожидание
-из правила, до прогона: `use(int: x 7)` → 7, `use(value := int: x 7)` → 7, `use((Q))` → 1. Дефект старше пакета: те же ответы
-на `linux-s5-17`. D-117 открыт; причина — на диагнозе helper (задание D-117).
+have no found-name/absent-name branch for the declaration's internal name" — один общий допуск, без ветви по написанию. Пара проб —
+`dev/pointer_forms/coder/p2911/d117-pair/` (11 проб, `gen_d117.py`; прогоны — `build2/coder-probes/wsl-d117-cases.sh LABEL`; ответы
+«сегодня» на `linux-s5-27`): пробы места `a1_bare_positional` → 3, `a2_bare_named` → 3, `a3_group_reference` → 3; контроли
+`c1_bare_reference` → 0, `c2_named_reference` → 0, `c3_group_declaration` → 7, `c4_group_declaration_named` → 7; пробы-различители
+`d1`, `d2`, `d3` (тело без чтения поля) → 1, `entered` 1; `e1_named_value_formal_no_read` → 4. Ожидание из правила, до прогона:
+`a1` → 7, `a2` → 7, `a3` → 0; контроли и `d`-пробы не меняются. Дефект старше пакета: те же ответы
+на `linux-s5-17`. D-117 открыт; диагноз — вторая итерация у helper ([`d117-diagnosis.md`](../dev/pointer_forms/helper/p2911/d117-diagnosis.md);
+первая принята частично: строка ответа 3 — чтение `value\x` в теле, открытый вопрос — что держит вход).
 
 <a id="multiline-value-l1-literal-d106-20261205"></a>
 ## Многострочное значение не проходит L1-маршрут: сырой перевод строки в строковом литерале L1: D-106, 5 декабря 2026

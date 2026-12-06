@@ -105,7 +105,7 @@ class DocumentFixture(unittest.TestCase):
         for kind in ("semantics", "grammar"):
             p = self.root / f"docs/spec/LMX_{kind}.en.md"
             p.write_text(p.read_text().replace("Rule", "Changed rule", 1), encoding="utf-8")
-        self.guide.write_text(self.guide_text(2909), encoding="utf-8")
+        self.guide.write_bytes(self.guide_text(2909).encode("utf-8"))
         data = json.loads(self.manifest.read_text())
         data["files"][1]["sha256"] = "0" * 64
         self.manifest.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
@@ -158,7 +158,7 @@ class DocumentFixture(unittest.TestCase):
         self.assertIn("cannot be resolved", rows[0]["message"])
 
     def test_fixed_override_does_not_change_default_reply_limit(self):
-        self.guide.write_text(self.guide_text(3000))
+        self.guide.write_bytes(self.guide_text(3000).encode("utf-8"))
         config = self.root / "tools/lmx_dev/catalogue.json"
         data = json.loads(config.read_text()); data["rules"][0]["budget"] = 3500
         config.write_text(json.dumps(data))

@@ -73,11 +73,11 @@ class SourceCatalogue:
             raise ValueError('Unsupported source graph export')
         self.path.parent.mkdir(parents=True,exist_ok=True)
         db=sqlite3.connect(self.path,timeout=30)
-        db.execute('PRAGMA journal_mode=WAL')
-        db.executescript(SCHEMA)
-        files=[]
-        old_nodes={}; old_decls={}
         try:
+            db.execute('PRAGMA journal_mode=WAL')
+            db.executescript(SCHEMA)
+            files=[]
+            old_nodes={}; old_decls={}
             with db:
                 for item in export['files']:
                     name=mapping.get(item['path'],item['path'])
@@ -155,58 +155,59 @@ class SourceCatalogue:
         if not self.path.is_file():
             return {'result':'notRun','message':'Build the source catalogue first.','items':[], 'truncated':False,'nextOffset':None,'staleFiles':0}
         db=sqlite3.connect(self.path.as_uri()+'?mode=ro',uri=True,timeout=5)
-        db.row_factory=sqlite3.Row
-        db.execute('PRAGMA temp_store=MEMORY')
-        current=[]; stale=[]
-        producer=producer_hash(self.root)
-        files=list(db.execute('SELECT * FROM file'))
-        hashes={}
-        def live_hash(name):
-            if name not in hashes:
-                path=(self.root/name).resolve()
-                hashes[name]=digest(path) if path.is_relative_to(self.root) else None
-            return hashes[name]
-        for row in files:
-            closure=json.loads(row['closure'])
-            source_hashes=closure.get('sources',closure)
-            good=row['producer']==producer and row['sha256']==live_hash(row['path']) and all(live_hash(name)==sha for name,sha in source_hashes.items())
-            (current if good else stale).append(row['id'] if good else row['path'])
-        ids=','.join(str(i) for i in current) or '-1'
-        db.execute(f'CREATE TEMP TABLE file AS SELECT * FROM main.file WHERE id IN ({ids})')
-        db.execute('CREATE TEMP TABLE node AS SELECT * FROM main.node WHERE file IN (SELECT id FROM temp.file)')
-        db.execute('CREATE TEMP TABLE decl AS SELECT * FROM main.decl WHERE node IN (SELECT id FROM temp.node)')
-        db.execute('CREATE TEMP TABLE ref AS SELECT r.id,r.node,r.name,CASE WHEN r.decl IN (SELECT id FROM temp.decl) THEN r.decl ELSE NULL END AS decl,r.via FROM main.ref r WHERE node IN (SELECT id FROM temp.node)')
-        db.execute('CREATE TEMP TABLE diag AS SELECT * FROM main.diag WHERE file IN (SELECT id FROM temp.file)')
-        db.execute('CREATE TEMP TABLE csym AS SELECT * FROM main.csym WHERE decl IN (SELECT id FROM temp.decl)')
-        ledger_hash=db.execute("SELECT value FROM metadata WHERE key='ledgerHash'").fetchone()
-        ledger_live=bool(ledger_hash and ledger_hash[0]==digest(self.root/'lmx-dev/kernel-draft/module-ledger.json'))
-        db.execute('CREATE TEMP TABLE ledger AS SELECT * FROM main.ledger'+('' if ledger_live else ' WHERE 0'))
-        views={'file','node','decl','ref','diag','csym','ledger'}
-        functions={'count','min','max','avg','sum','total','length','lower','upper','substr','substring','instr','coalesce','ifnull','nullif','abs','round','like','glob','replace','trim','ltrim','rtrim','printf','format','json_extract','json_type','json_array_length','hex','unicode','char','typeof'}
-        def authorize(action,arg1,arg2,database,source):
-            if action==sqlite3.SQLITE_SELECT: return sqlite3.SQLITE_OK
-            if action==sqlite3.SQLITE_READ:
-                return sqlite3.SQLITE_OK if arg1 in views and (database=='temp' or (database is None and arg2=='')) else sqlite3.SQLITE_DENY
-            if action==sqlite3.SQLITE_FUNCTION:
-                return sqlite3.SQLITE_OK if str(arg2).lower() in functions else sqlite3.SQLITE_DENY
-            return sqlite3.SQLITE_DENY
-        deadline=time.monotonic()+timeout_ms/1000
-        db.set_authorizer(authorize)
-        db.set_progress_handler(lambda: int(time.monotonic()>deadline),1000)
         try:
-            statement=sql.strip().rstrip(';')
-            # The connection also rejects multiple statements. Row limits are
-            # outside the supplied SELECT, so a large LIMIT cannot bypass them.
-            cursor=db.execute('SELECT * FROM ('+statement+') LIMIT :_lmx_limit OFFSET :_lmx_offset',
-                dict(parameters or {},_lmx_limit=limit+1,_lmx_offset=offset))
-            rows=[{k:(v.hex() if isinstance(v,bytes) else v) for k,v in dict(row).items()} for row in cursor]
-            more=len(rows)>limit
-            return {'result':'passed','items':rows[:limit],'truncated':more,'nextOffset':offset+limit if more else None,
-                    'staleFiles':len(stale),'stalePaths':stale[:100],'stalePathsTruncated':len(stale)>100,
-                    'producer':producer,'ledgerStale':not ledger_live}
-        except sqlite3.Error as error:
-            return {'result':'rejected','message':str(error),'items':[],'truncated':False,'nextOffset':None,
-                    'staleFiles':len(stale),'producer':producer}
+            db.row_factory=sqlite3.Row
+            db.execute('PRAGMA temp_store=MEMORY')
+            current=[]; stale=[]
+            producer=producer_hash(self.root)
+            files=list(db.execute('SELECT * FROM file'))
+            hashes={}
+            def live_hash(name):
+                if name not in hashes:
+                    path=(self.root/name).resolve()
+                    hashes[name]=digest(path) if path.is_relative_to(self.root) else None
+                return hashes[name]
+            for row in files:
+                closure=json.loads(row['closure'])
+                source_hashes=closure.get('sources',closure)
+                good=row['producer']==producer and row['sha256']==live_hash(row['path']) and all(live_hash(name)==sha for name,sha in source_hashes.items())
+                (current if good else stale).append(row['id'] if good else row['path'])
+            ids=','.join(str(i) for i in current) or '-1'
+            db.execute(f'CREATE TEMP TABLE file AS SELECT * FROM main.file WHERE id IN ({ids})')
+            db.execute('CREATE TEMP TABLE node AS SELECT * FROM main.node WHERE file IN (SELECT id FROM temp.file)')
+            db.execute('CREATE TEMP TABLE decl AS SELECT * FROM main.decl WHERE node IN (SELECT id FROM temp.node)')
+            db.execute('CREATE TEMP TABLE ref AS SELECT r.id,r.node,r.name,CASE WHEN r.decl IN (SELECT id FROM temp.decl) THEN r.decl ELSE NULL END AS decl,r.via FROM main.ref r WHERE node IN (SELECT id FROM temp.node)')
+            db.execute('CREATE TEMP TABLE diag AS SELECT * FROM main.diag WHERE file IN (SELECT id FROM temp.file)')
+            db.execute('CREATE TEMP TABLE csym AS SELECT * FROM main.csym WHERE decl IN (SELECT id FROM temp.decl)')
+            ledger_hash=db.execute("SELECT value FROM metadata WHERE key='ledgerHash'").fetchone()
+            ledger_live=bool(ledger_hash and ledger_hash[0]==digest(self.root/'lmx-dev/kernel-draft/module-ledger.json'))
+            db.execute('CREATE TEMP TABLE ledger AS SELECT * FROM main.ledger'+('' if ledger_live else ' WHERE 0'))
+            views={'file','node','decl','ref','diag','csym','ledger'}
+            functions={'count','min','max','avg','sum','total','length','lower','upper','substr','substring','instr','coalesce','ifnull','nullif','abs','round','like','glob','replace','trim','ltrim','rtrim','printf','format','json_extract','json_type','json_array_length','hex','unicode','char','typeof'}
+            def authorize(action,arg1,arg2,database,source):
+                if action==sqlite3.SQLITE_SELECT: return sqlite3.SQLITE_OK
+                if action==sqlite3.SQLITE_READ:
+                    return sqlite3.SQLITE_OK if arg1 in views and (database=='temp' or (database is None and arg2=='')) else sqlite3.SQLITE_DENY
+                if action==sqlite3.SQLITE_FUNCTION:
+                    return sqlite3.SQLITE_OK if str(arg2).lower() in functions else sqlite3.SQLITE_DENY
+                return sqlite3.SQLITE_DENY
+            deadline=time.monotonic()+timeout_ms/1000
+            db.set_authorizer(authorize)
+            db.set_progress_handler(lambda: int(time.monotonic()>deadline),1000)
+            try:
+                statement=sql.strip().rstrip(';')
+                # The connection also rejects multiple statements. Row limits are
+                # outside the supplied SELECT, so a large LIMIT cannot bypass them.
+                cursor=db.execute('SELECT * FROM ('+statement+') LIMIT :_lmx_limit OFFSET :_lmx_offset',
+                    dict(parameters or {},_lmx_limit=limit+1,_lmx_offset=offset))
+                rows=[{k:(v.hex() if isinstance(v,bytes) else v) for k,v in dict(row).items()} for row in cursor]
+                more=len(rows)>limit
+                return {'result':'passed','items':rows[:limit],'truncated':more,'nextOffset':offset+limit if more else None,
+                        'staleFiles':len(stale),'stalePaths':stale[:100],'stalePathsTruncated':len(stale)>100,
+                        'producer':producer,'ledgerStale':not ledger_live}
+            except sqlite3.Error as error:
+                return {'result':'rejected','message':str(error),'items':[],'truncated':False,'nextOffset':None,
+                        'staleFiles':len(stale),'producer':producer}
         finally:
             db.close()
 

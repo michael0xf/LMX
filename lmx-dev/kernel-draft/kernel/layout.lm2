@@ -38,7 +38,6 @@ layout:
         @@: reserves
         @@: comments
         @@: absents
-        @@: retained
         @@: execution_roots
         @@: canonical
         @@: owner
@@ -227,7 +226,6 @@ layout:
         @@: absents
         @@: owner
         @@: thread
-        @@: retained
         @@: execution_roots
         @int: opened
     CollectionFields:
@@ -252,9 +250,6 @@ layout:
         @uint: wait_ms
         @int: signaled
         @int: armed
-    RetentionProofFields:
-        @c.lmx: branch
-        @c.lmx: records
     RetentionVisitFields:
         @@: value
         @@: description

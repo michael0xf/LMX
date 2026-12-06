@@ -132,7 +132,7 @@ Reparent:
                 if: destination = 0 || destination\root = 0
                     return: 0
                 @c.KernelRootFields: roots (cast: (@c.KernelRootFields) destination\root\storage)
-                if: Retention\record\contains(destination; value) != 0 || value = \roots\owner
+                if: Arena\span\eternal(destination; value; 1U) != 0 || value = \roots\owner
                     return: destination
                 proposed := Thread\references\parent(proposed)
             return: 0
@@ -230,9 +230,7 @@ Reparent:
                 if: description = 0
                     return: status\ok
                 return: list\append(scratch; todo; value)
-            @c.lmx: branch Retention\origin\branch(owner; value)
-            if: branch = 0
-                return: status\invalid
+            @c.lmx: branch (cast: (@c.lmx) value)
             @c.lmx: moved (cast: (@c.lmx) \state\moved)
             @c.lmx: proposed (cast: (@c.lmx) \state\proposed)
             if: \state\external = 0 && visibility\contains(owner; subject; moved; proposed) != 0
@@ -346,7 +344,7 @@ Reparent:
                 @c.lmx: row (cast: (@c.lmx) selected[index])
                 @c.ReparentBranchFields: branch (cast: (@c.ReparentBranchFields) row\storage)
                 @c.lmx: copied (cast: (@c.lmx) GraphTransfer\mapping\find(transfer; (cast: (@byte) \branch\branch)))
-                if: copied = 0 || Retention\qualified\keep(arena; copied) != 0
+                if: copied = 0
                     return: status\invalid
                 index += 1U
             @c.lmx: edges (cast: (@c.lmx) \state\edges)

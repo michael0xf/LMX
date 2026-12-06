@@ -149,19 +149,22 @@ Records:
                 if: values\description = description
                     return: values\value
                 row := (cast: (@c.lmx) \values\next)
+            int: held arena\run
+            arena\run := 0
             @byte: result typed\write(arena; description; 0)
             @c.lmx: added header\create(arena; Types\owner\structure(arena); arena\root; c.sizeof(c.KernelAbsentFields) / c.sizeof(@))
-            if: result = 0 || added = 0
-                return: 0
-            @c.KernelAbsentFields: values (cast: (@c.KernelAbsentFields) added\storage)
-            @: previous \roots\absents
-            values\description := description
-            values\value := result
-            values\next := (cast: (@@) typed\write(arena; Types\owner\pointer(arena); @previous))
-            if: values\next = 0
-                return: 0
-            \roots\absents := added
-            return: result
+            @byte: interned 0
+            if: result != 0 && added != 0
+                @c.KernelAbsentFields: values (cast: (@c.KernelAbsentFields) added\storage)
+                @: previous \roots\absents
+                values\description := description
+                values\value := result
+                values\next := (cast: (@@) typed\write(arena; Types\owner\pointer(arena); @previous))
+                if: values\next != 0
+                    \roots\absents := added
+                    interned := result
+            arena\run := held
+            return: interned
     destination:
         @byte: value
         @: destination

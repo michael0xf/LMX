@@ -57,6 +57,9 @@ MemoryCheck:
             int: result checkpoint()
             if: result != 0
                 return: result
+            result := walker()
+            if: result != 0
+                return: result
             return: collection()
         checkpoint:
             @c.lmx: point Checkpoint\pair\mark(scratch; arena)
@@ -66,7 +69,6 @@ MemoryCheck:
             size_t: used previous\used
             @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
             @: native \roots\native
-            @: retained \roots\retained
             @: execution_roots \roots\execution_roots
             @byte: extra Arena\request\allocate(arena; 16384U; 8U)
             @c.lmx: value Graph\shape\create(arena; 0; 0U)
@@ -84,17 +86,64 @@ MemoryCheck:
                 return: 13
             if: Checkpoint\point\revert(arena; point) != 0 || arena\last != previous || previous\used != used
                 return: 14
-            if: \roots\native != native || \roots\retained != retained || \roots\execution_roots != execution_roots || Tables\key\native(arena; graph) != 0 || Arena\address\owns(arena; extra) != 0
+            if: \roots\native != native || \roots\execution_roots != execution_roots || Tables\key\native(arena; graph) != 0 || Arena\address\owns(arena; extra) != 0
                 return: 15
             if: Names\text\intern(arena; "after checkpoint"; 16U) != spelling || Ownership\arena\valid_chain(arena) = 0
                 return: 16
             @c.lmx: admitted Checkpoint\pair\mark(scratch; arena)
-            @c.lmx: retained_branch Graph\shape\create(arena; 0; 0U)
-            if: admitted = 0 || retained_branch = 0 || Retention\qualified\keep(arena; retained_branch) != 0
+            if: Retention\run\open(arena) != 0
                 return: 19
-            if: Checkpoint\point\revert(arena; admitted) = 0 || Retention\record\contains(arena; (cast: (@byte) retained_branch)) = 0
+            @c.lmx: retained_branch Graph\shape\create(arena; 0; 0U)
+            if: Retention\run\close(arena) != 0 || admitted = 0 || retained_branch = 0 || Retention\sealing\check(arena; retained_branch) != 0
+                return: 19
+            if: Checkpoint\point\revert(arena; admitted) != 0 || Arena\span\eternal(arena; (cast: (@byte) retained_branch); 1U) = 0
                 return: 20
             c.puts("memory checkpoint: allocation rollback and canonical interning PASS")
+            return: 0
+        walker:
+            if: Retention\run\open(arena) != 0
+                return: 60
+            @c.lmx: independent Graph\shape\create(arena; 0; 1U)
+            @c.lmx: immutable Graph\shape\create(arena; independent; 1U)
+            @c.lmx: declaration Graph\shape\create(arena; immutable; 1U)
+            int: sealed_number 41
+            @byte: leaf Records\typed\write(arena; Types\owner\integer(arena); @sealed_number)
+            if: Retention\run\close(arena) != 0 || independent = 0 || immutable = 0 || declaration = 0 || leaf = 0
+                return: 60
+            @@: top (cast: (@@) independent\storage)
+            @@: middle (cast: (@@) immutable\storage)
+            @@: inner (cast: (@@) declaration\storage)
+            top[0] := immutable
+            middle[0] := declaration
+            inner[0] := leaf
+            if: Retention\sealing\check(arena; independent) != 0 || Arena\span\eternal(arena; (cast: (@byte) declaration); 1U) = 0 || Arena\span\eternal(arena; leaf; 1U) = 0
+                return: 61
+            if: MemoryCheck\arena\fill(arena) != 0U
+                return: 62
+            @c.lmx: junk Graph\shape\create(arena; 0; 0U)
+            if: junk = 0 || MemoryCheck\arena\fill(arena) != 0U
+                return: 62
+            @c.lmx: holder Graph\shape\create(arena; 0; 1U)
+            @c.lmx: token ExecutionRoots\record\retain(arena; (cast: (@byte) holder))
+            if: holder = 0 || token = 0
+                return: 62
+            @@: holder_slots (cast: (@@) holder\storage)
+            holder_slots[0] := independent
+            if: Names\binding\bind(arena; @holder_slots[0]; "independent"; 11U) != 0 || Names\binding\bind(arena; @top[0]; "immutable"; 9U) != 0
+                return: 66
+            if: Names\structure_slot\register(arena; independent; @holder_slots[0]) != 0 || Names\structure_slot\register(arena; immutable; @top[0]) != 0
+                return: 66
+            inner[0] := junk
+            if: Collection\owner\collect(arena; 0) != 0
+                return: 63
+            if: Arena\value\owns(arena; (cast: (@byte) junk)) != 0 || Arena\value\owns(arena; (cast: (@byte) holder)) = 0 || Arena\span\eternal(arena; (cast: (@byte) independent); 1U) = 0 || Arena\span\eternal(arena; (cast: (@byte) declaration); 1U) = 0 || middle[0] != declaration
+                return: 64
+            @c.lmx: word Names\slot\lookup(arena; @top[0])
+            if: word = 0 || word\length != 9U || c.memcmp(word\storage; "immutable"; 9U) != 0 || Names\structure\find(arena; immutable) != @top[0]
+                return: 67
+            inner[0] := leaf
+            if: ExecutionRoots\token\release(arena; token) != 0
+                return: 65
             return: 0
         collection:
             int: expected 81
@@ -125,16 +174,19 @@ MemoryCheck:
             @byte: garbage Arena\request\allocate(arena; 65536U; 8U)
             if: garbage = 0
                 return: 36
+            if: Retention\run\open(arena) != 0
+                return: 37
             @c.lmx: retained Graph\shape\create(arena; 0; 4U)
             @c.lmx: retained_bytes Records\header\create(arena; Types\owner\characters(arena); retained; 8U)
-            if: retained = 0 || retained_bytes = 0
+            @byte: retained_value Records\typed\write(arena; Types\owner\integer(arena); @expected)
+            if: retained = 0 || retained_bytes = 0 || retained_value = 0
                 return: 37
             c.memset(retained_bytes\storage; 0; 8U)
             @: retained_interior (cast: (@byte) retained_bytes\storage) + 1U
             @byte: retained_pointer Records\typed\write(arena; Types\owner\pointer(arena); @retained_interior)
-            if: retained_pointer = 0 || Graph\slot\put(arena; retained; 0U; (cast: (@byte) retained)) != 0 || Graph\slot\put(arena; retained; 1U; value) != 0 || Graph\slot\put(arena; retained; 2U; (cast: (@byte) retained_bytes)) != 0 || Graph\slot\put(arena; retained; 3U; retained_pointer) != 0
+            if: Retention\run\close(arena) != 0 || retained_pointer = 0 || Graph\slot\put(arena; retained; 0U; (cast: (@byte) retained)) != 0 || Graph\slot\put(arena; retained; 1U; retained_value) != 0 || Graph\slot\put(arena; retained; 2U; (cast: (@byte) retained_bytes)) != 0 || Graph\slot\put(arena; retained; 3U; retained_pointer) != 0
                 return: 37
-            if: Retention\qualified\keep(arena; retained) != 0
+            if: Retention\sealing\check(arena; retained) != 0
                 return: 38
             if: Graph\slot\put(arena; graph; 2U; (cast: (@byte) retained)) != 0
                 return: 53

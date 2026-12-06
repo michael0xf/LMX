@@ -130,8 +130,6 @@ Arrays:
         assign:
             if: arena = 0 || destination = 0 || source = 0 || destination\length != source\length || Arena\value\owns(arena; (cast: (@byte) destination)) = 0
                 return: 1
-            if: Retention\record\contains(arena; (cast: (@byte) destination)) != 0 || Retention\record\contains(arena; (cast: (@byte) destination\storage)) != 0
-                return: 1
             @c.lmx: description Records\address\type_of((cast: (@byte) destination))
             if: description != Records\address\type_of((cast: (@byte) source)) || constraint\admits(arena; description; destination\length) = 0
                 return: 1
@@ -200,7 +198,7 @@ Arrays:
         size_t: count
         return: int
         resize:
-            if: arena = 0 || item = 0 || Arena\value\owns(arena; (cast: (@byte) item)) = 0 || Retention\record\contains(arena; (cast: (@byte) item)) != 0
+            if: arena = 0 || item = 0 || Arena\value\owns(arena; (cast: (@byte) item)) = 0
                 return: 1
             @c.lmx: description Records\address\type_of((cast: (@byte) item))
             size_t: product 0U
@@ -262,7 +260,7 @@ Arrays:
         size_t: count
         return: int
         put:
-            if: arena = 0 || item = 0 || Arena\value\owns(arena; (cast: (@byte) item)) = 0 || Retention\record\contains(arena; (cast: (@byte) item)) != 0
+            if: arena = 0 || item = 0 || Arena\value\owns(arena; (cast: (@byte) item)) = 0
                 return: 1
             @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
             @@: previous roots\reserves

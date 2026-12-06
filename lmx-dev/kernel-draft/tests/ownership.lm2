@@ -53,9 +53,11 @@ OwnershipCheck:
         int: number
         return: @c.lmx
         create:
+            if: Retention\run\open(arena) != 0
+                return: 0
             @c.lmx: item Graph\shape\create(arena; 0; 2U)
             @int: scalar RuntimeRecords\flag\make(arena; number)
-            if: item = 0 || scalar = 0
+            if: Retention\run\close(arena) != 0 || item = 0 || scalar = 0
                 return: 0
             @@: slots (cast: (@@) item\storage)
             slots[0] := scalar
@@ -154,29 +156,14 @@ OwnershipCheck:
             @c.lmx: immutable branch\create(source; 73)
             if: source = 0 || destination = 0 || immutable = 0
                 return: 201
-            @c.lmx: arbitrary GraphTransfer\request\copy(source; destination; immutable; 0)
-            if: arbitrary = 0 || arbitrary = immutable
+            @c.lmx: shared GraphTransfer\request\copy(source; destination; immutable; 0)
+            if: shared != immutable
                 return: 202
-            if: Retention\qualified\keep(source; immutable) != 0
+            if: Retention\sealing\check(source; immutable) != 0
                 return: 203
             @@: original (cast: (@@) immutable\storage)
-            if: Retention\record\contains(source; (cast: (@byte) original[0])) = 0 || Retention\record\contains(source; (cast: (@byte) immutable\storage) + 1U) = 0
+            if: Arena\span\eternal(source; (cast: (@byte) original[0]); 1U) = 0 || Arena\span\eternal(source; (cast: (@byte) immutable\storage) + 1U; 1U) = 0
                 return: 204
-            @: unchanged original[0]
-            if: Graph\slot\put(source; immutable; 0U; (cast: (@byte) immutable)) = 0 || original[0] != unchanged
-                return: 210
-            if: Graph\span\copy_slots(source; immutable; 0U; immutable; 1U; 1U) = 0 || original[1] != immutable || Names\binding\bind(source; @original[0]; "late"; 4U) = 0
-                return: 211
-            @c.lmx: frozen_array RuntimeRecords\array\create(source; 0; 2U)
-            @c.lmx: mutable_array RuntimeRecords\array\create(source; 0; 2U)
-            if: frozen_array = 0 || mutable_array = 0 || Retention\qualified\keep(source; frozen_array) != 0
-                return: 212
-            @: saved_storage frozen_array\storage
-            if: Arrays\size\resize(source; frozen_array; 3U) = 0 || Arrays\pair\assign(source; frozen_array; mutable_array) = 0 || frozen_array\storage != saved_storage || frozen_array\length != 2U
-                return: 213
-            mutable_array\storage := frozen_array\storage
-            if: Arrays\pair\assign(source; mutable_array; frozen_array) = 0
-                return: 214
             @c.lmx: collector Graph\shape\create(source; 0; 3U)
             @@: collected (cast: (@@) collector\storage)
             collected[0] := immutable
@@ -190,14 +177,11 @@ OwnershipCheck:
             @@: retained_pointer (cast: (@@) copy_slots[2])
             if: copy_slots[0] != immutable || copy_slots[1] != original[0] || \retained_pointer != original[0]
                 return: 206
-            @c.lmx: not_independent Graph\shape\create(source; immutable; 0U)
-            if: Retention\qualified\keep(source; not_independent) = 0
-                return: 207
             @c.lmx: bad branch\create(source; 5)
             @int: foreign RuntimeRecords\flag\make(destination; 9)
             @@: bad_slots (cast: (@@) bad\storage)
             bad_slots[0] := foreign
-            if: Retention\qualified\keep(source; bad) = 0 || Retention\record\contains(source; (cast: (@byte) bad)) != 0
+            if: Retention\sealing\check(source; bad) = 0
                 return: 208
             if: Ownership\arena\release(destination) != 0 || Ownership\arena\release(source) != 0
                 return: 209
@@ -219,7 +203,7 @@ OwnershipCheck:
             if: Thread\membership\add(old_arena; old_parent; child) != 0 || Thread\membership\add(child_arena; child; grandchild) != 0
                 return: 302
             @c.lmx: immutable branch\create(old_arena; 91)
-            if: Retention\qualified\keep(old_arena; immutable) != 0
+            if: Retention\sealing\check(old_arena; immutable) != 0
                 return: 303
             @c.lmx: child_graph actor\graph(child_arena)
             @c.lmx: grand_graph actor\graph(grand_arena)
@@ -247,7 +231,7 @@ OwnershipCheck:
             if: materialized = immutable || materialized = 0 || grand_slots[0] != materialized || Arena\value\owns(child_arena; (cast: (@byte) materialized)) = 0
                 return: 309
             @@: materialized_slots (cast: (@@) materialized\storage)
-            if: child_slots[1] != materialized_slots[0] || materialized_slots[1] != materialized || Retention\record\contains(child_arena; (cast: (@byte) materialized)) = 0
+            if: child_slots[1] != materialized_slots[0] || materialized_slots[1] != materialized || Arena\span\eternal(child_arena; (cast: (@byte) materialized); 1U) = 0
                 return: 310
             if: Thread\references\parent(child) != old_parent || Thread\references\parent(grandchild) != child || actor\graph(child_arena) != child_graph
                 return: 311
@@ -273,7 +257,7 @@ OwnershipCheck:
             if: Thread\membership\add(parent_arena; parent; child) != 0
                 return: 402
             @c.lmx: immutable branch\create(parent_arena; 110)
-            if: Retention\qualified\keep(parent_arena; immutable) != 0
+            if: Retention\sealing\check(parent_arena; immutable) != 0
                 return: 403
             @c.lmx: graph actor\graph(child_arena)
             @@: slots (cast: (@@) graph\storage)
@@ -310,7 +294,7 @@ OwnershipCheck:
             @c.lmx: graph Graph\shape\create(arena; 0; 3U)
             @c.lmx: item Message\arena_graph\plain(arena; graph)
             @c.lmx: immutable branch\create(creator; 123)
-            if: item = 0 || immutable = 0 || Retention\qualified\keep(creator; immutable) != 0
+            if: item = 0 || immutable = 0 || Retention\sealing\check(creator; immutable) != 0
                 return: 502
             @@: source (cast: (@@) immutable\storage)
             @@: slots (cast: (@@) graph\storage)
@@ -350,7 +334,11 @@ OwnershipCheck:
             if: creator = 0 || following = 0 || arena = 0
                 return: 601
             @c.lmx: root branch\create(creator; 147)
+            if: Retention\run\open(creator) != 0
+                return: 601
             @c.lmx: method Graph\shape\create(creator; root; 0U)
+            if: Retention\run\close(creator) != 0
+                return: 601
             if: root = 0 || method = 0 || Thread\source\create(arena; method; 10000U; creator) != 0
                 return: 602
             @@: source (cast: (@@) root\storage)
@@ -358,7 +346,7 @@ OwnershipCheck:
             if: Calls\registration\put(creator; method; @body\read) != 0
                 return: 610
             @c.KernelRootFields: fields (cast: (@c.KernelRootFields) arena\root\storage)
-            if: \fields\owner != 0 || Retention\qualified\keep(creator; root) != 0
+            if: \fields\owner != 0 || Retention\sealing\check(creator; root) != 0
                 return: 603
             if: Thread\creation\create(arena; method; 10000U) != 0 || \fields\owner != 0
                 return: 604

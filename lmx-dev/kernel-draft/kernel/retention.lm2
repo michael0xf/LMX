@@ -16,12 +16,6 @@ Retention:
         read:
             if: owner = 0 || owner\root = 0 || value = 0
                 return: 0
-            @c.lmx: saved provenance\record(owner; value)
-            if: saved != 0
-                @c.RetentionVisitFields: proof (cast: (@c.RetentionVisitFields) saved\storage)
-                if: \proof\value != value
-                    return: 0
-                return: (cast: (@c.lmx) \proof\description)
             @c.KernelRootFields: roots (cast: (@c.KernelRootFields) owner\root\storage)
             if: value = \roots\owner
                 if: value = \roots\thread
@@ -197,73 +191,18 @@ Retention:
             @@: into (cast: (@@) pointers\storage)
             into[index] := target
             return: 0
-    provenance:
-        @c.KernelArena: owner
-        @byte: value
-        return: @c.lmx
-        record:
-            if: owner = 0 || owner\root = 0 || value = 0
+    workspace:
+        @c.KernelArena: arena
+        return: @c.KernelArena
+        open:
+            @c.KernelArena: scratch Message\canonical_chunk_size\open(Types\context\canonical(arena); arena\chunk_size)
+            if: scratch = 0
                 return: 0
-            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) owner\root\storage)
-            @c.lmx: row (cast: (@c.lmx) c.__atomic_load_n(roots\retained; c.__ATOMIC_ACQUIRE))
-            uintptr_t: address (cast: (uintptr_t) value)
-            while: row != 0
-                @c.KernelLinkFields: link (cast: (@c.KernelLinkFields) row\storage)
-                @c.RetentionProofFields: proof (cast: (@c.RetentionProofFields) link\value\storage)
-                @@: slots (cast: (@@) proof\records\storage)
-                size_t: index 0U
-                while: index < proof\records\length
-                    @c.lmx: visit (cast: (@c.lmx) slots[index])
-                    @c.RetentionVisitFields: fields (cast: (@c.RetentionVisitFields) visit\storage)
-                    uintptr_t: first (cast: (uintptr_t) \fields\value)
-                    if: address = first || (address > first && address - first < \fields\bytes)
-                        return: visit
-                    index += 1U
-                row := (cast: (@c.lmx) \link\next)
-            return: 0
-    record:
-        @c.KernelArena: owner
-        @byte: value
-        return: int
-        contains:
-            return: provenance\record(owner; value) != 0
-    origin:
-        @c.KernelArena: owner
-        @byte: value
-        return: @c.lmx
-        branch:
-            if: owner = 0 || owner\root = 0 || value = 0
+            @c.lmx: root Graph\shape\create(scratch; 0; 0U)
+            if: root = 0 || Message\arena_graph\plain(scratch; root) = 0
+                Ownership\arena\release(scratch)
                 return: 0
-            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) owner\root\storage)
-            @c.lmx: row (cast: (@c.lmx) c.__atomic_load_n(roots\retained; c.__ATOMIC_ACQUIRE))
-            while: row != 0
-                @c.KernelLinkFields: link (cast: (@c.KernelLinkFields) row\storage)
-                @c.RetentionProofFields: proof (cast: (@c.RetentionProofFields) link\value\storage)
-                if: records\contains(proof\records; value) != 0
-                    return: proof\branch
-                row := (cast: (@c.lmx) \link\next)
-            return: 0
-    profile:
-        @c.KernelArena: owner
-        @c.lmx: selection
-        @byte: value
-        return: int
-        contains:
-            if: owner = 0 || owner\root = 0 || selection = 0 || value = 0
-                return: 0
-            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) owner\root\storage)
-            @@: selected (cast: (@@) selection\storage)
-            size_t: index 0U
-            while: index < selection\length
-                @c.lmx: row (cast: (@c.lmx) c.__atomic_load_n(roots\retained; c.__ATOMIC_ACQUIRE))
-                while: row != 0
-                    @c.KernelLinkFields: link (cast: (@c.KernelLinkFields) row\storage)
-                    @c.RetentionProofFields: proof (cast: (@c.RetentionProofFields) link\value\storage)
-                    if: selected[index] = proof\branch && records\contains(proof\records; value) != 0
-                        return: 1
-                    row := (cast: (@c.lmx) \link\next)
-                index += 1U
-            return: 0
+            return: scratch
     run:
         @c.KernelArena: arena
         return: int
@@ -277,64 +216,38 @@ Retention:
                 return: 1
             arena\run -= 1
             return: 0
-    qualified:
+    sealing:
         @c.KernelArena: arena
         @c.lmx: branch
         return: int
-        keep:
-            if: arena = 0 || branch = 0 || branch\parent != 0
+        check:
+            if: arena = 0 || arena\root = 0 || branch = 0
                 return: 1
-            @c.lmx: description descriptor\read(arena; (cast: (@byte) branch))
-            if: description = 0
-                return: 1
-            @c.KernelTypeFields: type (cast: (@c.KernelTypeFields) description\storage)
-            if: type\family != Types\owner\structure(arena) && type\family != Types\owner\characters(arena)
-                return: 1
-            @c.KernelArena: scratch Message\canonical_chunk_size\open(Types\context\canonical(arena); arena\chunk_size)
+            @c.KernelArena: scratch workspace\open(arena)
             if: scratch = 0
                 return: 1
-            @c.lmx: scratch_root Graph\shape\create(scratch; 0; 0U)
-            @c.lmx: owner Message\arena_graph\plain(scratch; scratch_root)
             @c.lmx: records closure\collect(scratch; arena; branch)
             int: outcome 1
-            if: owner != 0 && records != 0
-                outcome := publication\keep(arena; branch; records)
+            if: records != 0 && sealed\memory(arena; records) = 0
+                outcome := 0
             Ownership\arena\release(scratch)
             return: outcome
-    publication:
+    sealed:
         @c.KernelArena: arena
-        @c.lmx: branch
         @c.lmx: records
         return: int
-        keep:
-            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
-            @c.lmx: current (cast: (@c.lmx) c.__atomic_load_n(roots\retained; c.__ATOMIC_ACQUIRE))
-            while: current != 0
-                @c.KernelLinkFields: existing (cast: (@c.KernelLinkFields) current\storage)
-                @c.RetentionProofFields: proof (cast: (@c.RetentionProofFields) existing\value\storage)
-                if: proof\branch = branch
-                    return: 0
-                current := (cast: (@c.lmx) \existing\next)
-            @c.lmx: proof RuntimeRecords\shape\create(arena; arena\root; c.sizeof(c.RetentionProofFields) / c.sizeof(@))
-            @c.lmx: saved RuntimeRecords\array\create(arena; proof; 0U)
-            @c.lmx: link RuntimeRecords\shape\create(arena; arena\root; c.sizeof(c.KernelLinkFields) / c.sizeof(@))
-            if: proof = 0 || saved = 0 || link = 0
-                return: 1
-            @@: slots (cast: (@@) records\storage)
+        memory:
+            @@: rows (cast: (@@) records\storage)
             size_t: index 0U
             while: index < records\length
-                @c.lmx: row (cast: (@c.lmx) slots[index])
-                @c.RetentionVisitFields: value (cast: (@c.RetentionVisitFields) row\storage)
-                if: visit\append(arena; saved; (cast: (@byte) \value\value); (cast: (@c.lmx) \value\description); \value\bytes) != 0
+                @c.lmx: row (cast: (@c.lmx) rows[index])
+                @c.RetentionVisitFields: fields (cast: (@c.RetentionVisitFields) row\storage)
+                @c.lmx: description (cast: (@c.lmx) \fields\description)
+                int: absent 0
+                if: description != 0
+                    @c.KernelTypeFields: type (cast: (@c.KernelTypeFields) description\storage)
+                    absent := (cast: (int) (type\family = Types\owner\absent_size(arena)))
+                if: absent = 0 && Arena\span\eternal(arena; (cast: (@byte) \fields\value); 1U) = 0
                     return: 1
                 index += 1U
-            @c.RetentionProofFields: fields (cast: (@c.RetentionProofFields) proof\storage)
-            fields\branch := branch
-            fields\records := saved
-            @c.KernelLinkFields: head (cast: (@c.KernelLinkFields) link\storage)
-            head\value := proof
-            head\next := RuntimeRecords\pointer\make(arena; c.__atomic_load_n(roots\retained; c.__ATOMIC_ACQUIRE))
-            if: head\next = 0
-                return: 1
-            c.__atomic_store_n(roots\retained; link; c.__ATOMIC_RELEASE)
             return: 0

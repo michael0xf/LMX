@@ -168,9 +168,6 @@ Types:
             roots\absents := (cast: (@@) Records\request\write(arena; pointer; c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value); @empty))
             if: roots\absents = 0
                 return: 0
-            roots\retained := (cast: (@@) Records\request\write(arena; pointer; c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value); @empty))
-            if: roots\retained = 0
-                return: 0
             roots\execution_roots := (cast: (@@) Records\request\write(arena; pointer; c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value); @empty))
             if: roots\execution_roots = 0
                 return: 0
@@ -287,9 +284,6 @@ Types:
                 return: 1
             into\absents := (cast: (@@) Records\request\write(arena; from\pointer; c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value); @empty))
             if: into\absents = 0
-                return: 1
-            into\retained := (cast: (@@) Records\request\write(arena; from\pointer; c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value); @empty))
-            if: into\retained = 0
                 return: 1
             into\execution_roots := (cast: (@@) Records\request\write(arena; from\pointer; c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value); @empty))
             if: into\execution_roots = 0

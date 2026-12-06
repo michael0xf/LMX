@@ -119,6 +119,8 @@ Collection:
         keep:
             @c.CollectionFields: fields (cast: (@c.CollectionFields) state\storage)
             @c.KernelArena: arena (cast: (@c.KernelArena) \fields\arena)
+            if: Arena\span\eternal(arena; address; count) != 0
+                return: 0
             @c.KernelChunk: chunk span\find(arena; address; count)
             if: chunk = 0
                 return: 1
@@ -129,6 +131,8 @@ Collection:
         return: int
         live:
             @c.CollectionFields: fields (cast: (@c.CollectionFields) state\storage)
+            if: Arena\span\eternal((cast: (@c.KernelArena) \fields\arena); (cast: (@byte) address); 1U) != 0
+                return: 1
             @c.KernelChunk: chunk span\find((cast: (@c.KernelArena) \fields\arena); (cast: (@byte) address); 1U)
             if: chunk = 0 && (cast: (uintptr_t) address) >= c.sizeof(@)
                 chunk := span\find((cast: (@c.KernelArena) \fields\arena); (cast: (@byte) address) - c.sizeof(@); c.sizeof(@))
@@ -181,6 +185,8 @@ Collection:
             if: value = 0 || (cast: (uintptr_t) value) < c.sizeof(@)
                 return: 1
             @byte: prefix value - c.sizeof(@)
+            if: Arena\span\eternal(arena; prefix; c.sizeof(@)) != 0
+                return: 0
             if: span\find(arena; prefix; c.sizeof(@)) = 0
                 return: 1
             @c.lmx: type 0
@@ -198,8 +204,6 @@ Collection:
             @c.CollectionFields: fields (cast: (@c.CollectionFields) state\storage)
             @c.KernelArena: arena (cast: (@c.KernelArena) \fields\arena)
             if: value = (cast: (@byte) arena\root)
-                return: 0
-            if: Retention\record\contains(arena; value) != 0
                 return: 0
             if: shallow() != 0
                 return: 1
@@ -284,8 +288,6 @@ Collection:
             @c.KernelRootFields: roots (cast: (@c.KernelRootFields) root\storage)
             if: queue\push(state; \roots\owner) != 0 || queue\push(state; \roots\thread) != 0 || queue\push(state; \roots\absents) != 0 || queue\push(state; \roots\execution_roots) != 0 || queue\push(state; thread) != 0
                 return: 1
-            if: retained\mark(state; roots\retained) != 0
-                return: 1
             @c.lmx: own_thread (cast: (@c.lmx) \roots\thread)
             if: own_thread != 0
                 @c.ThreadFields: fields Thread\value\fields(own_thread)
@@ -326,54 +328,6 @@ Collection:
             @c.PostFields: fields (cast: (@c.PostFields) box\storage)
             if: queue\push(state; box\parent) != 0 || queue\push(state; \fields\outbox) != 0 || queue\push(state; \fields\outbox_tail) != 0 || queue\push(state; \fields\staged) != 0 || queue\push(state; \fields\staged_tail) != 0 || queue\push(state; \fields\free_nodes) != 0 || queue\push(state; \fields\api) != 0
                 return: 1
-            return: 0
-    retained:
-        @c.lmx: state
-        @@: head
-        return: int
-        mark:
-            @c.CollectionFields: context (cast: (@c.CollectionFields) state\storage)
-            size_t: left \context\budget
-            @c.lmx: item (cast: (@c.lmx) c.__atomic_load_n(head; c.__ATOMIC_ACQUIRE))
-            while: item != 0
-                if: left = 0U || metadata\keep(state; item; c.sizeof(c.KernelLinkFields)) != 0
-                    return: 1
-                left -= 1U
-                @c.KernelLinkFields: link (cast: (@c.KernelLinkFields) item\storage)
-                if: record\shallow(state; (cast: (@byte) link\next)) != 0
-                    return: 1
-                @c.lmx: proof link\value
-                if: metadata\keep(state; proof; c.sizeof(c.RetentionProofFields)) != 0
-                    return: 1
-                @c.RetentionProofFields: fields (cast: (@c.RetentionProofFields) proof\storage)
-                @c.lmx: records fields\records
-                if: record\shallow(state; (cast: (@byte) records)) != 0 || records\length > (cast: (size_t) -1) / c.sizeof(@)
-                    return: 1
-                if: records\length != 0U && memory\keep(state; (cast: (@byte) records\storage); records\length * c.sizeof(@)) != 0
-                    return: 1
-                @@: values (cast: (@@) records\storage)
-                size_t: index 0U
-                while: index < records\length
-                    @c.lmx: row (cast: (@c.lmx) values[index])
-                    if: metadata\keep(state; row; c.sizeof(c.RetentionVisitFields)) != 0
-                        return: 1
-                    @c.RetentionVisitFields: visit (cast: (@c.RetentionVisitFields) row\storage)
-                    if: record\shallow(state; (cast: (@byte) visit\value)) != 0 || record\shallow(state; (cast: (@byte) visit\description)) != 0 || record\shallow(state; (cast: (@byte) visit\bytes)) != 0
-                        return: 1
-                    @byte: address (cast: (@byte) \visit\value)
-                    if: \visit\description = 0
-                        size_t: extent \visit\bytes
-                        if: extent = 0U
-                            extent := 1U
-                        if: memory\keep(state; address; extent) != 0
-                            return: 1
-                    else:
-                        if: (cast: (uintptr_t) address) < c.sizeof(@) || \visit\bytes > (cast: (size_t) -1) - c.sizeof(@)
-                            return: 1
-                        if: memory\keep(state; address - c.sizeof(@); \visit\bytes + c.sizeof(@)) != 0
-                            return: 1
-                    index += 1U
-                item := (cast: (@c.lmx) \link\next)
             return: 0
     metadata:
         @c.lmx: state

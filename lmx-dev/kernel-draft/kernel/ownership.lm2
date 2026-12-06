@@ -72,7 +72,6 @@ Ownership:
                 else:
                     c.__atomic_store_n(@destination\eternal_last\next; source\eternal_first; c.__ATOMIC_RELEASE)
                 destination\eternal_last := source\eternal_last
-            retained\prepend(into\retained; from\retained)
             \from\owner := 0
             \from\thread := 0
             \from\opened := 0
@@ -97,20 +96,6 @@ Ownership:
                     row := (cast: (@c.KernelAssociationFields) head\storage)
                 \row\next := \source
             \source := 0
-    retained:
-        @@: destination
-        @@: source
-        prepend:
-            @c.lmx: first (cast: (@c.lmx) c.__atomic_load_n(source; c.__ATOMIC_ACQUIRE))
-            if: first = 0
-                return
-            @c.KernelLinkFields: link (cast: (@c.KernelLinkFields) first\storage)
-            while: \link\next != 0
-                @c.lmx: following (cast: (@c.lmx) \link\next)
-                link := (cast: (@c.KernelLinkFields) following\storage)
-            \link\next := c.__atomic_load_n(destination; c.__ATOMIC_ACQUIRE)
-            c.__atomic_store_n(destination; first; c.__ATOMIC_RELEASE)
-            c.__atomic_store_n(source; 0; c.__ATOMIC_RELEASE)
     reserves:
         @@: destination
         @@: source

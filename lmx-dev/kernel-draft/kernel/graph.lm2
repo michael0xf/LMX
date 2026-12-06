@@ -39,8 +39,6 @@ Graph:
             if: Records\address\type_of((cast: (@byte) owner)) != Types\owner\structure(arena)
                 return: 1
             @@: fields (cast: (@@) owner\storage)
-            if: Retention\record\contains(arena; (cast: (@byte) owner)) != 0 || Retention\record\contains(arena; (cast: (@byte) @fields[index])) != 0
-                return: 1
             fields[index] := value
             return: 0
     ---
@@ -70,7 +68,5 @@ Graph:
                 return: 0
             @@: from (cast: (@@) source\storage)
             @@: into (cast: (@@) destination\storage)
-            if: Retention\record\contains(arena; (cast: (@byte) destination)) != 0 || Retention\record\contains(arena; (cast: (@byte) @into[destination_index])) != 0
-                return: 1
             c.memmove(@into[destination_index]; @from[source_index]; count * c.sizeof(@))
             return: 0

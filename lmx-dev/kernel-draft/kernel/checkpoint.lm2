@@ -28,7 +28,6 @@ Checkpoint:
             saved\absents := RuntimeRecords\pointer\make(scratch; \roots\absents)
             saved\owner := RuntimeRecords\pointer\make(scratch; \roots\owner)
             saved\thread := RuntimeRecords\pointer\make(scratch; \roots\thread)
-            saved\retained := RuntimeRecords\pointer\make(scratch; c.__atomic_load_n(roots\retained; c.__ATOMIC_ACQUIRE))
             saved\execution_roots := RuntimeRecords\pointer\make(scratch; \roots\execution_roots)
             saved\opened := RuntimeRecords\flag\make(scratch; \roots\opened)
             if: RuntimeRecords\fields\complete(point) = 0
@@ -53,7 +52,7 @@ Checkpoint:
             if: scan = 0 || \saved\used > last\used || \saved\used > last\capacity
                 return: 1
             @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
-            if: c.__atomic_load_n(roots\retained; c.__ATOMIC_ACQUIRE) != \saved\retained || \roots\execution_roots != \saved\execution_roots
+            if: \roots\execution_roots != \saved\execution_roots
                 return: 1
             @c.KernelChunk: chunk last\next
             c.__atomic_store_n(@last\next; 0; c.__ATOMIC_RELEASE)

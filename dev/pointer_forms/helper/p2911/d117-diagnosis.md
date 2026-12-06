@@ -88,3 +88,19 @@ The distinguishing probes named per the review: the model formal with two fields
 ## The TRACE pass, the corrected route map
 
 The entry route (Wrap five) binds actuals through lmx_graph_read_formal_value (:9330, the wrapper) -> read_formal_value_in -- the v1 traces stand; the v3 trace in actual_receive never fires on this route (the store block lives in the entry launch machinery, not in actual_receive). The v1 traces stand for k4 AND k13 (both positional=1, both through the form_record synthesis). The form record\s slots (form_record :19164-19166) = [the name word of the declaration, the int-typed copy] -- the field-by-name read of x finds the NAME WORD slot, not the value copy -- the ambiguity of the synthesized shape is where the 3 comes from; the written group record (k5/k6/k14) keeps the value in its named slot and reads 7. The remaining one-read item: the field-read entry on the form record (which slot wins the name) -- one trace into the field-read fn, or the fix replaces the synthesis with the written record (the coder\s condition 2) and the ambiguity disappears.
+
+## The v6 traces: the input held, trace-confirmed (k4/k13 CLOSED)
+
+gscratch-d117f (the out-shape traces at the kind-10 exits): k4 AND k13 both print
+`TRACE rfv posform status=0 vkind=2 cell_kind=4 cell_fields=2 cell_name=int` -- the
+input `value` holds the record: kind 4 (a Structure), TWO fields, named "int" (the
+name word slot + the int copy -- the field x is not a slot). The bodys value read
+refuses 3 in both because x is absent from the held record. THE ANSWER to what the
+input becomes: the synthesized int-headed two-slot record, trace-confirmed for both
+routes (positional and named alike -- the posform branch serves both, the positional
+flag being the top-call test).
+k7/k11 print no rfv traces: the reference route does not pass the kind-10 branch. The
+remaining one-read item for k7 = the field-read machinery on the formals value (which
+record the (Q)-delivered value carries vs the bare Q reference) -- one trace into the
+field-read entry (lmx_graph_step_in/step_slot), then the diagnosis is complete to the
+patch for all three cases.

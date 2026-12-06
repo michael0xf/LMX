@@ -84,30 +84,7 @@ The coder\s four probes move the answer 3 into the bodies (k15/k17/k18: the call
 So the input holds a synthesized two-slot record named int carrying an int-typed copy -- the field x is NOT a slot of it, which is why the bodys value read refuses 3 (k4/k13), while the written GROUP record keeps its real slots and the same read answers 7 (k5/k6/k14). The answer to the review question -- the record class (the synthesized 2-slot int-headed record), the slot count (2: the name word + the int copy) and the head name ("int", hardcoded) are what differ from the written group\s record. The norm reading: the written declaration as an ordinary Structure keeps its own name and fields -- the synthesis is the defect.
 
 The distinguishing probes named per the review: the model formal with two fields against the one-field declaration, and the two-field declaration against the one-field model; for k7: the bare-name-vs-group pair with the reading body -- today (Q) refuses the read (3) while Q passes (1); the remaining one-read item = the line where the grouped name\s operand read delivers the value instead of the reference (the k11 bare-name route gives the reference; the group-of-one unwrap evaluates the name into a value). use((@Q)) passes, so the reference survives only when written explicitly.
-use((@Q)) -- the explicit reference inside the brackets -- PASSES: rc 0, value\x = 0
-(Q\s written x), entered 0. The bracketed group\s loss of reference-ness is
-confirmed by contrast: (Q) delivers the VALUE (3), (@Q) delivers the REFERENCE (the
-rule\s answer). The refusing line of k7/k4 = the pointer admission\s reference
-requirement and the form admission\s model paths respectively -- both named as the
-remaining one-read items with the probes that distinguish their branches now in
-ra-probe/d113b/ (d117.d117ref.log).
 
-## The TRACE pass (the scratch interpreter gscratch-d117b, the instrumented\ lmx_graph_run)
+## The TRACE pass, the corrected route map
 
-The traces (the logs tr.*.log in ra-probe/d113b/) CLOSE the chains:
-
-- k4 AND k13 = THE SAME SITE, trace-confirmed: both print rfv kind10 positional=1
-  raw_kind=10 (the positional flag = the top-call test, not the name -- as the review
-  said) and then form_record cell_kind=10 making_int_named_2slot. The input `value`
-  holds THE SYNTHESIZED int-shaped record in both; the difference between k4 and k13 is
-  only whether the body touches the entered flag -- the refusal 3 = the bodys field
-  read on the synthesized record (no x slot) in both.
-- THE FIX SITE (named): the kind-10 branch of lmx_graph_read_formal_value_in
-  (:9276-9284) -- the lmx_graph_form_record synthesis must be replaced by the written
-  declaration record itself (its own name and fields -- the ordinary Structure the norm
-  reads), with the one admission of the model formal judging it.
-- k7 = NO traces: the group (Q) never reaches the form-1 route -- form 0 -> eval_record
-  -> the group-of-one unwrap -> the name Q evaluated INTO A VALUE; the pointer-model
-  admission refuses the value before the body (entered 0). The contrast use((@Q))
-  passes: the reference survives only written explicitly. The remaining one-read item:
-  the line in the grouped-names operand read where the reference turns into the value.
+The entry route (Wrap five) binds actuals through lmx_graph_read_formal_value (:9330, the wrapper) -> read_formal_value_in -- the v1 traces stand; the v3 trace in actual_receive never fires on this route (the store block lives in the entry launch machinery, not in actual_receive). The v1 traces stand for k4 AND k13 (both positional=1, both through the form_record synthesis). The form record\s slots (form_record :19164-19166) = [the name word of the declaration, the int-typed copy] -- the field-by-name read of x finds the NAME WORD slot, not the value copy -- the ambiguity of the synthesized shape is where the 3 comes from; the written group record (k5/k6/k14) keeps the value in its named slot and reads 7. The remaining one-read item: the field-read entry on the form record (which slot wins the name) -- one trace into the field-read fn, or the fix replaces the synthesis with the written record (the coder\s condition 2) and the ambiguity disappears.

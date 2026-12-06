@@ -1,5 +1,5 @@
 import asyncio
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 import json
 from pathlib import Path
 import shutil
@@ -55,7 +55,7 @@ class NewSourceTests(unittest.TestCase):
                 self.assertFalse((self.root / "must-not-execute").exists())
                 self.assertEqual(answer["catalogue"]["filesUpdated"], 1)
                 self.assertEqual(answer["catalogue"]["producer"], answer["bootstrapProducerSha256"])
-                with sqlite3.connect(self.root / answer["catalogue"]["path"]) as db:
+                with closing(sqlite3.connect(self.root / answer["catalogue"]["path"])) as db:
                     self.assertEqual(db.execute('SELECT phase FROM file').fetchone()[0], phase)
                     self.assertGreater(db.execute('SELECT count(*) FROM node').fetchone()[0], 0)
                     if phase != "syntax":

@@ -300,11 +300,21 @@ Until the first build is accepted, `src/` uses only the forms that the bootstrap
 
 The draft adds the existing C-declaration receiver pattern to the implemented subset: a `layout:` data
 registry consumed by `sys\c\layout`. Field facts generate C declarations, including recursive pointer
-fields and alignment wrappers. A native record is addressed as `@c.Name`; its actual C fields use `.`;
+fields and alignment wrappers. A native record is addressed as `@c.Name`;
 `c.sizeof(c.Name)` and `c.offsetof(c.Name; field)` provide physical layout facts. These records describe
 the native boundary; they do not replace ordinary LMX Structures or move semantic tables out of the graph.
 The implementation and tests of this subset live in the Python bootstrap. No authored C header is added
 to the draft.
+
+<a id="door-paths"></a>
+A field of a native record that an LMX place addresses is selected by the path `p\field`: the ABI of the
+record governs the access ([L2 addresses](L2_spec_en.md#lowlevel-address)). A path with dots is written only
+through a door: a head that begins with `c.` or `py.` is one atom, and its path is written exactly as in that
+language, as `c.a.b(1)` and `py.math.sqrt(9)` ([compact heads](../../html/LMX_grammar.en.md#foreign)). The
+author, 6 December 2026: «путь через c.* и py.* точно такой как в этих языках, парсер сейчас правильно
+выделяет это в атом». A dot after an LMX name is not a path: the parser of the language refuses
+`item.length` ([check](../../lmx-dev/redesign/fable/dot-path-probe/RESULT.md)). The Python bootstrap still
+reads that form as a field of a native record, and the draft uses it; both are to be brought to `p\field`.
 
 The same parser/checker boundary applies to the Python checks and the new kernel. The author's unfenced
 `if/else/return` example parses, translates and runs with the return in the enclosing block

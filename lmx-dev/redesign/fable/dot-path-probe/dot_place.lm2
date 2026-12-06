@@ -1,0 +1,9 @@
+probe:
+    Seen:
+        int: a 0
+        int: b 0
+        int: d 0
+    run:
+        Seen\a := item.length
+        Seen\b := c.item->length
+        Seen\d := py.a.b

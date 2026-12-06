@@ -581,7 +581,7 @@ text
 {end: green}
 ```
 
-Closing `red` leaves `green` active, so the intervals intersect. Marks with the same value close latest-first. All intervals are retained in the markup. Their display and the handling of an unfinished interval are described in [Mix semantics](LMX_semantics.en.md#mix). The form `{end}` has its own braces; an outer Structure closes under the `end: head` rule.
+Closing `red` leaves `green` active, so the intervals intersect. Marks with the same value close latest-first. All intervals are retained in the markup. Their display and the handling of an unfinished interval are described in [Mix semantics](LMX_semantics.en.md#mix). The form `{end}` has its own braces; a written `end: head` is an ordinary Frame at its source level; its optional completion role belongs to the semantic handler.
 
 #### 2.8.3 Marks inside strings
 
@@ -1297,7 +1297,7 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     // current short form. Semicolon is not a short-tail field separator: it
     // terminates the current short form and exposes the following segment at
     // the surrounding scan depth.
-    // Physical newline is not a short-form trailer; after newline, the next
+    // Physical newline is not a short-form boundary; after newline, the next
     // source-level event decides whether the open frame receives more fields
     // or is completed by level rules. A blank physical line is a distinct
     // complete boundary that resets the level to 0.
@@ -1333,7 +1333,7 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     // Structure segments inside the bounded body. compact_frame and
     // bounded_structure bodies follow this same rule.
     // Newline/source-level composition is not a short-form
-    // trailer by itself; the following source level determines continuation
+    // boundary by itself; the following source level determines continuation
     // or closure. Inside a bounded form that continues across a physical
     // newline, the next physical line must remain inside that bounded form:
     // it must be at the corresponding deeper dotted source level or, in

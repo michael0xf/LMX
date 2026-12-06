@@ -196,9 +196,10 @@ Offset:
   проекта окно компилятора открывает сам командой lmx-dev permit на нужное время с указанием причины, после проверки
   закрывает close-window»).
   - Открытие на время нужной проверки, с причиной:
-    `python -B tools/lmx_dev/entry.py permit --seconds N --reason "ПРИЧИНА"`; для другой зарегистрированной связки —
+    `python tools/lmx_dev/entry.py permit --seconds N --reason "ПРИЧИНА"`; для другой зарегистрированной связки —
     `--closure NAME`. Открытие требует свободного lock.
-  - После проверки окно закрывается: `python -B tools/lmx_dev/entry.py close-window`.
+  - После проверки окно закрывается: `python tools/lmx_dev/entry.py close-window`.
+  - Окно нужно только прежним producers (legacy). Новые исходники под `src/` и `lmx-dev/` идут в Python bootstrap без этого окна.
   - [Команды окна](tools/lmx_dev/README.md#legacy-window)
 - Окном основного конвейера управляет служба `lmx-dev`. Сервис записывает, проверяет и закрывает permit. Прикладные сборки через
   `lmx-dev sandbox-build` используют отдельную блокировку и доступны

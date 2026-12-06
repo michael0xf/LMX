@@ -3792,7 +3792,7 @@ The selected method determines when to evaluate each operand. [Call arguments](#
 
 Capture and generated source keep actual parents, ordinary lexical state and the normal
 lifetime rules. Code generation must respect blank-line root termination and
-explicit tail cutters. Compilation stays explicit; a copied or rebuilt callable
+explicit structural boundaries. Compilation stays explicit; a copied or rebuilt callable
 does not inherit an incompatible native entry. Reusable shapes may be shared
 only when their type, ownership, state and effect contracts remain valid.
 
@@ -4122,7 +4122,7 @@ result.
 
 The actual parent defines DATA, and receiving `dynamic` alone admits contextual binding;
 direct indexing of a Structure keeps the ordinary restrictions of access, graph
-changes and lifetime. For elementwise assignment, `(a b c) := producer()` lets `:=` consume the corresponding elements of the returned Array without an extra `copy` or temporary. An ordinary Array result remains one VALUE; a result of type lmx likewise retains its own group after acquisition. An explicit `copy(result)` remains available when its copy/field-stream semantics are wanted. The LMX text generator respects blank-line reset of levels 1 and above to level 0; it emits cutters only where the boundary otherwise requires them, never a redundant `---` immediately before that reset.
+changes and lifetime. For elementwise assignment, `(a b c) := producer()` lets `:=` consume the corresponding elements of the returned Array without an extra `copy` or temporary. An ordinary Array result remains one VALUE; a result of type lmx likewise retains its own group after acquisition. An explicit `copy(result)` remains available when its copy/field-stream semantics are wanted. The LMX text generator respects blank-line reset of levels 1 and above to level 0; it emits no cutter for an ordinary dedent, which completes its blocks by itself, and never a redundant `---` immediately before that reset.
 
 <a id="receiver-name-sources"></a>
 ### Sources of the names

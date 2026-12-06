@@ -458,7 +458,7 @@ Sources: §§4.4, 4.5.2.1, 15.
 
 `(...)` bounds a Structure; empty `()` is allowed. `f()` is an empty compact Frame. `(): value` has the distinct head `()`, like `[]:`, rather than an empty Structure with an added value. The same P0, short forms, separators, level transitions, and closers apply inside round, square, and Mix contexts. A decrease to an established level completes the intervening vertical forms in DATA and CODE; no additional closing form is required. A matching `)` or `]` completes its bounded form and its open short forms. Completion words do not supply missing delimiters. In particular, a blank physical line closes to the current document root and reports an error if an internal paired form is still unmatched ([§15](#levels)); it cannot be ignored so that the form continues below the boundary. The outer `{...}` shell of the current Mix document is not such an internal unmatched form.
 
-After a physical newline, a bounded continuation must remain deeper than the opening line: at the corresponding dotted level or a deeper indentation column. A line whose next token is the matching closer may return to the opener level. `end:` and terminal closers do not replace missing `)`/`]`.
+After a physical newline, a bounded continuation must remain deeper than the opening line: at the corresponding dotted level or a deeper indentation column. A line whose next token is the matching closer may return to the opener level. A written `end:` does not replace a missing `)` or `]`.
 
 Deeper lines and dots inside brackets read as outside brackets. A deeper line opens a nested anonymous Structure instead of continuing a flat field list. A dot after indentation spaces/tabs is an ordinary atom `.`, while dots in the canonical leading zone provide levels ([§15](#levels)); an immediate `.(` is recognized first as an operator/function modifier. The content is parsed like the same lines outside brackets. In form A below, `y` has atom `a` and an anonymous Structure containing `b`; `z` is a sibling.
 
@@ -981,7 +981,7 @@ In a shielded lexical mode, brackets, separators, colons, dots, and closer words
 
 `BLANK_LINE` is recognized from the original physical line and lexical mode before whitespace/comment removal. It enters the common completion mechanism at virtual level −1, completes the current block immediately, resolves pending Mix-only anchors, and resets continuation to the local document root. It adds no output field or instruction. If an internal paired form is unmatched, it reports an error at the boundary with the opener location; it does not synthesize a delimiter. The current Mix document's own wrapper is excluded from this internal-pair check. Source spans record the actual boundary rather than an inserted textual `---`. Repeated boundaries are idempotent. The same event is used in disabled-body syntax validation.
 
-EOF completes the root after all forms admitting EOF closure. No final blank line or trailer is required, and one final LF need not be treated as a blank line. Unclosed bounded forms or lexical modes remain errors, as does a closing bracket without an opening one ([§14](#bounded)). Output O retains Structures, Frames, atoms, Mix flags, and spans; P0 does not execute code, resolve functions, or assign types.
+EOF completes the root after all forms admitting EOF closure. No final blank line or completion marker is required, and one final LF need not be treated as a blank line. Unclosed bounded forms or lexical modes remain errors, as does a closing bracket without an opening one ([§14](#bounded)). Output O retains Structures, Frames, atoms, Mix flags, and spans; P0 does not execute code, resolve functions, or assign types.
 
 The square-form component is a delegated part of this same automaton, not a second P0. Its complete-expression delegation, own-level separators and returned `nextPosition` are specified in [BRACKET_SUBPARSER](BRACKET_SUBPARSER.en.md). It does not scan nested `{...}` or search for their `}`; the common parser consumes those regions.
 
@@ -1035,7 +1035,7 @@ boundaries. The named declaration uses the ordinary expression operand `::`; it 
 P0 preserves every written argument boundary: `f()` has no actuals, `f(())` one empty group, `f(a b)` two occurrences and `f((a b))` one group. The consumer processes one ordered actual sequence. The grouper preserves separate Expressions and processes a data link within its own group, including a computed result. Atomic Expression wrappers are simplified; empty and multi-field groups are retained. Whole named structural sources use `@S`; copy/merge/import check their source counts on the resulting sequence under their own contracts. The target is resolved explicitly and no alternative actual reading chooses it. [Current actual contract](LMX_semantics.en.md#whole-arguments).
 
 Generated LMX must preserve written anonymous groups, the current operand rule,
-blank-line root termination and explicit tail cutters. A reference sequence is
+blank-line root termination and explicit structural boundaries. A reference sequence is
 already a Structure; it needs no additional grammar for a List container.
 See the complete [method contract](LMX_semantics.en.md#functional-receivers)
 and the [signature interchangeability rule](LMX_semantics.en.md#fn-forms-equivalent).
@@ -1666,7 +1666,7 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     // current short form. Semicolon is not a short-tail field separator: it
     // terminates the current short form and exposes the following segment at
     // the surrounding scan depth.
-    // Physical newline is not a short-form trailer; after newline, the next
+    // Physical newline is not a short-form boundary; after newline, the next
     // source-level event decides whether the open frame receives more fields
     // or is completed by level rules. A blank physical line is a distinct
     // complete boundary that resets the level to 0.
@@ -1702,7 +1702,7 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     // Structure segments inside the bounded body. compact_frame and
     // bounded_structure bodies follow this same rule.
     // Newline/source-level composition is not a short-form
-    // trailer by itself; the following source level determines continuation
+    // boundary by itself; the following source level determines continuation
     // or closure. Inside a bounded form that continues across a physical
     // newline, the next physical line must remain inside that bounded form:
     // it must be at the corresponding deeper dotted source level or, in

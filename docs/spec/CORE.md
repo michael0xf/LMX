@@ -54,7 +54,7 @@ the kernel implements.
 | 4 | **One parser, one grouper, one reading of a TYPE.** P0 with its square subparser builds the written structure. One semantic grouper serves every consumer of an Expression. A TYPE is read the same way at every place. | §1, §5 · [grammar](../../html/LMX_grammar.en.md) · [grouping](EXPRESSION_ALGORITHM.md#single-parser-and-grouper) · [type forms](TYPE_DECLARATION_FORMS.md) |
 | 5 | **Names are canonical strings.** A name lives in the table `{address → name}`; the address is the address of the slot. There are no numeric codes of names or of operations. | [names](kernel-implementation.en.md#names) · [tables](kernel-implementation.en.md#tables) |
 | 6 | **The Lmx header is flat:** `parent`, `length`, `storage`. Native descriptors and the reserve of a dynamic Array live in arena tables found by address. The compiler adds nothing to a compiled Structure. | §2.3 · [Lmx](kernel-implementation.en.md#lmx) · [native](kernel-implementation.en.md#native) |
-| 7 | **Sizes come from counts.** Fields, formals, methods, paths, depths and ranks have no fixed limit. | [kernel contract, §3.1](kernel-implementation.en.md#lmx) |
+| 7 | **Sizes come from counts.** Fields, formals, methods, paths, depths and ranks have no fixed limit. | [obligation K09 of the plan reference](../../work_plan.md#clean-gate) |
 | 8 | **The sources are L2 and L3.** L1 and C are generated. C declarations are printed by receivers from records written in LMX. | [L2 machine contract](L2_spec_en.md#lowlevel-abi) · [§0.5](#c-declarations) |
 
 The author's final check of 18 November 2026 states the same in five conditions. The parse is one. The graph is

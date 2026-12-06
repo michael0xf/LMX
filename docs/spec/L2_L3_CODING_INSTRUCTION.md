@@ -173,8 +173,8 @@ tree:
   of this invocation; `here` is.
 - A body does not assign to an input of a group unless the write is the purpose of the method. The translator
   may pass an input by value only where that keeps the place contract
-  ([kernel contract](kernel-implementation.en.md#interpreter)); a group whose inputs are not rewritten compiles to
-  plain C parameters.
+  ([kernel contract](kernel-implementation.en.md#interpreter)). The inputs that no body rewrites, and that no
+  nested call replaces while a caller still reads them, are the ones it can pass as plain C parameters.
 - A body declares no methods. A value that must outlive the body is stored in a record that is reached by an
   explicit reference; a saved reference to code does not keep an ended frame.
 

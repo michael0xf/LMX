@@ -210,3 +210,47 @@
 ## Проверка
 
 - Все цитаты найдены в HEAD подстрокой внутри строки; номер строки взят из HEAD.
+
+## G. Определения `include:` и `cast:`
+
+- Request ID: FABLE-HAIKU-FORMS-20261206-04 (от fable_pc). Только чтение. Ревизия: HEAD `main` = `cedf9d5cf`.
+- Поиск G1 и G2 — по документам из запроса; G3 — по html. `get_spec_rule` не вызывался.
+- Номер строки — строка в HEAD. Цитаты — дословно, сокращения обозначены «…».
+
+### G1. `include:`
+
+- Определение формы и аргументов: `docs/spec/L2_spec_en.md:1040` (раздел: 20. External types and ABI, строка 1036; якорь `lowlevel-abi`, строка 1035): «The action of `include:` and `predef:` needs one argument, the name of a dependency, so several arguments may be written and each is taken in turn, in the written order, as with the receivers of [qualification](LMX_semantics.en.md#qualification).»
+- Смысл в L2: `docs/spec/L2_spec_en.md:1040`: «`include` and `os` select explicit dependencies and a platform branch, not runtime module discovery.»
+- Смысл в L1: `docs/spec/L1_spec_en.md:530` (раздел: 21. Casts and C ABI, строка 528; якорь `lowlevel-abi`, строка 527): «`foreign: Name` requires a type definition in an included C header; `external` and `prototype` describe export and declaration, while `include` and `predef` select explicit dependencies.»
+- Где пишется L2: `html/LMX_semantics.en.md:70`: «L2 source is placed under `L2:`.»
+- Пример в html: `html/operators/math.en.md:33` — `include:` стоит под `L2:` (строка 32) и над `mathExample:` (строка 35): «include: "<math.h>"»
+- Тестовый файл: `tests/l2/current/cdoor/c_call_one_actual.lm2:1`: «include: "<stdlib.h>"»; `include: "<string.h>"` — строка 2; `Check:` — строка 4.
+- Где строки `include:` стоят относительно верхней Structure файла: ни одно из перечисленных мест этого не говорит. Документы задают смысл (`include` выбирает явные зависимости) и аргумент (одно имя зависимости). Пример html и тестовый файл показывают порядок, но правила не формулируют.
+- Упоминание в части 2 `work_plan.md` (не определение): `work_plan.md:3724`–3725: «записи через него нет. Типизированный массив не строится. Из операций L2 интерпретатор не исполняет ни одной; `include:` и `predef:` он пропускает.»
+- Упоминание в `READ.ME` (не определение): `READ.ME:590`: «пропускает операнд `include`/`predef`; запись в имя функции снова отказывает. Код и разбор причин — sonnet,»
+- `tests/l2/current/README.md`, `docs/spec/CORE.md`, `docs/spec/INTERPRETER_AND_NATIVE.md`, `docs/core_catalog/*.md`: формы `include:` нет; в каталоге встречаются только пути и флаги сборки `--include`.
+
+### G2. `cast:`
+
+- Определение в L2: `docs/spec/L2_spec_en.md:1040` (раздел: 20. External types and ABI, строка 1036; якорь `lowlevel-abi`, строка 1035): «`cast: (T) value` is a machine cast, not a checked L3 conversion or proof of range, alignment, or lifetime.»
+- Определение в L1: `docs/spec/L1_spec_en.md:530` (раздел: 21. Casts and C ABI, строка 528; якорь `lowlevel-abi`, строка 527): «`cast: (T) expression` emits an explicit C cast, not an L3 checked conversion.»
+- Форма аргументов по L2 и L1: тип в круглых скобках, затем значение — `cast: (T) value` и `cast: (T) expression`.
+- Правило в части 2 `work_plan.md` (якорь `cast-form-bugfix-20261204`, строка 441; заголовок «Багфикс — `cast`…», строка 442): `work_plan.md:446`: «**Правило.** `cast` — обычный ресивер с двумя аргументами, TYPE и значением: `cast: T value`. Роль аргумента выбирает потребитель и записанная граница, не голова Frame: `@type` пишется «…»»
+- Расхождение формы аргументов (зафиксировано, не оценено): по `docs/spec/L2_spec_en.md:1040` и `docs/spec/L1_spec_en.md:530` тип стоит в круглых скобках, по `work_plan.md:446` — `cast: T value` без скобок; в журнале сказано, что скобки вокруг аргументов «бессмысленные».
+- Журнал (якорь `cast-and-trailers`, строка 108): `LMX_blog/2026-12-04-structural-close-and-expression.md:117`: «О скобках в форме `cast` (сеанс coder):»
+- Журнал, цитата: `LMX_blog/2026-12-04-structural-close-and-expression.md:119`: «> в cast: (arg1) (arg2) бессмысленные скобки вокруг аргуменов и если там отдельная ветка парсера то этой жесткий баг который вноси в план как багфикс»
+- Часть 2 `work_plan.md` приписывает ту же фразу автору: `work_plan.md:444`: «Автор, 4 декабря 2026 ([журнал](LMX_blog/2026-12-04-structural-close-and-expression.md#cast-and-trailers)): «в cast: (arg1) (arg2) бессмысленные скобки вокруг аргуменов и если там отдельная ветка парсера то этой жесткий баг который вноси в план как багфикс».». Журнал в строке 117 приписывает её сеансу coder — это расхождение атрибуции, не оценка.
+- Упоминания в docs (не определения):
+  - `docs/spec/OPERATION_FORMS.md:197`: «| `L1/L2/L3`, `include`, `predef`, `os`, `cast`, `c.sizeof`, `c.name`, `synchronized` | Конкретные DATA/TYPE/NAME/BODY-роли и границы профилей.»
+  - `docs/spec/TYPE_DECLARATION_FORMS.md:8` (отрицание для квадратного инициализатора; предложение продолжается на строке 9): «No cast, auxiliary constructor, spelling-specific parser, or trial»
+  - `docs/spec/EXPRESSION_ALGORITHM.md:156`: слово `cast` в прозе, не форма: «…» переменной-указателя `@p` по-прежнему обозначает адрес её ячейки. Здесь нет нового `PASS_ARGS_AS_IS`, флага раскрытия, W/E-прочтений, неявного arbitrary pointer→lmx cast или выбора перегрузки по альтернативам.»
+
+### G3. Упоминания в html
+
+- `include:` — да: `html/operators/basic.en.md:107` (таблица, раздел «9. The L2 machine interface», строка 98): «| `include`, `predef` | Include explicitly listed dependencies in the written order.»; и пример с двоеточием `html/operators/math.en.md:33`.
+- `cast:` — да: `html/operators/basic.en.md:106` (та же таблица): «| `cast: (T) value` | Perform a machine cast to T.». В русском двойнике `html/operators/basic.ru.md:106` та же строка.
+
+### Поправка к разделу F
+
+- В разделе F поиск по html ограничен `html/operators.en.md`; файлы `html/operators/*.en.md` в нём не смотрелись. Поэтому утверждение F «определения не найдено» для `cast:` неверно: определение с формой `cast: (T) value` есть в `html/operators/basic.en.md:106`. Для `include:` в html есть строка таблицы (`html/operators/basic.en.md:107`) и пример `html/operators/math.en.md:33`; в F они не учтены.
+

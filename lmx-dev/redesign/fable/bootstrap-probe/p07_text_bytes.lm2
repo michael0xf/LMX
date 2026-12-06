@@ -1,14 +1,14 @@
 # Bootstrap probe, rung 7: text as bytes: a pointer to a string literal, an index read, a comparison with a
 # character code, a branch inside a loop.
 # Rule: `@char: s` receives the address of the literal; `s[i]` reads one byte; the literal ends with a zero byte.
-# Entry: probe\run. Expected by the rule: Seen\length 5, Seen\letters 2 (the code 108 is the letter l);
+# Entry: probe\run. Expected by the rule: Seen\size 5, Seen\letters 2 (the code 108 is the letter l);
 # the run answers 0.
 probe:
     text:
         s:
             @char: s
             return: int
-            length:
+            size:
                 int: i 0
                 while: s[i] != 0
                     i := i + 1
@@ -23,8 +23,8 @@ probe:
                 return: n
     ---
     Seen:
-        int: length 0
+        int: size 0
         int: letters 0
     run:
-        Seen\length := text\s\length("hello")
+        Seen\size := text\s\size("hello")
         Seen\letters := text\s\count_l("hello")

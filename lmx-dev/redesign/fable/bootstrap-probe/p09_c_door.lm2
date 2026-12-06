@@ -2,9 +2,9 @@ include: "<string.h>"
 
 # Bootstrap probe, rung 9: the C door in executed code, the smallest case.
 # Rule: `c.name(args)` calls the C function `name`; the kernel's own sources reach memory and files only this way.
-# Entry: probe\run. Expected by the rule: Seen\length 3; the run answers 0.
+# Entry: probe\run. Expected by the rule: Seen\size 3; the run answers 0.
 probe:
     Seen:
-        size_t: length 0U
+        size_t: size 0U
     run:
-        Seen\length := c.strlen("abc")
+        Seen\size := c.strlen("abc")

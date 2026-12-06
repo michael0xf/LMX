@@ -115,8 +115,10 @@ seed/                   the tracked C snapshot that starts a self-build on a cle
 - The former trees (`selfbuild/`, the overlay layers under `dev/`, `l1src/`, `l2src/`, `lm1/`) are read-only
   source material. They are removed when the first build is accepted.
 - The service `lmx-dev` (`tools/lmx_dev`: the MCP server for rule lookup, the compiler window and coordinated
-  checks) serves the new line as it served the former one. The directory `lmx-dev/` is a different thing with
-  the same name.
+  checks) serves the new line as it served the former one. Its parse check `check:syntax` accepts the forms of
+  the first build and is run on every file of `src/` from the first commit. Its static and translate checks
+  belong to the former frontend until the components of the new line replace them. The directory `lmx-dev/` is
+  a different thing with the same name.
 
 <a id="components"></a>
 ### 0.4 Components

@@ -91,6 +91,8 @@ math:
 - The group is named after the data it holds: after the argument types and names, as `double` and `x` here, or
   after the owner of the data. A group is never named after one of its methods. The names of groups are ordinary
   names of the graph; following a path through them calls nothing.
+- No group, method or place takes a name the language already uses: `node` denotes the lexical space above the
+  current method, and `length` is a method available everywhere.
 - Types, names, the order of the arguments and the presence and type of the result are kept as they were.
 - A method is called by its path: `math\sdl\double\x\sqrt(81.0)`. Actuals fill the places of the group in their
   written order; a named actual is written `x := 81.0`.
@@ -255,7 +257,8 @@ throughout, that of the semantics: `Pair :: @a_b`, `@Pair: plus @a_b\add`.
 ### 0.8 The form gate
 
 A file of `src/` is refused when it contains any of the following. The gate is run before every commit into
-`src/`; from the stage that has the parser it is run by the kernel itself on the P0 result.
+`src/`; from the stage that has the parser it is run by the kernel itself on the P0 result. Until then the
+parse of a file is checked by `check:syntax` of the `lmx-dev` service.
 
 | Refused in `src/` | Written instead |
 | --- | --- |

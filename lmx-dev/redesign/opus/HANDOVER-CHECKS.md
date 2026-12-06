@@ -82,16 +82,32 @@
 
 ## O4. Какие операции `lmx-dev` принимают формы первой сборки
 
-Не выполнено: **unavailable/notRun**. Окно компилятора закрыто, permit нет. Ответ службы на все три операции:
-`"execution":"unavailable","result":"notRun"`, `"Compiler window is closed. The lead must grant a permit from CLI after
-freeing the pipeline."`
+Первая попытка (до полудня): **unavailable/notRun**, окно компилятора было закрыто, permit не открывался.
 
-| Файл | Операция | Связка | Итог |
-| --- | --- | --- | --- |
-| p01_group_call.lm2 | `check:syntax` | `accepted` (`03cb584f…`, принятая ревизия `cb7a8798…`) | unavailable/notRun |
-| p09_c_door.lm2 | `check:translate` | `accepted` | unavailable/notRun |
-| p01_group_call.lm2 | `check:static` | `hosted-static-21-7` (`cf10a40d…`) | unavailable/notRun |
+Повтор после правила автора об окне ([общие правила](../../../AGENT_RULES.md#compiler-window)). Окно открыто на
+600 секунд с причиной `O4 handover: do the service checks accept the first-build forms (p01, p09: syntax, static,
+translate)` для связок `accepted` и `hosted-static-21-7`; после шести проверок закрыто командой `close-window`.
 
-Остальные сочетания не запускались: ответ даётся до запуска процесса и от файла не зависит. Permit я не открывал: в моей
-стартовой инструкции permit компилятора принадлежит Codex. Открыть его по слову автора — команда `lmx-dev permit`
-([как работает допуск](../../../tools/lmx_dev/USAGE.md#проверки-и-сборки)).
+| Файл | Операция | Связка | Итог | Сообщение отказа |
+| --- | --- | --- | --- | --- |
+| p01_group_call.lm2 | `check:syntax` | `accepted` | passed, `P0 syntax` | — |
+| p09_c_door.lm2 | `check:syntax` | `accepted` | passed, `P0 syntax` | — |
+| p01_group_call.lm2 | `check:translate` | `accepted` | rejected | 10:13 `return with a value in a callable that returns nothing` |
+| p09_c_door.lm2 | `check:translate` | `accepted` | rejected | 8:17 `length is a word of the language: a program cannot bind it` |
+| p01_group_call.lm2 | `check:static` | `hosted-static-21-7` | rejected | 10:13 `return with a value in a callable that returns nothing` |
+| p09_c_door.lm2 | `check:static` | `hosted-static-21-7` | rejected | 8:17 `length is a word of the language: a program cannot bind it` |
+
+Связки: `accepted` — `03cb584f…`, принятая ревизия `cb7a8798…`; `hosted-static-21-7` — `cf10a40d…`, ревизия
+`d6341b65…`, стадия сверена по манифесту (336 файлов, без изменений). Расписки — `build2/lmx_dev/runs/20261206-0836*` и
+`20261206-0837*`.
+
+Что это значит, по фактам.
+
+- Разбор P0 принимает обе программы в формах первой сборки.
+- Перевод и статическая проверка отказывают p01 на строке 10, `return: int` в DATA группы `a_b`: принятый frontend
+  считает её возвратом значения из вызываемого без результата. Действующая норма описывает результат в DATA
+  ([L2, результат в DATA](../../../docs/spec/L2_spec_ru.md#return-in-data)).
+- p09 отказ получает на строке 8, `size_t: length 0U`: принятый frontend не даёт программе связать имя `length`,
+  слово языка (метод `length(S)`, [семантика](../../../docs/spec/LMX_semantics.en.md#parent-receiver)). Прежний
+  интерпретатор (O2) это объявление принимает. То же имя поля стоит в p07. Вопрос к пробе, не к службе: называть ли
+  поле наблюдения иначе.

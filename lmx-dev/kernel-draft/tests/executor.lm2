@@ -30,7 +30,7 @@ ExecutorCheck:
         @c.lmx: token ExecutionRoots\record\retain(arena; (cast: (@byte) result))
         if: result = 0 || token = 0 || Thread\control\enter(item) != 0
             c.exit(207)
-        @c.KernelArena: child_arena Message\parent\open(canonical; 8192U)
+        @c.KernelArena: child_arena Message\canonical_chunk_size\open(canonical; 8192U)
         @c.lmx: child Child\reservation\reserve(item; arena; child_arena; result; graph; 0; (cast: (@c.lmx) \fields\service); 1000U)
         if: child = 0 || Thread\members\count(item) != 0U || \result != 0
             c.exit(208)
@@ -51,7 +51,7 @@ ExecutorCheck:
             c.exit(214)
         if: Thread\control\enter(item) != 0
             c.exit(215)
-        child_arena := Message\parent\open(canonical; 8192U)
+        child_arena := Message\canonical_chunk_size\open(canonical; 8192U)
         child := Child\reservation\reserve(item; arena; child_arena; result; graph; 0; (cast: (@c.lmx) \fields\service); 1000U)
         if: child = 0 || Thread\control\leave(item) != 0 || Turn\boundary\finish(item; 20U; 0) != 0
             c.exit(216)

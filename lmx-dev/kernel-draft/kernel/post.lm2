@@ -63,7 +63,7 @@ Post:
             if: arena = 0 || fields = 0 || \fields\inbox != 0 || \fields\inbox_arena != 0
                 return: status\invalid
             @c.KernelArena: canonical Types\context\canonical(arena)
-            @c.KernelArena: private_arena Message\parent\open(canonical; arena\chunk_size)
+            @c.KernelArena: private_arena Message\canonical_chunk_size\open(canonical; arena\chunk_size)
             if: private_arena = 0
                 return: status\full
             @c.lmx: graph Graph\shape\create(private_arena; private_arena\root; 0U)

@@ -275,8 +275,8 @@ layout:
         @@: after
         @@: owner
     CallInvocation:
-        @KernelArena: arena
-        @lmx: lexical
+        @c.KernelArena: arena
+        @c.lmx: lexical
         @int: result
         @: body
         @: host

@@ -14,7 +14,7 @@ Message:
                 Arena\owner\release(arena)
                 return: 0
             return: arena
-    parent:
+    canonical_chunk_size:
         @c.KernelArena: canonical
         size_t: chunk_size
         return: @c.KernelArena
@@ -45,7 +45,7 @@ Message:
             if: description = 0
                 return: 0
             @c.KernelTypeFields: fields (cast: (@c.KernelTypeFields) description\storage)
-            if: fields\family != Types\owner\structure(arena) && fields\family != Types\owner\characters(arena)
+            if: fields\family != Types\family\structure(arena) && fields\family != Types\family\array(arena)
                 return: 0
             if: owner != arena && Retention\record\contains(owner; (cast: (@byte) item)) = 0
                 return: 0

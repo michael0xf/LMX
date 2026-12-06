@@ -1,8 +1,8 @@
 include: "<stdio.h>"
 
 ThreadCheck:
-    Host :: host
-    Body :: body
+    Host :: @host
+    Body :: @body
     bindings:
         @Host: answer @ThreadCheck\host\answer
         @Host: success @ThreadCheck\host\success
@@ -63,7 +63,7 @@ ThreadCheck:
                 result := boundaries()
             return: result
         flags:
-            @c.KernelArena: arena Message\parent\open(canonical; 4096U)
+            @c.KernelArena: arena Message\canonical_chunk_size\open(canonical; 4096U)
             @c.lmx: graph Graph\shape\create(arena; 0; 0U)
             @c.lmx: message Message\arena_graph\plain(arena; graph)
             if: message = 0 || Message\value\is_thread(message) != 0
@@ -183,7 +183,7 @@ ThreadCheck:
                 return: 45
             if: fixture_owner\close(arena; item) != 0
                 return: 46
-            arena := Message\parent\open(canonical; 4096U)
+            arena := Message\canonical_chunk_size\open(canonical; 4096U)
             @c.lmx: graph Graph\shape\create(arena; 0; 1U)
             int: initial 5
             @byte: field Records\typed\write(arena; Types\owner\integer(arena); @initial)
@@ -207,7 +207,7 @@ ThreadCheck:
         @@c.KernelArena: output
         return: @c.lmx
         create:
-            @c.KernelArena: arena Message\parent\open(canonical; 4096U)
+            @c.KernelArena: arena Message\canonical_chunk_size\open(canonical; 4096U)
             if: arena = 0
                 return: 0
             @c.lmx: graph Graph\shape\create(arena; 0; 0U)

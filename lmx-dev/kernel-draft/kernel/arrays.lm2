@@ -13,10 +13,9 @@ Arrays:
             if: Records\description\valid(arena; description) = 0
                 return: 1
             @c.KernelTypeFields: fields (cast: (@c.KernelTypeFields) description\storage)
-            if: fields\family != Types\owner\characters(arena)
+            if: fields\family != Types\family\array(arena)
                 return: 1
-            @c.KernelTypeFields: type_fields (cast: (@c.KernelTypeFields) description\storage)
-            @c.lmx: shape (cast: (@c.lmx) \type_fields\axes)
+            @c.lmx: shape (cast: (@c.lmx) \fields\axes)
             if: shape = 0 || shape\length = 0U
                 return: 1
             size_t: factor 1U
@@ -81,7 +80,7 @@ Arrays:
             if: target = Types\owner\character(arena) || target = Types\owner\integer(arena) || target = Types\owner\unsigned_integer(arena) || target = Types\owner\long_integer(arena) || target = Types\owner\size(arena) || target = Types\owner\real(arena)
                 return: target
             @c.KernelTypeFields: target_fields (cast: (@c.KernelTypeFields) target\storage)
-            if: target_fields\family = Types\owner\pointer(arena)
+            if: target_fields\family = Types\family\pointer(arena)
                 return: target
             return: 0
     ---

@@ -98,7 +98,7 @@ ExecutorMail:
             if: fields = 0 || \fields\state != Executor\state\opened || argc < 1 || argv = 0
                 return: 1
             @c.KernelArena: parent_arena (cast: (@c.KernelArena) \fields\parent_arena)
-            @c.KernelArena: donor Message\parent\open((cast: (@c.KernelArena) \fields\canonical); parent_arena\chunk_size)
+            @c.KernelArena: donor Message\canonical_chunk_size\open((cast: (@c.KernelArena) \fields\canonical); parent_arena\chunk_size)
             if: donor = 0
                 return: 1
             @c.lmx: environment ExecutorMail\environment\create(donor)
@@ -152,7 +152,7 @@ ExecutorMail:
             if: fields = 0 || \fields\state != Executor\state\opened
                 return: 0
             @c.KernelArena: parent_arena (cast: (@c.KernelArena) \fields\parent_arena)
-            @c.KernelArena: donor Message\parent\open((cast: (@c.KernelArena) \fields\canonical); parent_arena\chunk_size)
+            @c.KernelArena: donor Message\canonical_chunk_size\open((cast: (@c.KernelArena) \fields\canonical); parent_arena\chunk_size)
             if: donor = 0
                 return: 0
             @c.lmx: payload exit\create(donor; code; output; output_count; error; error_count)
@@ -174,7 +174,7 @@ ExecutorMail:
             if: description = 0
                 return: 0
             @c.KernelTypeFields: fields (cast: (@c.KernelTypeFields) description\storage)
-            if: fields\family != Types\owner\structure(arena) || item\length < count || item\length > (cast: (size_t) -1) / c.sizeof(@)
+            if: fields\family != Types\family\structure(arena) || item\length < count || item\length > (cast: (size_t) -1) / c.sizeof(@)
                 return: 0
             return: Collection\span\find(arena; (cast: (@byte) item\storage); item\length * c.sizeof(@)) != 0
     characters:
@@ -186,7 +186,7 @@ ExecutorMail:
             if: description = 0
                 return: 0
             @c.KernelTypeFields: fields (cast: (@c.KernelTypeFields) description\storage)
-            if: fields\family != Types\owner\characters(arena) || \fields\target != Types\owner\character(arena)
+            if: fields\family != Types\family\array(arena) || \fields\target != Types\owner\character(arena)
                 return: 0
             if: item\length = 0U
                 return: 1
@@ -206,7 +206,7 @@ ExecutorMail:
             if: sender_type = 0
                 return: 0
             @c.KernelTypeFields: sender_shape (cast: (@c.KernelTypeFields) sender_type\storage)
-            if: sender_shape\family != Types\owner\pointer(arena) || \sender_shape\target != Types\owner\message(arena) || \envelope\sender != sender
+            if: sender_shape\family != Types\family\pointer(arena) || \sender_shape\target != Types\owner\message(arena) || \envelope\sender != sender
                 return: 0
             @c.lmx: payload envelope\payload
             if: shape\structure(arena; payload; count) = 0

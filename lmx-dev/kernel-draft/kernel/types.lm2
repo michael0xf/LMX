@@ -189,7 +189,7 @@ Types:
             []@c.lmx: primary [meta size pointer structure character integer unsigned_integer long_integer real characters absent_size message thread_type]
             size_t: index 0U
             @c.lmx: previous 0
-            while: index < 13U
+            while: index < length(primary)
                 @c.lmx: item primary[index]
                 if: Records\address\type_of((cast: (@byte) item)) != meta || item\length != c.sizeof(c.KernelTypeFields) / c.sizeof(@)
                     return: 0
@@ -345,6 +345,19 @@ Types:
         thread:
             @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
             return: roots\thread_type
+    family:
+        @c.KernelArena: arena
+        return: @c.lmx
+        array:
+            return: owner\characters(arena)
+        absent:
+            return: owner\absent_size(arena)
+        pointer:
+            return: owner\pointer(arena)
+        structure:
+            return: owner\structure(arena)
+        description:
+            return: owner\meta(arena)
     description:
         @c.lmx: item
         return: size_t
@@ -444,18 +457,18 @@ Types:
                     return: 0
                 if: target != 0 && Records\description\valid(canonical; target) = 0
                     return: 0
-                if: family != owner\pointer(canonical) && family != owner\characters(canonical) && family != owner\absent_size(canonical)
+                if: family != Types\family\pointer(canonical) && family != Types\family\array(canonical) && family != Types\family\absent(canonical)
                     return: 0
-                if: family = owner\pointer(canonical) && (bytes != c.sizeof(@) || alignment != c.offsetof(c.KernelPointerAlignment; value) || shape != 0)
+                if: family = Types\family\pointer(canonical) && (bytes != c.sizeof(@) || alignment != c.offsetof(c.KernelPointerAlignment; value) || shape != 0)
                     return: 0
-                if: family = owner\characters(canonical) && (target = 0 || shape = 0 || shape\length = 0U || bytes != c.sizeof(c.lmx) || alignment != c.offsetof(c.lmx_alignment; value))
+                if: family = Types\family\array(canonical) && (target = 0 || shape = 0 || shape\length = 0U || bytes != c.sizeof(c.lmx) || alignment != c.offsetof(c.lmx_alignment; value))
                     return: 0
-                if: family = owner\absent_size(canonical)
+                if: family = Types\family\absent(canonical)
                     if: target = 0 || bytes != 0U || alignment != 1U || shape != 0
                         return: 0
                     @c.KernelTypeFields: target_fields (cast: (@c.KernelTypeFields) target\storage)
                     int: scalar target = owner\size(canonical) || target = owner\character(canonical) || target = owner\integer(canonical) || target = owner\unsigned_integer(canonical) || target = owner\long_integer(canonical) || target = owner\real(canonical)
-                    if: scalar = 0 && target_fields\family != owner\pointer(canonical)
+                    if: scalar = 0 && target_fields\family != Types\family\pointer(canonical)
                         return: 0
                 @c.KernelRootFields: roots (cast: (@c.KernelRootFields) canonical\root\storage)
                 @c.lmx: row (cast: (@c.lmx) \roots\type_rows)

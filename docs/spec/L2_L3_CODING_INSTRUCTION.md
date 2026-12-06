@@ -306,6 +306,10 @@ the native boundary; they do not replace ordinary LMX Structures or move semanti
 The implementation and tests of this subset live in the Python bootstrap. No authored C header is added
 to the draft.
 
+Four more native forms are in the list with their [bootstrap translation](../../lmx-dev/bootstrap/README.md):
+`sys\c\zero(c.Layout)` (a zeroed local C object), `sys\c\callback(reference; argument)` (a callback carrier),
+`sys\c\tls:` (OS-thread-local places read as `c.name`) and the doors `c.__atomic_*` with `c.__ATOMIC_*`.
+
 <a id="door-paths"></a>
 A field of a native record that an LMX place addresses is selected by the path `p\field`: the ABI of the
 record governs the access ([L2 addresses](L2_spec_en.md#lowlevel-address)). A path with dots is written only

@@ -3,7 +3,7 @@ include: "<time.h>"
 include: "<stdio.h>"
 
 ProcessDeadline:
-    Entry :: execution
+    Entry :: @execution
     bound:
         @c.KernelArena: arena
         size_t: deadline

@@ -7,8 +7,8 @@ MemoryCheck:
         @c.KernelArena: canonical Message\process\open(1024U)
         if: canonical = 0
             return: 1
-        @c.KernelArena: arena Message\parent\open(canonical; 1024U)
-        @c.KernelArena: scratch Message\parent\open(canonical; 1024U)
+        @c.KernelArena: arena Message\canonical_chunk_size\open(canonical; 1024U)
+        @c.KernelArena: scratch Message\canonical_chunk_size\open(canonical; 1024U)
         if: arena = 0 || scratch = 0
             return: 2
         @c.lmx: graph Graph\shape\create(arena; 0; 5U)

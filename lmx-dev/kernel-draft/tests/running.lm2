@@ -126,8 +126,8 @@ RunningCheck:
         return: 0
     nested_check:
         @c.KernelArena: canonical Message\process\open(4096U)
-        @c.KernelArena: parent_arena Message\parent\open(canonical; 4096U)
-        @c.KernelArena: child_arena Message\parent\open(canonical; 4096U)
+        @c.KernelArena: parent_arena Message\canonical_chunk_size\open(canonical; 4096U)
+        @c.KernelArena: child_arena Message\canonical_chunk_size\open(canonical; 4096U)
         if: canonical = 0 || parent_arena = 0 || child_arena = 0
             return: 20
         @c.lmx: parent_graph Graph\shape\create(parent_arena; 0; 1U)

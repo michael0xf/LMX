@@ -28,7 +28,7 @@ MailCheck:
         @@c.KernelArena: result_arena
         return: @c.lmx
         create:
-            @c.KernelArena: arena Message\parent\open(canonical; 8192U)
+            @c.KernelArena: arena Message\canonical_chunk_size\open(canonical; 8192U)
             if: arena = 0
                 return: 0
             @c.lmx: graph Graph\shape\create(arena; 0; 0U)
@@ -44,7 +44,7 @@ MailCheck:
         @@c.KernelArena: result_arena
         return: @c.lmx
         create:
-            @c.KernelArena: arena Message\parent\open(canonical; 8192U)
+            @c.KernelArena: arena Message\canonical_chunk_size\open(canonical; 8192U)
             if: arena = 0
                 return: 0
             @c.lmx: graph Graph\shape\create(arena; 0; 2U)
@@ -284,7 +284,7 @@ MailCheck:
             return: 0
         relay:
             @c.lmx: registry Service\arena\create(arena)
-            @c.KernelArena: middle_arena Message\parent\open(canonical; 8192U)
+            @c.KernelArena: middle_arena Message\canonical_chunk_size\open(canonical; 8192U)
             if: registry = 0 || middle_arena = 0
                 return: 80
             @c.lmx: middle Deliver\program\create(middle_arena; 10000U)
@@ -317,7 +317,7 @@ MailCheck:
             published\length := published_count
             if: unpublished != 0 || Deliver\path\child(middle; destination) != destination
                 return: 86
-            @c.KernelArena: donor Message\parent\open(canonical; 8192U)
+            @c.KernelArena: donor Message\canonical_chunk_size\open(canonical; 8192U)
             @c.lmx: payload Graph\shape\create(donor; 0; 0U)
             @c.lmx: letter Deliver\envelope\create(donor; destination; payload)
             if: letter = 0 || Deliver\transport\post(binding; letter; donor) != Deliver\status\ok
@@ -331,7 +331,7 @@ MailCheck:
                 return: 90
             if: ThreadMail\outgoing\take(destination; Post\lane\inbox) != letter || Arena\value\owns(end_arena; (cast: (@byte) letter)) = 0
                 return: 91
-            @c.KernelArena: upward_arena Message\parent\open(canonical; 8192U)
+            @c.KernelArena: upward_arena Message\canonical_chunk_size\open(canonical; 8192U)
             @c.lmx: upward_payload Graph\shape\create(upward_arena; 0; 0U)
             @c.lmx: upward Deliver\envelope\create(upward_arena; thread; upward_payload)
             if: upward = 0 || Deliver\transport\post(binding; upward; upward_arena) != Deliver\status\ok || Deliver\service_call\turn(binding) != Deliver\status\ok

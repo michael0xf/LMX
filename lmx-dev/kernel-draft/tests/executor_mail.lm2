@@ -38,7 +38,7 @@ ExecutorMailCheck:
                 return: 6
             if: Arena\value\owns(arena; (cast: (@byte) environment)) = 0 || Arena\address\owns(arena; (cast: (@byte) directory\storage)) = 0 || Arena\value\owns(parent_arena; (cast: (@byte) environment)) != 0
                 return: 7
-            @c.KernelArena: donor Message\parent\open(Types\context\canonical(arena); 8192U)
+            @c.KernelArena: donor Message\canonical_chunk_size\open(Types\context\canonical(arena); 8192U)
             if: donor = 0
                 return: 8
             @c.lmx: answer ExecutorMail\exit\create(donor; 37; "A\0B"; 3U; "failure text"; 12U)

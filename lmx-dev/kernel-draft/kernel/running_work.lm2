@@ -1,8 +1,8 @@
 include: "<pthread.h>"
 
 RunningWork:
-    Call :: arguments
-    Bridge :: execution
+    Call :: @arguments
+    Bridge :: @execution
     arguments:
         @: argument
         return: int

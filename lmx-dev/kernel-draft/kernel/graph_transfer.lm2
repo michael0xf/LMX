@@ -142,20 +142,20 @@ GraphTransfer:
                 return: source
             @c.KernelTypeFields: type_fields (cast: (@c.KernelTypeFields) description\storage)
             @c.lmx: family type_fields\family
-            if: family = Types\owner\absent_size(source_arena)
+            if: family = Types\family\absent(source_arena)
                 @byte: absent Records\absent\intern(destination; description)
                 if: absent = 0 || entry\append(session; source; absent; description; 0U) != 0
                     \fields\error := 1
                     return: 0
                 return: absent
-            if: family = Types\owner\structure(source_arena) || family = Types\owner\characters(source_arena)
+            if: family = Types\family\structure(source_arena) || family = Types\family\array(source_arena)
                 @c.lmx: old (cast: (@c.lmx) source)
                 @c.lmx: copied Records\header\create(destination; description; old\parent; old\length)
                 if: copied = 0 || entry\append(session; source; (cast: (@byte) copied); description; c.sizeof(c.lmx)) != 0
                     \fields\error := 1
                     return: 0
                 size_t: element_size c.sizeof(@)
-                if: family = Types\owner\characters(source_arena)
+                if: family = Types\family\array(source_arena)
                     @c.lmx: element (cast: (@c.lmx) \type_fields\target)
                     element_size := Types\description\bytes(element)
                 if: old\length != 0U
@@ -169,7 +169,7 @@ GraphTransfer:
                         \fields\error := 1
                         return: 0
                     copied\parent := (cast: (@c.lmx) parent)
-                if: family = Types\owner\structure(source_arena)
+                if: family = Types\family\structure(source_arena)
                     @@: from (cast: (@@) old\storage)
                     @@: into (cast: (@@) copied\storage)
                     size_t: index 0U
@@ -194,10 +194,10 @@ GraphTransfer:
                 else:
                     @c.lmx: element (cast: (@c.lmx) \type_fields\target)
                     @c.KernelTypeFields: element_fields (cast: (@c.KernelTypeFields) element\storage)
-                    if: element_fields\family = Types\owner\structure(source_arena) || element_fields\family = Types\owner\characters(source_arena) || element_fields\family = Types\owner\meta(source_arena)
+                    if: element_fields\family = Types\family\structure(source_arena) || element_fields\family = Types\family\array(source_arena) || element_fields\family = Types\family\description(source_arena)
                         \fields\error := 2
                         return: 0
-                    if: element_fields\family = Types\owner\pointer(source_arena)
+                    if: element_fields\family = Types\family\pointer(source_arena)
                         @@: from (cast: (@@) old\storage)
                         @@: into (cast: (@@) copied\storage)
                         size_t: index 0U
@@ -216,7 +216,7 @@ GraphTransfer:
             if: copied = 0 || entry\append(session; source; copied; description; Types\description\bytes(description)) != 0
                 \fields\error := 1
                 return: 0
-            if: family = Types\owner\pointer(source_arena)
+            if: family = Types\family\pointer(source_arena)
                 @@: before (cast: (@@) source)
                 @@: after (cast: (@@) copied)
                 \after := targets\copy(session; (cast: (@byte) \before))
@@ -288,19 +288,19 @@ GraphTransfer:
                 if: description != 0 && \pair\source != \pair\value
                     @c.KernelTypeFields: type_fields (cast: (@c.KernelTypeFields) description\storage)
                     @c.lmx: family type_fields\family
-                    if: family = Types\owner\pointer(source)
+                    if: family = Types\family\pointer(source)
                         if: pointer_place\repair(context; (cast: (@@) \pair\source); (cast: (@@) \pair\value)) != 0
                             return: 1
-                    if: family = Types\owner\structure(source) || family = Types\owner\characters(source)
+                    if: family = Types\family\structure(source) || family = Types\family\array(source)
                         @c.lmx: before (cast: (@c.lmx) \pair\source)
                         @c.lmx: after (cast: (@c.lmx) \pair\value)
                         @byte: parent mapping\find(context; (cast: (@byte) before\parent))
                         if: parent != 0
                             after\parent := (cast: (@c.lmx) parent)
-                        if: family = Types\owner\characters(source)
+                        if: family = Types\family\array(source)
                             @c.lmx: element (cast: (@c.lmx) \type_fields\target)
                             @c.KernelTypeFields: element_fields (cast: (@c.KernelTypeFields) element\storage)
-                            if: element_fields\family = Types\owner\pointer(source)
+                            if: element_fields\family = Types\family\pointer(source)
                                 @@: from (cast: (@@) before\storage)
                                 @@: into (cast: (@@) after\storage)
                                 size_t: at 0U
@@ -342,7 +342,7 @@ GraphTransfer:
         copy:
             if: source = 0 || destination = 0 || graph = 0 || source\ready = 0 || destination\ready = 0
                 return: 0
-            @c.KernelArena: scratch Message\parent\open(Types\context\canonical(source); source\chunk_size)
+            @c.KernelArena: scratch Message\canonical_chunk_size\open(Types\context\canonical(source); source\chunk_size)
             if: scratch = 0
                 return: 0
             @c.lmx: scratch_root Graph\shape\create(scratch; 0; 0U)

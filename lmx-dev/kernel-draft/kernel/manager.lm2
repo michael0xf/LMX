@@ -1,10 +1,10 @@
 Manager:
-    Init :: control
-    Pair :: pair
-    Take :: reference
-    Count :: members
-    Step :: cycle
-    Round :: round
+    Init :: @control
+    Pair :: @pair
+    Take :: @reference
+    Count :: @members
+    Step :: @cycle
+    Round :: @round
     API:
         @Init: init @Manager\control\init
         @Pair: add @Manager\pair\add

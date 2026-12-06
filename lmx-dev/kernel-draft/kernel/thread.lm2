@@ -1,6 +1,6 @@
 Thread:
-    Call :: control
-    Current :: context
+    Call :: @control
+    Current :: @context
     API:
         @Call: enter @Thread\control\enter
         @Call: leave @Thread\control\leave

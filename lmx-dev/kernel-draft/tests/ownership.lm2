@@ -6,7 +6,7 @@ OwnershipCheck:
         @c.KernelArena: canonical
         return: @c.KernelArena
         plain:
-            @c.KernelArena: arena Message\parent\open(canonical; 8192U)
+            @c.KernelArena: arena Message\canonical_chunk_size\open(canonical; 8192U)
             if: arena = 0
                 return: 0
             @c.lmx: graph Graph\shape\create(arena; 0; 0U)
@@ -19,7 +19,7 @@ OwnershipCheck:
         size_t: count
         return: @c.KernelArena
         create:
-            @c.KernelArena: arena Message\parent\open(canonical; 8192U)
+            @c.KernelArena: arena Message\canonical_chunk_size\open(canonical; 8192U)
             if: arena = 0
                 return: 0
             @c.lmx: graph Graph\shape\create(arena; 0; count)
@@ -130,7 +130,7 @@ OwnershipCheck:
             int: answer 0
             if: Calls\graph\invoke(destination; copied; @answer) != 0 || answer != 42
                 return: 112
-            @c.KernelArena: child_arena Message\parent\open(canonical; 8192U)
+            @c.KernelArena: child_arena Message\canonical_chunk_size\open(canonical; 8192U)
             if: child_arena = 0
                 return: 114
             @c.lmx: actor Child\source\create(source; child_arena; child; 0; 10000U)
@@ -304,7 +304,7 @@ OwnershipCheck:
         return: int
         run:
             @c.KernelArena: creator thread\create(canonical; 0U)
-            @c.KernelArena: arena Message\parent\open(canonical; 8192U)
+            @c.KernelArena: arena Message\canonical_chunk_size\open(canonical; 8192U)
             if: creator = 0 || arena = 0
                 return: 501
             @c.lmx: graph Graph\shape\create(arena; 0; 3U)
@@ -346,7 +346,7 @@ OwnershipCheck:
         run:
             @c.KernelArena: creator thread\create(canonical; 0U)
             @c.KernelArena: following thread\create(canonical; 0U)
-            @c.KernelArena: arena Message\parent\open(canonical; 8192U)
+            @c.KernelArena: arena Message\canonical_chunk_size\open(canonical; 8192U)
             if: creator = 0 || following = 0 || arena = 0
                 return: 601
             @c.lmx: root branch\create(creator; 147)

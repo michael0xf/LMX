@@ -12,7 +12,7 @@ Child:
         create:
             if: source_arena = 0 || child_arena = 0 || graph = 0 || limit = 0U
                 return: 0
-            @c.KernelArena: scratch Message\parent\open(Types\context\canonical(child_arena); child_arena\chunk_size)
+            @c.KernelArena: scratch Message\canonical_chunk_size\open(Types\context\canonical(child_arena); child_arena\chunk_size)
             if: scratch = 0
                 return: 0
             @c.lmx: checkpoint Checkpoint\pair\mark(scratch; child_arena)

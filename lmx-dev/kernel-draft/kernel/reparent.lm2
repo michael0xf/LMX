@@ -262,17 +262,17 @@ Reparent:
                 if: description = 0
                     return: status\invalid
                 @c.KernelTypeFields: type (cast: (@c.KernelTypeFields) description\storage)
-                if: type\family = Types\owner\pointer(home)
+                if: type\family = Types\family\pointer(home)
                     @@: target (cast: (@@) value)
                     if: edge\follow(context; subject; todo; (cast: (@byte) \target); target) != 0
                         return: status\invalid
-                if: type\family = Types\owner\structure(home) || type\family = Types\owner\characters(home)
+                if: type\family = Types\family\structure(home) || type\family = Types\family\array(home)
                     @c.lmx: item (cast: (@c.lmx) value)
                     if: edge\follow(context; subject; todo; (cast: (@byte) item\parent); (cast: (@@) @item\parent)) != 0
                         return: status\invalid
                     size_t: width c.sizeof(@)
                     @c.lmx: element Types\owner\pointer(home)
-                    if: type\family = Types\owner\characters(home)
+                    if: type\family = Types\family\array(home)
                         element := Arrays\element\dense(home; description)
                         if: element = 0
                             return: status\invalid
@@ -282,7 +282,7 @@ Reparent:
                     if: item\length != 0U && Retention\bytes\inside(home; (cast: (@byte) item\storage); item\length * width) = 0
                         return: status\invalid
                     @c.KernelTypeFields: element_fields (cast: (@c.KernelTypeFields) element\storage)
-                    if: type\family = Types\owner\structure(home) || element_fields\family = Types\owner\pointer(home)
+                    if: type\family = Types\family\structure(home) || element_fields\family = Types\family\pointer(home)
                         @@: slots (cast: (@@) item\storage)
                         size_t: position 0U
                         while: position < item\length
@@ -396,7 +396,7 @@ Reparent:
             @c.KernelArena: scratch (cast: (@c.KernelArena) \state\scratch)
             @c.KernelArena: home (cast: (@c.KernelArena) \state\home)
             @c.KernelArena: view (cast: (@c.KernelArena) \state\view)
-            @c.KernelArena: arena Message\parent\open(Types\context\canonical(home); home\chunk_size)
+            @c.KernelArena: arena Message\canonical_chunk_size\open(Types\context\canonical(home); home\chunk_size)
             if: arena = 0
                 return: status\invalid
             @c.lmx: root Graph\shape\create(arena; 0; 0U)
@@ -428,7 +428,7 @@ Reparent:
                 return: status\invalid
             if: external = 0 && ancestry\valid(moved; proposed) = 0
                 return: status\invalid
-            @c.KernelArena: scratch Message\parent\open(Types\context\canonical(home); home\chunk_size)
+            @c.KernelArena: scratch Message\canonical_chunk_size\open(Types\context\canonical(home); home\chunk_size)
             if: scratch = 0
                 return: status\invalid
             @c.lmx: root Graph\shape\create(scratch; 0; 0U)

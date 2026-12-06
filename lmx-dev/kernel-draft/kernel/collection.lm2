@@ -17,7 +17,7 @@ Collection:
                 return: 0
             if: thread != 0 && (Message\value\is_thread(thread) = 0 || Arena\value\owns(arena; (cast: (@byte) thread)) = 0)
                 return: 1
-            @c.KernelArena: scratch Message\parent\open(canonical; 8192U)
+            @c.KernelArena: scratch Message\canonical_chunk_size\open(canonical; 8192U)
             if: scratch = 0
                 return: 1
             @c.lmx: scratch_owner Message\arena_graph\plain(scratch; scratch\root)
@@ -208,12 +208,12 @@ Collection:
             @c.lmx: type Records\address\type_of(value)
             @c.KernelTypeFields: shape (cast: (@c.KernelTypeFields) type\storage)
             @c.lmx: family shape\family
-            if: family = Types\owner\absent_size(arena)
+            if: family = Types\family\absent(arena)
                 return: 0
-            if: family = Types\owner\pointer(arena)
+            if: family = Types\family\pointer(arena)
                 @@: pointer (cast: (@@) value)
                 return: queue\push(state; \pointer)
-            if: family = Types\owner\structure(arena) || family = Types\owner\meta(arena) || family = Types\owner\characters(arena)
+            if: family = Types\family\structure(arena) || family = Types\family\description(arena) || family = Types\family\array(arena)
                 return: structure\scan(state; (cast: (@c.lmx) value); family)
             if: family = Types\owner\size(arena) || family = Types\owner\character(arena) || family = Types\owner\integer(arena) || family = Types\owner\unsigned_integer(arena) || family = Types\owner\long_integer(arena) || family = Types\owner\real(arena)
                 return: 0
@@ -232,7 +232,7 @@ Collection:
                 return: 1
             size_t: width c.sizeof(@)
             int: pointers 1
-            if: family = Types\owner\characters(arena)
+            if: family = Types\family\array(arena)
                 @c.lmx: type Records\address\type_of((cast: (@byte) item))
                 @c.KernelTypeFields: shape (cast: (@c.KernelTypeFields) type\storage)
                 @c.lmx: target (cast: (@c.lmx) \shape\target)
@@ -240,8 +240,8 @@ Collection:
                     return: 1
                 width := Types\description\bytes(target)
                 @c.KernelTypeFields: element (cast: (@c.KernelTypeFields) target\storage)
-                pointers := (cast: (int) (element\family = Types\owner\pointer(arena)))
-                if: element\family = Types\owner\structure(arena) || element\family = Types\owner\meta(arena) || element\family = Types\owner\characters(arena)
+                pointers := (cast: (int) (element\family = Types\family\pointer(arena)))
+                if: element\family = Types\family\structure(arena) || element\family = Types\family\description(arena) || element\family = Types\family\array(arena)
                     return: 1
             if: width = 0U || item\length > (cast: (size_t) -1) / width
                 return: 1
@@ -416,7 +416,7 @@ Collection:
             if: description\known(arena; type) = 0
                 return: 0
             @c.KernelTypeFields: shape (cast: (@c.KernelTypeFields) type\storage)
-            if: shape\family != Types\owner\structure(arena) || item\length != width / c.sizeof(@)
+            if: shape\family != Types\family\structure(arena) || item\length != width / c.sizeof(@)
                 return: 0
             return: span\find(arena; (cast: (@byte) item\storage); width) != 0
     weak:

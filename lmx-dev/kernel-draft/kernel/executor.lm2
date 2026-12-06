@@ -21,8 +21,8 @@ Executor:
             @c.KernelArena: canonical Message\process\open(chunk_size)
             if: canonical = 0
                 return: 0
-            @c.KernelArena: parent_arena Message\parent\open(canonical; chunk_size)
-            @c.KernelArena: arena Message\parent\open(canonical; chunk_size)
+            @c.KernelArena: parent_arena Message\canonical_chunk_size\open(canonical; chunk_size)
+            @c.KernelArena: arena Message\canonical_chunk_size\open(canonical; chunk_size)
             if: parent_arena = 0 || arena = 0
                 cleanup\allocation(canonical; parent_arena; arena)
                 return: 0

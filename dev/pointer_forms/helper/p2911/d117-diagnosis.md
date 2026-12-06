@@ -68,6 +68,22 @@ refuses the form admission (k4), and the bracketing strips the reference-ness (k
 
 ## The distinguishing probe (run)
 
+use((@Q)) -- the explicit reference inside the brackets -- PASSES: rc 0, the read gives Q\s written x (0), entered 0. The bracketed group\s loss of reference-ness is confirmed by contrast: (Q) delivers the VALUE (the read refuses 3), (@Q) delivers the REFERENCE (the rule\s answer).
+
+## The second pass: the form record is synthesized int-shaped
+
+The coder\s four probes move the answer 3 into the bodies (k15/k17/k18: the call is ADMITTED, the body runs; k4\s entered 0 means nothing -- its body does not touch entered). What the input value holds after the admission = THE FORM RECORD, read to its last line (lmx_graph_form_record, lmx_graph_run.lm2:19136-19163):
+
+1. made = lmx_graph_lmx(g, 0, 2U) -- a NEW record with TWO slots (:19138).
+2. The value guard: the kind-10 cell must walk a PRESENT leaf, else value_int must read (:19148-19154).
+3. description := row_description(INT row) (:19159) -- the INT row ALWAYS, whatever the written declaration names.
+4. copy := value_leaf_owned_copy(arena, the INT description, cell) (:19162) -- the leaf copy typed by the INT description.
+5. name_address(made, "int") (:19164) -- the HEAD NAME = "int", hardcoded.
+6. slot 0 = the cell\s name word; slot 1 = the int copy (:19165-19166).
+
+So the input holds a synthesized two-slot record named int carrying an int-typed copy -- the field x is NOT a slot of it, which is why the bodys value read refuses 3 (k4/k13), while the written GROUP record keeps its real slots and the same read answers 7 (k5/k6/k14). The answer to the review question -- the record class (the synthesized 2-slot int-headed record), the slot count (2: the name word + the int copy) and the head name ("int", hardcoded) are what differ from the written group\s record. The norm reading: the written declaration as an ordinary Structure keeps its own name and fields -- the synthesis is the defect.
+
+The distinguishing probes named per the review: the model formal with two fields against the one-field declaration, and the two-field declaration against the one-field model; for k7: the bare-name-vs-group pair with the reading body -- today (Q) refuses the read (3) while Q passes (1); the remaining one-read item = the line where the grouped name\s operand read delivers the value instead of the reference (the k11 bare-name route gives the reference; the group-of-one unwrap evaluates the name into a value). use((@Q)) passes, so the reference survives only when written explicitly.
 use((@Q)) -- the explicit reference inside the brackets -- PASSES: rc 0, value\x = 0
 (Q\s written x), entered 0. The bracketed group\s loss of reference-ness is
 confirmed by contrast: (Q) delivers the VALUE (3), (@Q) delivers the REFERENCE (the

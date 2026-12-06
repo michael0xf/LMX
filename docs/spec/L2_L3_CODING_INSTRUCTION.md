@@ -33,9 +33,10 @@ document does not report such a run.
 ## 0. Writing the new kernel: from the C scheme to LMX
 
 The kernel is written from scratch in `src/` ([architecture](CORE.md#kernel-from-scratch)). Its code is not
-typed in anew from nothing and is not copied from the former kernel. A working algorithm of the former kernel is
-carried over, and while it is carried it is rewritten by the rules of this section. The rules are the same for
-every section of code. A case that fits no rule is a question with a minimal program, not a private form.
+typed in anew from nothing and is not copied from the former kernel. All the code of the former kernel is carried
+over, and while a section is carried it is rewritten by the rules of this section, so that the current semantics
+holds in it at once. The rules are the same for every section of code. A case that fits no rule is a question
+with a minimal program, not a private form.
 
 The model of the style is the author's adapters: [grouped adapters](../core_catalog/GROUPED_ADAPTERS.en.md),
 their sources in [bindings](../core_catalog/bindings/), the current L2 sources of
@@ -49,8 +50,11 @@ their sources in [bindings](../core_catalog/bindings/), the current L2 sources o
   the scan of a level, the admission of an actual. It is not a file and not a function.
 - Before a mechanism is carried over, its contract is found in the documents and its result is derived from the
   contract. The former code tells how a working algorithm goes; it does not tell what the result must be.
-- A piece of former code that serves only a carrier of the [ban list](CORE.md#never-in-kernel) is dropped. Its
-  callers are rewritten on the mechanism that replaces the carrier. Nothing is kept "for now".
+- A carrier of the [ban list](CORE.md#never-in-kernel) is not carried. The code that worked through it is carried
+  and rewritten on the mechanism that replaces the carrier ([§0.7](#carrier-replacements)). Nothing is kept
+  "for now".
+- Where the former kernel wrote one mechanism twice, for its module translator and for the clean graph, one
+  implementation is carried, on the clean graph. It takes from the other one what it lacks.
 - Every former module has a row in the module ledger of `lmx-dev/`: which component receives each of its
   mechanisms, and what is dropped and why.
 

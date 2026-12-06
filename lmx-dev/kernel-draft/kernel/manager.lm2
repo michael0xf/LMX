@@ -1,0 +1,172 @@
+Manager:
+    Init :: control
+    Pair :: pair
+    Take :: reference
+    Count :: members
+    Step :: cycle
+    Round :: round
+    API:
+        @Init: init @Manager\control\init
+        @Pair: add @Manager\pair\add
+        @Pair: remove @Manager\pair\remove
+        @Take: take @Manager\reference\take
+        @Count: count @Manager\members\count
+        @Step: step @Manager\cycle\step
+        @Round: round @Manager\round\run
+    status:
+        int: ok 0
+        int: invalid 1
+        int: empty 2
+    value:
+        @c.lmx: item
+        return: @c.ManagerFields
+        fields:
+            if: item = 0 || item\length != c.sizeof(c.ManagerFields) / c.sizeof(@) || item\storage = 0
+                return: 0
+            return: (cast: (@c.ManagerFields) item\storage)
+    creation:
+        @c.KernelArena: arena
+        @c.lmx: owner
+        return: @c.lmx
+        create:
+            if: arena = 0 || Message\value\is_thread(owner) = 0
+                return: 0
+            @c.lmx: item RuntimeRecords\shape\create(arena; owner; c.sizeof(c.ManagerFields) / c.sizeof(@))
+            if: item = 0
+                return: 0
+            @c.ManagerFields: fields (cast: (@c.ManagerFields) item\storage)
+            fields\owner := RuntimeRecords\pointer\make(arena; owner)
+            fields\cursor := RuntimeRecords\number\make(arena; 0U)
+            fields\api := RuntimeRecords\pointer\make(arena; @API)
+            if: RuntimeRecords\fields\complete(item) = 0
+                return: 0
+            return: item
+    control:
+        @c.lmx: item
+        return: int
+        init:
+            @c.ManagerFields: fields value\fields(item)
+            if: fields = 0
+                return: status\invalid
+            \fields\cursor := 0U
+            return: status\ok
+    binding:
+        @c.lmx: item
+        @c.lmx: owner
+        return: int
+        bind:
+            @c.ManagerFields: fields value\fields(item)
+            if: fields = 0 || Message\value\is_thread(owner) = 0
+                return: status\invalid
+            if: \fields\owner != 0 && \fields\owner != owner
+                return: status\invalid
+            \fields\owner := owner
+            if: \fields\cursor > Thread\members\count(owner)
+                \fields\cursor := 0U
+            return: status\ok
+    pair:
+        @c.lmx: item
+        @c.lmx: schedule
+        return: int
+        add:
+            @c.ManagerFields: fields value\fields(item)
+            @c.ScheduleFields: slot Schedule\value\fields(schedule)
+            if: fields = 0 || slot = 0
+                return: status\invalid
+            @c.lmx: child (cast: (@c.lmx) \slot\owner)
+            @c.lmx: parent Thread\references\parent(child)
+            if: parent = 0 || binding\bind(item; parent) != status\ok || Thread\pair\contains(parent; child) = 0
+                return: status\invalid
+            return: status\ok
+        remove:
+            @c.ManagerFields: fields value\fields(item)
+            @c.ScheduleFields: slot Schedule\value\fields(schedule)
+            if: fields = 0 || slot = 0
+                return: status\invalid
+            @c.lmx: child (cast: (@c.lmx) \slot\owner)
+            @c.lmx: parent (cast: (@c.lmx) \fields\owner)
+            if: parent = 0 || Thread\references\parent(child) != parent || Thread\pair\contains(parent; child) = 0
+                return: status\invalid
+            return: status\ok
+    reference:
+        @c.lmx: item
+        return: @c.lmx
+        take:
+            @c.ManagerFields: fields value\fields(item)
+            if: fields = 0
+                return: 0
+            @c.lmx: owner (cast: (@c.lmx) \fields\owner)
+            size_t: count Thread\members\count(owner)
+            if: count = 0U
+                \fields\cursor := 0U
+                return: 0
+            if: \fields\cursor >= count
+                \fields\cursor := 0U
+            @c.lmx: child Thread\indexed\at(owner; \fields\cursor)
+            \fields\cursor += 1U
+            return: Thread\references\schedule(child)
+    members:
+        @c.lmx: item
+        return: size_t
+        count:
+            @c.ManagerFields: fields value\fields(item)
+            if: fields = 0
+                return: 0U
+            return: Thread\members\count((cast: (@c.lmx) \fields\owner))
+    cycle:
+        @c.lmx: item
+        ulong: now
+        return: int
+        step:
+            @c.lmx: manager item
+            ulong: reading now
+            @c.ManagerFields: fields value\fields(manager)
+            if: fields = 0
+                return: status\invalid
+            if: Thread\cycle\poll_children((cast: (@c.lmx) \fields\owner); reading) != 0
+                return: status\invalid
+            @c.lmx: schedule reference\take(manager)
+            if: schedule = 0
+                return: status\empty
+            @c.ScheduleFields: slot Schedule\value\fields(schedule)
+            if: slot = 0
+                return: status\invalid
+            @c.lmx: child (cast: (@c.lmx) \slot\owner)
+            int: outcome Thread\execution\turn(child; 0; reading)
+            Schedule\cycle\tick(schedule; reading)
+            if: Thread\control\running(child) = 0
+                Thread\control\finish(child)
+            if: outcome = Thread\status\invalid
+                return: status\invalid
+            return: status\ok
+    round:
+        @c.lmx: item
+        uint: ticks
+        ulong: now
+        return: int
+        run:
+            if: item = 0 || ticks = 0U
+                return: status\invalid
+            @c.lmx: manager item
+            uint: budget ticks
+            ulong: reading now
+            uint: index 0U
+            while: index < budget
+                int: outcome cycle\step(manager; reading)
+                if: outcome = status\empty
+                    return: status\ok
+                if: outcome != status\ok
+                    return: outcome
+                index += 1U
+            return: status\ok
+    dispatch:
+        @c.lmx: item
+        uint: ticks
+        ulong: now
+        return: int
+        round:
+            @c.ManagerFields: fields value\fields(item)
+            if: fields = 0
+                return: status\invalid
+            @API: api (cast: (@API) \fields\api)
+            return: api\round(item; ticks; now)

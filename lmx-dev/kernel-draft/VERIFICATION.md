@@ -1,121 +1,227 @@
-# Проверка черновика основы ядра
+# Проверка переработанного черновика ядра
 
-Дата: 6 декабря 2026 года. База Git: `ec8cd47d66f29ec427b6e62feaceaff95922f0eb`.
-Проверяется рабочее замыкание [bootstrap-check.json](bootstrap-check.json) из `kernel/` и `tests/`.
-`src/` и новый self-build этим прогоном не изменяются.
+Дата: 6 декабря 2026 года. База Git: `74a9cd6c880d872e2c3d12a605a213e89b4c9995`.
+Проверяется полное замыкание [bootstrap-check.json](bootstrap-check.json): **53 LM2**, из них
+39 модулей ядра и 14 файлов проверок, включая общий dispatcher. Все исходники находятся
+в `lmx-dev/kernel-draft/`; `src/` и seed этим прогоном не изменяются.
 
-## Текущий статус
+## Текущий source/native результат
 
-**PASS: все шесть программ переведены, скомпилированы и исполнены.** Финальный прогон выполнен
-после окончательных правил отступов/return/end, переноса состояния владельцев в обычные записи
-графа и исправления выдачи getter для непотребляемого тела. Проверено полное замыкание из
-15 LM2: девять модулей ядра и шесть программ проверок.
+**Source PASS:** полное замыкание `DraftAcceptance\run` переведено действующей службой
+за **544,490 с**; `execution=completed`, `result=passed`, `exitCode=0`, `stale=false`.
+Расписка: `build2/lmx_dev/runs/20261206-154229-2feb7ff02ac9/receipt.json`.
 
-Расписка: `build2/kernel-draft/verification-20261206-141837-494abf76b761/report.json`.
-Прогон завершён 6 декабря 2026 года; `result=passed`, `stale=false`, `cancelled=false`.
-Все 18 процессов перевода, C-компиляции и исполнения завершились с кодом 0.
+Общий native-прогон находится в
+`build2/kernel-draft/verification-20261206-184228-6313fbe88276/report.json`.
+**Native PASS: 14/14**, `stale=false`, `cancelled=false`. Один C99 executable собран GCC
+с pthread, AddressSanitizer и UndefinedBehaviorSanitizer за **437,300 с**. Все тринадцать
+обычных случаев вернули 0; watchdog завершился ожидаемым SIGABRT с требуемой диагностикой.
+Успех прежнего черновика из шести программ к этой переработке не переносится: приведённый
+результат получен заново на текущих исходниках.
 
-| Программа | Перевод, с | C-компиляция, с | Исполнение, с | Результат |
-| --- | ---: | ---: | ---: | --- |
-| `base` | 9.723 | 54.999 | 0.101 | PASS |
-| `physical` | 17.362 | 55.412 | 0.101 | PASS |
-| `names` | 67.636 | 57.204 | 0.101 | PASS |
-| `graph_tables` | 34.415 | 56.617 | 0.101 | PASS |
-| `arrays` | 82.325 | 55.794 | 0.101 | PASS |
-| `places` | 0.601 | 57.635 | 0.101 | PASS |
+| Case | Native exit | Исполнение, с | Результат |
+| --- | ---: | ---: | --- |
+| `base` | 0 | 0.402 | PASS |
+| `physical` | 0 | 0.302 | PASS |
+| `names` | 0 | 0.415 | PASS |
+| `graph_tables` | 0 | 0.301 | PASS |
+| `arrays` | 0 | 0.201 | PASS |
+| `places` | 0 | 0.207 | PASS |
+| `mail` | 0 | 0.302 | PASS |
+| `memory` | 0 | 0.201 | PASS |
+| `ownership` | 0 | 0.506 | PASS |
+| `thread` | 0 | 0.401 | PASS |
+| `running` | 0 | 0.301 | PASS |
+| `executor` | 0 | 0.403 | PASS |
+| `executor_mail` | 0 | 0.301 | PASS |
+| `deadline_expiry` | −6 (ожидаемый SIGABRT) | 0.201 | PASS |
 
-Набор из 43 входов, включая исходники, Python producers, manifest и конфигурацию, совпал до и
-после прогона. SHA-256 снимка в обоих случаях:
+В журналах native cases нет сообщений AddressSanitizer или UndefinedBehaviorSanitizer
+о нарушениях. Единственное предупреждение C-компилятора — `-Wint-to-pointer-cast` при
+намеренном преобразовании малого integer в pointer в отрицательной проверке `PhysicalCheck`.
+Оно сохранено в журнале и не выдаётся за отказ либо доказательство общих pointer conversions.
+
+Зафиксированы 89 входов: LM2, Python producers, manifest и выбранная конфигурация.
+Снимки до и после побайтно совпали. SHA-256 обоих снимков:
 
 ```text
-d1d3888f418fc6dcbf2aea2b6685ac44e66f63d224f94fe42e294c81e6649938
+a4edaf30431d625e4d184af10704dec6c8c8ca48effd272c92f14636e1e5fd30
+```
+
+Выданный C содержит 28 932 352 байта; его SHA-256:
+
+```text
+8fe163edcce2a4352cf6cfd1ec6c7265d0311d8a6c5d91f9ec3f79f52bd94793
+```
+
+SHA-256 executable:
+
+```text
+275ced3ff818a833470bba23df24e03f516b28382160b297dfcdd2c1b89578da
 ```
 
 SHA-256 окончательного `report.json`:
 
 ```text
-2330c3646f2b92d732da2f953c542d0269745aa3b31b09b9c14abee6f86a0791
+5daf01361e027a8a5e3d6510fb6704898b3f240151d2d3c2f6f1bed535508ef0
 ```
 
-AddressSanitizer и UndefinedBehaviorSanitizer нарушений в этих исполнениях не обнаружили.
-C-компиляция `arrays` выдала одно предупреждение `-Wsign-compare` при сравнении `ptrdiff_t`
-и `size_t` в программе проверки; остальные журналы компиляции пусты. Предупреждение не скрыто
-и не считается отказом либо доказательством общей корректности числовых преобразований.
+## Что именно проверяет драйвер
 
-Ранний прерванный прогон `verification-20261206-141247-f8ae75fccfd5` выявил отказ перевода
-`reserve_query` из непотребляемого тела. Он не является успешной проверкой. Причина исправлена
-в затравке и закреплена отдельной регрессией `unconsumed_body.lm2`; приведённые выше шесть
-результатов получены заново на окончательных producers.
+[check_kernel_draft.py](../bootstrap/check_kernel_draft.py) использует настоящий Runner службы
+`lmx-dev`. Он переводит один entry `DraftAcceptance\run` с полным manifest, проверяет расписку
+службы и побайтное совпадение C с её closure manifest, затем один раз компилирует выданный C.
+Четырнадцать логических случаев выполняются отдельными процессами. Выбор
+`LMX_KERNEL_TEST_CASE` читает обычный LMX dispatcher; исходный entry каждого case сохраняется
+в отчёте. Служебная фаза `translate` сама не исполняет LMX или C-компилятор.
 
-## Проверка через MCP и регрессии
+Драйвер фиксирует все LM2, manifest, Python producers затравки и службы, конфигурацию,
+команду и версию C-компилятора, C и executable hashes. После выполнения он снова читает
+входы. Изменённый снимок, отказ, timeout или неожиданный выход исключают PASS.
+Исходники и generated C не подменяются между source и native проверками.
 
-После нативного прогона настоящий MCP stdio автоматически выбрал тот же manifest для
-`lmx-dev/kernel-draft/tests/base.lm2`. Фазы `syntax`, `static` и `translate` прошли отдельно
-за 0.201, 9.717 и 9.924 с. Входы трёх фаз совпали, `stale=false`; программы эти фазы не исполняли.
-Выданный C побайтно совпал с `base/translated.c` успешного нативного прогона; SHA-256:
-
-```text
-ff219d6441c1a73af2cc211e2c338fec4b63641e4801a59da3f14734f8a656c1
-```
-
-Расписки и граница проверки сервера приведены в
-[tools/lmx_dev/VERIFICATION.md](../../tools/lmx_dev/VERIFICATION.md).
-Полный набор затравки на окончательной редакции — **173/173**, без пропусков.
-Служба — **55 пройдены и один существующий Windows-only skip**; после последней правки
-затравки затронутые проверки нового маршрута повторены: **10/10**.
-Исправленные проверки учебных исходников — **5/5**, четырёх сравнительных валидаторов — **6/6**.
-Сравнительные корпуса, статистика и сторонние языковые runtimes этим прогоном не пересоздавались.
-
-## Воспроизведение
-
-Из корня репозитория:
-
-```sh
-python -B lmx-dev/bootstrap/check_kernel_draft.py
-```
-
-Драйвер выполняет шесть входов: `DraftChecks\run`, `PhysicalCheck\run`, `NamesCheck\run`,
-`GraphTablesCheck\run`, `ArrayCheck\run`, `PlacesCheck\run`. Каждый вход переводит всё замыкание
-через действующий Runner службы `lmx-dev`, затем получает отдельную C-компиляцию и запуск.
-
-Служба не исполняет LMX во время `syntax`, `static` или `translate`. Нативная фаза явно выполняется
-драйвером после успешного перевода. На каждой границе сверяются точный набор исходников, SHA-256
-исходников, Python producers, конфигурации, manifest и выданного C. Изменившиеся входы, отказ, timeout
-или crash исключают результат PASS.
-
-Результаты находятся в уникальном `build2/kernel-draft/verification-<UTC>-<id>/`. Файл `report.json`
-содержит source/producer hashes, расписки службы, команды, версию C-компилятора, executable hashes,
-журналы и exit codes. stdout/stderr процесса объединены в одном журнале с явной отметкой.
+Перевод и native работа используют общий machine lock. Окно прежнего компилятора не
+открывается. Все результаты находятся в уникальном `build2/kernel-draft/verification-*/`.
+`--case` ограничивает исполнение, но сохраняет проверку полного source closure.
 
 ## Проверяемые договоры
 
-| Программа | Наблюдение |
+| Case / исходный entry | Различающее наблюдение |
 | --- | --- |
-| `base` | Конечная инициализация, обычные owner-state записи, запись int с непосредственным TypeRef, каноническое имя. |
-| `physical` | Выравнивание и точный prefix/payload, mixed stream, zero-payload uninit, 4096 записей разных типов при росте, отказ неверного Header/backing до выделения памяти. |
-| `names` | Точное сравнение имён, slot names, declaration-slot, сохранение parent, canonical sharing, отдельные typed owner-state и counters parent → child → grandchild. |
-| `graph_tables` | Перекрытие slots, физические addresses, отдельные native/comment associations, запрос без выделения, обновление таблицы без изменения Header. |
-| `arrays` | Канонический TYPE по написанным осям, сохранение снимка осей, fixed/dynamic/zero extent, capacity и resize, assignment с сохранением существующего места. |
-| `places` | Общий активный DATA, обновление actual, лексически связанный uninit, отдельные CODE locals, recursion и реальное место read/write/address. |
+| `base` / `DraftChecks\run` | Конечное начальное связывание, настоящий `lmx`, единый writer, непосредственный TypeRef и каноническое имя. |
+| `physical` / `PhysicalCheck\run` | Выравнивание prefix/value, смешанный поток, TypeRef-only uninit, рост без перемещения живых адресов, raw backing без дополнительного TYPE и отказ неверной физической формы. |
+| `names` / `NamesCheck\run` | Канонизация имён, имя слота, обратная ссылка объявления Structure, сохранение parent и отдельные локальные состояния при общем canonical context. |
+| `graph_tables` / `GraphTablesCheck\run` | Перекрывающиеся slots, физические адреса, внешние native/comment associations и запрос без выделения памяти. |
+| `arrays` / `ArrayCheck\run` | Канонический TYPE по осям, fixed/dynamic/zero extent, capacity, resize и assignment с сохранением существующего места. |
+| `places` / `PlacesCheck\run` | Общий активный DATA, обновление actual, лексически связанный uninit, отдельные CODE locals, рекурсия и настоящие read/write/address места. |
+| `mail` / `MailCheck\run` | Неразделимая donor/target пара, отказ без потери владения, cursor/snapshot, staged publication, selective receive, stable registry и доставка через обычный промежуточный Thread. |
+| `memory` / `MemoryCheck\run` | Конструкторный checkpoint, raw storage, живые имена и weak metadata, непрозрачная для GC retained-ветвь, явные execution roots и partial до sweep для неподдержанной формы. |
+| `ownership` / `OwnershipCheck\run` | Единый relocation map, циклы/алиасы, lexical parent, сохранение immutable адреса, preflight/reparent, явная внешняя подготовка Thread и plain Message, orphan retention и многоуровневое присоединение неуспешных арен. |
+| `thread` / `ThreadCheck\run` | Все сочетания независимых флагов, общий parent heartbeat, нулевая отметка часов, сохранение первого stop/deadline, самостоятельная остановка, каскад ребёнок/внук, Host/Body outcome и failed-arena handoff. |
+| `running` / `RunningCheck\run` | Настоящие pthread lanes, собственные активации и TLS, восстановление вложенного stepped контекста, общий защищённый TYPE/name context, join и disarm deadline. |
+| `executor` / `ExecutorCheck\R0` | R0 как обычный ребёнок структурной OS-заглушки, prepared publication, result, success release, failed-child attach и общее закрытие. |
+| `executor_mail` / `ExecutorMailCheck\run` | Host settings через inbox R0, typed exit, отказ неверного sender/type, точные байты stdout/stderr, включая NUL, receipt и fallback. |
+| `deadline_expiry` / `RunningCheck\expired` | Отдельный процесс получает ожидаемый SIGABRT и точную диагностику истёкшего общего deadline. |
 
-В `ArrayCheck` выполняется исходный if/else/return без вставленного workaround-fence; return остаётся
-на уровне окружающего метода. Отдельный набор затравки проверяет произвольные colon calls, свободный
-многоуровневый dedent в DATA и CODE, отсутствие return-trailer, обычные end-имена и семантическую
-обработку явно написанного end. Результаты этого набора — в
-[отчёте затравки](../bootstrap/VERIFICATION.md).
+У Message поля `running`, `success`, `handoff_ready` проверяются как независимые relaxed
+атомики. Протокол публикации, mailbox monitor, join и parent heartbeat имеют собственные
+обязанности; порядок чтения этих трёх флагов не является синхронизацией между ними.
+Родство задаётся `Thread.parent` и единственным Array `Thread.children`, включая связь R0
+с OS-заглушкой. Ни особого heartbeat R0, ни счётчика детей в арене не вводится.
+
+Каскад проверяет общий унаследованный deadline, закрытие почты и lane, удаление членства,
+присоединение `success=0` арен через два уровня и сохранение физических адресов данных.
+После присоединения прежний Thread остаётся terminal Message snapshot: его `slot.arena=0`
+и `state=done` не позволяют повторно обратиться к освобождённому дескриптору арены.
+
+Для `independent: immutable` используется допуск с заранее сохранённой физической описью.
+Ветвь остаётся read-only в исходной арене до смерти владельца. GC сохраняет её интервалы,
+не обходя и не проверяя повторно содержимое. Поиск чужого владельца опирается на эту опись,
+не на изменяемый список чужих чанков. Внутренние mutation guards и physical retention
+не объявляются полным source qualifier или физической изоляцией памяти.
+
+## Исправления, обнаруженные при выполнении
+
+Первый общий native diagnostic выполнял backend lowering без полного flow verdict.
+Он нужен был для локализации ошибок и не принимал исходники. В снимке
+`build2/kernel-draft/native-diagnostic-20261206-173434-f4789de6/` C99-компиляция с ASAN/UBSAN
+прошла, 11 из 14 случаев дали ожидаемые исходы. Три отказа исправлены до окончательного прогона:
+
+- `MailCheck` выявил захват изменяемого registry в граф почтового ребёнка. Теперь Deliver
+  создаёт собственный пустой graph и получает свой Thread из current context; клиентская
+  связка registry/API остаётся в арене вызывающего. Проверка чужих mutable DATA сохранена.
+- `MemoryCheck` ошибочно требовал Structure declaration backreference для Array. Контроль
+  теперь отдельно проверяет имя слота Array, отказ неверной регистрации и обратную ссылку
+  настоящей Structure; затем проверяет сохранение всех этих данных при GC.
+- `OwnershipCheck` дал `FAIL605`: до публикации членства новый ребёнок не видел разрешённую
+  immutable-ветвь будущего родителя. Preflight теперь учитывает предложенную цепочку родителей
+  через существующие retained proofs. Временное изменение parent и допуск чужих mutable DATA
+  не требуются.
+
+Ранее source checker также обнаружил использование DATA уже завершившегося соседнего
+вызова в проверочных программах. Общие setup/run/cleanup сгруппированы внутри действующего
+`owned\all` или `suite\all`. Свойства лексического связывания не менялись ради проверок.
+
+## Затравка и служба
+
+Полный набор временной затравки: **193/193 PASS**, 21,316 с, без пропусков. Он включает
+native callback с новым активным состоянием, TLS, атомики правильной ширины, типизированные
+API и отрицательные проверки неинициализированных actual после кешированного доказательства.
+Отдельно проверены сохранение всех исходных позиций при удалении повторных фактов
+разрешения и побайтно одинаковый C при включённой и выключенной диагностике анализа.
+Повторное доказательство ацикличного поддерева нативных helpers допускается только при
+готовых входах без отслеживаемого алиаса, проверенных свободных lexical полях и отсутствии
+уже активного вложенного DATA. Четыре различающие пробы проверяют пропущенный actual,
+неинициализированную цель известного алиаса, обновление активного общего DATA и отсутствие
+лексического значения в новом входе. Это кеш проверки; вызовы в выдаваемом C сохраняются.
+Точные ожидания и границы — в [отчёте затравки](../bootstrap/VERIFICATION.md).
+
+Полный набор Python-службы: **73 теста — 72 PASS и один существующий Windows-only skip**,
+34.071 с, exit 0. Настоящий MCP stdio проверяет объявленные девять tools, live status,
+source route и точный Markdown/sectionHash правил. Фактические source-only расписки,
+документационный аудит и ограничения находятся в
+[отчёте службы](../../tools/lmx_dev/VERIFICATION.md).
+
+После последней правки producer адресно повторены `test_new_sources` и `test_graph_tools`:
+**18/18 PASS**, 6,266 с. На том же принятом export каталог содержит 53 файла, 122 855 узлов,
+4196 деклараций, 17 103 references и 2502 C symbols. Полные множества деклараций с учётом
+кратности и C symbols совпали с Program/Backend; producer совпал, `staleFiles=0`.
+Это read-only сравнение сохранённого экспорта, нового перевода для него не запускали.
+Расписка: `catalogue-acceptance.json` рядом с общим report.
+
+<a id="reproduce"></a>
+## Воспроизведение
+
+Полный source closure этого черновика требует увеличенного бюджета проверки. В текущем
+прогоне задано 1800 секунд для source phase и 900 секунд для C-компиляции. Обычный source
+timeout службы равен 300 секундам. Из корня репозитория в Linux/WSL создайте отдельную
+конфигурацию проверки, сохранив существующие lock, busy markers и ограничения памяти:
+
+```sh
+python -B - <<'PY'
+from pathlib import Path
+import json
+
+root = Path.cwd()
+base = root / "build2/lmx_dev/config.json"
+config = json.loads(base.read_text(encoding="utf-8")) if base.exists() else {
+    "version": 1,
+    "runs": str(root / "build2/lmx_dev/runs"),
+    "lock": str(root / "build2/lmx_dev/machine.lock.d"),
+    "busy_markers": [],
+    "memory_start_mb": 0,
+    "memory_floor_mb": 0,
+}
+config.setdefault("bootstrapSourceChecks", {})["timeout"] = 1800
+target = root / "build2/lmx_dev/acceptance-source-config.json"
+target.parent.mkdir(parents=True, exist_ok=True)
+target.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+PY
+python -B lmx-dev/bootstrap/check_kernel_draft.py --config build2/lmx_dev/acceptance-source-config.json --timeout 900
+```
+
+Существующее отключение source checks, если оно записано в исходной конфигурации, сохраняется.
+Permit/window этим действием не изменяются. Драйвер включает выбранную конфигурацию в хеши
+входов. Для адресного повторения к той же команде добавляются, например,
+`--case thread --case ownership`; source closure при этом остаётся полным.
 
 ## Платформа и пределы
 
-Доступная среда: Linux, Python 3.12.16, GCC/cc 14.2.0 (Debian 14.2.0-19).
-Драйвер по умолчанию использует C99, `-O0 -g0`, AddressSanitizer и UndefinedBehaviorSanitizer,
-с остановкой на нарушении. LeakSanitizer отключён; утечки этой конфигурацией не проверяются.
-Проверки Windows/MSVC и иных машинных моделей не выполнялись.
+Проверяемая среда: Linux, Python 3.12.16, GCC/cc 14.2.0 (Debian 14.2.0-19), LP64.
+Драйвер использует C99, `-O0 -g0`, pthread, AddressSanitizer и UndefinedBehaviorSanitizer
+с остановкой на нарушении. LeakSanitizer отключён; утечки и отсутствие всех конкурентных
+гонок этой конфигурацией не доказываются. Windows/MSVC и другие машинные модели не проверены.
 
-Нативный запуск этих программ подтверждает перечисленные механизмы этой редакции. Он не является
-проверкой нового собственного parser, полного TYPE admission, интерпретатора, translator, квалификаторов,
-merge/adopt/GC или Thread/mail. Временный Python translator остаётся внешним инструментом.
-Проверка обычной жизни владельца не считается проверкой `independent: immutable` через merge:
-эти операции ещё не перенесены.
+Нативные component cases не являются переносом всего прежнего ядра. В точной описи 78
+поддерживаемых runtime-модулей: 28 PARTIAL, 50 OPEN; отображение 31 MAPPED и 47 NEEDS_MAP.
+Реализованные механизмы и оставшиеся обязанности сопоставлены с donor в
+[PORTING.md](PORTING.md) и [module-ledger.json](module-ledger.json).
 
-B1, B2, B3, fixed point, новый seed и восстановление новой самосборки в чистом клоне — **NOT_RUN**.
-Точная следующая работа — в [HANDOFF.md](HANDOFF.md).
+Открыты полный TYPE admission и source qualifier, by-value composites, source parser/codec,
+общий binding, interpreter, собственный translator/build consumer, полный semantic merge,
+wire encoding и восстановление canonical TYPE другого процесса. GraphTransfer предоставляет
+физическое конструирование, а не замену языкового copy. Физическая защита памяти акторов
+записана отдельным следующим этапом и пока не реализована.
+
+**B1, B2, B3, fixed point, новый seed и восстановление самосборки в чистом клоне — NOT_RUN.**
+Эти проверки и дальнейший перенос выполняются по [HANDOFF.md](HANDOFF.md) и общему плану.

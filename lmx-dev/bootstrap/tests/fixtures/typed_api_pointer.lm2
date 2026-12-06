@@ -1,0 +1,24 @@
+probe:
+    worker:
+        @int: payload
+        return: int
+        enter:
+            return: \payload + 1
+        leave:
+            return: \payload - 1
+    Work :: worker
+    api:
+        @Work: enter @worker\enter
+        @Work: leave @worker\leave
+    Seen:
+        int: entered 0
+        int: left 0
+    run:
+        int: value 8
+        @api: methods @api
+        @@: cell c.malloc(c.sizeof(@))
+        \cell := methods
+        @api: restored (cast: (@api) \cell)
+        Seen\entered := restored\enter(@value)
+        Seen\left := restored\leave(@value)
+        c.free(cell)

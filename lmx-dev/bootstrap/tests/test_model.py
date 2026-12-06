@@ -205,6 +205,33 @@ class CompletionContracts(unittest.TestCase):
         with self.assertRaisesRegex(BootstrapError, "vertical call actuals are outside the bootstrap subset"):
             analyze([("calls.lm2", source)], entry="P\\run")
 
+    def test_repeated_checks_keep_one_resolution_fact_per_occurrence(self):
+        from flow import validate_entry
+        source = r"""P:
+    return: int
+    shared:
+        int: x
+        return: int
+        read:
+            return: x + x
+    run:
+        int: first shared\read(1)
+        return: shared\read(2) + first
+"""
+        program = analyze([("references.lm2", source)], entry="P\\run")
+        entry = resolve(program.roots[0], "P\\run", program)
+        validate_entry(program, entry)
+        first_c = Backend(program).compile(entry, [])
+        facts = list(program.resolutions)
+        validate_entry(program, entry)
+        self.assertEqual(Backend(program).compile(entry, []), first_c)
+        self.assertEqual(program.resolutions, facts)
+        field = program.roots[0].children["shared"].fields["x"]
+        occurrences = [(token.line, token.column) for token, name, target in facts
+                       if name == "x" and target is field]
+        self.assertEqual(len(occurrences), 2)
+        self.assertEqual(len(set(occurrences)), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

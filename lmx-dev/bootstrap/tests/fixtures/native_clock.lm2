@@ -1,0 +1,14 @@
+include: "<time.h>"
+probe:
+    Seen:
+        int: positive 0
+        int: ordered 0
+    run:
+        c.timespec: before sys\c\zero(c.timespec)
+        c.timespec: after sys\c\zero(c.timespec)
+        if: c.clock_gettime(c.CLOCK_MONOTONIC; @before) != 0
+            c.exit(90)
+        if: c.clock_gettime(c.CLOCK_MONOTONIC; @after) != 0
+            c.exit(91)
+        Seen\positive := (cast: (ulonglong) before\tv_sec) > 0U
+        Seen\ordered := (cast: (ulonglong) after\tv_sec) > (cast: (ulonglong) before\tv_sec) || ((cast: (ulonglong) after\tv_sec) = (cast: (ulonglong) before\tv_sec) && after\tv_nsec >= before\tv_nsec)

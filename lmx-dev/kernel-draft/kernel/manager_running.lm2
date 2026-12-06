@@ -1,0 +1,90 @@
+RunningManager:
+    API:
+        @Manager\Init: init @RunningManager\control\init
+        @Manager\Pair: add @RunningManager\pair\add
+        @Manager\Pair: remove @RunningManager\pair\remove
+        @Manager\Take: take @RunningManager\reference\take
+        @Manager\Count: count @RunningManager\members\count
+        @Manager\Step: step @RunningManager\cycle\step
+        @Manager\Round: round @RunningManager\round\run
+    control:
+        @c.lmx: item
+        return: int
+        init:
+            @c.ManagerFields: fields Manager\value\fields(item)
+            if: fields = 0
+                return: Manager\status\invalid
+            \fields\api := @API
+            return: Manager\control\init(item)
+        close:
+            @c.ManagerFields: fields Manager\value\fields(item)
+            if: fields = 0
+                return: Manager\status\invalid
+            @c.lmx: owner (cast: (@c.lmx) \fields\owner)
+            size_t: index 0U
+            while: owner != 0 && index < Thread\members\count(owner)
+                @c.lmx: child Thread\indexed\at(owner; index)
+                if: child = 0
+                    return: Manager\status\invalid
+                if: RunningLane\value\join(Thread\references\schedule(child)) != Manager\status\ok
+                    return: Manager\status\invalid
+                index += 1U
+            \fields\cursor := 0U
+            return: Manager\status\ok
+    pair:
+        @c.lmx: item
+        @c.lmx: schedule
+        return: int
+        add:
+            return: Manager\pair\add(item; schedule)
+        remove:
+            return: Manager\pair\remove(item; schedule)
+    reference:
+        @c.lmx: item
+        return: @c.lmx
+        take:
+            return: Manager\reference\take(item)
+    members:
+        @c.lmx: item
+        return: size_t
+        count:
+            return: Manager\members\count(item)
+    cycle:
+        @c.lmx: item
+        ulong: now
+        return: int
+        step:
+            @c.ManagerFields: fields Manager\value\fields(item)
+            if: fields = 0
+                return: Manager\status\invalid
+            @c.lmx: owner (cast: (@c.lmx) \fields\owner)
+            if: owner != 0 && Thread\cycle\poll_children(owner; now) != 0
+                return: Manager\status\invalid
+            size_t: index 0U
+            while: owner != 0 && index < Thread\members\count(owner)
+                @c.lmx: child Thread\indexed\at(owner; index)
+                @c.lmx: schedule Thread\references\schedule(child)
+                @c.ScheduleFields: slot Schedule\value\fields(schedule)
+                if: slot = 0
+                    return: Manager\status\invalid
+                if: RunningLane\owned\start((cast: (@c.KernelArena) \slot\arena); schedule) != Manager\status\ok
+                    return: Manager\status\invalid
+                if: RunningLane\value\reap(schedule) != Manager\status\ok
+                    return: Manager\status\invalid
+                index += 1U
+            return: Manager\status\ok
+    round:
+        @c.lmx: item
+        uint: ticks
+        ulong: now
+        return: int
+        run:
+            if: item = 0 || ticks = 0U
+                return: Manager\status\invalid
+            uint: index 0U
+            while: index < ticks
+                int: outcome cycle\step(item; now)
+                if: outcome != Manager\status\ok
+                    return: outcome
+                index += 1U
+            return: Manager\status\ok

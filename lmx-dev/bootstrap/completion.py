@@ -27,8 +27,8 @@ def end_frame(stmt: Statement) -> bool:
 
 
 def prepare_roles(program, entry: str | None) -> None:
-    from model import (CONTROL, Field, Scope, Type, _expr_path, _mark_calls, _record_scope,
-                       _split_path, _top_index, declaration, parse_type, resolve)
+    from model import (CONTROL, FOREIGN_TYPES, Field, Scope, Type, _expr_path, _mark_calls, _record_scope,
+                       _reject_receiver, _split_path, _top_index, declaration, parse_type, resolve)
 
     if entry is not None:
         for root in program.roots:
@@ -178,7 +178,7 @@ def prepare_roles(program, entry: str | None) -> None:
         except BootstrapError:
             return False
         if typ.kind == "c":
-            return typ.name in program.c_layouts
+            return typ.name in program.c_layouts or typ.name in FOREIGN_TYPES
         if typ.kind == "record":
             target = typ.target
             if target.is_method or not stmt.tokens[colon + 1:]:
@@ -198,6 +198,7 @@ def prepare_roles(program, entry: str | None) -> None:
 
     def code(statements, scope):
         for stmt in statements:
+            _reject_receiver(stmt, scope)
             if end_frame(stmt) or _top_index(stmt.tokens, "::") is not None:
                 continue
             colon = _top_index(stmt.tokens, ":")

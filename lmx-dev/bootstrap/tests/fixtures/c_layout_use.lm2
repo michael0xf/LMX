@@ -7,18 +7,21 @@ probe:
         int: offsets 0
         int: recursive 0
     run:
+        c.BootstrapHeader: empty sys\c\zero(c.BootstrapHeader)
+        if: empty\parent != 0 || empty\length != 0 || empty\storage != 0
+            c.exit(31)
         @c.BootstrapHeader: header c.malloc(c.sizeof(c.BootstrapHeader))
-        header.parent := 0
-        header.length := 7
-        header.storage := 0
-        @size_t: count @header.length
+        header\parent := 0
+        header\length := 7
+        header\storage := 0
+        @size_t: count @header\length
         \count += 4
-        probe\Seen\value := header.length
+        probe\Seen\value := header\length
         probe\Seen\address := (cast: (uintptr_t) count) = (cast: (uintptr_t) header) + c.offsetof(c.BootstrapHeader; length)
         probe\Seen\offsets := c.offsetof(c.BootstrapHeader; parent) = 0 && c.offsetof(c.BootstrapHeader; storage) > c.offsetof(c.BootstrapHeader; length) && c.offsetof(c.BootstrapHeaderAlignment; value) > 0
         @c.BootstrapLink: link c.malloc(c.sizeof(c.BootstrapLink))
-        link.next := link
-        link.value := 9.5
-        probe\Seen\recursive := link.next = link && link.next.value = 9.5
+        link\next := link
+        link\value := 9.5
+        probe\Seen\recursive := link\next = link && link\next\value = 9.5
         c.free(link)
         c.free(header)

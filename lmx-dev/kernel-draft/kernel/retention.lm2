@@ -1,0 +1,327 @@
+include: "<string.h>"
+include: "<stdint.h>"
+
+Retention:
+    bytes:
+        @c.KernelArena: arena
+        @byte: address
+        size_t: count
+        return: int
+        inside:
+            return: Arena\span\owns(arena; address; count)
+    descriptor:
+        @c.KernelArena: owner
+        @byte: value
+        return: @c.lmx
+        read:
+            if: owner = 0 || owner\root = 0 || value = 0
+                return: 0
+            @c.lmx: saved provenance\record(owner; value)
+            if: saved != 0
+                @c.RetentionVisitFields: proof (cast: (@c.RetentionVisitFields) saved\storage)
+                if: \proof\value != value
+                    return: 0
+                return: (cast: (@c.lmx) \proof\description)
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) owner\root\storage)
+            if: value = \roots\owner
+                if: value = \roots\thread
+                    return: Types\owner\thread(owner)
+                return: Types\owner\message(owner)
+            return: read_local()
+        read_local:
+            if: owner = 0 || value = 0 || (cast: (uintptr_t) value) < c.sizeof(@)
+                return: 0
+            @byte: prefix (cast: (@byte) ((cast: (uintptr_t) value) - c.sizeof(@)))
+            if: bytes\inside(owner; prefix; c.sizeof(@)) = 0
+                return: 0
+            @c.lmx: description 0
+            c.memcpy(@description; prefix; c.sizeof(@))
+            if: (cast: (uintptr_t) description) % c.offsetof(c.lmx_alignment; value) != 0U
+                return: 0
+            if: Records\description\valid(owner; description) = 0
+                return: 0
+            size_t: width Types\description\bytes(description)
+            if: bytes\inside(owner; value; width) = 0
+                return: 0
+            if: (cast: (uintptr_t) value) % Types\description\alignment(description) != 0U
+                return: 0
+            return: description
+    canonical:
+        @c.KernelArena: arena
+        @byte: value
+        return: int
+        type:
+            @c.KernelArena: owner Types\context\canonical(arena)
+            if: owner = 0
+                return: 0
+            return: descriptor\read(owner; value) = Types\owner\meta(owner)
+    records:
+        @c.lmx: records
+        @byte: value
+        return: int
+        contains:
+            if: records = 0 || value = 0
+                return: 0
+            uintptr_t: address (cast: (uintptr_t) value)
+            @@: slots (cast: (@@) records\storage)
+            size_t: index 0U
+            while: index < records\length
+                @c.lmx: row (cast: (@c.lmx) slots[index])
+                @c.RetentionVisitFields: fields (cast: (@c.RetentionVisitFields) row\storage)
+                uintptr_t: beginning (cast: (uintptr_t) \fields\value)
+                if: address = beginning || (address > beginning && address - beginning < \fields\bytes)
+                    return: 1
+                index += 1U
+            return: 0
+    visit:
+        @c.KernelArena: scratch
+        @c.lmx: records
+        @byte: value
+        @c.lmx: description
+        size_t: count
+        return: int
+        append:
+            if: value = 0
+                return: 0
+            @@: before (cast: (@@) records\storage)
+            size_t: index 0U
+            while: index < records\length
+                @c.lmx: row (cast: (@c.lmx) before[index])
+                @c.RetentionVisitFields: fields (cast: (@c.RetentionVisitFields) row\storage)
+                if: \fields\value = value && \fields\description = description
+                    return: (cast: (int) (\fields\bytes != count))
+                index += 1U
+            @c.lmx: row RuntimeRecords\shape\create(scratch; records; c.sizeof(c.RetentionVisitFields) / c.sizeof(@))
+            if: row = 0
+                return: 1
+            @c.RetentionVisitFields: fields (cast: (@c.RetentionVisitFields) row\storage)
+            fields\value := RuntimeRecords\pointer\make(scratch; value)
+            fields\description := RuntimeRecords\pointer\make(scratch; description)
+            fields\bytes := RuntimeRecords\number\make(scratch; count)
+            if: RuntimeRecords\fields\complete(row) = 0 || Arrays\size\resize(scratch; records; index + 1U) != 0
+                return: 1
+            @@: into (cast: (@@) records\storage)
+            into[index] := row
+            return: 0
+    enqueue:
+        @c.KernelArena: scratch
+        @c.KernelArena: owner
+        @c.lmx: records
+        @byte: value
+        return: int
+        record:
+            if: value = 0 || canonical\type(owner; value) != 0
+                return: 0
+            @c.lmx: description descriptor\read(owner; value)
+            if: description = 0 || description = Types\owner\message(owner) || description = Types\owner\thread(owner)
+                return: 1
+            return: visit\append(scratch; records; value; description; Types\description\bytes(description))
+    closure:
+        @c.KernelArena: scratch
+        @c.KernelArena: owner
+        @c.lmx: branch
+        return: @c.lmx
+        collect:
+            if: scratch = 0 || owner = 0 || branch = 0
+                return: 0
+            @c.lmx: records RuntimeRecords\array\create(scratch; scratch\root; 0U)
+            @c.lmx: pointers RuntimeRecords\array\create(scratch; scratch\root; 0U)
+            if: records = 0 || pointers = 0 || enqueue\record(scratch; owner; records; (cast: (@byte) branch)) != 0
+                return: 0
+            size_t: index 0U
+            while: index < records\length
+                @@: rows (cast: (@@) records\storage)
+                @c.lmx: row (cast: (@c.lmx) rows[index])
+                @c.RetentionVisitFields: fields (cast: (@c.RetentionVisitFields) row\storage)
+                @byte: value (cast: (@byte) \fields\value)
+                @c.lmx: description (cast: (@c.lmx) \fields\description)
+                if: description != 0
+                    @c.KernelTypeFields: type (cast: (@c.KernelTypeFields) description\storage)
+                    if: type\family = Types\owner\pointer(owner)
+                        @@: target (cast: (@@) value)
+                        if: pointer\admit(scratch; owner; records; pointers; (cast: (@byte) \target)) != 0
+                            return: 0
+                    if: type\family = Types\owner\structure(owner) || type\family = Types\owner\characters(owner)
+                        @c.lmx: item (cast: (@c.lmx) value)
+                        if: enqueue\record(scratch; owner; records; (cast: (@byte) item\parent)) != 0
+                            return: 0
+                        @c.lmx: element Types\owner\pointer(owner)
+                        if: type\family = Types\owner\characters(owner)
+                            element := (cast: (@c.lmx) \type\target)
+                            if: Arrays\element\dense(owner; description) = 0
+                                return: 0
+                        size_t: width Types\description\bytes(element)
+                        if: item\length > (cast: (size_t) -1) / width
+                            return: 0
+                        if: item\length != 0U
+                            if: bytes\inside(owner; (cast: (@byte) item\storage); item\length * width) = 0
+                                return: 0
+                            if: visit\append(scratch; records; (cast: (@byte) item\storage); 0; item\length * width) != 0
+                                return: 0
+                        @@: slots (cast: (@@) item\storage)
+                        @c.KernelTypeFields: element_fields (cast: (@c.KernelTypeFields) element\storage)
+                        size_t: position 0U
+                        while: position < item\length
+                            if: type\family = Types\owner\structure(owner)
+                                if: enqueue\record(scratch; owner; records; (cast: (@byte) slots[position])) != 0
+                                    return: 0
+                            else:
+                                if: element_fields\family = Types\owner\pointer(owner)
+                                    if: pointer\admit(scratch; owner; records; pointers; (cast: (@byte) slots[position])) != 0
+                                        return: 0
+                            position += 1U
+                index += 1U
+            @@: pending (cast: (@@) pointers\storage)
+            index := 0U
+            while: index < pointers\length
+                if: Retention\records\contains(records; (cast: (@byte) pending[index])) = 0 && canonical\type(owner; (cast: (@byte) pending[index])) = 0
+                    return: 0
+                index += 1U
+            return: records
+    pointer:
+        @c.KernelArena: scratch
+        @c.KernelArena: owner
+        @c.lmx: records
+        @c.lmx: pointers
+        @byte: target
+        return: int
+        admit:
+            if: target = 0 || canonical\type(owner; target) != 0
+                return: 0
+            @c.lmx: description descriptor\read(owner; target)
+            if: description != 0
+                return: enqueue\record(scratch; owner; records; target)
+            size_t: index pointers\length
+            if: Arrays\size\resize(scratch; pointers; index + 1U) != 0
+                return: 1
+            @@: into (cast: (@@) pointers\storage)
+            into[index] := target
+            return: 0
+    provenance:
+        @c.KernelArena: owner
+        @byte: value
+        return: @c.lmx
+        record:
+            if: owner = 0 || owner\root = 0 || value = 0
+                return: 0
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) owner\root\storage)
+            @c.lmx: row (cast: (@c.lmx) c.__atomic_load_n(roots\retained; c.__ATOMIC_ACQUIRE))
+            uintptr_t: address (cast: (uintptr_t) value)
+            while: row != 0
+                @c.KernelLinkFields: link (cast: (@c.KernelLinkFields) row\storage)
+                @c.RetentionProofFields: proof (cast: (@c.RetentionProofFields) link\value\storage)
+                @@: slots (cast: (@@) proof\records\storage)
+                size_t: index 0U
+                while: index < proof\records\length
+                    @c.lmx: visit (cast: (@c.lmx) slots[index])
+                    @c.RetentionVisitFields: fields (cast: (@c.RetentionVisitFields) visit\storage)
+                    uintptr_t: first (cast: (uintptr_t) \fields\value)
+                    if: address = first || (address > first && address - first < \fields\bytes)
+                        return: visit
+                    index += 1U
+                row := (cast: (@c.lmx) \link\next)
+            return: 0
+    record:
+        @c.KernelArena: owner
+        @byte: value
+        return: int
+        contains:
+            return: provenance\record(owner; value) != 0
+    origin:
+        @c.KernelArena: owner
+        @byte: value
+        return: @c.lmx
+        branch:
+            if: owner = 0 || owner\root = 0 || value = 0
+                return: 0
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) owner\root\storage)
+            @c.lmx: row (cast: (@c.lmx) c.__atomic_load_n(roots\retained; c.__ATOMIC_ACQUIRE))
+            while: row != 0
+                @c.KernelLinkFields: link (cast: (@c.KernelLinkFields) row\storage)
+                @c.RetentionProofFields: proof (cast: (@c.RetentionProofFields) link\value\storage)
+                if: records\contains(proof\records; value) != 0
+                    return: proof\branch
+                row := (cast: (@c.lmx) \link\next)
+            return: 0
+    profile:
+        @c.KernelArena: owner
+        @c.lmx: selection
+        @byte: value
+        return: int
+        contains:
+            if: owner = 0 || owner\root = 0 || selection = 0 || value = 0
+                return: 0
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) owner\root\storage)
+            @@: selected (cast: (@@) selection\storage)
+            size_t: index 0U
+            while: index < selection\length
+                @c.lmx: row (cast: (@c.lmx) c.__atomic_load_n(roots\retained; c.__ATOMIC_ACQUIRE))
+                while: row != 0
+                    @c.KernelLinkFields: link (cast: (@c.KernelLinkFields) row\storage)
+                    @c.RetentionProofFields: proof (cast: (@c.RetentionProofFields) link\value\storage)
+                    if: selected[index] = proof\branch && records\contains(proof\records; value) != 0
+                        return: 1
+                    row := (cast: (@c.lmx) \link\next)
+                index += 1U
+            return: 0
+    qualified:
+        @c.KernelArena: arena
+        @c.lmx: branch
+        return: int
+        keep:
+            if: arena = 0 || branch = 0 || branch\parent != 0
+                return: 1
+            @c.lmx: description descriptor\read(arena; (cast: (@byte) branch))
+            if: description = 0
+                return: 1
+            @c.KernelTypeFields: type (cast: (@c.KernelTypeFields) description\storage)
+            if: type\family != Types\owner\structure(arena) && type\family != Types\owner\characters(arena)
+                return: 1
+            @c.KernelArena: scratch Message\parent\open(Types\context\canonical(arena); arena\chunk_size)
+            if: scratch = 0
+                return: 1
+            @c.lmx: scratch_root Graph\shape\create(scratch; 0; 0U)
+            @c.lmx: owner Message\arena_graph\plain(scratch; scratch_root)
+            @c.lmx: records closure\collect(scratch; arena; branch)
+            int: outcome 1
+            if: owner != 0 && records != 0
+                outcome := publication\keep(arena; branch; records)
+            Ownership\arena\release(scratch)
+            return: outcome
+    publication:
+        @c.KernelArena: arena
+        @c.lmx: branch
+        @c.lmx: records
+        return: int
+        keep:
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            @c.lmx: current (cast: (@c.lmx) c.__atomic_load_n(roots\retained; c.__ATOMIC_ACQUIRE))
+            while: current != 0
+                @c.KernelLinkFields: existing (cast: (@c.KernelLinkFields) current\storage)
+                @c.RetentionProofFields: proof (cast: (@c.RetentionProofFields) existing\value\storage)
+                if: proof\branch = branch
+                    return: 0
+                current := (cast: (@c.lmx) \existing\next)
+            @c.lmx: proof RuntimeRecords\shape\create(arena; arena\root; c.sizeof(c.RetentionProofFields) / c.sizeof(@))
+            @c.lmx: saved RuntimeRecords\array\create(arena; proof; 0U)
+            @c.lmx: link RuntimeRecords\shape\create(arena; arena\root; c.sizeof(c.KernelLinkFields) / c.sizeof(@))
+            if: proof = 0 || saved = 0 || link = 0
+                return: 1
+            @@: slots (cast: (@@) records\storage)
+            size_t: index 0U
+            while: index < records\length
+                @c.lmx: row (cast: (@c.lmx) slots[index])
+                @c.RetentionVisitFields: value (cast: (@c.RetentionVisitFields) row\storage)
+                if: visit\append(arena; saved; (cast: (@byte) \value\value); (cast: (@c.lmx) \value\description); \value\bytes) != 0
+                    return: 1
+                index += 1U
+            @c.RetentionProofFields: fields (cast: (@c.RetentionProofFields) proof\storage)
+            fields\branch := branch
+            fields\records := saved
+            @c.KernelLinkFields: head (cast: (@c.KernelLinkFields) link\storage)
+            head\value := proof
+            head\next := RuntimeRecords\pointer\make(arena; c.__atomic_load_n(roots\retained; c.__ATOMIC_ACQUIRE))
+            if: head\next = 0
+                return: 1
+            c.__atomic_store_n(roots\retained; link; c.__ATOMIC_RELEASE)
+            return: 0

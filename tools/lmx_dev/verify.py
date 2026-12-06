@@ -24,7 +24,8 @@ async def verify(root: Path, rules: list[str]) -> dict:
                                cwd=str(root))
     async with Client(transport) as client:
         tools = {tool.name for tool in await client.list_tools()}
-        assert tools == {"get_spec_rule", "check_file", "bootstrap", "service_status"}, tools
+        assert tools == {"get_spec_rule", "check_file", "bootstrap", "service_status", "check_docs_edit",
+                         "catalogue_build", "query_catalogue", "check_doc_examples", "graph_diff"}, tools
         status = (await client.call_tool("service_status", {})).data
         for name in chosen:
             reply = (await client.call_tool("get_spec_rule", {"topic": name, "max_chars": 80000})).data

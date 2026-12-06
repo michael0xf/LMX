@@ -1,0 +1,62 @@
+Schedule:
+    state:
+        int: idle 0
+        int: waiting 1
+        int: overdue 2
+    creation:
+        @c.KernelArena: arena
+        @c.lmx: owner
+        ulong: limit
+        return: @c.lmx
+        create:
+            if: arena = 0 || owner = 0 || limit = 0U
+                return: 0
+            if: Arena\value\owns(arena; (cast: (@byte) owner)) = 0 || Message\value\is_thread(owner) = 0
+                return: 0
+            @c.lmx: result RuntimeRecords\shape\create(arena; owner; c.sizeof(c.ScheduleFields) / c.sizeof(@))
+            if: result = 0
+                return: 0
+            @c.ScheduleFields: fields (cast: (@c.ScheduleFields) result\storage)
+            fields\owner := RuntimeRecords\pointer\make(arena; owner)
+            fields\arena := RuntimeRecords\pointer\make(arena; arena)
+            fields\started := RuntimeRecords\clock_value\make(arena; 0U)
+            fields\limit := RuntimeRecords\clock_value\make(arena; limit)
+            fields\state := RuntimeRecords\flag\make(arena; state\idle)
+            fields\lane := RuntimeRecords\pointer\make(arena; 0)
+            if: RuntimeRecords\fields\complete(result) = 0
+                return: 0
+            return: result
+    value:
+        @c.lmx: item
+        return: @c.ScheduleFields
+        fields:
+            if: item = 0 || item\storage = 0 || item\length != c.sizeof(c.ScheduleFields) / c.sizeof(@)
+                return: 0
+            return: (cast: (@c.ScheduleFields) item\storage)
+    cycle:
+        @c.lmx: item
+        ulong: now
+        return: int
+        wait:
+            @c.ScheduleFields: fields value\fields(item)
+            if: fields = 0
+                return: 1
+            \fields\started := now
+            \fields\state := state\waiting
+            return: 0
+        tick:
+            @c.ScheduleFields: fields value\fields(item)
+            if: fields = 0 || \fields\limit = 0U
+                return: 1
+            if: \fields\state = state\waiting
+                if: now - \fields\started >= \fields\limit
+                    \fields\state := state\overdue
+            return: \fields\state
+    current:
+        @c.lmx: item
+        return: int
+        read:
+            @c.ScheduleFields: fields value\fields(item)
+            if: fields = 0
+                return: 1
+            return: \fields\state

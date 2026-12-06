@@ -1,0 +1,144 @@
+Settle:
+    status:
+        int: ok 0
+        int: invalid 1
+        int: deferred 2
+    value:
+        @c.lmx: item
+        return: int
+        ready:
+            @c.MessageFields: fields Message\reference\fields(item)
+            if: fields = 0
+                return: 0
+            return: c.__atomic_load_n(fields\running; c.__ATOMIC_RELAXED) = 0 && c.__atomic_load_n(fields\handoff_ready; c.__ATOMIC_RELAXED) != 0
+    closing:
+        @c.lmx: item
+        @c.KernelArena: arena
+        size_t: deadline
+        return: int
+        one_level:
+            @c.lmx: subject item
+            @c.KernelArena: owner_arena arena
+            size_t: inherited deadline
+            if: subject = 0 || owner_arena = 0 || Thread\storage\arena(subject) != owner_arena
+                return: status\invalid
+            int: live 1
+            while: live != 0
+                live := 0
+                size_t: index 0U
+                while: index < Thread\members\count(subject)
+                    @c.lmx: child Thread\indexed\at(subject; index)
+                    @c.ThreadFields: child_fields Thread\value\fields(child)
+                    @c.KernelArena: child_arena Thread\storage\arena(child)
+                    if: child_fields = 0 || child_arena = 0
+                        return: status\invalid
+                    if: Thread\stop\request(child; Clock\ticks\now(); inherited) != 0
+                        return: status\invalid
+                    \child_fields\orphaned := 0
+                    \child_fields\orphan_started := 0U
+                    \child_fields\orphan_limit := 0U
+                    if: Thread\control\lane_ended(child) != 0
+                        if: closing\one_level(child; child_arena; inherited) != 0
+                            return: status\invalid
+                        c.__atomic_store_n(child_fields\handoff_ready; 1; c.__ATOMIC_RELAXED)
+                    else:
+                        live := 1
+                    index += 1U
+                @c.lmx: manager Thread\references\manager(subject)
+                if: manager != 0
+                    if: Manager\dispatch\round(manager; 1U; Clock\ticks\now()) != 0
+                        return: status\invalid
+                if: cycle\children(subject; owner_arena; Clock\ticks\now()) != 0
+                    return: status\invalid
+                if: Thread\members\count(subject) != 0U
+                    live := 1
+                if: live != 0
+                    Platform\pause\milliseconds(1U)
+            return: status\ok
+    pair:
+        @c.lmx: parent
+        @c.KernelArena: parent_arena
+        @c.lmx: child
+        ulong: now
+        return: int
+        one:
+            @c.lmx: owner parent
+            @c.KernelArena: into parent_arena
+            @c.lmx: target child
+            ulong: reading now
+            @c.ThreadFields: fields Thread\value\fields(target)
+            @c.KernelArena: child_arena Thread\storage\arena(target)
+            if: owner = 0 || into = 0 || fields = 0 || child_arena = 0 || Thread\references\parent(target) != owner || Thread\storage\arena(owner) != into
+                return: status\invalid
+            @@: result (cast: (@@) \fields\result)
+            if: result != 0 && Arena\span\owns(into; (cast: (@byte) result); c.sizeof(@)) = 0
+                return: status\invalid
+            if: Thread\control\lane_ended(target) = 0
+                return: status\deferred
+            @c.lmx: schedule (cast: (@c.lmx) \fields\slot)
+            if: RunningLane\value\join(schedule) != 0
+                return: status\invalid
+            if: Thread\members\count(target) != 0U
+                if: cycle\children(target; child_arena; reading) != 0
+                    return: status\invalid
+                if: Thread\members\count(target) != 0U
+                    size_t: deadline Thread\deadline\read(target)
+                    Thread\stop\children(target; reading; deadline)
+                    return: status\deferred
+            int: success c.__atomic_load_n(fields\success; c.__ATOMIC_RELAXED)
+            if: \fields\mail != 0
+                if: ThreadMail\owned\close(child_arena; target) != 0
+                    return: status\invalid
+            @c.lmx: registry (cast: (@c.lmx) \fields\service)
+            if: registry != 0 && Service\target\unregister(registry; target) != 0
+                return: status\invalid
+            if: Thread\pair\remove(owner; target) != 0
+                if: registry != 0
+                    Service\registration\register(into; registry; target; child_arena)
+                return: status\invalid
+            if: success != 0
+                if: Ownership\arena\release(child_arena) != 0
+                    Thread\membership\add(into; owner; target)
+                    if: registry != 0
+                        Service\registration\register(into; registry; target; child_arena)
+                    return: status\invalid
+                if: result != 0
+                    \result := 0
+            else:
+                if: Child\handoff\attach(into; child_arena; target) != 0
+                    Thread\membership\add(into; owner; target)
+                    if: registry != 0
+                        Service\registration\register(into; registry; target; child_arena)
+                    return: status\invalid
+            return: status\ok
+    cycle:
+        @c.lmx: item
+        @c.KernelArena: arena
+        ulong: now
+        return: int
+        children:
+            @c.lmx: owner item
+            @c.KernelArena: owner_arena arena
+            ulong: reading now
+            if: owner = 0 || owner_arena = 0
+                return: status\invalid
+            if: Thread\cycle\poll_children(owner; reading) != 0
+                return: status\invalid
+            size_t: index 0U
+            while: index < Thread\members\count(owner)
+                @c.lmx: child Thread\indexed\at(owner; index)
+                @c.ThreadFields: fields Thread\value\fields(child)
+                if: fields = 0
+                    return: status\invalid
+                if: \fields\stopped != 0U && Thread\cycle\close(child; reading) != 0
+                    return: status\invalid
+                if: \fields\orphaned != 0 || value\ready(child) = 0
+                    index += 1U
+                else:
+                    int: outcome pair\one(owner; owner_arena; child; reading)
+                    if: outcome = status\deferred
+                        index += 1U
+                    else:
+                        if: outcome != status\ok
+                            return: outcome
+            return: status\ok

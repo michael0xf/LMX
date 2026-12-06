@@ -57,6 +57,7 @@ def main(argv=None) -> int:
     parser.add_argument("--observe", action="append", default=[], metavar="PATH",
                         help="print a ready scalar graph field after entry, for bootstrap checks")
     parser.add_argument("--manifest", type=Path, help="write deterministic source/closure information as JSON")
+    parser.add_argument("--catalogue-output", type=Path, help="export the source graph and completed analysis for development tooling")
     parser.add_argument("--data-model", choices=("auto", "lp64", "llp64", "ilp32"), default="auto",
                         help="target C data model; generated C checks it before compilation")
     args = parser.parse_args(argv)
@@ -66,6 +67,9 @@ def main(argv=None) -> int:
             raise ValueError("an output must not replace an input")
         if args.manifest and args.manifest.resolve() == args.output.resolve():
             raise ValueError("C output and manifest need different paths")
+        outputs = [p.resolve() for p in (args.output, args.manifest, args.catalogue_output) if p is not None]
+        if len(set(outputs)) != len(outputs) or any(path in files for path in outputs):
+            raise ValueError("Outputs must have distinct paths and must not replace inputs")
         common_parent = Path(os.path.commonpath([path.parent for path in files]))
         sources = [(path.relative_to(common_parent).as_posix(), path.read_text(encoding="utf-8-sig")) for path in files]
         program = analyze(sources, entry=args.entry)
@@ -85,7 +89,8 @@ def main(argv=None) -> int:
         from flow import validate_entry
         validate_entry(program, entry)
         abi = NumericABI.for_model(args.data_model)
-        result = Backend(program, abi).compile(entry, args.observe)
+        backend = Backend(program, abi)
+        result = backend.compile(entry, args.observe)
         manifest = {
             "format": "lmx-bootstrap-closure-1",
             "entry": "\\".join(entry.path),
@@ -97,10 +102,16 @@ def main(argv=None) -> int:
             "build_check_policy": "reject forms requiring execution before C publication",
             "output_sha256": hashlib.sha256(result.encode("utf-8")).hexdigest(),
         }
+        catalogue = None
+        if args.catalogue_output:
+            from catalogue import export_graph
+            catalogue = export_graph(sources, program, backend, phase="translate")
         # Analysis, all lowering and manifest construction finish before publication.
         publish(args.output, result)
         if args.manifest:
             publish(args.manifest, json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+        if args.catalogue_output:
+            publish(args.catalogue_output, json.dumps(catalogue, ensure_ascii=False) + "\n")
         return 0
     except (BootstrapError, ValueError, OSError) as error:
         print(f"bootstrap: {error}", file=sys.stderr)

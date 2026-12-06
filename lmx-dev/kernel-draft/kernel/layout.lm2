@@ -1,10 +1,61 @@
 include: "<stddef.h>"
 include: "<stdint.h>"
 layout:
-    KernelHeader:
-        @c.KernelHeader: parent
+    lmx:
+        @c.lmx: parent
         size_t: length
         @: storage
+    KernelTypeFields:
+        @c.lmx: family
+        @size_t: bytes
+        @size_t: alignment
+        @@: target
+        @@: axes
+        @@: requirements
+    KernelRootFields:
+        @c.lmx: meta
+        @c.lmx: size
+        @c.lmx: pointer
+        @c.lmx: structure
+        @c.lmx: character
+        @c.lmx: integer
+        @c.lmx: unsigned_integer
+        @c.lmx: long_integer
+        @c.lmx: real
+        @c.lmx: characters
+        @c.lmx: absent_size
+        @c.lmx: message
+        @c.lmx: thread_type
+        @@: type_rows
+        @@: names
+        @@: slot_names
+        @@: declarations
+        @@: native
+        @@: reserves
+        @@: comments
+        @@: absents
+        @@: retained
+        @@: execution_roots
+        @@: canonical
+        @@: owner
+        @@: thread
+        @int: gate
+        @int: opened
+    KernelLinkFields:
+        @c.lmx: value
+        @@: next
+    KernelAssociationFields:
+        @@: key
+        @: value
+        @@: next
+    KernelReserveFields:
+        @@: key
+        @size_t: capacity
+        @@: next
+    KernelAbsentFields:
+        @c.lmx: description
+        @byte: value
+        @@: next
     KernelChunk:
         @c.KernelChunk: next
         size_t: capacity
@@ -14,11 +65,130 @@ layout:
         @c.KernelChunk: first
         @c.KernelChunk: last
         size_t: chunk_size
-        @c.KernelHeader: root
+        @c.lmx: root
         int: ready
-    KernelHeaderAlignment:
+    ExecutorFields:
+        @@: canonical
+        @@: parent_arena
+        @@: parent
+        @@: parent_service
+        @@: arena
+        @@: thread
+        @@: service
+        @@: orphans
+        @@: root_token
+        @@: world
+        @size_t: close_limit
+        @int: state
+    ReservationFields:
+        @@: result
+        @@: message
+        @@: arena
+        @@: thread
+        @@: registry
+        @@: next
+    OrphanFields:
+        @@: owner
+        @size_t: reclaimed
+    TransferFields:
+        @@: source
+        @@: destination
+        @@: scratch
+        @@: pairs
+        @@: profile
+        @int: error
+        @int: external
+        @int: materialize
+    TransferPairFields:
+        @@: source
+        @@: value
+        @@: description
+        @size_t: bytes
+    NativeEntryFields:
+        @@: body
+    MessageFields:
+        @int: running
+        @int: success
+        @int: handoff_ready
+        @@: graph
+    ThreadFields:
+        @int: running
+        @int: success
+        @int: handoff_ready
+        @@: graph
+        @@: mail
+        @@: slot
+        @uint: turn
+        @int: state
+        @int: body_status
+        @@: prepared
+        @@: parent
+        @@: service
+        @@: children
+        @size_t: alive
+        @ulong: stopped
+        @size_t: close_deadline
+        @int: orphaned
+        @ulong: orphan_started
+        @ulong: orphan_limit
+        @@: result
+        @@: manager
+        @@: api
+        @@: mail_api
+    ScheduleFields:
+        @@: owner
+        @@: arena
+        @ulong: started
+        @ulong: limit
+        @int: state
+        @@: lane
+    ManagerFields:
+        @@: owner
+        @size_t: cursor
+        @@: api
+    PostFields:
+        @@: inbox
+        @@: inbox_arena
+        @size_t: inbox_head
+        @size_t: inbox_tail
+        @size_t: monitor_owner
+        @size_t: monitor_depth
+        @int: monitor_held
+        @@: outbox
+        @@: outbox_tail
+        @@: staged
+        @@: staged_tail
+        @@: free_nodes
+        @size_t: inbox_count
+        @size_t: outbox_count
+        @size_t: staged_count
+        @@: api
+    PostInboxSlotFields:
+        @@: target
+        @@: source_arena
+    PostLinkFields:
+        @@: target
+        @@: next
+    PostCursorFields:
+        @@: box
+        @size_t: index
+        @int: has_current
+        @int: open
+    ServiceFields:
+        @@: entries
+        @size_t: count
+    ServiceEntryFields:
+        @@: address
+        @@: target
+        @@: arena
+        @@: service
+    DeliverServiceFields:
+        @@: postman
+        @@: registry
+        @@: api
+    lmx_alignment:
         char: prefix
-        c.KernelHeader: value
+        c.lmx: value
     KernelPointerAlignment:
         char: prefix
         @: value
@@ -31,5 +201,96 @@ layout:
     KernelIntAlignment:
         char: prefix
         int: value
+    KernelUnsignedAlignment:
+        char: prefix
+        uint: value
+    KernelLongAlignment:
+        char: prefix
+        ulong: value
+    CheckpointFields:
+        @@: arena
+        @@: last
+        @size_t: used
+        @@: root
+        @int: ready
+        @@: slot_names
+        @@: declarations
+        @@: native
+        @@: reserves
+        @@: comments
+        @@: absents
+        @@: owner
+        @@: thread
+        @@: retained
+        @@: execution_roots
+        @int: opened
+    CollectionFields:
+        @@: arena
+        @@: scratch
+        @@: queue
+        @@: visited
+        @@: chunks
+        @size_t: cursor
+        @size_t: budget
+    RunningWorkFields:
+        @@: entry
+        @@: argument
+        @@: thread
+        @@: mutex
+        @@: callback
+        @int: finished
+        @int: started
+        @int: status
+    ProcessDeadlineFields:
+        @@: thread
+        @@: mutex
+        @@: condition
+        @@: callback
+        @uint: wait_ms
+        @int: signaled
+        @int: armed
+    RetentionProofFields:
+        @c.lmx: branch
+        @c.lmx: records
+    RetentionVisitFields:
+        @@: value
+        @@: description
+        @size_t: bytes
+    ReparentFields:
+        @@: moved
+        @@: proposed
+        @@: scratch
+        @@: home
+        @@: view
+        @@: subjects
+        @@: branches
+        @@: edges
+        @int: external
+    ReparentBranchFields:
+        @@: branch
+        @@: owner
+    ReparentEdgeFields:
+        @@: place
+        @@: before
+        @@: after
+        @@: owner
+    CallInvocation:
+        @KernelArena: arena
+        @lmx: lexical
+        @int: result
+        @: body
+        @: host
+    ExecutorEnvelopeFields:
+        @@: sender
+        @c.lmx: payload
+    ExecutorSettingsFields:
+        @c.lmx: mainArgs
+        @c.lmx: environment
+    ExecutorEnvironmentFields:
+        @c.lmx: workingDirectory
+    ExecutorExitFields:
+        @int: code
+        @c.lmx: stdout
+        @c.lmx: stderr
 end: layout
 sys\c\layout:

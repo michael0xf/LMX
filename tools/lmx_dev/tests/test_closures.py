@@ -25,7 +25,8 @@ ROOT = Path(__file__).resolve().parents[3]
 CATALOGUE = Path(__file__).resolve().parents[1] / "catalogue.json"
 FIXTURE = Path(__file__).with_name("fixture_process.py")
 CANDIDATE = "candidate-b"
-TOOLS = {"get_spec_rule", "check_file", "bootstrap", "service_status"}
+TOOLS = {"get_spec_rule", "check_file", "bootstrap", "service_status", "check_docs_edit",
+         "catalogue_build", "query_catalogue", "check_doc_examples", "graph_diff"}
 
 
 def former_gate(permit: dict, config_hash: str, config: Path) -> bool:

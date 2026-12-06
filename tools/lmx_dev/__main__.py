@@ -1,4 +1,5 @@
 import argparse
+import asyncio
 import json
 import sys
 import time
@@ -66,7 +67,30 @@ def main() -> int:
     sandbox = sub.add_parser("sandbox-build", help="Independent application build in the shared second slot")
     sandbox.add_argument("--cwd", type=Path, required=True)
     sandbox.add_argument("argv", nargs=argparse.REMAINDER, help="-- ABSOLUTE-EXE [ARGS...]")
+    docs = sub.add_parser("check-docs-edit", aliases=["check_docs_edit"], help="Read-only document edit audit")
+    docs.add_argument("files", nargs="*")
+    docs.add_argument("--budget", type=int, default=2600)
+    docs.add_argument("--report-id", default="")
+    catalogue = sub.add_parser("catalogue-build", aliases=["catalogue_build"], help="Index source graphs")
+    catalogue.add_argument("scope", nargs="+")
+    catalogue.add_argument("--phase", choices=["syntax", "static", "translate"], default="syntax")
+    catalogue.add_argument("--entry", default="")
+    query = sub.add_parser("query-catalogue", aliases=["query_catalogue"], help="Read source catalogue facts")
+    query.add_argument("--query", default="")
+    query.add_argument("--parameters", default="{}", help="JSON object of named query parameters")
+    query.add_argument("--sql", default="")
+    query.add_argument("--timeout-ms", type=int, default=1000)
+    examples = sub.add_parser("check-doc-examples", aliases=["check_doc_examples"], help="Parse Markdown code fences")
+    examples.add_argument("files", nargs="+")
+    difference = sub.add_parser("graph-diff", aliases=["graph_diff"], help="Compare graphs from two Git revisions")
+    difference.add_argument("revA")
+    difference.add_argument("revB")
+    difference.add_argument("files", nargs="+")
+    for command in (docs, catalogue, query, examples, difference):
+        command.add_argument("--offset", type=int, default=0)
+        command.add_argument("--limit", type=int, default=100)
     args = parser.parse_args()
+    args.command = args.command.replace("_", "-")
     root = args.root.resolve()
     config = (args.config or root / "build2/lmx_dev/config.json").resolve()
     runner = Runner(root, config)
@@ -84,7 +108,28 @@ def main() -> int:
                 raise ValueError("Configuration already exists; review/edit it instead of overwriting producer pins")
             result = accepted_w3(root, config)
         elif args.command == "status":
-            result = runner.status()
+            from .server import create_server
+            result = asyncio.run(create_server(index, runner).call_tool("service_status", {})).structured_content
+            result["server"]["session"] = "one-shot CLI process; query MCP for an already running server"
+        elif args.command == "check-docs-edit":
+            from .docs_audit import DocsAudit
+            result = DocsAudit(root, index.catalogue).run(args.files, args.budget, args.offset,
+                                                        args.limit, args.report_id)
+        elif args.command in {"catalogue-build", "query-catalogue", "check-doc-examples", "graph-diff"}:
+            from .graph_tools import GraphTools
+            graph = GraphTools(root, config)
+            if args.command == "catalogue-build":
+                result = graph.catalogue_build(args.scope, args.phase, args.entry, args.offset, args.limit)
+            elif args.command == "query-catalogue":
+                parameters = json.loads(args.parameters)
+                if not isinstance(parameters, dict):
+                    raise ValueError("Named query parameters must be a JSON object")
+                result = graph.query_catalogue(args.query, parameters, args.sql, args.offset,
+                                               args.limit, args.timeout_ms)
+            elif args.command == "check-doc-examples":
+                result = graph.check_doc_examples(args.files, args.offset, args.limit)
+            else:
+                result = graph.graph_diff(args.revA, args.revB, args.files, args.offset, args.limit)
         elif args.command == "permit":
             if not 1 <= args.seconds <= 86400 or not args.reason.strip():
                 raise ValueError("Permit requires a reason and 1..86400 seconds")
@@ -108,7 +153,8 @@ def main() -> int:
     note = record(config, args.command, None, result)
     if note and note["kind"] == "serverError":
         result["serverIssue"] = note
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+    from .server_state import relative_paths
+    print(json.dumps(relative_paths(result, root), ensure_ascii=False, indent=2))
     if args.command == "sandbox-build" and result.get("execution") == "completed":
         code = result.get("exitCode", 1)
         return code if isinstance(code, int) and code > 0 else (0 if code == 0 else 1)

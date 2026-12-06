@@ -1,0 +1,137 @@
+ThreadMail:
+    Accept :: @incoming
+    Take :: @outgoing
+    Count :: @population
+    Close :: @owned
+    ReceiveAdmit :: @admission
+    API:
+        @Accept: accept @ThreadMail\incoming\accept
+        @Take: take @ThreadMail\outgoing\take
+        @Count: count @ThreadMail\population\count
+        @Close: close @ThreadMail\owned\close
+    incoming:
+        @c.KernelArena: arena
+        @c.lmx: item
+        @c.lmx: target
+        @c.KernelArena: donor
+        int: queue
+        return: int
+        accept:
+            @c.ThreadFields: fields Thread\value\fields(item)
+            if: fields = 0 || \fields\mail = 0
+                return: Post\status\invalid
+            @c.lmx: box (cast: (@c.lmx) \fields\mail)
+            if: queue = Post\lane\inbox
+                return: Post\transfer\accept(arena; box; target; donor)
+            if: queue = Post\lane\outbox
+                if: donor != 0 && donor != arena
+                    return: Post\status\refused
+                return: Post\outgoing\stage(arena; box; target)
+            return: Post\status\invalid
+    outgoing:
+        @c.lmx: item
+        int: queue
+        return: @c.lmx
+        take:
+            @c.ThreadFields: fields Thread\value\fields(item)
+            if: fields = 0 || \fields\mail = 0
+                return: 0
+            @c.KernelArena: arena Thread\storage\arena(item)
+            if: arena = 0
+                return: 0
+            @c.lmx: box (cast: (@c.lmx) \fields\mail)
+            if: queue = Post\lane\inbox
+                return: Post\receive\take(arena; box)
+            if: queue = Post\lane\outbox
+                return: Post\raw\outbox(box)
+            return: 0
+    population:
+        @c.lmx: item
+        int: queue
+        return: size_t
+        count:
+            @c.ThreadFields: fields Thread\value\fields(item)
+            if: fields = 0 || \fields\mail = 0
+                return: 0U
+            return: Post\interface_count\call((cast: (@c.lmx) \fields\mail); queue)
+    owned:
+        @c.KernelArena: arena
+        @c.lmx: item
+        return: int
+        close:
+            @c.ThreadFields: fields Thread\value\fields(item)
+            if: fields = 0 || \fields\mail = 0
+                return: Post\status\invalid
+            @c.lmx: box (cast: (@c.lmx) \fields\mail)
+            if: Post\owned\close(arena; box) != Post\status\ok
+                return: Post\status\invalid
+            \fields\mail := 0
+            return: Post\status\ok
+    graph:
+        @c.lmx: item
+        return: @c.lmx
+        take:
+            @c.lmx: letter outgoing\take(item; Post\lane\inbox)
+            @c.MessageFields: fields Message\reference\fields(letter)
+            if: fields = 0
+                return: 0
+            return: (cast: (@c.lmx) \fields\graph)
+    admission:
+        @c.KernelArena: arena
+        @c.lmx: payload
+        @c.lmx: model
+        @int: answer
+        return: int
+    receiving:
+        @c.KernelArena: arena
+        @c.lmx: item
+        @c.lmx: model
+        @ReceiveAdmit: admit
+        @@: result
+        return: int
+        select:
+            if: result = 0
+                return: Post\status\invalid
+            \result := 0
+            if: arena = 0 || model = 0 || admit = 0
+                return: Post\status\invalid
+            @c.ThreadFields: fields Thread\value\fields(item)
+            if: fields = 0 || \fields\mail = 0
+                return: Post\status\ok
+            @c.lmx: box (cast: (@c.lmx) \fields\mail)
+            @c.lmx: cursor Post\cursor\open(arena; box)
+            if: cursor = 0
+                return: Post\status\full
+            while: 1
+                @c.lmx: target Post\cursor_value\next(cursor)
+                if: target = 0
+                    Post\cursor_state\close(cursor)
+                    return: Post\status\ok
+                @c.MessageFields: letter Message\reference\fields(target)
+                @c.lmx: graph (cast: (@c.lmx) \letter\graph)
+                if: graph != 0 && graph\length > payload\position
+                    @c.lmx: description Records\address\type_of((cast: (@byte) graph))
+                    @c.KernelTypeFields: type (cast: (@c.KernelTypeFields) description\storage)
+                    if: type\family = Types\owner\structure(arena)
+                        @c.lmx: value (cast: (@c.lmx) Records\value\read(graph; payload\position))
+                        if: value != 0
+                            int: answer decision\no
+                            int: status admit(arena; value; model; @answer)
+                            if: status != 0
+                                Post\cursor_state\close(cursor)
+                                return: status
+                            if: answer != decision\no
+                                target := Post\cursor_owned\take(arena; cursor)
+                                Post\cursor_state\close(cursor)
+                                if: target = 0
+                                    return: Post\status\invalid
+                                letter := Message\reference\fields(target)
+                                \result := \letter\graph
+                                return: Post\status\ok
+            return: Post\status\invalid
+    payload:
+        size_t: position 1U
+    decision:
+        int: no 0
+        int: yes 1
+        int: unknown 2

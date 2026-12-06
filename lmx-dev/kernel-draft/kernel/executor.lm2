@@ -1,0 +1,262 @@
+Executor:
+    state:
+        int: preparing 0
+        int: opened 1
+        int: closed 2
+    value:
+        @c.lmx: item
+        return: @c.ExecutorFields
+        fields:
+            if: item = 0 || item\length != c.sizeof(c.ExecutorFields) / c.sizeof(@) || item\storage = 0
+                return: 0
+            return: (cast: (@c.ExecutorFields) item\storage)
+    configuration:
+        size_t: chunk_size
+        ulong: turn_limit
+        size_t: close_limit
+        return: @c.lmx
+        open:
+            if: chunk_size = 0U || turn_limit = 0U || close_limit = 0U || close_limit >= Clock\word\half()
+                return: 0
+            @c.KernelArena: canonical Message\process\open(chunk_size)
+            if: canonical = 0
+                return: 0
+            @c.KernelArena: parent_arena Message\parent\open(canonical; chunk_size)
+            @c.KernelArena: arena Message\parent\open(canonical; chunk_size)
+            if: parent_arena = 0 || arena = 0
+                cleanup\allocation(canonical; parent_arena; arena)
+                return: 0
+            @c.lmx: parent_graph Graph\shape\create(parent_arena; 0; 0U)
+            @c.lmx: parent Thread\creation\create(parent_arena; parent_graph; turn_limit)
+            if: parent = 0
+                cleanup\allocation(canonical; parent_arena; arena)
+                return: 0
+            if: Thread\owned\scheduler_open(parent_arena; parent) != 0
+                cleanup\allocation(canonical; parent_arena; arena)
+                return: 0
+            @c.lmx: parent_service Service\arena\create(parent_arena)
+            if: parent_service = 0 || Thread\control\enter(parent) != 0
+                cleanup\allocation(canonical; parent_arena; arena)
+                return: 0
+            @c.lmx: thread Child\reservation\reserve(parent; parent_arena; arena; 0; parent_graph; 0; parent_service; turn_limit)
+            Thread\control\leave(parent)
+            if: thread = 0
+                cleanup\allocation(canonical; parent_arena; arena)
+                return: 0
+            if: Child\publication\publish(parent; parent_arena) != 0
+                if: Child\owner\drop_prepared(parent) = 0
+                    cleanup\allocation(canonical; parent_arena; 0)
+                return: 0
+            if: Thread\owned\scheduler_open(arena; thread) != 0
+                cleanup\allocation(canonical; parent_arena; arena)
+                return: 0
+            @c.lmx: service Service\arena\create(arena)
+            @c.lmx: orphans Orphan\creation\create(arena; thread)
+            if: parent_service = 0 || service = 0 || orphans = 0
+                cleanup\allocation(canonical; parent_arena; arena)
+                return: 0
+            @c.lmx: item RuntimeRecords\shape\create(arena; thread; c.sizeof(c.ExecutorFields) / c.sizeof(@))
+            if: item = 0
+                cleanup\allocation(canonical; parent_arena; arena)
+                return: 0
+            @c.ExecutorFields: fields (cast: (@c.ExecutorFields) item\storage)
+            fields\canonical := RuntimeRecords\pointer\make(arena; canonical)
+            fields\parent_arena := RuntimeRecords\pointer\make(arena; parent_arena)
+            fields\parent := RuntimeRecords\pointer\make(arena; parent)
+            fields\parent_service := RuntimeRecords\pointer\make(arena; parent_service)
+            fields\arena := RuntimeRecords\pointer\make(arena; arena)
+            fields\thread := RuntimeRecords\pointer\make(arena; thread)
+            fields\service := RuntimeRecords\pointer\make(arena; service)
+            fields\orphans := RuntimeRecords\pointer\make(arena; orphans)
+            fields\root_token := RuntimeRecords\pointer\make(arena; 0)
+            fields\world := RuntimeRecords\pointer\make(arena; 0)
+            fields\close_limit := RuntimeRecords\number\make(arena; close_limit)
+            fields\state := RuntimeRecords\flag\make(arena; state\preparing)
+            if: RuntimeRecords\fields\complete(item) = 0
+                cleanup\allocation(canonical; parent_arena; arena)
+                return: 0
+            @c.lmx: token ExecutionRoots\record\retain(arena; (cast: (@byte) item))
+            if: token = 0
+                cleanup\allocation(canonical; parent_arena; arena)
+                return: 0
+            \fields\root_token := token
+            @c.KernelRootFields: canonical_roots (cast: (@c.KernelRootFields) canonical\root\storage)
+            @c.KernelRootFields: parent_roots (cast: (@c.KernelRootFields) parent_arena\root\storage)
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            \canonical_roots\opened := 1
+            \parent_roots\opened := 1
+            \roots\opened := 1
+            \fields\state := state\opened
+            return: item
+    cleanup:
+        @c.KernelArena: canonical
+        @c.KernelArena: parent_arena
+        @c.KernelArena: arena
+        allocation:
+            @c.lmx: parent 0
+            if: parent_arena != 0 && parent_arena\root != 0
+                @c.KernelRootFields: roots (cast: (@c.KernelRootFields) parent_arena\root\storage)
+                parent := (cast: (@c.lmx) \roots\thread)
+            if: arena != 0 && arena\root != 0
+                @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+                @c.lmx: thread (cast: (@c.lmx) \roots\thread)
+                if: thread != 0
+                    @c.ThreadFields: fields Thread\value\fields(thread)
+                    if: fields != 0
+                        if: \fields\parent = parent && parent != 0
+                            Thread\pair\remove(parent; thread)
+                        if: \fields\service != 0
+                            Service\target\unregister((cast: (@c.lmx) \fields\service); thread)
+                        if: \fields\mail != 0
+                            ThreadMail\owned\close(arena; thread)
+            if: parent != 0
+                @c.ThreadFields: fields Thread\value\fields(parent)
+                if: fields != 0 && \fields\mail != 0
+                    ThreadMail\owned\close(parent_arena; parent)
+            Ownership\arena\release(arena)
+            Ownership\arena\release(parent_arena)
+            Ownership\arena\release(canonical)
+    cycle:
+        @c.lmx: item
+        @Calls\Host: entry
+        ulong: now
+        return: int
+        step:
+            @c.ExecutorFields: fields value\fields(item)
+            if: fields = 0 || \fields\state != state\opened
+                return: 1
+            @c.lmx: thread (cast: (@c.lmx) \fields\thread)
+            @c.lmx: parent (cast: (@c.lmx) \fields\parent)
+            @c.KernelArena: arena (cast: (@c.KernelArena) \fields\arena)
+            if: Thread\cycle\poll_children(parent; now) != 0
+                return: 1
+            int: outcome Thread\execution\turn(thread; entry; now)
+            @c.lmx: schedule Thread\references\schedule(thread)
+            if: Schedule\cycle\tick(schedule; now) = Schedule\state\overdue
+                Thread\stop\request(thread; now; 0U)
+            @size_t: world (cast: (@size_t) \fields\world)
+            if: world != 0
+                size_t: stamp c.__atomic_load_n(world; c.__ATOMIC_RELAXED)
+                @c.ScheduleFields: slot Schedule\value\fields(schedule)
+                if: stamp != 0U && slot != 0 && Clock\stamp_age\read((cast: (ulong) stamp); now) >= \slot\limit
+                    Thread\stop\request(thread; now; 0U)
+            @c.lmx: manager Thread\references\manager(thread)
+            if: manager != 0 && Manager\dispatch\round(manager; 1U; now) != 0
+                return: 1
+            if: Orphan\cycle\maintain((cast: (@c.lmx) \fields\orphans); now) != 0
+                return: 1
+            if: Settle\cycle\children(thread; arena; now) != 0
+                return: 1
+            if: outcome = Thread\status\invalid
+                return: 1
+            return: 0
+    supervision:
+        @c.lmx: item
+        @size_t: world
+        return: int
+        bind:
+            @c.ExecutorFields: fields value\fields(item)
+            if: fields = 0 || \fields\state != state\opened || world = 0 || c.__atomic_load_n(world; c.__ATOMIC_RELAXED) = 0U
+                return: 1
+            \fields\world := world
+            return: 0
+    keepalive:
+        @c.lmx: item
+        ulong: now
+        return: int
+        renew:
+            @c.ExecutorFields: fields value\fields(item)
+            if: fields = 0 || \fields\state != state\opened
+                return: 1
+            return: Schedule\cycle\wait(Thread\references\schedule((cast: (@c.lmx) \fields\thread)); now)
+    launch:
+        @c.lmx: item
+        @Calls\Host: entry
+        return: int
+        run:
+            @c.ExecutorFields: fields value\fields(item)
+            if: fields = 0 || \fields\state != state\opened
+                return: 1
+            @c.lmx: thread (cast: (@c.lmx) \fields\thread)
+            @c.ThreadFields: thread_fields Thread\value\fields(thread)
+            while: Thread\control\running(thread) != 0 && c.__atomic_load_n(thread_fields\success; c.__ATOMIC_RELAXED) = 0
+                if: cycle\step(item; entry; Clock\ticks\now()) != 0
+                    return: 1
+            return: 0
+    owner:
+        @c.lmx: item
+        return: int
+        close:
+            @c.ExecutorFields: fields value\fields(item)
+            if: fields = 0 || \fields\state != state\opened
+                return: 1
+            @c.KernelArena: arena (cast: (@c.KernelArena) \fields\arena)
+            @c.KernelArena: parent_arena (cast: (@c.KernelArena) \fields\parent_arena)
+            @c.KernelArena: canonical (cast: (@c.KernelArena) \fields\canonical)
+            @c.lmx: thread (cast: (@c.lmx) \fields\thread)
+            @c.lmx: parent (cast: (@c.lmx) \fields\parent)
+            @c.ThreadFields: thread_fields Thread\value\fields(thread)
+            if: thread_fields = 0 || \thread_fields\state = Thread\state\turn
+                return: 1
+            size_t: deadline Thread\deadline\read(thread)
+            if: deadline = 0U
+                deadline := Clock\word\now() + \fields\close_limit
+            if: deadline = 0U
+                deadline := 1U
+            @c.lmx: watchdog ProcessDeadline\bound\arm(arena; deadline)
+            if: watchdog = 0
+                return: 1
+            int: outcome terminal\finish(item; deadline)
+            int: disarmed ProcessDeadline\value\disarm(watchdog)
+            if: outcome != 0 || disarmed != 0
+                return: 1
+            \fields\state := state\closed
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            @c.KernelRootFields: parent_roots (cast: (@c.KernelRootFields) parent_arena\root\storage)
+            @c.KernelRootFields: context_roots (cast: (@c.KernelRootFields) canonical\root\storage)
+            \roots\opened := 0
+            \parent_roots\opened := 0
+            \context_roots\opened := 0
+            if: Ownership\arena\release(arena) != 0
+                return: 1
+            if: Ownership\arena\release(parent_arena) != 0
+                return: 1
+            return: Ownership\arena\release(canonical)
+    terminal:
+        @c.lmx: item
+        size_t: deadline
+        return: int
+        finish:
+            @c.ExecutorFields: fields value\fields(item)
+            @c.KernelArena: arena (cast: (@c.KernelArena) \fields\arena)
+            @c.KernelArena: parent_arena (cast: (@c.KernelArena) \fields\parent_arena)
+            @c.lmx: thread (cast: (@c.lmx) \fields\thread)
+            @c.lmx: parent (cast: (@c.lmx) \fields\parent)
+            @c.ThreadFields: thread_fields Thread\value\fields(thread)
+            if: Orphan\owner\release((cast: (@c.lmx) \fields\orphans)) != 0
+                return: 1
+            if: Thread\stop\request(thread; Clock\ticks\now(); deadline) != 0
+                return: 1
+            if: Settle\closing\one_level(thread; arena; deadline) != 0
+                return: 1
+            if: RunningLane\value\join((cast: (@c.lmx) \thread_fields\slot)) != 0
+                return: 1
+            if: \thread_fields\mail != 0 && ThreadMail\owned\close(arena; thread) != 0
+                return: 1
+            @c.lmx: parent_service (cast: (@c.lmx) \fields\parent_service)
+            if: \thread_fields\service != 0 && Service\target\unregister(parent_service; thread) != 0
+                return: 1
+            if: Thread\pair\contains(parent; thread) != 0 && Thread\pair\remove(parent; thread) != 0
+                return: 1
+            @c.ThreadFields: parent_fields Thread\value\fields(parent)
+            if: parent_fields = 0 || Thread\members\count(parent) != 0U
+                return: 1
+            if: \parent_fields\mail != 0 && ThreadMail\owned\close(parent_arena; parent) != 0
+                return: 1
+            if: Service\value\release((cast: (@c.lmx) \fields\service)) != 0 || Service\value\release(parent_service) != 0
+                return: 1
+            @c.lmx: token (cast: (@c.lmx) \fields\root_token)
+            if: token != 0 && ExecutionRoots\token\release(arena; token) != 0
+                return: 1
+            \fields\root_token := 0
+            return: 0

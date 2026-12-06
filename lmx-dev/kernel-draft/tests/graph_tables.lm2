@@ -1,60 +1,66 @@
 GraphTablesCheck:
     return: int
     run:
-        @c.KernelArena: canonical Message\process\open(128U)
+        @c.KernelArena: canonical Arena\configuration\create(128U)
         if: canonical = 0
             return: 1
-        @c.KernelArena: arena Message\parent\open(canonical; 128U)
+        if: Types\arena\start(canonical) != 0
+            return: 20
+        @c.KernelArena: arena Arena\configuration\create(128U)
         if: arena = 0
             return: 1
-        @c.KernelHeader: data Graph\shape\create(arena; 0; 4U)
-        if: data = 0 || data.length != 4U || data.parent != 0
+        if: Types\parent\start(arena; canonical) != 0
+            return: 21
+        @c.lmx: data Graph\shape\create(arena; 0; 4U)
+        if: data = 0 || data\length != 4U || data\parent != 0
             return: 2
-        @@: slots (cast: (@@) data.storage)
-        @c.KernelHeader: absent_type Types\target\absent(arena; Types\owner\pointer(arena))
+        @@: slots (cast: (@@) data\storage)
+        @c.lmx: absent_type Types\target\absent(arena; Types\owner\pointer(arena))
         if: Records\address\type_of((cast: (@byte) slots[0])) != absent_type || Types\description\bytes(absent_type) != 0U
             return: 3
-        @c.KernelHeader: first Graph\shape\create(arena; data; 0U)
-        @c.KernelHeader: second Graph\shape\create(arena; data; 0U)
+        if: slots[0] != slots[1] || slots[1] != slots[2] || slots[2] != slots[3]
+            return: 22
+        @c.lmx: first Graph\shape\create(arena; data; 0U)
+        @c.lmx: second Graph\shape\create(arena; data; 0U)
         int: number 77
         @byte: scalar Records\typed\write(arena; Types\owner\integer(arena); @number)
         if: Graph\slot\put(arena; data; 0U; (cast: (@byte) first)) != 0 || Graph\slot\put(arena; data; 1U; (cast: (@byte) second)) != 0 || Graph\slot\put(arena; data; 2U; scalar) != 0
             return: 4
         if: Names\binding\bind(arena; @slots[0]; "zero"; 4U) != 0 || Names\binding\bind(arena; @slots[1]; "one"; 3U) != 0
             return: 5
-        @c.KernelHeader: original_name Names\slot\lookup(arena; @slots[1])
+        @c.lmx: original_name Names\slot\lookup(arena; @slots[1])
         if: Graph\span\copy_slots(arena; data; 0U; data; 1U; 3U) != 0
             return: 6
         if: slots[0] != first || slots[1] != first || slots[2] != second || slots[3] != scalar
             return: 7
-        if: first.parent != data || second.parent != data || Names\slot\lookup(arena; @slots[1]) != original_name
+        if: first\parent != data || second\parent != data || Names\slot\lookup(arena; @slots[1]) != original_name
             return: 8
         if: Graph\span\copy_slots(arena; data; 3U; data; 0U; 2U) = 0 || Graph\slot\put(arena; data; 4U; scalar) = 0
             return: 9
-        @c.KernelHeader: descriptor_a Graph\shape\create(arena; 0; 0U)
-        @c.KernelHeader: descriptor_b Graph\shape\create(arena; 0; 0U)
-        @c.KernelChunk: last arena.last
-        size_t: used last.used
-        if: Tables\association\lookup(arena; 16U; first) != 0 || arena.last != last || last.used != used
+        @c.lmx: descriptor_a Graph\shape\create(arena; 0; 0U)
+        @c.lmx: descriptor_b Graph\shape\create(arena; 0; 0U)
+        @c.KernelChunk: last arena\last
+        size_t: used last\used
+        if: Tables\key\native(arena; first) != 0 || arena\last != last || last\used != used
             return: 10
-        if: Tables\installation\install(arena; 16U; first; descriptor_a) != 0 || Tables\association\lookup(arena; 16U; first) != descriptor_a
+        if: Tables\entry\native(arena; first; descriptor_a) != 0 || Tables\key\native(arena; first) != descriptor_a
             return: 11
-        if: first.parent != data || first.length != 0U || first.storage != 0
+        if: first\parent != data || first\length != 0U || first\storage != 0
             return: 12
-        last := arena.last
-        used := last.used
-        if: Tables\installation\install(arena; 16U; first; descriptor_b) != 0 || arena.last != last || last.used != used
+        last := arena\last
+        used := last\used
+        if: Tables\entry\native(arena; first; descriptor_b) != 0 || arena\last != last || last\used != used
             return: 13
-        if: Tables\association\lookup(arena; 16U; first) != descriptor_b || Tables\association\lookup(arena; 18U; first) != 0
+        if: Tables\key\native(arena; first) != descriptor_b || Tables\key\comment(arena; first) != 0
             return: 14
-        if: Tables\installation\install(arena; 18U; first; descriptor_a) != 0 || Tables\association\lookup(arena; 18U; first) != descriptor_a || Tables\association\lookup(arena; 16U; first) != descriptor_b
+        if: Tables\entry\comment(arena; first; descriptor_a) != 0 || Tables\key\comment(arena; first) != descriptor_a || Tables\key\native(arena; first) != descriptor_b
             return: 15
-        if: Tables\installation\install(arena; 17U; first; descriptor_a) = 0 || Tables\installation\install(arena; 16U; first; 0) = 0
+        if: Tables\entry\native(arena; first; 0) = 0
             return: 16
-        if: Graph\slot\put(arena; data; 0U; (cast: (@byte) second)) != 0 || Tables\association\lookup(arena; 16U; first) != descriptor_b
+        if: Graph\slot\put(arena; data; 0U; (cast: (@byte) second)) != 0 || Tables\key\native(arena; first) != descriptor_b
             return: 17
-        if: Tables\association\lookup(canonical; 16U; first) != 0 || Tables\association\lookup(canonical; 18U; first) != 0
+        if: Tables\key\native(canonical; first) != 0 || Tables\key\comment(canonical; first) != 0
             return: 18
-        if: Message\owner\close(arena) != 0 || Message\owner\close(canonical) != 0
-            return: 19
+        Arena\owner\release(arena)
+        Arena\owner\release(canonical)
         return: 0

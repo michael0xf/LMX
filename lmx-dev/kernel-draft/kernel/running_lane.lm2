@@ -1,0 +1,59 @@
+RunningLane:
+    value:
+        @c.lmx: schedule
+        return: int
+        ended:
+            @c.ScheduleFields: slot Schedule\value\fields(schedule)
+            if: slot = 0 || \slot\lane = 0
+                return: 1
+            return: RunningWork\value\running((cast: (@c.lmx) \slot\lane)) = 0
+        reap:
+            if: ended() = 0
+                return: Manager\status\ok
+            return: join()
+        join:
+            @c.ScheduleFields: slot Schedule\value\fields(schedule)
+            if: slot = 0 || \slot\lane = 0
+                return: Manager\status\ok
+            int: outcome RunningWork\value\join((cast: (@c.lmx) \slot\lane))
+            if: outcome != 0
+                return: Manager\status\invalid
+            \slot\lane := 0
+            return: Manager\status\ok
+    owned:
+        @c.KernelArena: arena
+        @c.lmx: schedule
+        return: int
+        start:
+            @c.ScheduleFields: slot Schedule\value\fields(schedule)
+            if: arena = 0 || slot = 0 || \slot\owner = 0 || \slot\arena != arena
+                return: Manager\status\invalid
+            if: \slot\lane != 0
+                return: Manager\status\ok
+            @c.lmx: owner (cast: (@c.lmx) \slot\owner)
+            if: Thread\control\running(owner) = 0
+                return: Manager\status\ok
+            @c.lmx: lane RunningWork\creation\prepare(arena; @execution\begin; schedule)
+            if: lane = 0
+                return: Manager\status\invalid
+            \slot\lane := lane
+            if: RunningWork\value\launch(lane) != 0
+                \slot\lane := 0
+                return: Manager\status\invalid
+            return: Manager\status\ok
+    execution:
+        @: payload
+        return: int
+        begin:
+            @c.lmx: schedule (cast: (@c.lmx) payload)
+            @c.ScheduleFields: slot Schedule\value\fields(schedule)
+            if: slot = 0 || \slot\owner = 0
+                return: Manager\status\invalid
+            @c.lmx: owner (cast: (@c.lmx) \slot\owner)
+            while: Thread\control\running(owner) != 0 && Schedule\current\read(schedule) = Schedule\state\waiting
+                ulong: now Clock\ticks\now()
+                Thread\execution\turn(owner; 0; now)
+                Schedule\cycle\tick(schedule; now)
+                Platform\pause\milliseconds(1U)
+            Thread\control\finish(owner)
+            return: Manager\status\ok

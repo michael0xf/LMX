@@ -1,77 +1,118 @@
 Tables:
-    association:
+    native_code:
         @c.KernelArena: arena
-        size_t: table_slot
         @: key
-        return: @c.KernelHeader
-        lookup:
-            @c.KernelHeader: row find()
+        @@: body
+        return: int
+        read:
+            if: body = 0
+                return: 1
+            \body := 0
+            if: arena = 0 || arena\root = 0 || key = 0
+                return: 1
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            Gate\place\enter(roots\gate)
+            int: result read_locked()
+            Gate\place\leave(roots\gate)
+            return: result
+        read_locked:
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            @c.lmx: row Tables\row\find(roots\native; key)
             if: row = 0
                 return: 0
-            @@: fields (cast: (@@) row.storage)
-            return: (cast: (@c.KernelHeader) fields[1])
-        find:
-            if: arena = 0 || key = 0 || (table_slot != 16U && table_slot != 18U)
-                return: 0
-            if: arena.root = 0 || table_slot >= arena.root.length
-                return: 0
-            @@: roots (cast: (@@) arena.root.storage)
-            @@: head_place (cast: (@@) roots[table_slot])
-            @c.KernelHeader: row (cast: (@c.KernelHeader) \head_place)
-            while: row != 0
-                @@: fields (cast: (@@) row.storage)
-                @@: key_place (cast: (@@) fields[0])
-                if: \key_place = key
-                    return: row
-                @@: next_place (cast: (@@) fields[2])
-                row := (cast: (@c.KernelHeader) \next_place)
+            @c.KernelAssociationFields: association (cast: (@c.KernelAssociationFields) row\storage)
+            @c.lmx: native (cast: (@c.lmx) association\value)
+            if: native = 0 || native\length != c.sizeof(c.NativeEntryFields) / c.sizeof(@) || native\storage = 0
+                return: 1
+            @c.NativeEntryFields: fields (cast: (@c.NativeEntryFields) native\storage)
+            if: fields\body = 0 || \fields\body = 0
+                return: 1
+            \body := \fields\body
             return: 0
-    ---
-    installation:
+    key:
         @c.KernelArena: arena
-        size_t: table_slot
         @: key
-        @c.KernelHeader: value
-        return: int
-        install:
-            if: arena = 0 || key = 0 || value = 0 || (table_slot != 16U && table_slot != 18U)
-                return: 1
-            if: arena.root = 0 || table_slot >= arena.root.length
-                return: 1
-            @c.KernelHeader: row association\find(arena; table_slot; key)
-            if: row != 0
-                @@: fields (cast: (@@) row.storage)
-                fields[1] := value
+        return: @c.lmx
+        native:
+            if: arena = 0 || arena\root = 0
                 return: 0
-            ---
-            @@: roots (cast: (@@) arena.root.storage)
-            @@: head_place (cast: (@@) roots[table_slot])
-            @c.KernelHeader: head (cast: (@c.KernelHeader) \head_place)
-            @c.KernelHeader: added links\create(head)
-            if: added = 0
-                return: 1
-            \head_place := added
-            return: 0
-        ---
-        links:
-            @c.KernelHeader: next
-            return: @c.KernelHeader
-            create:
-                @: next_address next
-                @byte: key_record Records\typed\write(arena; Types\owner\pointer(arena); @key)
-                if: key_record = 0
-                    return: 0
-                @byte: next_record Records\typed\write(arena; Types\owner\pointer(arena); @next_address)
-                if: next_record = 0
-                    return: 0
-                @c.KernelHeader: backing_type Types\buffer\intern(arena; 3U * c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value))
-                if: backing_type = 0
-                    return: 0
-                @c.KernelHeader: row Records\header\create(arena; Types\owner\structure(arena); backing_type; 0; 3U)
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            Gate\place\enter(roots\gate)
+            @c.lmx: result list\lookup(roots\native)
+            Gate\place\leave(roots\gate)
+            return: result
+        comment:
+            if: arena = 0 || arena\root = 0
+                return: 0
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            Gate\place\enter(roots\gate)
+            @c.lmx: result list\lookup(roots\comments)
+            Gate\place\leave(roots\gate)
+            return: result
+        list:
+            @@: head
+            return: @c.lmx
+            lookup:
+                @c.lmx: row Tables\row\find(head; key)
                 if: row = 0
                     return: 0
-                @@: fields (cast: (@@) row.storage)
-                fields[0] := key_record
-                fields[1] := value
-                fields[2] := next_record
-                return: row
+                @c.KernelAssociationFields: fields (cast: (@c.KernelAssociationFields) row\storage)
+                return: (cast: (@c.lmx) fields\value)
+    entry:
+        @c.KernelArena: arena
+        @: key
+        @c.lmx: value
+        return: int
+        native:
+            if: arena = 0 || arena\root = 0
+                return: 1
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            Gate\place\enter(roots\gate)
+            int: result list\install(roots\native)
+            Gate\place\leave(roots\gate)
+            return: result
+        comment:
+            if: arena = 0 || arena\root = 0
+                return: 1
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            Gate\place\enter(roots\gate)
+            int: result list\install(roots\comments)
+            Gate\place\leave(roots\gate)
+            return: result
+        list:
+            @@: head
+            return: int
+            install:
+                if: key = 0 || value = 0 || head = 0
+                    return: 1
+                @c.lmx: row Tables\row\find(head; key)
+                if: row != 0
+                    @c.KernelAssociationFields: fields (cast: (@c.KernelAssociationFields) row\storage)
+                    fields\value := value
+                    return: 0
+                row := Records\header\create(arena; Types\owner\structure(arena); arena\root; c.sizeof(c.KernelAssociationFields) / c.sizeof(@))
+                if: row = 0
+                    return: 1
+                @c.KernelAssociationFields: fields (cast: (@c.KernelAssociationFields) row\storage)
+                @: previous \head
+                fields\key := (cast: (@@) Records\typed\write(arena; Types\owner\pointer(arena); @key))
+                fields\value := value
+                fields\next := (cast: (@@) Records\typed\write(arena; Types\owner\pointer(arena); @previous))
+                if: fields\key = 0 || fields\next = 0
+                    return: 1
+                \head := row
+                return: 0
+    row:
+        @@: head
+        @: key
+        return: @c.lmx
+        find:
+            if: head = 0 || key = 0
+                return: 0
+            @c.lmx: row (cast: (@c.lmx) \head)
+            while: row != 0
+                @c.KernelAssociationFields: fields (cast: (@c.KernelAssociationFields) row\storage)
+                if: \fields\key = key
+                    return: row
+                row := (cast: (@c.lmx) \fields\next)
+            return: 0

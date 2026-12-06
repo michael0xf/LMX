@@ -6,27 +6,27 @@ DraftChecks:
         @c.KernelArena: arena Arena\configuration\create(512U)
         if: arena = 0
             return: 1
-        if: Types\initialization\start(arena) != 0
+        if: Types\arena\start(arena) != 0
             Arena\owner\release(arena)
             return: 2
-        @size_t: children Message\count\children(arena)
-        if: arena.root.length != 23U || Message\context\canonical(arena) != arena || Message\context\supervisor(arena) != 0 || children = 0 || \children != 0U
-            Arena\owner\release(arena)
+        @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+        if: arena\root\length != c.sizeof(c.KernelRootFields) / c.sizeof(@) || Types\context\canonical(arena) != arena
             return: 5
-        if: Records\address\type_of((cast: (@byte) Records\value\read(arena.root; 20U))) != Types\owner\pointer(arena) || Records\address\type_of((cast: (@byte) Records\value\read(arena.root; 21U))) != Types\owner\pointer(arena) || Records\address\type_of((cast: (@byte) children)) != Types\owner\size(arena)
-            Arena\owner\release(arena)
+        if: \roots\owner != 0 || \roots\thread != 0 || \roots\opened != 0 || \roots\gate != 0
             return: 6
-        @c.KernelHeader: int_type Types\owner\integer(arena)
+        if: Records\address\type_of((cast: (@byte) roots\canonical)) != roots\pointer || Records\address\type_of((cast: (@byte) roots\gate)) != roots\integer
+            return: 7
+        @c.lmx: int_type Types\owner\integer(arena)
         int: expected 81
         @int: value (cast: (@int) Records\typed\write(arena; int_type; @expected))
         if: value = 0 || \value != 81 || Records\address\type_of((cast: (@byte) value)) != int_type
-            Arena\owner\release(arena)
             return: 3
-        @c.KernelHeader: a Names\text\intern(arena; "alpha"; 5U)
-        @c.KernelHeader: b Names\text\intern(arena; "alpha"; 5U)
-        if: a = 0 || a != b || a.length != 5U
-            Arena\owner\release(arena)
+        @c.lmx: a Names\text\intern(arena; "alpha"; 5U)
+        @c.lmx: b Names\text\intern(arena; "alpha"; 5U)
+        if: a = 0 || a != b || a\length != 5U || a\parent != arena\root
             return: 4
+        if: \roots\gate != 0
+            return: 8
         c.puts("kernel base: PASS")
         Arena\owner\release(arena)
         return: 0

@@ -1,0 +1,185 @@
+Ownership:
+    status:
+        int: ok 0
+        int: invalid 1
+        int: refused 2
+    pair:
+        @c.KernelArena: destination
+        @c.KernelArena: source
+        return: int
+        preflight:
+            if: destination = 0 || source = 0 || destination = source
+                return: status\invalid
+            if: destination\ready = 0 || source\ready = 0 || destination\root = 0 || source\root = 0
+                return: status\invalid
+            @c.KernelArena: canonical Types\context\canonical(destination)
+            if: canonical = 0 || canonical != Types\context\canonical(source) || source = canonical || destination = canonical
+                return: status\refused
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) source\root\storage)
+            @c.lmx: owner (cast: (@c.lmx) \roots\owner)
+            if: owner = 0 || Message\value\is_message(owner) = 0
+                return: status\invalid
+            if: Message\value\is_thread(owner) != 0
+                @c.ThreadFields: thread (cast: (@c.ThreadFields) owner\storage)
+                @c.lmx: schedule (cast: (@c.lmx) \thread\slot)
+                if: schedule != 0
+                    @c.ScheduleFields: slot (cast: (@c.ScheduleFields) schedule\storage)
+                    if: \slot\lane != 0
+                        return: status\refused
+                if: c.__atomic_load_n(thread\handoff_ready; c.__ATOMIC_RELAXED) = 0
+                    return: status\refused
+                if: c.__atomic_load_n(thread\running; c.__ATOMIC_RELAXED) != 0 || \thread\state = Thread\state\turn
+                    return: status\refused
+                if: \thread\parent != 0 || \thread\prepared != 0 || \thread\mail != 0
+                    return: status\refused
+                @c.lmx: children (cast: (@c.lmx) \thread\children)
+                if: children != 0 && children\length != 0U
+                    return: status\refused
+            if: \roots\execution_roots != 0
+                return: status\refused
+            if: arena\valid_chain(destination) = 0 || arena\valid_chain(source) = 0
+                return: status\invalid
+            return: status\ok
+        attach:
+            int: admission preflight()
+            if: admission != status\ok
+                return: admission
+            @c.KernelArena: canonical Types\context\canonical(destination)
+            @c.KernelRootFields: context (cast: (@c.KernelRootFields) canonical\root\storage)
+            @int: gate context\gate
+            Gate\place\enter(gate)
+            @c.KernelRootFields: into (cast: (@c.KernelRootFields) destination\root\storage)
+            @c.KernelRootFields: from (cast: (@c.KernelRootFields) source\root\storage)
+            chains\append(into\slot_names; from\slot_names)
+            chains\append(into\declarations; from\declarations)
+            chains\append(into\native; from\native)
+            chains\append(into\comments; from\comments)
+            reserves\append(into\reserves; from\reserves)
+            absents\append(into\absents; from\absents)
+            @c.lmx: owner (cast: (@c.lmx) \from\owner)
+            if: \from\thread = owner
+                @c.ThreadFields: thread (cast: (@c.ThreadFields) owner\storage)
+                @c.lmx: schedule (cast: (@c.lmx) \thread\slot)
+                if: schedule != 0
+                    @c.ScheduleFields: slot (cast: (@c.ScheduleFields) schedule\storage)
+                    \slot\arena := 0
+                \thread\state := Thread\state\done
+            if: source\first != 0
+                if: destination\last = 0
+                    c.__atomic_store_n(@destination\first; source\first; c.__ATOMIC_RELEASE)
+                else:
+                    c.__atomic_store_n(@destination\last\next; source\first; c.__ATOMIC_RELEASE)
+                destination\last := source\last
+            retained\prepend(into\retained; from\retained)
+            \from\owner := 0
+            \from\thread := 0
+            \from\opened := 0
+            source\first := 0
+            source\last := 0
+            source\root := 0
+            source\ready := 0
+            Gate\place\leave(gate)
+            return: status\ok
+    chains:
+        @@: destination
+        @@: source
+        append:
+            @c.lmx: head (cast: (@c.lmx) \destination)
+            if: head = 0
+                \destination := \source
+            else:
+                @c.KernelAssociationFields: row (cast: (@c.KernelAssociationFields) head\storage)
+                while: \row\next != 0
+                    head := (cast: (@c.lmx) \row\next)
+                    row := (cast: (@c.KernelAssociationFields) head\storage)
+                \row\next := \source
+            \source := 0
+    retained:
+        @@: destination
+        @@: source
+        prepend:
+            @c.lmx: first (cast: (@c.lmx) c.__atomic_load_n(source; c.__ATOMIC_ACQUIRE))
+            if: first = 0
+                return
+            @c.KernelLinkFields: link (cast: (@c.KernelLinkFields) first\storage)
+            while: \link\next != 0
+                @c.lmx: following (cast: (@c.lmx) \link\next)
+                link := (cast: (@c.KernelLinkFields) following\storage)
+            \link\next := c.__atomic_load_n(destination; c.__ATOMIC_ACQUIRE)
+            c.__atomic_store_n(destination; first; c.__ATOMIC_RELEASE)
+            c.__atomic_store_n(source; 0; c.__ATOMIC_RELEASE)
+    reserves:
+        @@: destination
+        @@: source
+        append:
+            @c.lmx: head (cast: (@c.lmx) \destination)
+            if: head = 0
+                \destination := \source
+            else:
+                @c.KernelReserveFields: row (cast: (@c.KernelReserveFields) head\storage)
+                while: \row\next != 0
+                    head := (cast: (@c.lmx) \row\next)
+                    row := (cast: (@c.KernelReserveFields) head\storage)
+                \row\next := \source
+            \source := 0
+    absents:
+        @@: destination
+        @@: source
+        append:
+            @c.lmx: head (cast: (@c.lmx) \destination)
+            if: head = 0
+                \destination := \source
+            else:
+                @c.KernelAbsentFields: row (cast: (@c.KernelAbsentFields) head\storage)
+                while: \row\next != 0
+                    head := (cast: (@c.lmx) \row\next)
+                    row := (cast: (@c.KernelAbsentFields) head\storage)
+                \row\next := \source
+            \source := 0
+    arena:
+        @c.KernelArena: arena
+        return: int
+        valid_chain:
+            if: arena = 0
+                return: 0
+            @c.KernelChunk: slow arena\first
+            @c.KernelChunk: fast slow
+            while: fast != 0 && fast\next != 0
+                slow := slow\next
+                fast := fast\next\next
+                if: slow = fast
+                    return: 0
+            @c.KernelChunk: last 0
+            @c.KernelChunk: chunk arena\first
+            while: chunk != 0
+                if: chunk\bytes = 0 || chunk\used > chunk\capacity
+                    return: 0
+                last := chunk
+                chunk := chunk\next
+            return: last = arena\last
+        release:
+            if: arena = 0
+                return: status\ok
+            if: arena\root != 0
+                @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+                @c.lmx: thread (cast: (@c.lmx) \roots\thread)
+                if: thread != 0
+                    @c.ThreadFields: fields (cast: (@c.ThreadFields) thread\storage)
+                    @c.lmx: schedule (cast: (@c.lmx) \fields\slot)
+                    if: schedule != 0
+                        @c.ScheduleFields: slot (cast: (@c.ScheduleFields) schedule\storage)
+                        if: \slot\lane != 0
+                            return: status\refused
+                    if: \fields\parent != 0 || \fields\prepared != 0
+                        return: status\refused
+                    @c.lmx: children (cast: (@c.lmx) \fields\children)
+                    if: children != 0 && children\length != 0U
+                        return: status\refused
+                    if: \fields\state = Thread\state\turn
+                        return: status\refused
+                if: \roots\execution_roots != 0
+                    return: status\refused
+            if: valid_chain() = 0
+                return: status\invalid
+            Arena\owner\release(arena)
+            return: status\ok

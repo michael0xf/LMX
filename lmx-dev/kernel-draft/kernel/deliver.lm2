@@ -1,0 +1,256 @@
+Deliver:
+    status:
+        int: ok 0
+        int: here 0
+        int: up 1
+        int: down 2
+        int: refused 3
+        int: invalid 4
+    envelope_fields:
+        size_t: address 0U
+        size_t: payload 1U
+        size_t: count 2U
+    Send :: @transport
+    Find :: @service_query
+    Turn :: @service_call
+    API:
+        @Send: send @Deliver\transport\post
+        @Find: find @Deliver\service_query\find
+        @Turn: turn @Deliver\service_call\turn
+    path:
+        @c.lmx: postman
+        @c.lmx: destination
+        return: @c.lmx
+        child:
+            if: postman = 0 || destination = 0 || destination = postman
+                return: 0
+            @c.lmx: child destination
+            @c.lmx: walk Thread\references\parent(destination)
+            @c.lmx: slow walk
+            @c.lmx: fast walk
+            while: walk != 0 && walk != postman
+                child := walk
+                walk := Thread\references\parent(walk)
+                slow := Thread\references\parent(slow)
+                @c.lmx: fast_parent Thread\references\parent(fast)
+                fast := Thread\references\parent(fast_parent)
+                if: slow != 0 && slow = fast && walk != postman
+                    return: 0
+            if: walk != postman || child = 0 || Thread\pair\contains(postman; child) = 0
+                return: 0
+            return: child
+        next:
+            if: postman = 0 || destination = 0
+                return: 0
+            if: destination = postman
+                return: postman
+            @c.lmx: down child()
+            if: down != 0
+                return: down
+            return: Thread\references\parent(postman)
+    route:
+        @c.lmx: postman
+        @c.lmx: destination
+        return: int
+        step:
+            if: Message\value\is_thread(postman) = 0 || Message\value\is_thread(destination) = 0
+                return: status\invalid
+            if: postman = destination
+                return: status\here
+            if: path\child(postman; destination) != 0
+                return: status\down
+            return: status\up
+    hop:
+        @c.KernelArena: arena
+        @c.lmx: postman
+        @c.lmx: letter
+        @c.lmx: destination
+        @c.KernelArena: donor
+        return: int
+        send:
+            if: arena = 0 || letter = 0 || route\step(postman; destination) = status\invalid
+                return: status\invalid
+            @c.lmx: next path\next(postman; destination)
+            if: next = 0
+                return: status\refused
+            if: arena != Thread\storage\arena(next)
+                return: status\invalid
+            if: ThreadMail\incoming\accept(arena; next; letter; donor; Post\lane\inbox) != Post\status\ok
+                return: status\refused
+            return: status\ok
+    envelope:
+        @c.KernelArena: arena
+        @c.lmx: destination
+        @c.lmx: payload
+        return: @c.lmx
+        create:
+            if: arena = 0 || Message\value\is_thread(destination) = 0 || payload = 0
+                return: 0
+            if: Arena\value\owns(arena; (cast: (@byte) payload)) = 0
+                return: 0
+            @c.lmx: graph Graph\shape\create(arena; 0; envelope_fields\count)
+            if: graph = 0
+                return: 0
+            @c.lmx: address_type Types\target\pointer(arena; Types\owner\thread(arena))
+            @byte: address Records\typed\write(arena; address_type; @destination)
+            if: address = 0
+                return: 0
+            @@: slots (cast: (@@) graph\storage)
+            slots[envelope_fields\address] := address
+            slots[envelope_fields\payload] := payload
+            return: Message\arena_graph\plain(arena; graph)
+    address:
+        @c.lmx: letter
+        return: @c.lmx
+        read:
+            @c.MessageFields: fields Message\reference\fields(letter)
+            if: fields = 0
+                return: 0
+            @c.lmx: graph (cast: (@c.lmx) \fields\graph)
+            if: graph = 0 || graph\length < envelope_fields\count || graph\storage = 0
+                return: 0
+            @byte: value (cast: (@byte) Records\value\read(graph; envelope_fields\address))
+            if: value = 0
+                return: 0
+            @c.lmx: description Records\address\type_of(value)
+            if: description = 0 || description\parent = 0
+                return: 0
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) description\parent\storage)
+            @c.KernelTypeFields: type (cast: (@c.KernelTypeFields) description\storage)
+            if: type\family != roots\pointer || \type\target != roots\thread_type
+                return: 0
+            @@: pointer (cast: (@@) value)
+            @c.lmx: result (cast: (@c.lmx) \pointer)
+            if: Message\value\is_thread(result) = 0
+                return: 0
+            return: result
+    reference:
+        @c.lmx: service
+        return: @c.DeliverServiceFields
+        fields:
+            if: service = 0 || service\length != c.sizeof(c.DeliverServiceFields) / c.sizeof(@) || service\storage = 0
+                return: 0
+            return: (cast: (@c.DeliverServiceFields) service\storage)
+    service:
+        @c.KernelArena: arena
+        @c.lmx: postman
+        @c.lmx: registry
+        return: @c.lmx
+        create:
+            if: arena = 0 || Message\value\is_thread(postman) = 0
+                return: 0
+            if: Arena\value\owns(arena; (cast: (@byte) registry)) = 0
+                return: 0
+            if: Service\reference\fields(registry) = 0 || Thread\storage\arena(postman) = 0
+                return: 0
+            @c.lmx: item RuntimeRecords\shape\create(arena; arena\root; c.sizeof(c.DeliverServiceFields) / c.sizeof(@))
+            if: item = 0
+                return: 0
+            @c.DeliverServiceFields: fields (cast: (@c.DeliverServiceFields) item\storage)
+            fields\postman := RuntimeRecords\pointer\make(arena; postman)
+            fields\registry := RuntimeRecords\pointer\make(arena; registry)
+            fields\api := RuntimeRecords\pointer\make(arena; @API)
+            if: RuntimeRecords\fields\complete(item) = 0
+                return: 0
+            return: item
+    service_query:
+        @c.lmx: service
+        @: address
+        return: @c.lmx
+        find:
+            @c.DeliverServiceFields: fields reference\fields(service)
+            if: fields = 0
+                return: 0
+            return: Service\key\find((cast: (@c.lmx) \fields\registry); address)
+    transport:
+        @c.lmx: service
+        @c.lmx: letter
+        @c.KernelArena: donor
+        return: int
+        post:
+            @c.DeliverServiceFields: fields reference\fields(service)
+            if: fields = 0 || address\read(letter) = 0
+                return: status\invalid
+            @c.lmx: postman (cast: (@c.lmx) \fields\postman)
+            @c.KernelArena: arena Thread\storage\arena(postman)
+            if: arena = 0
+                return: status\invalid
+            if: ThreadMail\incoming\accept(arena; postman; letter; donor; Post\lane\inbox) != Post\status\ok
+                return: status\refused
+            return: status\ok
+    service_call:
+        @c.lmx: service
+        return: int
+        turn:
+            @c.DeliverServiceFields: binding reference\fields(service)
+            if: binding = 0
+                return: status\invalid
+            return: postman_call\turn((cast: (@c.lmx) \binding\postman))
+    postman_call:
+        @c.lmx: postman
+        return: int
+        turn:
+            @c.ThreadFields: thread Thread\value\fields(postman)
+            @c.KernelArena: arena Thread\storage\arena(postman)
+            if: thread = 0 || arena = 0 || \thread\mail = 0
+                return: status\invalid
+            @c.lmx: box (cast: (@c.lmx) \thread\mail)
+            size_t: remaining Post\counts\inbox(box)
+            if: remaining = 0U
+                return: status\ok
+            @c.lmx: cursor Post\cursor\open(arena; box)
+            if: cursor = 0
+                return: status\refused
+            while: remaining != 0U
+                @c.lmx: letter Post\cursor_value\next(cursor)
+                if: letter = 0
+                    Post\cursor_state\close(cursor)
+                    return: status\ok
+                @c.lmx: destination address\read(letter)
+                if: destination = 0
+                    Post\cursor_state\close(cursor)
+                    return: status\invalid
+                if: destination != postman
+                    @c.lmx: next path\next(postman; destination)
+                    @c.ThreadFields: target Thread\value\fields(next)
+                    @c.KernelArena: target_arena Thread\storage\arena(next)
+                    if: target = 0 || target_arena = 0 || \target\mail = 0
+                        Post\cursor_state\close(cursor)
+                        return: status\refused
+                    int: sent Post\cursor_relay\send(arena; cursor; target_arena; (cast: (@c.lmx) \target\mail))
+                    if: sent != Post\status\ok
+                        Post\cursor_state\close(cursor)
+                        return: status\refused
+                remaining := remaining - 1U
+            Post\cursor_state\close(cursor)
+            return: status\ok
+    program:
+        @c.KernelArena: arena
+        ulong: limit
+        return: @c.lmx
+        create:
+            if: arena = 0
+                return: 0
+            @c.lmx: graph Graph\shape\create(arena; 0; 0U)
+            if: graph = 0
+                return: 0
+            @c.lmx: item Thread\creation\create(arena; graph; limit)
+            if: item = 0
+                return: 0
+            if: Calls\registration\put(arena; graph; @body\run) != 0
+                ThreadMail\owned\close(arena; item)
+                return: 0
+            return: item
+    body:
+        @c.KernelArena: arena
+        @c.lmx: lexical
+        @int: result
+        return: int
+        run:
+            if: arena = 0 || result = 0
+                return: 1
+            @c.lmx: item Thread\context\current()
+            if: item = 0 || arena != Thread\storage\arena(item)
+                return: 1
+            \result := postman_call\turn(item)
+            return: 0

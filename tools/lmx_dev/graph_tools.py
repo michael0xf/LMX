@@ -1,0 +1,151 @@
+"""Locked, source-only graph tooling around fresh bootstrap worker processes."""
+from __future__ import annotations
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import threading
+import time
+import uuid
+
+from .new_sources import source_set,settings
+from .process import execute
+from .runner import Runner,Unavailable,machine_lock,sha,snapshot,write_json
+from .source_catalogue import SourceCatalogue,producer_hash,page
+
+
+class GraphTools:
+    def __init__(self,root:Path,config:Path|None=None,cancel=None):
+        self.root=Path(root).resolve()
+        self.runner=Runner(self.root,config or self.root/'build2/lmx_dev/config.json')
+        self.catalogue=SourceCatalogue(self.root)
+        self.cancel=cancel or threading.Event()
+
+    def _path(self,value,exists=True):
+        if not isinstance(value,str) or not value or '\0' in value:raise ValueError('Expected a project-relative path')
+        path=(self.root/value).resolve()
+        if not path.is_relative_to(self.root):raise ValueError('Path escapes the project')
+        if exists and not path.exists():raise ValueError('Path does not exist: '+value)
+        return path
+
+    def _revision(self,value='HEAD'):
+        if not isinstance(value,str) or value.startswith('-') or '\0' in value:raise ValueError('Invalid git revision')
+        environment=dict(os.environ,GIT_NO_LAZY_FETCH='1',GIT_OPTIONAL_LOCKS='0')
+        result=subprocess.run(['git','rev-parse','--verify',value+'^{commit}'],cwd=self.root,capture_output=True,text=True,env=environment)
+        if result.returncode:raise ValueError('Unknown git revision: '+value)
+        return result.stdout.strip()
+
+    def _scope(self,scope):
+        values=[scope] if isinstance(scope,str) else list(scope or ['src/','lmx-dev/'])
+        files=set();entry='';model='auto'; manifests=[]
+        for value in values:
+            path=self._path(value)
+            manifest=path if path.name=='bootstrap-check.json' else path/'bootstrap-check.json' if path.is_dir() else None
+            if manifest and manifest.is_file():
+                data=json.loads(manifest.read_text(encoding='utf-8-sig'))
+                candidates=[]
+                for item in data.get('inputs',[]):
+                    p=(manifest.parent/item).resolve()
+                    if not p.is_relative_to(self.root):raise ValueError('Manifest input escapes project')
+                    candidates.extend(sorted(p.rglob('*.lm2')) if p.is_dir() else [p])
+                if not candidates:raise ValueError('Manifest has no source inputs')
+                selected=source_set(self.root,candidates[0],entry)
+                files.update(Path(p) for p in selected['sources']);entry=selected['entry'];model=selected['data_model'];manifests.append(manifest)
+            elif path.is_dir():
+                files.update(p for p in path.rglob('*') if p.is_file() and p.suffix.lower() in ('.lm2','.lm3','.lmx','.lm1'))
+            else:files.add(path)
+        if not files:raise ValueError('No source files in scope')
+        names=[]
+        for path in sorted(files):
+            actual=self._path(path.relative_to(self.root).as_posix())
+            names.append(actual.relative_to(self.root).as_posix())
+        return names,entry,model,manifests
+
+    def ingest_export(self,path,request):
+        export=json.loads(Path(path).read_bytes())
+        mapping=request.get('sourceMapping',{})
+        hashes={}
+        for name,value in request.get('sourceHashes',{}).items():
+            p=Path(name)
+            if p.is_absolute():p=p.resolve().relative_to(self.root)
+            hashes[p.as_posix()]=value
+        producer=request.get('producer')
+        if not producer or producer!=producer_hash(self.root):raise ValueError('Bootstrap producer changed before catalogue publication')
+        phase=export['files'][0]['phase'] if export['files'] else request.get('phase','syntax')
+        return self.catalogue.ingest(export,mapping,hashes,producer,phase,request)
+
+    def _work(self,operation,sources,extra=None,watch_extra=(),cancel=None,offset=0,limit=100):
+        page([],offset,limit)
+        config=settings(self.runner)
+        run_dir=None
+        try:
+            with machine_lock(Path(config['lock']),[Path(p) for p in config.get('busy_markers',[])]):
+                producer=producer_hash(self.root)
+                watched=[self._path(name) for name in sources] if operation!='graph_diff' else []
+                watched+=list((self.root/'lmx-dev/bootstrap').glob('*.py'))+list((self.root/'tools/lmx_dev').glob('*.py'))+list(watch_extra)
+                if self.runner.config.is_file():watched.append(self.runner.config)
+                before=snapshot(watched)
+                run_dir=self.root/'build2/lmx_dev/graph_runs'/(time.strftime('%Y%m%d-%H%M%S-')+uuid.uuid4().hex[:12])
+                run_dir.mkdir(parents=True)
+                request={'root':str(self.root),'operation':operation,'sources':sources,'producer':producer,
+                         'sourceHashes':{name:sha(self.root/name) for name in sources} if operation!='graph_diff' else {},
+                         'sourceMapping':{name:name for name in sources},'output':str(run_dir/'result.json'),**(extra or {})}
+                write_json(run_dir/'request.json',request);write_json(run_dir/'inputs-before.json',before)
+                state,code=execute([sys.executable,'-B',str(Path(__file__).with_name('graph_worker.py')),str(run_dir/'request.json')],
+                    self.root,dict(os.environ,PYTHONDONTWRITEBYTECODE='1'),run_dir/'output.log',config['_bootstrap_timeout'],
+                    cancel or self.cancel,config.get('memory_floor_mb',0))
+                watched=list(set(watched+list((self.root/'lmx-dev/bootstrap').glob('*.py'))+list((self.root/'tools/lmx_dev').glob('*.py'))))
+                after=snapshot(watched);write_json(run_dir/'inputs-after.json',after)
+                membership_changed=False
+                if operation=='catalogue_build' and request.get('scope') is not None:
+                    try:membership_changed=self._scope(request['scope'])[0]!=sources
+                    except (ValueError,OSError):membership_changed=True
+                result={'operation':operation,'execution':state,'exitCode':code,'result':'indeterminate','executesProgram':False,
+                        'producer':producer,'revision':self._revision(),'stale':before!=after or membership_changed,
+                        'runDirectory':run_dir.relative_to(self.root).as_posix()}
+                if state=='completed' and code in (0,2) and (run_dir/'result.json').is_file():
+                    payload=json.loads((run_dir/'result.json').read_bytes())
+                    if result['stale']:result['message']='Inputs changed during the graph operation; no current catalogue was published.'
+                    else:
+                        if operation=='catalogue_build' and payload.get('export'):
+                            export=payload.pop('export');write_json(run_dir/'catalogue.json',export)
+                            result['catalogue']=self.ingest_export(run_dir/'catalogue.json',request)
+                            payload['items']=[{'file':r['path'],'phase':r['phase'],'nodes':len(r['nodes']),'declarations':len(r['decls']),
+                                'references':len(r['refs']),'cSymbols':len(r['csym']),'diagnostics':len(r['diagnostics'])} for r in export['files']]
+                        result.update(payload)
+                write_json(run_dir/'receipt.json',result)
+                items=result.pop('items',[])
+                result.update(page(items,offset,limit))
+                return result
+        except (ValueError,OSError,Unavailable) as error:
+            return {'result':'notRun','execution':'unavailable','message':str(error),'items':[],'truncated':False,'nextOffset':None,'executesProgram':False}
+
+    def catalogue_build(self,scope=None,phase='syntax',entry='',offset=0,limit=100):
+        if phase not in ('syntax','static','translate'):raise ValueError('phase must be syntax, static or translate')
+        sources,manifest_entry,model,manifests=self._scope(scope)
+        if phase!='syntax' and not (entry or manifest_entry):
+            return {'result':'notRun','message':'Static/translate inventory needs an explicit entry or a closure manifest entry.','items':[],'truncated':False,'nextOffset':None}
+        return self._work('catalogue_build',sources,{'phase':phase,'entry':entry or manifest_entry,'data_model':model,'scope':scope or ['src/','lmx-dev/']},manifests,offset=offset,limit=limit)
+
+    def query_catalogue(self,query='',parameters=None,sql='',offset=0,limit=100,timeout_ms=1000):
+        if bool(query)==bool(sql):raise ValueError('Choose exactly one of query or sql')
+        result=(self.catalogue.query(sql,parameters,offset,limit,timeout_ms) if sql else
+                self.catalogue.named(query,parameters,offset=offset,limit=limit,timeout_ms=timeout_ms))
+        result['revision']=self._revision();return result
+
+    def check_doc_examples(self,files,offset=0,limit=100):
+        sources=[]
+        for name in files:
+            path=self._path(name)
+            if path.suffix.lower()!='.md':raise ValueError('Document examples require Markdown files')
+            sources.append(path.relative_to(self.root).as_posix())
+        extra=self.root/'tools/lmx_dev/doc_examples.json'
+        return self._work('check_doc_examples',sources,watch_extra=[extra] if extra.exists() else [],offset=offset,limit=limit)
+
+    def graph_diff(self,revA,revB,files,offset=0,limit=100):
+        revisions={'revA':self._revision(revA),'revB':self._revision(revB)}
+        sources=[self._path(name,False).relative_to(self.root).as_posix() for name in files]
+        result=self._work('graph_diff',sources,revisions,offset=offset,limit=limit)
+        result.update(revisions);return result

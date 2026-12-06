@@ -4,7 +4,7 @@ include: "<stdint.h>"
 Records:
     request:
         @c.KernelArena: arena
-        @c.KernelHeader: description
+        @c.lmx: description
         size_t: bytes
         size_t: alignment
         @: source
@@ -12,15 +12,12 @@ Records:
         write:
             if: arena = 0 || alignment = 0U || (alignment & (alignment - 1U)) != 0U
                 return: 0
-            if: arena.ready != 0
-                if: description = 0 || description.length != 6U
+            if: arena\ready != 0
+                if: Records\description\valid(arena; description) = 0
                     return: 0
-                @@: fields (cast: (@@) description.storage)
-                @size_t: size_place (cast: (@size_t) fields[1])
-                @size_t: align_place (cast: (@size_t) fields[2])
-                if: bytes != \size_place || alignment != \align_place
+                @c.KernelTypeFields: fields (cast: (@c.KernelTypeFields) description\storage)
+                if: bytes != \fields\bytes || alignment != \fields\alignment
                     return: 0
-            ---
             size_t: pointer_size c.sizeof(@)
             size_t: record_alignment alignment
             if: record_alignment < c.offsetof(c.KernelPointerAlignment; value)
@@ -38,97 +35,134 @@ Records:
             if: bytes != 0U && source != 0
                 c.memcpy(value; source; bytes)
             return: value
-    ---
+    description:
+        @c.KernelArena: arena
+        @c.lmx: item
+        return: int
+        valid:
+            if: arena = 0 || item = 0 || arena\root = 0
+                return: 0
+            @c.KernelArena: canonical Types\context\canonical(arena)
+            if: (cast: (uintptr_t) item) % c.offsetof(c.lmx_alignment; value) != 0U || Arena\value\owns(canonical; (cast: (@byte) item)) = 0
+                return: 0
+            if: Arena\span\owns(canonical; (cast: (@byte) item); c.sizeof(c.lmx)) = 0
+                return: 0
+            if: address\type_of((cast: (@byte) item)) != Types\owner\meta(arena)
+                return: 0
+            if: item\length != c.sizeof(c.KernelTypeFields) / c.sizeof(@) || item\storage = 0
+                return: 0
+            if: (cast: (uintptr_t) item\storage) % c.offsetof(c.KernelPointerAlignment; value) != 0U || Arena\span\owns(canonical; (cast: (@byte) item\storage); c.sizeof(c.KernelTypeFields)) = 0
+                return: 0
+            @c.KernelTypeFields: fields (cast: (@c.KernelTypeFields) item\storage)
+            if: Arena\span\owns(canonical; (cast: (@byte) fields\bytes); c.sizeof(size_t)) = 0 || Arena\span\owns(canonical; (cast: (@byte) fields\alignment); c.sizeof(size_t)) = 0
+                return: 0
+            if: (cast: (uintptr_t) fields\bytes) % c.offsetof(c.KernelSizeAlignment; value) != 0U || (cast: (uintptr_t) fields\alignment) % c.offsetof(c.KernelSizeAlignment; value) != 0U
+                return: 0
+            if: \fields\alignment = 0U || (\fields\alignment & (\fields\alignment - 1U)) != 0U
+                return: 0
+            return: 1
     typed:
         @c.KernelArena: arena
-        @c.KernelHeader: description
+        @c.lmx: description
         @: source
         return: @byte
         write:
-            if: description = 0 || description.length != 6U
+            if: Records\description\valid(arena; description) = 0
                 return: 0
-            @@: fields (cast: (@@) description.storage)
-            @size_t: size_place (cast: (@size_t) fields[1])
-            @size_t: align_place (cast: (@size_t) fields[2])
-            return: request\write(arena; description; \size_place; \align_place; source)
-    ---
+            @c.KernelTypeFields: fields (cast: (@c.KernelTypeFields) description\storage)
+            return: request\write(arena; description; \fields\bytes; \fields\alignment; source)
     address:
         @byte: value
-        return: @c.KernelHeader
+        return: @c.lmx
         type_of:
             if: value = 0
                 return: 0
             @@: prefix (cast: (@@) (value - c.sizeof(@)))
-            return: (cast: (@c.KernelHeader) \prefix)
-    ---
+            return: (cast: (@c.lmx) \prefix)
     header:
         @c.KernelArena: arena
-        @c.KernelHeader: description
-        @c.KernelHeader: backing_type
-        @c.KernelHeader: parent
+        @c.lmx: description
+        @c.lmx: parent
         size_t: count
-        return: @c.KernelHeader
+        return: @c.lmx
         create:
-            if: description = 0
+            if: Records\description\valid(arena; description) = 0
                 return: 0
-            if: Types\description\bytes(description) != c.sizeof(c.KernelHeader) || Types\description\alignment(description) != c.offsetof(c.KernelHeaderAlignment; value)
+            if: Types\description\bytes(description) != c.sizeof(c.lmx) || Types\description\alignment(description) != c.offsetof(c.lmx_alignment; value)
                 return: 0
-            @c.KernelHeader: family (cast: (@c.KernelHeader) value\read(description; 0U))
+            @c.KernelTypeFields: fields (cast: (@c.KernelTypeFields) description\storage)
             size_t: element_size c.sizeof(@)
             size_t: element_alignment c.offsetof(c.KernelPointerAlignment; value)
-            if: family.length = 5U && c.memcmp(family.storage; "array"; 5U) = 0
-                @@: target_place (cast: (@@) value\read(description; 3U))
-                @c.KernelHeader: target (cast: (@c.KernelHeader) \target_place)
-                if: target = 0
+            if: fields\family = Types\owner\characters(arena)
+                @c.lmx: target (cast: (@c.lmx) \fields\target)
+                if: Records\description\valid(arena; target) = 0
                     return: 0
                 element_size := Types\description\bytes(target)
                 element_alignment := Types\description\alignment(target)
             else:
-                int: graph family.length = 9U && c.memcmp(family.storage; "structure"; 9U) = 0
-                int: meta family.length = 11U && c.memcmp(family.storage; "description"; 11U) = 0
-                if: graph = 0 && meta = 0
+                if: fields\family != Types\owner\structure(arena) && fields\family != Types\owner\meta(arena)
                     return: 0
-                if: meta != 0 && count != 6U
+                if: fields\family = Types\owner\meta(arena) && count != c.sizeof(c.KernelTypeFields) / c.sizeof(@)
                     return: 0
-            ---
             @byte: backing 0
             if: count != 0U
-                if: backing_type = 0 || element_size = 0U || count > (cast: (size_t) -1) / element_size
+                if: element_size = 0U || count > (cast: (size_t) -1) / element_size
                     return: 0
-                @c.KernelHeader: backing_family (cast: (@c.KernelHeader) value\read(backing_type; 0U))
-                if: backing_family.length != 13U || c.memcmp(backing_family.storage; "native-buffer"; 13U) != 0
-                    return: 0
-                if: Types\description\bytes(backing_type) < count * element_size || Types\description\alignment(backing_type) < element_alignment
-                    return: 0
-                backing := typed\write(arena; backing_type; 0)
+                backing := Arena\request\allocate(arena; count * element_size; element_alignment)
                 if: backing = 0
                     return: 0
-            ---
-            @c.KernelHeader: result (cast: (@c.KernelHeader) typed\write(arena; description; 0))
+            @c.lmx: result (cast: (@c.lmx) typed\write(arena; description; 0))
             if: result = 0
                 return: 0
-            result.parent := parent
-            result.length := count
-            result.storage := backing
+            result\parent := parent
+            result\length := count
+            result\storage := backing
             return: result
-    ---
     slot:
-        @c.KernelHeader: owner
+        @c.lmx: owner
         size_t: index
         return: @@
         address:
-            @@: fields (cast: (@@) owner.storage)
+            @@: fields (cast: (@@) owner\storage)
             return: @fields[index]
-    ---
     value:
-        @c.KernelHeader: owner
+        @c.lmx: owner
         size_t: index
         return: @
         read:
-            @@: fields (cast: (@@) owner.storage)
+            @@: fields (cast: (@@) owner\storage)
             return: fields[index]
-    ---
-    restoration:
+    absent:
+        @c.KernelArena: arena
+        @c.lmx: description
+        return: @byte
+        intern:
+            if: Records\description\valid(arena; description) = 0
+                return: 0
+            @c.KernelTypeFields: type_fields (cast: (@c.KernelTypeFields) description\storage)
+            if: type_fields\family != Types\owner\absent_size(arena)
+                return: 0
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            @c.lmx: row (cast: (@c.lmx) \roots\absents)
+            while: row != 0
+                @c.KernelAbsentFields: values (cast: (@c.KernelAbsentFields) row\storage)
+                if: values\description = description
+                    return: values\value
+                row := (cast: (@c.lmx) \values\next)
+            @byte: result typed\write(arena; description; 0)
+            @c.lmx: added header\create(arena; Types\owner\structure(arena); arena\root; c.sizeof(c.KernelAbsentFields) / c.sizeof(@))
+            if: result = 0 || added = 0
+                return: 0
+            @c.KernelAbsentFields: values (cast: (@c.KernelAbsentFields) added\storage)
+            @: previous \roots\absents
+            values\description := description
+            values\value := result
+            values\next := (cast: (@@) typed\write(arena; Types\owner\pointer(arena); @previous))
+            if: values\next = 0
+                return: 0
+            \roots\absents := added
+            return: result
+    destination:
         @byte: value
         @: destination
         size_t: capacity
@@ -136,7 +170,7 @@ Records:
         read:
             if: value = 0
                 return: 1
-            @c.KernelHeader: description address\type_of(value)
+            @c.lmx: description address\type_of(value)
             size_t: bytes Types\description\bytes(description)
             if: bytes > capacity || (bytes != 0U && destination = 0)
                 return: 1

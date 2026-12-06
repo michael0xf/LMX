@@ -11,7 +11,7 @@ import hashlib
 import json
 import re
 
-from model import (Type, Scope, Field, Signature, Program, analyze, declaration,
+from model import (Type, Scope, Field, Signature, Program, FOREIGN_TYPES, FOREIGN_MEMBERS, analyze, declaration,
                    method_parameters, parse_type, resolve)
 from syntax import BootstrapError, Expr, Statement, Token, parse_expression
 from runtime import PRELUDE
@@ -28,7 +28,7 @@ VOID = Type("void", "void")
 C_RETURNS = {}
 for _names, _type in (
     ("malloc calloc realloc memcpy memmove memset memchr bsearch", Type("pointer")),
-    ("strdup strchr strrchr strstr strpbrk strtok strcpy strncpy strcat strncat strerror getenv fgets gets", Type("pointer", "", CHAR)),
+    ("strdup strchr strrchr strstr strpbrk strtok strcpy strncpy strcat strncat strerror getenv fgets gets getcwd", Type("pointer", "", CHAR)),
     ("strlen strspn strcspn fread fwrite strxfrm", SIZE),
     ("free exit _Exit abort rewind clearerr perror setbuf qsort srand", VOID),
     ("fopen freopen tmpfile", Type("pointer", "", Type("c", "FILE"))),
@@ -51,6 +51,32 @@ C_CONSTANTS.update({"SIZE_MAX": SIZE, "NULL": Type("pointer"),
                     "stdin": Type("pointer", "", Type("c", "FILE")),
                     "stdout": Type("pointer", "", Type("c", "FILE")),
                     "stderr": Type("pointer", "", Type("c", "FILE"))})
+C_ATOMIC = {"__atomic_load_n": 2, "__atomic_exchange_n": 3, "__atomic_store_n": 3,
+            "__atomic_fetch_add": 3, "__atomic_fetch_sub": 3}
+C_CONSTANTS.update({name: INT for name in ("__ATOMIC_RELAXED", "__ATOMIC_ACQUIRE", "__ATOMIC_RELEASE", "__ATOMIC_ACQ_REL", "__ATOMIC_SEQ_CST")})
+# The foreign header supplies the platform layout and prototypes. These facts
+# retain the actual return TYPE; an opaque pthread_t is never guessed to be int.
+for _name in ("pthread_create pthread_join pthread_detach pthread_equal pthread_mutex_init pthread_mutex_destroy "
+              "pthread_mutex_lock pthread_mutex_trylock pthread_mutex_unlock pthread_mutexattr_init "
+              "pthread_mutexattr_destroy pthread_mutexattr_settype pthread_cond_init pthread_cond_destroy "
+              "pthread_cond_wait pthread_cond_timedwait pthread_cond_signal pthread_cond_broadcast "
+              "pthread_condattr_init pthread_condattr_destroy pthread_condattr_setclock "
+              "clock_gettime nanosleep sched_yield").split():
+    C_RETURNS[_name] = INT
+C_RETURNS.update({"pthread_self": Type("c", "pthread_t"), "Sleep": VOID,
+    "GetCurrentThreadId": Type("c", "DWORD"), "GetTickCount64": Type("c", "ULONGLONG"),
+    "GetLastError": Type("c", "DWORD"), "WaitForSingleObject": Type("c", "DWORD"),
+    "CloseHandle": Type("c", "BOOL"), "CreateThread": Type("c", "HANDLE"),
+    "InitializeCriticalSection": VOID, "DeleteCriticalSection": VOID,
+    "EnterCriticalSection": VOID, "LeaveCriticalSection": VOID,
+    "InitializeConditionVariable": VOID, "SleepConditionVariableCS": Type("c", "BOOL"),
+    "WakeConditionVariable": VOID, "WakeAllConditionVariable": VOID,
+    "lmx_callback_release": VOID, "lmx_callback_status": INT, "lmx_callback_call": INT,
+    "lmx_callback_result": Type("pointer")})
+C_CONSTANTS.update({name: INT for name in ("CLOCK_REALTIME", "CLOCK_MONOTONIC", "ETIMEDOUT", "EBUSY", "EINTR", "errno", "PTHREAD_MUTEX_RECURSIVE")})
+C_CONSTANTS.update({name: Type("c", "DWORD") for name in ("INFINITE", "WAIT_OBJECT_0", "WAIT_TIMEOUT")})
+C_CONSTANTS.update({"lmx_callback_posix": Type("c", "LmxPosixCallback"),
+                    "lmx_callback_win32": Type("c", "LmxWin32Callback")})
 for _prefix, _type in (("UINT", "uint"), ("LONG", "long"), ("ULONG", "ulong"),
                         ("LLONG", "longlong"), ("ULLONG", "ulonglong")):
     C_CONSTANTS[_prefix + "_MAX"] = Type("scalar", _type)
@@ -121,6 +147,12 @@ class Value:
     scope: Scope | None = None
 
 
+@dataclass
+class ForeignMember:
+    name: str
+    type: Type
+
+
 class Backend:
     def __init__(self, program: Program, abi: NumericABI | None = None):
         self.program = program
@@ -143,11 +175,13 @@ class Backend:
             if signature.data not in self.signature_groups:
                 self.signature_groups.append(signature.data)
         self.record_models = []
+        self.callback_signatures = []
+        self.uses_callbacks = False
         for field in program.fields_by_node.values():
             self.require_storage_type(field.type, field.node.tokens[0])
             if (field.type.kind == "c" and field.type.name in program.c_layouts
-                    and field.scope not in program.c_registry_scopes):
-                raise BootstrapError("native C layout values use a typed pointer in this bootstrap slice", field.node.tokens[0])
+                    and field.scope not in program.c_registry_scopes and not field.scope.is_method):
+                raise BootstrapError("native C layout DATA values use a typed pointer in this bootstrap slice", field.node.tokens[0])
             if field.type.kind == "record":
                 if field.init is not None:
                     raise BootstrapError("record construction from another value is outside the bootstrap subset; pass a typed pointer", field.node.tokens[0])
@@ -184,6 +218,11 @@ class Backend:
             done.add(name)
         for name in descriptions:
             emit(name)
+        if self.program.c_tls:
+            lines += ["#ifdef _MSC_VER", "#define LMX_THREAD_LOCAL __declspec(thread)", "#else",
+                      "#define LMX_THREAD_LOCAL __thread", "#endif"]
+            for item in self.program.c_tls.values():
+                lines.append(f"static LMX_THREAD_LOCAL {self.ctype(item.type)} {item.name} = 0;")
         return "\n".join(lines)
 
     def c_field(self, typ: Type, name: str, token: Token | None) -> Field | None:
@@ -193,6 +232,8 @@ class Backend:
             return None
         description = self.program.c_layouts.get(typ.name)
         if description is None:
+            if typ.name in FOREIGN_MEMBERS and name in FOREIGN_MEMBERS[typ.name]:
+                return ForeignMember(name, FOREIGN_MEMBERS[typ.name][name])
             raise BootstrapError(f"C field access needs a layout description for {typ.name!r}", token)
         found = next((item for item in description.fields if item.name == name), None)
         if found is None:
@@ -231,7 +272,7 @@ class Backend:
         if typ.kind == "scalar":
             return SCALAR_C.get(typ.name, typ.name)
         if typ.kind == "c":
-            return typ.name
+            return "struct timespec" if typ.name == "timespec" else typ.name
         if typ.kind in ("array", "record", "signature"):
             return "Lmx *"
         if typ.kind == "pointer":
@@ -408,6 +449,11 @@ class Backend:
             return
         if expected.kind == "pointer":
             signature = pointer_signature(expected)
+            actual_signature = pointer_signature(actual.type)
+            if signature is not None and actual_signature is not None:
+                if ([f.type for f in signature.fields.values()] == [f.type for f in actual_signature.fields.values()]
+                        and (signature.result or VOID) == (actual_signature.result or VOID)):
+                    return
             if signature is not None and actual.scope is not None and actual.scope.is_method:
                 if [f.type for f in signature.fields.values()] == [f.type for f in actual.scope.parent.fields.values()] and (signature.result or VOID) == self.method_result(actual.scope):
                     return
@@ -415,7 +461,8 @@ class Backend:
                 if (expected.target is None or actual.type.target is None
                         or isinstance(expected.target, Type) and expected.target.kind == "void"
                         or isinstance(actual.type.target, Type) and actual.type.target.kind == "void"
-                        or expected.target == actual.type.target):
+                        or expected.target == actual.type.target
+                        or record_scope(expected) is not None and record_scope(expected) is record_scope(actual.type)):
                     return
             if actual.type.kind == "record" and record_scope(expected) is record_scope(actual.type):
                 return
@@ -466,6 +513,23 @@ class Backend:
             name = self.name(signature)
             lines.append(f"typedef {self.ctype(signature.result or VOID)} (*Native_{name})({', '.join(parts)});")
             lines.append(f"static Native_{name} native_{name}(LmContext *e, Lmx *target);")
+        for signature in self.callback_signatures:
+            lines.append(f"static void invoke_callback_{self.name(signature)}(LmxCallback *packet);")
+        return "\n".join(lines)
+
+    def callback_entries(self):
+        lines = []
+        for signature in self.callback_signatures:
+            name = self.name(signature)
+            field = next(iter(signature.fields.values()))
+            result = signature.result or VOID
+            invocation = f"native_{name}(&packet->context, packet->target)(&packet->context, 1, ({self.ctype(field.type)})packet->argument)"
+            lines.append(f"static void invoke_callback_{name}(LmxCallback *packet) {{")
+            if result.kind == "pointer":
+                lines.append(f"    packet->result = (void *){invocation};")
+            else:
+                lines.append(f"    packet->status = {invocation};")
+            lines.append("}")
         return "\n".join(lines)
 
     def acquire(self, emitter, owner):
@@ -679,17 +743,22 @@ class Backend:
             emitter.indent -= 1
             emitter.line("}")
             bodies.extend(emitter.lines)
-        generated = ["/* Generated by the temporary LMX bootstrap; C99. */", PRELUDE, guard_c(self.abi)]
+        getters = self.getters()
+        instances = self.instances()
+        wrappers = self.wrappers()
+        generated = ["/* Generated by the temporary LMX bootstrap; C99. */",
+                     ("#define LMX_CALLBACKS 1\n" if self.uses_callbacks else "") + PRELUDE, guard_c(self.abi)]
         for header in sorted(set(self.program.includes)):
             generated.append("#include " + (header if header.startswith("<") else quote(header)))
         generated.append(self.c_declarations())
         generated.append(self.frames())
         generated.append(self.requirement_graph())
         generated.append(GraphEmitter(self.program, self).emit())
-        generated.append(self.getters())
-        generated.append(self.instances())
-        generated.append(self.wrappers())
+        generated.append(getters)
+        generated.append(instances)
+        generated.append(wrappers)
         generated.append(self.native_entries())
+        generated.append(self.callback_entries())
         generated.append("\n".join(bodies))
         emitter = Body(self, entry)
         emitter.line("static int lm_R0(void) {")
@@ -792,6 +861,9 @@ class Body:
 
     def resolve_value(self, expr: Expr) -> Value:
         if expr.value in self.locals:
+            value = self.locals[expr.value]
+            if value.field is not None and expr.token is not None:
+                self.b.program.record_resolution(expr.token, str(expr.value), value.field)
             return self.locals[expr.value]
         if expr.value == "node":
             owner = self.scope.parent if self.scope.is_method else self.scope
@@ -812,6 +884,12 @@ class Body:
         if expr.kind == "char":
             return Type("scalar", "wchar_t") if expr.value.startswith("L") else INT
         if expr.kind == "name":
+            if expr.value.startswith("c."):
+                item = self.b.program.c_tls.get(expr.value[2:])
+                typ = item.type if item is not None else C_CONSTANTS.get(expr.value[2:])
+                if typ is None:
+                    raise BootstrapError("C constant has no bootstrap ABI description", expr.token)
+                return typ
             if expr.value in self.locals:
                 return self.locals[expr.value].type
             if expr.value == "node":
@@ -872,7 +950,7 @@ class Body:
                     return C_CONSTANTS[path[2:]]
                 raise BootstrapError("C constant has no bootstrap ABI description", expr.token)
             base = self.type_of(expr.args[0])
-            if expr.token and expr.token.text == ".":
+            if expr.token and expr.token.text == "\\":
                 field = self.b.c_field(base, str(expr.value), expr.token)
                 if field is not None:
                     return field.type
@@ -894,11 +972,17 @@ class Body:
                 return base.target.target if base.target.kind == "array" else base.target
         if expr.kind == "call":
             path = expr_path(expr.args[0])
+            if path == "sys\\c\\zero":
+                return self.foreign_zero_type(expr)
+            if path == "sys\\c\\callback":
+                return Type("pointer", "", Type("c", "LmxCallback"))
             if self.is_builtin(expr.args[0], "length"):
                 return SIZE
             if path and path.startswith("c."):
                 if path in ("c.sizeof", "c.offsetof"):
                     return SIZE
+                if path[2:] in C_ATOMIC:
+                    return self.atomic_type(expr)
                 if path[2:] in C_RETURNS:
                     return C_RETURNS[path[2:]]
                 raise BootstrapError(f"C function {path!r} needs an explicit bootstrap ABI description", expr.token)
@@ -922,6 +1006,15 @@ class Body:
         if expr.kind == "char":
             return Value(expr.value, Type("scalar", "wchar_t") if expr.value.startswith("L") else INT)
         if expr.kind == "name":
+            if expr.value.startswith("c."):
+                name = expr.value[2:]
+                if name.startswith("lmx_callback_"):
+                    self.b.uses_callbacks = True
+                item = self.b.program.c_tls.get(name)
+                typ = item.type if item is not None else C_CONSTANTS.get(name)
+                if typ is None:
+                    raise BootstrapError("C constant has no bootstrap ABI description", expr.token)
+                return Value(name, typ, "&" + name if item is not None else None)
             return self.resolve_value(expr)
         if expr.kind == "group":
             if len(expr.args) != 1:
@@ -972,7 +1065,7 @@ class Body:
                     raise BootstrapError("C constant has no bootstrap ABI description", expr.token)
                 return Value(path[2:], typ)
             base = self.expression(expr.args[0])
-            if expr.token and expr.token.text == ".":
+            if expr.token and expr.token.text == "\\":
                 field = self.b.c_field(base.type, str(expr.value), expr.token)
                 if field is not None:
                     if base.type.kind == "pointer":
@@ -1197,8 +1290,55 @@ class Body:
             return True
         return False
 
+    def atomic_type(self, expr: Expr) -> Type:
+        name = expr_path(expr.args[0])[2:]
+        if len(expr.args) - 1 != C_ATOMIC[name] or any(arg.kind == "named" for arg in expr.args[1:]):
+            raise BootstrapError(f"c.{name} takes {C_ATOMIC[name]} positional arguments", expr.token)
+        address = self.type_of(expr.args[1])
+        target = address.target
+        if (address.kind != "pointer" or not isinstance(target, Type)
+                or target.kind not in ("scalar", "pointer")
+                or target.kind == "scalar" and target.name in ("float", "double", "ldouble")):
+            raise BootstrapError("atomic C operations need a typed integer or pointer place", expr.args[1].token)
+        return VOID if name == "__atomic_store_n" else target
+
+    def foreign_zero_type(self, expr: Expr) -> Type:
+        if len(expr.args) != 2 or expr.args[1].kind != "name":
+            raise BootstrapError("sys\\c\\zero takes one named foreign C TYPE", expr.token)
+        typ = parse_type([expr.args[1].token], self.scope, self.b.program)
+        if (typ.kind != "c" or typ.name not in FOREIGN_TYPES and typ.name not in self.b.program.c_layouts
+                or typ.name in ("LmxCallback", "LmxPosixCallback", "LmxWin32Callback")):
+            raise BootstrapError("sys\\c\\zero needs an admitted foreign object TYPE", expr.args[1].token)
+        return typ
+
     def call(self, expr: Expr, expected: Type | None) -> Value:
         path = expr_path(expr.args[0])
+        if path == "sys\\c\\zero":
+            typ = self.foreign_zero_type(expr)
+            return Value(f"({self.b.ctype(typ)}){{0}}", typ)
+        if path == "sys\\c\\callback":
+            if len(expr.args) != 3 or any(arg.kind == "named" for arg in expr.args[1:]):
+                raise BootstrapError("sys\\c\\callback takes a typed method reference and one explicit pointer argument", expr.token)
+            target = self.saved(self.expression(expr.args[1]))
+            signature = pointer_signature(target.type)
+            if signature is None:
+                raise BootstrapError("sys\\c\\callback needs a declared method signature", expr.args[1].token)
+            fields = list(signature.fields.values())
+            result = signature.result or VOID
+            if (len(fields) != 1 or fields[0].type.kind != "pointer"
+                    or pointer_signature(fields[0].type) is not None or record_scope(fields[0].type) is not None
+                    or result != INT and result.kind != "pointer"
+                    or pointer_signature(result) is not None or record_scope(result) is not None):
+                raise BootstrapError("native callback signature has one native pointer input and int or native pointer result", expr.token)
+            argument = self.saved(self.expression(expr.args[2], fields[0].type))
+            if argument.type.kind != "pointer":
+                raise BootstrapError("native callback payload must be an explicit pointer", expr.args[2].token)
+            self.b.compatible(fields[0].type, argument, expr.args[2].token)
+            if signature not in self.b.callback_signatures:
+                self.b.callback_signatures.append(signature)
+            self.b.uses_callbacks = True
+            return Value(f"lm_callback_create(e, {target.code}, (void *)({argument.code}), invoke_callback_{self.b.name(signature)})",
+                         Type("pointer", "", Type("c", "LmxCallback")))
         if self.is_builtin(expr.args[0], "length"):
             if len(expr.args) != 2 or expr.args[1].kind == "named":
                 raise BootstrapError("bootstrap length takes one Array value", expr.token)
@@ -1208,6 +1348,8 @@ class Body:
             return Value(f"{value.code}->length", SIZE)
         if path and path.startswith("c."):
             name = path[2:]
+            if name.startswith("lmx_callback_"):
+                self.b.uses_callbacks = True
             if name == "offsetof":
                 if len(expr.args) != 3:
                     raise BootstrapError("c.offsetof takes a described C TYPE and a field name", expr.token)
@@ -1252,7 +1394,7 @@ class Body:
                         pass
                 typ = self.type_of(argument)
                 return Value(self.b.sizeof_type(typ), SIZE)
-            typ = C_RETURNS.get(name)
+            typ = self.atomic_type(expr) if name in C_ATOMIC else C_RETURNS.get(name)
             if typ is None:
                 raise BootstrapError(f"C function c.{name} needs an explicit bootstrap ABI description", expr.token)
             arguments = []
@@ -1496,7 +1638,7 @@ class Body:
                         value = None
                     initializer = f" = {self.b.convert(field.type, value, tokens[0])}" if value is not None else ""
                     self.line(f"{self.b.ctype(field.type)} {name}{initializer};")
-                    self.locals[field.name] = Value(name, field.type, "&" + name)
+                    self.locals[field.name] = Value(name, field.type, "&" + name, field)
                 else:
                     if statement.children:
                         raise BootstrapError("nested executable receiver is outside the bootstrap subset", tokens[0])

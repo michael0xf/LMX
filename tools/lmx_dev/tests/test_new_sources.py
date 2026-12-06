@@ -3,6 +3,7 @@ from contextlib import contextmanager
 import json
 from pathlib import Path
 import shutil
+import sqlite3
 import sys
 import tempfile
 import unittest
@@ -52,6 +53,15 @@ class NewSourceTests(unittest.TestCase):
                 self.assertEqual((run / "closure.json").exists(), phase == "translate")
                 self.assertEqual(json.loads(Path(answer["receipt"]).read_text()), answer)
                 self.assertFalse((self.root / "must-not-execute").exists())
+                self.assertEqual(answer["catalogue"]["filesUpdated"], 1)
+                self.assertEqual(answer["catalogue"]["producer"], answer["bootstrapProducerSha256"])
+                with sqlite3.connect(self.root / answer["catalogue"]["path"]) as db:
+                    self.assertEqual(db.execute('SELECT phase FROM file').fetchone()[0], phase)
+                    self.assertGreater(db.execute('SELECT count(*) FROM node').fetchone()[0], 0)
+                    if phase != "syntax":
+                        self.assertGreater(db.execute('SELECT count(*) FROM decl').fetchone()[0], 0)
+                    if phase == "translate":
+                        self.assertGreater(db.execute('SELECT count(*) FROM csym').fetchone()[0], 0)
         self.assertFalse(self.config.exists(), "source checks must not manufacture a legacy config or permit")
 
     def test_actual_bootstrap_diagnostics_and_unsupported_form_not_silently_passed(self):
@@ -59,7 +69,7 @@ class NewSourceTests(unittest.TestCase):
         answer = self.check("static")
         self.assertEqual(answer["result"], "rejected", answer)
         self.assertEqual(answer["diagnosticCount"], 1)
-        self.assertEqual(answer["diagnostics"][0]["file"], "check.lm2")
+        self.assertEqual(answer["diagnostics"][0]["file"], self.source.relative_to(self.root).as_posix())
         self.assertGreater(answer["diagnostics"][0]["line"], 1)
         self.source.write_text("Check:\n    run:\n        copy(@Check)\n")
         self.assertEqual(self.check("static")["result"], "rejected")
@@ -94,7 +104,7 @@ class NewSourceTests(unittest.TestCase):
         self.assertEqual(answer["result"], "passed", answer)
         self.assertEqual(len(answer["sourceFiles"]), 2)
         bad = self.area / "unused.lm2"
-        bad.write_text("Unused:\n    fn: stale\n")
+        bad.write_text("Unused:\n    value: (\n")
         self.assertEqual(self.check("static")["result"], "rejected")
         write_json(self.manifest, {"format": "lmx-bootstrap-check-1", "inputs": ["../../../outside.lm2"]})
         with self.assertRaises(ValueError):
@@ -194,16 +204,21 @@ class BootstrapProtocolTests(unittest.IsolatedAsyncioTestCase):
                                        cwd=str(fixture.root))
             async with Client(transport) as client:
                 listed = {tool.name: tool for tool in await client.list_tools()}
-                self.assertEqual(set(listed), {"get_spec_rule", "check_file", "bootstrap", "service_status"})
+                self.assertEqual(set(listed), {"get_spec_rule", "check_file", "bootstrap", "service_status", "check_docs_edit",
+                                              "catalogue_build", "query_catalogue", "check_doc_examples", "graph_diff"})
                 self.assertIn("entry", listed["check_file"].inputSchema["properties"])
                 answer = await client.call_tool("service_status", {})
                 self.assertEqual(answer.data["sourceChecks"]["name"], "python-bootstrap")
                 for phase in ("syntax", "static", "translate"):
                     answer = await client.call_tool("check_file", {"file": str(fixture.source), "phase": phase})
                     self.assertEqual(answer.data["result"], "passed", answer)
+                    self.assertEqual(answer.data["catalogue"]["filesUpdated"], 1)
+                    self.assertEqual(answer.data["catalogue"]["producer"], answer.data["bootstrapProducerSha256"])
+                    self.assertEqual(answer.data["catalogue"]["path"], "build2/lmx_dev/catalogue/catalogue.sqlite")
                 fixture.source.write_text("Check:\n    return: int\n    run:\n        return: missing()\n")
                 answer = await client.call_tool("check_file", {"file": str(fixture.source), "phase": "static"})
                 self.assertEqual(answer.data["result"], "rejected")
+                self.assertEqual(answer.data["diagnostics"][0]["file"], fixture.source.relative_to(fixture.root).as_posix())
                 self.assertEqual(answer.meta["lmx-dev/incident"]["kind"], "sourceRejected")
                 self.assertFalse((fixture.root / "must-not-execute").exists())
         finally:

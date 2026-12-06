@@ -76,10 +76,21 @@ class Program:
     source_statements: dict[str, list[Statement]] = field(default_factory=dict)
     source_texts: dict[str, str] = field(default_factory=dict)
     c_layouts: dict[str, CLayout] = field(default_factory=dict)
+    c_tls: dict[str, Field] = field(default_factory=dict)
     c_registry_scopes: set[Scope] = field(default_factory=set)
     semantic_closers: set[int] = field(default_factory=set)
     data_forms: set[int] = field(default_factory=set)
     code_calls: dict[int, Expr] = field(default_factory=dict)
+    resolutions: list[tuple[Token, str, Any]] = field(default_factory=list, repr=False)
+    resolution_keys: set[tuple[str, int, int, str, int]] = field(default_factory=set, repr=False)
+
+    def record_resolution(self, token: Token, spelling: str, target: Any) -> None:
+        # These are source facts for export, not invocation events. The key is
+        # the exact occurrence/target identity already used by catalogue.py.
+        key = (token.source, token.line, token.column, spelling, id(target))
+        if key not in self.resolution_keys:
+            self.resolution_keys.add(key)
+            self.resolutions.append((token, spelling, target))
 
 
 SCALARS = frozenset({
@@ -88,6 +99,11 @@ SCALARS = frozenset({
     "ldouble", "size_t", "ssize_t", "ptrdiff_t", "intptr_t", "uintptr_t", "wchar_t",
     "int8_t", "uint8_t", "int16_t", "uint16_t", "int32_t", "uint32_t", "int64_t", "uint64_t",
 })
+FOREIGN_TYPES = frozenset({"FILE", "pthread_t", "pthread_mutex_t", "pthread_mutexattr_t",
+                           "pthread_cond_t", "pthread_condattr_t", "time_t", "clockid_t", "timespec",
+                           "DWORD", "BOOL", "HANDLE", "ULONGLONG", "CRITICAL_SECTION",
+                           "CONDITION_VARIABLE", "LmxCallback", "LmxPosixCallback", "LmxWin32Callback"})
+FOREIGN_MEMBERS = {"timespec": {"tv_sec": Type("c", "time_t"), "tv_nsec": Type("scalar", "long")}}
 UNSUPPORTED_RECEIVERS = frozenset({
     "fn", "sub", "fncall", "test", "satisfies", "copy", "merge", "import", "throw", "catch",
     "dynamic", "required", "private", "print", "for", "switch", "try", "finally", "prefix", "infix",
@@ -201,6 +217,8 @@ def resolve(scope: Scope, pathstr: str, program: Program | None = None,
         current = _member(owner, part)
         if current is None:
             raise BootstrapError(f"unknown field {part!r} in {pathstr!r}", _token(scope))
+    if token is not None and program is not None:
+        program.record_resolution(token, pathstr, current)
     return current
 
 
@@ -316,10 +334,10 @@ def parse_type(tokens: list[Token], scope: Scope, program: Program | None = None
             return Type("void", "void"), pos
         if len(path_tokens) == 1 and name in SCALARS:
             return Type("scalar", name), pos
-        if len(path_tokens) >= 3 and path_tokens[0].text == "c" and path_tokens[1].text == ".":
-            if len(path_tokens) != 3:
+        if name.startswith("c."):
+            if len(path_tokens) != 1 or not re.fullmatch(r"c\.[A-Za-z_][A-Za-z_0-9]*", name):
                 raise BootstrapError("a C TYPE must name one C identifier", token)
-            return Type("c", _name(path_tokens[2])), pos
+            return Type("c", name[2:]), pos
         if any(t.text == "." for t in path_tokens):
             raise BootstrapError("declared TYPE paths use a backslash", token)
         target = resolve(scope, "\\".join(_path_parts(path_tokens)), program)
@@ -339,9 +357,17 @@ def method_parameters(method: Scope) -> list[Field]:
     return list(method.parent.fields.values()) if method.parent is not None else []
 
 
-def _reject_receiver(stmt: Statement) -> None:
+def _reject_receiver(stmt: Statement, scope: Scope | None = None) -> None:
     colon = _top_index(stmt.tokens, ":")
     if colon == 1 and stmt.tokens[0].text in UNSUPPORTED_RECEIVERS:
+        if scope is not None:
+            try:
+                target = resolve(scope, stmt.tokens[0].text, token=stmt.tokens[0])
+            except BootstrapError:
+                pass
+            else:
+                if isinstance(target, (Scope, Field)):
+                    return
         raise BootstrapError(f"{stmt.tokens[0].text} is outside the bootstrap subset", stmt.tokens[0])
 
 
@@ -353,9 +379,9 @@ def _structure_name(stmt: Statement) -> str | None:
 
 
 def _collect(stmt: Statement, parent: Scope | None, index: int, program: Program) -> Scope:
-    _reject_receiver(stmt)
     name = _structure_name(stmt)
     if name is None:
+        _reject_receiver(stmt)
         raise BootstrapError("expected a package or named Structure", stmt.tokens[0])
     path = (name,) if parent is None else parent.path + (name,)
     scope = Scope(name, parent, stmt, path, index=index, statements=list(stmt.children), program=program)
@@ -366,7 +392,6 @@ def _collect(stmt: Statement, parent: Scope | None, index: int, program: Program
         # Frames can be repeated ordinary calls in an enclosing CODE context.
         parent.children.setdefault(name, scope)
     for ordinal, child in enumerate(stmt.children):
-        _reject_receiver(child)
         if _structure_name(child) is not None:
             _collect(child, scope, ordinal, program)
     return scope
@@ -395,6 +420,29 @@ def declaration(stmt: Statement, scope: Scope, program: Program | None = None,
 
 def _c_layout_receiver(stmt: Statement) -> bool:
     return [token.text for token in stmt.tokens] == ["sys", "\\", "c", "\\", "layout", ":"]
+
+
+def _c_tls_receiver(stmt: Statement) -> bool:
+    return [token.text for token in stmt.tokens] == ["sys", "\\", "c", "\\", "tls", ":"]
+
+
+def _prepare_c_tls(program: Program, root: Scope) -> None:
+    if root.name != "tls" or root.children:
+        raise BootstrapError("sys\\c\\tls: takes one tls group of scalar or native pointer fields", root.node.tokens[0])
+    for index, stmt in enumerate(root.statements):
+        item = declaration(stmt, root, program, index)
+        if item is None or item.type.kind not in ("scalar", "pointer"):
+            raise BootstrapError("a C TLS field needs a scalar or native pointer TYPE", stmt.tokens[0])
+        if (item.type.kind == "pointer" and isinstance(item.type.target, Type)
+                and item.type.target.kind not in ("void", "scalar", "c", "pointer")):
+            raise BootstrapError("C TLS does not capture an LMX DATA place", stmt.tokens[0])
+        if item.init is None or item.init.kind != "number" or item.init.value != "0":
+            raise BootstrapError("a bootstrap C TLS field has the explicit zero initializer", stmt.tokens[0])
+        if item.name in program.c_tls or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", item.name):
+            raise BootstrapError("a C TLS field needs a unique C identifier", stmt.tokens[0])
+        root.fields[item.name] = item
+        program.c_tls[item.name] = item
+        program.fields_by_node[id(stmt)] = item
 
 
 def _c_identifier(name: str, token: Token) -> None:
@@ -493,8 +541,10 @@ def _mark_calls(expr: Expr, scope: Scope) -> None:
 def _validate_block(statements: list[Statement], scope: Scope, program: Program,
                     *, direct: bool) -> None:
     declarations: set[str] = set()
+    consumed_data = any(child.is_method for child in scope.children.values())
     for index, stmt in enumerate(statements):
-        _reject_receiver(stmt)
+        if id(stmt) not in program.by_node and (scope.is_method or consumed_data):
+            _reject_receiver(stmt, scope)
         if (id(stmt) in program.by_node or id(stmt) in program.semantic_closers
                 or id(stmt) in program.data_forms or _top_index(stmt.tokens, "::") is not None):
             continue
@@ -543,8 +593,9 @@ def analyze(sources: list[tuple[str, str]], *, entry: str | None = None) -> Prog
         statements = parse_source(text, path)
         program.source_statements[path] = statements
         receivers = [stmt for stmt in statements if _c_layout_receiver(stmt)]
-        if len(receivers) > 1 or any(stmt.children for stmt in receivers):
-            raise BootstrapError("a C layout registry has one argument-free sys\\c\\layout: receiver", source=path)
+        tls_receivers = [stmt for stmt in statements if _c_tls_receiver(stmt)]
+        if len(receivers) + len(tls_receivers) > 1 or any(stmt.children for stmt in receivers + tls_receivers):
+            raise BootstrapError("a C registry has one argument-free sys\\c\\layout: or sys\\c\\tls: receiver", source=path)
         roots: list[Scope] = []
         for index, stmt in enumerate(statements):
             if len(stmt.tokens) >= 2 and stmt.tokens[0].text == "include" and stmt.tokens[1].text == ":":
@@ -559,7 +610,7 @@ def analyze(sources: list[tuple[str, str]], *, entry: str | None = None) -> Prog
                 if header not in program.includes:
                     program.includes.append(header)
                 continue
-            if _c_layout_receiver(stmt):
+            if _c_layout_receiver(stmt) or _c_tls_receiver(stmt):
                 continue
             if len(stmt.tokens) > 2 and [t.text for t in stmt.tokens[:2]] == ["end", ":"]:
                 # A root DATA Frame stays in the source graph. No parser
@@ -587,6 +638,11 @@ def analyze(sources: list[tuple[str, str]], *, entry: str | None = None) -> Prog
                 if scope.name in program.c_layouts:
                     raise BootstrapError(f"duplicate C layout {scope.name!r}", scope.node.tokens[0])
                 program.c_layouts[scope.name] = CLayout(scope.name, scope)
+        if tls_receivers:
+            for scope in program.scopes:
+                if scope.node.source == path:
+                    program.c_registry_scopes.add(scope)
+            _prepare_c_tls(program, roots[0])
 
     _prepare_c_layouts(program)
 

@@ -1,0 +1,11 @@
+Gate:
+    place:
+        @int: word
+        enter:
+            int: acquired 0
+            while: acquired = 0
+                if: c.__atomic_load_n(word; c.__ATOMIC_RELAXED) = 0
+                    if: c.__atomic_exchange_n(word; 1; c.__ATOMIC_ACQUIRE) = 0
+                        acquired := 1
+        leave:
+            c.__atomic_store_n(word; 0; c.__ATOMIC_RELEASE)

@@ -1,119 +1,164 @@
-# Продолжение черновика ядра для Opus
+# Продолжение черновика ядра
 
-Поручение автора: написать черновик нового ядра в отдельной директории `lmx-dev/`, проверить
-Python-затравкой и подготовить продолжение для Opus. `src/` остаётся деревом уже проверенной самосборки.
-Эта передача описывает состояние файлов и проверки; она не является сообщением, отправленным внешнему
-исполнителю, или приёмкой B1.
+Исходники нового ядра остаются в `lmx-dev/kernel-draft/`. `src/` предназначен для принятого
+замыкания самосборки. Эта передача описывает код и порядок проверки; она не является
+отправленным другому исполнителю сообщением или приёмкой B1.
 
 ## Точка продолжения
 
-- Исходники и программы проверок: [kernel/](kernel/) и [tests/](tests/).
-- Входное замыкание: [bootstrap-check.json](bootstrap-check.json), все `.lm2` этих двух каталогов.
-- Основания переноса: [PORTING.md](PORTING.md), [module-ledger.json](module-ledger.json).
-- Фактические результаты, команды и ограничения: [VERIFICATION.md](VERIFICATION.md).
-- Общий порядок: [этапы 0–7](../../work_plan.md#stages),
-  [план Astra](../../design/astra/work_plan.md), [CORE](../../docs/spec/CORE.md#kernel-from-scratch).
+- [kernel/](kernel/) и [tests/](tests/) — единственные редактируемые исходники данного черновика.
+- [bootstrap-check.json](bootstrap-check.json) — весь source closure.
+- [PORTING.md](PORTING.md) и [module-ledger.json](module-ledger.json) — точный donor, механизмы и открытые обязанности.
+- [VERIFICATION.md](VERIFICATION.md) — source/native verdict и хеши входов/producer.
+- [План Astra](../../design/astra/work_plan.md), [общие этапы](../../work_plan.md#stages), [CORE](../../docs/spec/CORE.md#kernel-from-scratch).
 
-База описи старого кода — `ec8cd47d66f29ec427b6e62feaceaff95922f0eb`. В описи 76 старых модулей:
-11 `PARTIAL`, 65 `OPEN`, 0 `COMPLETE`. У 60 ещё требуется предметно прочитать механизм и его потребителей;
-название предлагаемого компонента в этих строках не является принятым соответствием.
+База донора — `74a9cd6c880d872e2c3d12a605a213e89b4c9995`. Восстановлено эффективное s5-дерево
+по `start_pf_s5.sh`, включая закреплённый base stage и последовательность overlays.
+Опись содержит 78 поддерживаемых runtime-модулей. Каждый source связан с Git blob, SHA
+и цепочкой наложений. Отдельный L1-донор доставки также указан. Произвольный файл из
+старого `selfbuild/` не заменяет эффективный donor без проверки его байтов.
 
-## Сохраняемые договоры
+Состояния PARTIAL/MAPPED подтверждают конкретный перенос и прочитанный механизм;
+они не означают принятия всего прежнего модуля. Счётчики находятся в ledger. Старые
+проверки `win-s5-19` и прежнего маленького черновика не наследуются переработанной версией.
 
-1. Все выданные записи идут через один поток chunks. Непосредственный TypeRef стоит перед payload;
-   TYPE читается из этой записи. Адресные интервалы отвечают только за владельца.
-2. TYPE и служебные таблицы — обычные LMX-данные. Начальный цикл из 12 описаний конечен и связывается
-   до публикации готовой арены. Числового реестра TYPE нет.
-3. Header содержит `parent`, `length`, `storage`. Имена, reserve, native-ассоциации и состояние
-   canonical/supervisor/children находятся в отдельных типизированных записях графа.
-4. Методы группируются по полному DATA. Вложенный helper получает внешние места лексически;
-   повторный вход изменяет общий DATA. Нужный после рекурсии вход сохраняется в CODE local.
-5. Служебные C-объявления получаются из [layout.lm2](kernel/layout.lm2). Новый authored C/L1 header
-   не нужен. Для нативной границы используются фактические sizeof/offsetof/alignment.
-6. При `independent: immutable` допущенная ветвь остаётся в исходной арене по прежнему адресу.
-   Каждый созданный экземпляр удерживается владельцем до уничтожения его арены. R0 следует общему
-   правилу. Этот договор нельзя заменить глубоким копированием при merge или освобождением по числу
-   заимствований.
-7. Парсер строит вложенность по отступам, оставляет `return`/`end` обычными узлами и сохраняет соседство.
-   DATA и CODE допускают выход на любое число уровней без обязательного закрывающего маркера.
-   `---` из 3–80 дефисов сохраняет роль; `end` обрабатывает семантический потребитель.
-   В CODE обычная форма Structure является вызовом, а return действует на написанном месте.
-   В DATA return описывает результат. Return не выполняет роль trailer и не присоединяется к
-   предыдущему определению или вызову.
+## Договоры, которые сохраняются при расширении
 
-Последний пункт следует окончательному уточнению автора от 6 декабря. Автор подтвердил валидность
-исходной формы в `Arrays\capacity\read`:
+1. Один stream стабильных чанков. TypeRef непосредственно перед value; размер и alignment
+   задаёт описание. Интервал отвечает за принадлежность, а TYPE читается из записи.
+2. TYPE и служебные таблицы — обычные данные. Начальный цикл конечен, family — адрес первичного
+   описания. Общий изменяемый canonical TYPE/name context защищён Gate, публикация чанков
+   согласована с чтением принадлежности. Storage принадлежит своему значению и не имеет
+   дополнительного TYPE.
+3. Базовая запись `lmx` (нативное представление `c.lmx`) содержит `parent`, `length`, `storage`. Message имеет четыре поля; Thread сохраняет
+   этот префикс. Надзор — `Thread.parent` и единственный Array `Thread.children`. Арена
+   не хранит счётчик детей или второе дерево надзора.
+4. Running, success и handoff_ready — независимые relaxed atomics. В отдельном общем handshake
+   родитель отвечает через свой единственный `children`, обновляя `Thread.alive` ребёнка.
+   Это правило каждой пары родитель/ребёнок. Первая stop-метка сохраняется, inherited
+   deadline не начинает новый отсчёт. R0 использует те же механизмы.
+5. Методы группируются по полному DATA; вложенные срезы получают внешний кадр лексически.
+   Повторный вход меняет общие места, нужные прежние значения сохраняются в CODE locals.
+6. C layouts и callback ABI порождаются из LMX-фактов. Нативная дверь выполняет машинное
+   действие, а Thread/mail/ownership policy остаётся в LMX. `c.*`/`py.*` — атомы, поле
+   нативной записи за местом LMX пишется `p\field`.
+7. Independent immutable ветвь после допуска сохраняет исходный адрес и арену при merge.
+   Каждое вхождение удерживается до смерти владельца; GC не обходит содержимое ветви.
+   Ребёнок не переживает владельца сохранённой внешней ссылки. Физическая Retention proof появляется
+   после semantic admission; она не заменяет общий qualifier.
+8. Языковой copy переносит адреса корневых slots, сохраняя parent целей. GraphTransfer —
+   внутреннее глубокое конструирование с единым map, используемое переносом и будущим merge.
+9. Collector сохраняет живые адреса; при ошибке mark не делает pruning/sweep. Continuations
+   и RootHandle имеют явные ordinary execution tokens вне пользовательского Message.graph.
+   Checkpoint откатывает незавершённое выделение/публикацию и не отменяет старые эффекты.
+   Изменённая retention/execution-root head запрещает rollback до освобождения памяти.
+10. Отступы строят graph. Return/end остаются обычными узлами, return действует на написанном
+    месте. Многоуровневый dedent допустим в DATA и CODE без обязательного closing marker;
+    `---` сохраняется, смысл end определяет семантический consumer.
+
+Например, `return` остаётся соседом всего if/else:
 
 ```lm2
 if: place = 0
-    \result := item.length
+    \result := item\length
 else:
     \result := \place
 return: 0
 ```
 
-Проверка должна оставлять `return: 0` после всего `if/else`. `---` между `else` и этим return не требуется.
-Действие явно написанных скобок, пустых строк и `---` сохраняется по их собственным правилам.
+## Написанные механизмы и открытые границы
 
-## Что уже есть и что ещё требуется
-
-| Компонент | Имеющаяся основа | Следующая обязанность |
+| Область | Имеющийся перенос | Продолжение |
 | --- | --- | --- |
-| Arena/records | Стабильные chunks, writer/restorer, TypeRef-only uninit, Header и slots | Mark/revert с таблицами, attachment, общий owner lookup и preflight внешних ссылок. |
-| Types | Первичные описания; pointer/Array/uninit/native-buffer interning; сохранение осей | Полные нормализованные модели, сигнатуры, квалификации, рекурсия, directed `satisfies` и conversions. Неподдержанные requirements пока отвергаются. |
-| Names | Канонические строки, slot names, Structure → declaration-slot | Подключение builder, масштабируемый индекс, перенос и удаление строк вместе с владельцем. |
-| Graph/tables | Конструктор Structure, физическая запись/копирование адресов, native/comment associations | Source builder, все written Frames/границы/комментарии, graph codec и полноценные consumers. |
-| Arrays | Плотные scalar/pointer элементы, fixed/dynamic оси, reserve/resize, assignment одинакового TYPE | Структурные элементы, общий допуск и преобразования, остальные операции и устойчивые правила ссылок при resize. |
-| Owner boundary | Открытие процесса/детей, обычное root-state, запрет уничтожить родителя с детьми | Настоящие Message/Thread, roots, permission/qualification, mail, turns, adopt, merge, сохранение и GC. |
-| Parser/semantic completion | Исправленная Python-затравка служит временным проверяющим инструментом | Перенести P0 и semantic checker на LMX через тот же чистый граф. Наличие Python parser не закрывает kernel parser. |
-| Binding/interpreter/translator | Различающие программы DATA/places исполняются после перевода затравкой | Общие механизмы ядра, source pipeline и первая собственная генерация; затем B1/B2/B3. |
+| Физическая основа | Named views, единый stream, TypeRef-only uninit, Header/slots, checkpoint и attach | Остальные value families и consumers; более точный и быстрый owner lookup. |
+| Types/names | Защищённый canonical context, pointer/Array/uninit, оси, slot/declaration names | Full requirements/models, directed satisfies/implements/conversion, local-model lifetime и индекс. |
+| Arrays/graph | Плотные primitive/pointer Arrays, reserve/resize/assignment, имена и metadata | By-value composites, used/selectors, source builder/codec и language-level consumers. |
+| Message/Thread | Реальные записи, schedule/turn, children/prepared, stop/deadline, managers/OS lanes, settle/orphan; текущие нативные cases прошли | Расширять взаимодействия и переносить непокрытые source consumers. |
+| Mail/service | Donor/target pair, monitors/cursor, staged publication, stable registry, ordinary Thread delivery | Полный language-level send/receive consumer, persistence и внешнее адресование. |
+| Ownership/retention | Общий physical map, циклы/sharing, preflight/reparent, explicit external preparation | Source qualifier, full merge/implements proof tables, by-value arrays и wire restoration. |
+| Collection | Typed worklists, strong roots/inbox snapshot, weak fixed point, retained proofs, stable chunk sweep | Более точное отделение ключей в живом чанке и поддержка остальных interior/dense forms. |
+| Executor | R0 через ordinary child construction, host settings/exit письма и общий lifecycle | Полный source program consumer; finite exit admission не заменяет implements. |
+| Parser/binding/interpreter/translator | Временная Python-затравка переводит написанные формы | Перенести эти компоненты в само ядро, получить собственную генерацию и самосборку. |
 
-`Graph\slot\put` и `Tables\installation\install` — внутренние операции при уже допустимых входах.
-Их текущие проверки не доказывают время жизни произвольной внешней ссылки. До подключения language-level
-copy/merge/adopt нужен общий preflight по владельцам и квалификациям. Минимальный parent counter также
-не является реализацией `Thread.children` или протокола сообщений.
+Неподдержанный GC interior pointer или dense composite возвращает partial до изменения
+weak chains и освобождения чанков. Внешняя подготовка plain Message получает явный view
+текущего Thread для происхождения известных immutable-ветвей. Неизвестные mutable ссылки
+и физические Thread/native адреса на внешней границе отвергаются. Этот API не является
+сетевым протоколом и не восстанавливает canonical types другого процесса.
 
-## Следующие изменения по порядку зависимостей
+При присоединении арены неуспешного ребёнка сначала закрываются почта и lane, затем
+удаляется членство. Его Message остаётся завершённым снимком с прежними TYPE, graph,
+флагами и адресами; `slot.arena=0`, `state=done`. Следующий уровень join не получает
+указатель на уже освобождённый KernelArena. Отдельного реестра завершённых Thread нет.
+Самостоятельный stop и каскад ребёнок/внук прошли в текущем нативном прогоне
+`ThreadCheck`/`OwnershipCheck`; это конечные случаи, перечисленные в VERIFICATION.
 
-1. Повторить адресные проверки на применённом дереве и сверить отчёт с source/producer hashes.
-   Прочитать перенос механизма по старому символу и новым группам, не принимать `PARTIAL` за завершённый модуль.
-2. Дополнить общую основу теми TYPE/admission/place/owner операциями, которые реально нужны ближайшему
-   source closure. Для каждой добавленной формы сначала вывести различающее наблюдение из нормы.
-3. Перенести общий P0, единый square subparser и builder. Печатание/повторное чтение должно сохранять
-   Frames, группы и границы. После завершения разбора потребители читают один чистый граф.
-4. Перенести semantic checker и binding на этот граф. Участок о завершении обязательно сохраняет
-   parser-neutral `return`/`end`, обычное соседство if/else/return и свободный многоуровневый dedent
-   DATA и CODE. Явный end обрабатывается семантически; return сохраняет написанное место.
-   Общий DATA и places проверяются на тех же различающих примерах, включая рекурсию.
-5. Собрать минимальный замкнутый translator/tool. Зафиксировать фактический manifest, C ABI-факты,
-   external symbols и список build checks. Неподдержанный исполняемый build check должен остановить
-   перевод до принимаемого результата; его нельзя молча пропустить.
-6. После приёмки полного замыкания перенести источники в `src/`, получить B1, затем B2 и B3 на WSL Ubuntu.
-   Сравнить B2/B3 побайтно, восстановить seed в чистом клоне. Только после этого удалять временную затравку
-   и предусмотренные планом прежние деревья.
+## Приёмка текущего замыкания
 
-Это порядок зависимостей для продолжения; он не переоткрывает самовольно остальные проектные поручения.
-Граница текущей работы и приёмки остаётся в [общем плане](../../work_plan.md#kernel-draft-order-20261206).
+Подготовьте `build2/lmx_dev/acceptance-source-config.json` по
+[рецепту воспроизведения](VERIFICATION.md#reproduce). Полный source-проход требует
+бюджета 1800 секунд вместо обычных 300; рецепт сохраняет текущие lock, busy markers,
+ограничения памяти и состояние допуска.
+
+```sh
+python -B lmx-dev/bootstrap/check_kernel_draft.py --config build2/lmx_dev/acceptance-source-config.json --timeout 900
+```
+
+Один `DraftAcceptance\run` переводится через настоящую службу и компилируется один раз.
+Четырнадцать логических случаев выполняются изолированными процессами с выбранным
+`LMX_KERNEL_TEST_CASE`; исходный entry каждого case остаётся в расписке. Драйвер сверяет
+source/producer/manifest до и после, использует общий lock и пишет только в `build2/`.
+Для адресного повтора задаётся `--case`, например `--case mail --case executor_mail`.
+
+Служебный syntax/static/translate не исполняет программу. Native compiler и execution
+идут отдельными шагами драйвера; ожидаемый watchdog SIGABRT имеет отдельный контроль
+диагностики. Точные результаты и ограничения sanitizers берутся из VERIFICATION.
+Текущий отчёт `verification-20261206-184228-6313fbe88276` принят: **14/14 случаев**, `stale=false`,
+совпадающие снимки source/producer/manifest. Source-проход занял 544.49 с, сборка GCC с
+AddressSanitizer/UndefinedBehaviorSanitizer — 437.3 с. Проверка утечек отключена;
+полная самосборка и B1/B2/B3 в этот результат не входят.
+
+## Дальнейший порядок
+
+1. Сверить финальный отчёт с применённым деревом и повторить адресные cases при изменении
+   общих представлений или producer. Закрывать донорскую обязанность по наблюдению и её consumers.
+2. Дополнить TYPE/admission/place/owner операции, необходимые ближайшему source closure.
+   Для каждого добавления вывести различающий случай из нормы, сохраняя уже принятую модель.
+3. Перенести единый P0, square subparser и builder. Сохранять Frames, написанные parent,
+   комментарии, скобки и границы при печати/повторном чтении. Потребители читают один чистый graph.
+4. Перенести semantic checker и binding: общий DATA, lexical uninit, actual mapping, places,
+   return/end и явный compile/endturn. Синтаксический graph не получает роль до потребления.
+5. Собрать собственный translator/tool с точным manifest, ABI и списком build checks.
+   Если closure потребляет исполняемую проверку, её исполнитель входит в ту же сборку;
+   неподдержанную проверку нельзя молча пропускать.
+6. После приёмки полного замыкания перенести один источник в `src/`. Получить B1→B2→B3 на
+   WSL Ubuntu, сравнить B2/B3 побайтно, восстановить seed в чистом клоне. Затем удалять
+   временную затравку и прежние деревья по плану. Сейчас эти поколения не получены.
+
+### Физическая защита памяти — дальнейшая работа
+
+По уточнению автора в план входит подключение средств защиты памяти по владельцу арены
+и текущему актору. Shared immutable должны быть доступны только для чтения; чужие
+изменяемые данные — недоступны. Это касается и stepped-акторов на одной OS lane:
+граница прав меняется вместе с текущим актором, а не только с потоком ОС. Отдельно
+проверяются transfer/attach, нативные двери и служебные права надзора.
+
+Нынешняя реализация и её native проверки физическую изоляцию не предоставляют; общий
+source qualifier также остаётся открытым. Конкретная библиотека пока не выбрана.
+Ожидаемые проверки записаны в [дальнейшем плане](../../work_plan.md#actor-memory-protection-20261206).
 
 ## Служба разработки
 
-Активная реализация — `tools/lmx_dev/entry.py serve`, временно на Python. Клиентская конфигурация
-и launchers указывают на неё. Для файлов `src/` и `lmx-dev/` `check_file` автоматически выбирает
-Python-затравку и ближайший `bootstrap-check.json`; `entry` можно указать явно. Полный состав и хеши
-входов проверяются до и после операции. `syntax/static/translate` не запускают LMX или C-компилятор.
+Активная реализация — `tools/lmx_dev/entry.py serve`, временно Python. Для новых исходников
+она автоматически выбирает bootstrap и ближайший manifest. Её девять tools включают
+source checks, документационный аудит, live server status, catalogue/query, Markdown examples
+и graph diff. Каталог получает graph export того же прохода, а source/producer/entry/data-model
+снимок определяет свежесть строк. Документационный аудит сообщает существующие BOM, даже
+когда прочие validators проходят; найденные факты не скрываются ради общего PASS.
 
-Прежняя реализация сервера сохранена в
-[`previous-lmx-implementation/`](../../tools/lmx_dev/previous-lmx-implementation/README.md).
-Legacy producers, permit и общий machine lock сохранены; самостоятельные прикладные сборки используют
-свой предусмотренный slot. Переключение исходников и launchers не перезапускает уже открытые MCP-сессии
-на другой машине: при продолжении клиент запускает обновлённую конфигурацию.
-
-Для повторения native-проверок:
-
-```sh
-python -B lmx-dev/bootstrap/check_kernel_draft.py
-```
-
-Для одной изменённой области допускается `--case`, например `--case arrays`. Полный прогон всех
-шести программ нужен при изменении общего представления или producer, а не после каждого изменения
-текста. Новая проверка имеет отдельный каталог и расписку.
+После обновления файлов уже запущенная служба показывает stale. Reconnect запускает процесс
+из клиентской команды; при старой команде нужен перезапуск сессии. Подробности и фактические
+stdio проверки — в [документации службы](../../tools/lmx_dev/README.md) и
+[её отчёте](../../tools/lmx_dev/VERIFICATION.md). Legacy implementation сохранена в
+`tools/lmx_dev/previous-lmx-implementation/`; её permit/window и прикладной slot не подменяют
+проверки новой линии.

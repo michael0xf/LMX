@@ -1,0 +1,266 @@
+include: "<string.h>"
+include: "<stdint.h>"
+
+Service:
+    status:
+        int: ok 0
+        int: invalid 1
+        int: full 2
+        int: duplicate 3
+        int: missing 4
+    reference:
+        @c.lmx: service
+        return: @c.ServiceFields
+        fields:
+            if: service = 0 || service\length != c.sizeof(c.ServiceFields) / c.sizeof(@) || service\storage = 0
+                return: 0
+            return: (cast: (@c.ServiceFields) service\storage)
+    arena:
+        @c.KernelArena: arena
+        return: @c.lmx
+        create:
+            if: arena = 0
+                return: 0
+            @c.lmx: service RuntimeRecords\shape\create(arena; arena\root; c.sizeof(c.ServiceFields) / c.sizeof(@))
+            if: service = 0
+                return: 0
+            @c.ServiceFields: fields (cast: (@c.ServiceFields) service\storage)
+            @c.lmx: entries RuntimeRecords\array\create(arena; service; 0U)
+            if: entries = 0
+                return: 0
+            fields\entries := RuntimeRecords\pointer\make(arena; entries)
+            fields\count := RuntimeRecords\number\make(arena; 0U)
+            if: RuntimeRecords\fields\complete(service) = 0
+                return: 0
+            return: service
+    comparison:
+        @: left
+        @: right
+        return: int
+        order:
+            if: left = right
+                return: 0
+            if: (cast: (uintptr_t) left) < (cast: (uintptr_t) right)
+                return: -1
+            return: 1
+    allocation:
+        @c.KernelArena: arena
+        @c.lmx: service
+        size_t: need
+        return: int
+        reserve:
+            @c.ServiceFields: fields reference\fields(service)
+            if: arena = 0 || fields = 0
+                return: status\invalid
+            @c.lmx: entries (cast: (@c.lmx) \fields\entries)
+            if: entries = 0
+                return: status\invalid
+            if: need <= entries\length
+                return: status\ok
+            size_t: capacity entries\length
+            if: capacity = 0U
+                capacity := 4U
+            while: capacity < need
+                if: capacity > (cast: (size_t) -1) / 2U
+                    return: status\full
+                capacity := capacity * 2U
+            if: capacity > (cast: (size_t) -1) / c.sizeof(@)
+                return: status\full
+            size_t: old_capacity entries\length
+            if: Arrays\size\resize(arena; entries; capacity) != 0
+                return: status\full
+            @@: slots (cast: (@@) entries\storage)
+            c.memset(@slots[old_capacity]; 0; (capacity - old_capacity) * c.sizeof(@))
+            return: status\ok
+    value:
+        @c.lmx: service
+        return: int
+        open:
+            @c.ServiceFields: fields reference\fields(service)
+            if: fields = 0 || \fields\count != 0U
+                return: status\invalid
+            @c.lmx: entries (cast: (@c.lmx) \fields\entries)
+            if: entries = 0 || entries\length != 0U || entries\storage != 0
+                return: status\invalid
+            return: status\ok
+        release:
+            @c.ServiceFields: fields reference\fields(service)
+            if: fields = 0 || \fields\count != 0U
+                return: status\invalid
+            @c.lmx: entries (cast: (@c.lmx) \fields\entries)
+            if: entries = 0
+                return: status\invalid
+            entries\length := 0U
+            entries\storage := 0
+            return: status\ok
+    population:
+        @c.lmx: service
+        return: size_t
+        count:
+            @c.ServiceFields: fields reference\fields(service)
+            if: fields = 0
+                return: 0U
+            return: \fields\count
+    position:
+        @c.lmx: service
+        size_t: index
+        return: @c.lmx
+        at:
+            @c.ServiceFields: fields reference\fields(service)
+            if: fields = 0 || index >= \fields\count
+                return: 0
+            @c.lmx: entries (cast: (@c.lmx) \fields\entries)
+            @@: slots (cast: (@@) entries\storage)
+            @c.lmx: row (cast: (@c.lmx) slots[index])
+            @c.ServiceEntryFields: entry (cast: (@c.ServiceEntryFields) row\storage)
+            return: (cast: (@c.lmx) \entry\target)
+    point:
+        @c.lmx: service
+        @: address
+        return: size_t
+        lower:
+            @c.ServiceFields: fields reference\fields(service)
+            if: fields = 0
+                return: 0U
+            @c.lmx: entries (cast: (@c.lmx) \fields\entries)
+            if: entries = 0
+                return: 0U
+            @@: slots (cast: (@@) entries\storage)
+            size_t: low 0U
+            size_t: high \fields\count
+            while: low < high
+                size_t: middle low + (high - low) / 2U
+                @c.lmx: row (cast: (@c.lmx) slots[middle])
+                @c.ServiceEntryFields: entry (cast: (@c.ServiceEntryFields) row\storage)
+                if: comparison\order(\entry\address; address) < 0
+                    low := middle + 1U
+                else:
+                    high := middle
+            return: low
+    key:
+        @c.lmx: service
+        @: address
+        return: @c.lmx
+        row:
+            @c.ServiceFields: fields reference\fields(service)
+            if: fields = 0 || address = 0
+                return: 0
+            size_t: at point\lower(service; address)
+            if: at >= \fields\count
+                return: 0
+            @c.lmx: entries (cast: (@c.lmx) \fields\entries)
+            @@: slots (cast: (@@) entries\storage)
+            @c.lmx: entry (cast: (@c.lmx) slots[at])
+            @c.ServiceEntryFields: value (cast: (@c.ServiceEntryFields) entry\storage)
+            if: \value\address != address
+                return: 0
+            return: entry
+        find:
+            @c.lmx: entry row()
+            if: entry = 0
+                return: 0
+            @c.ServiceEntryFields: fields (cast: (@c.ServiceEntryFields) entry\storage)
+            return: (cast: (@c.lmx) \fields\target)
+    registration:
+        @c.KernelArena: arena
+        @c.lmx: service
+        @c.lmx: target
+        @c.KernelArena: target_arena
+        return: int
+        register:
+            @c.ServiceFields: fields reference\fields(service)
+            if: arena = 0 || fields = 0 || target = 0 || target_arena = 0
+                return: status\invalid
+            if: Arena\value\owns(target_arena; (cast: (@byte) target)) = 0 || Message\value\is_thread(target) = 0
+                return: status\invalid
+            @c.ThreadFields: thread Thread\value\fields(target)
+            if: \thread\service != 0
+                if: \thread\service = service
+                    return: status\duplicate
+                return: status\invalid
+            if: \fields\count = (cast: (size_t) -1)
+                return: status\full
+            size_t: at point\lower(service; target)
+            if: key\row(service; target) != 0
+                return: status\duplicate
+            @c.lmx: entries (cast: (@c.lmx) \fields\entries)
+            @c.lmx: row RuntimeRecords\shape\create(arena; entries; c.sizeof(c.ServiceEntryFields) / c.sizeof(@))
+            if: row = 0
+                return: status\full
+            @c.ServiceEntryFields: entry (cast: (@c.ServiceEntryFields) row\storage)
+            entry\address := RuntimeRecords\pointer\make(arena; target)
+            entry\target := RuntimeRecords\pointer\make(arena; target)
+            entry\arena := RuntimeRecords\pointer\make(arena; target_arena)
+            entry\service := RuntimeRecords\pointer\make(arena; service)
+            if: RuntimeRecords\fields\complete(row) = 0
+                return: status\full
+            int: reserved allocation\reserve(arena; service; \fields\count + 1U)
+            if: reserved != status\ok
+                return: reserved
+            @@: slots (cast: (@@) entries\storage)
+            if: at < \fields\count
+                c.memmove(@slots[at + 1U]; @slots[at]; (\fields\count - at) * c.sizeof(@))
+            slots[at] := row
+            \fields\count := \fields\count + 1U
+            \thread\service := service
+            return: status\ok
+    target:
+        @c.lmx: service
+        @c.lmx: target
+        return: int
+        unregister:
+            @c.ServiceFields: fields reference\fields(service)
+            if: fields = 0 || target = 0
+                return: status\invalid
+            @c.lmx: row key\row(service; target)
+            if: row = 0
+                return: status\missing
+            @c.ServiceEntryFields: entry (cast: (@c.ServiceEntryFields) row\storage)
+            @c.KernelArena: home (cast: (@c.KernelArena) \entry\arena)
+            if: \entry\target != target || \entry\service != service || home = 0
+                return: status\invalid
+            if: Arena\value\owns(home; (cast: (@byte) target)) = 0 || Message\value\is_thread(target) = 0
+                return: status\invalid
+            @c.ThreadFields: thread Thread\value\fields(target)
+            if: \thread\service != service
+                return: status\invalid
+            size_t: at point\lower(service; target)
+            @c.lmx: entries (cast: (@c.lmx) \fields\entries)
+            @@: slots (cast: (@@) entries\storage)
+            if: at + 1U < \fields\count
+                c.memmove(@slots[at]; @slots[at + 1U]; (\fields\count - at - 1U) * c.sizeof(@))
+            \fields\count := \fields\count - 1U
+            slots[\fields\count] := 0
+            \thread\service := 0
+            return: status\ok
+    absent:
+        @c.KernelArena: letter_arena
+        return: int
+        release:
+            if: letter_arena != 0 && Ownership\arena\release(letter_arena) != 0
+                return: status\invalid
+            return: status\missing
+    delivery:
+        @c.lmx: service
+        @: address
+        @c.lmx: letter
+        @c.KernelArena: letter_arena
+        return: int
+        post:
+            if: service = 0 || address = 0 || letter = 0
+                return: status\invalid
+            @c.lmx: row key\row(service; address)
+            if: row = 0
+                return: absent\release(letter_arena)
+            @c.ServiceEntryFields: entry (cast: (@c.ServiceEntryFields) row\storage)
+            @c.lmx: target (cast: (@c.lmx) \entry\target)
+            @c.KernelArena: home (cast: (@c.KernelArena) \entry\arena)
+            if: target = 0 || home = 0
+                return: absent\release(letter_arena)
+            @c.ThreadFields: thread Thread\value\fields(target)
+            if: thread = 0 || \thread\mail = 0
+                return: absent\release(letter_arena)
+            @c.lmx: box (cast: (@c.lmx) \thread\mail)
+            if: Post\transfer\accept(home; box; letter; letter_arena) != Post\status\ok
+                return: status\invalid
+            return: status\ok

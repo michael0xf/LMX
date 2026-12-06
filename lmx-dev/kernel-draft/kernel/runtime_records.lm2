@@ -1,0 +1,81 @@
+include: "<string.h>"
+
+RuntimeRecords:
+    shape:
+        @c.KernelArena: arena
+        @c.lmx: parent
+        size_t: count
+        return: @c.lmx
+        create:
+            if: arena = 0 || arena\ready = 0
+                return: 0
+            @c.lmx: item Records\header\create(arena; Types\owner\structure(arena); parent; count)
+            if: item != 0 && count != 0U
+                c.memset(item\storage; 0; count * c.sizeof(@))
+            return: item
+    array:
+        @c.KernelArena: arena
+        @c.lmx: parent
+        size_t: count
+        return: @c.lmx
+        create:
+            if: arena = 0 || arena\ready = 0
+                return: 0
+            @c.lmx: axes Graph\shape\create(arena; arena\root; 1U)
+            if: axes = 0
+                return: 0
+            @byte: unknown Records\absent\intern(arena; Types\owner\absent_size(arena))
+            if: unknown = 0
+                return: 0
+            @@: axis_slots (cast: (@@) axes\storage)
+            axis_slots[0] := unknown
+            @c.lmx: description Types\array\intern(arena; Types\owner\pointer(arena); axes)
+            if: description = 0
+                return: 0
+            @c.lmx: item Arrays\value\create(arena; description; parent; count; 0)
+            if: item != 0 && count != 0U
+                c.memset(item\storage; 0; count * c.sizeof(@))
+            return: item
+    pointer:
+        @c.KernelArena: arena
+        @: value
+        return: @@
+        make:
+            return: (cast: (@@) Records\typed\write(arena; Types\owner\pointer(arena); @value))
+    number:
+        @c.KernelArena: arena
+        size_t: value
+        return: @size_t
+        make:
+            return: (cast: (@size_t) Records\typed\write(arena; Types\owner\size(arena); @value))
+    flag:
+        @c.KernelArena: arena
+        int: value
+        return: @int
+        make:
+            return: (cast: (@int) Records\typed\write(arena; Types\owner\integer(arena); @value))
+    unsigned_value:
+        @c.KernelArena: arena
+        uint: value
+        return: @uint
+        make:
+            return: (cast: (@uint) Records\typed\write(arena; Types\owner\unsigned_integer(arena); @value))
+    clock_value:
+        @c.KernelArena: arena
+        ulong: value
+        return: @ulong
+        make:
+            return: (cast: (@ulong) Records\typed\write(arena; Types\owner\long_integer(arena); @value))
+    fields:
+        @c.lmx: item
+        return: int
+        complete:
+            if: item = 0 || (item\length != 0U && item\storage = 0)
+                return: 0
+            @@: values (cast: (@@) item\storage)
+            size_t: index 0U
+            while: index < item\length
+                if: values[index] = 0
+                    return: 0
+                index += 1U
+            return: 1

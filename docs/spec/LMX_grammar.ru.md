@@ -49,7 +49,7 @@ P0 строит дерево исходника по отступам и общ�
 ```lmx
 @size_t: place reserve_query\find(arena; item)
 if: place = 0
-    \result := item.length
+    \result := item\length
 else:
     \result := \place
 return: 0

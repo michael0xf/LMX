@@ -49,7 +49,7 @@ In this method-body fragment, `if`, `else` and the last `return` are siblings:
 ```lmx
 @size_t: place reserve_query\find(arena; item)
 if: place = 0
-    \result := item.length
+    \result := item\length
 else:
     \result := \place
 return: 0

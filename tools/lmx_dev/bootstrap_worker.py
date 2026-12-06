@@ -19,6 +19,9 @@ def main() -> int:
     report = {"format": "lmx-bootstrap-validation-1", "result": "passed", "diagnostics": [],
               "diagnosticCount": 0, "diagnosticsOmitted": 0, "executesProgram": False}
     phase = request["phase"]
+    paths = [Path(path) for path in request["sources"]]
+    common = Path(os.path.commonpath([path.parent for path in paths]))
+    sources = [(path.relative_to(common).as_posix(), path.read_text(encoding="utf-8-sig")) for path in paths]
     code = 0
     try:
         if phase == "translate":
@@ -28,7 +31,8 @@ def main() -> int:
             with contextlib.redirect_stderr(errors):
                 code = bootstrap.main([*request["sources"], f"--entry={request['entry']}",
                                        "--data-model", request["data_model"], "-o", request["output"],
-                                       "--manifest", request["output_manifest"]])
+                                       "--manifest", request["output_manifest"],
+                                       "--catalogue-output", request["catalogue_output"]])
             if code:
                 message = errors.getvalue().strip()
                 entry_errors = {
@@ -54,12 +58,11 @@ def main() -> int:
             report["coverage"] = "The actual bootstrap.py entry emits C and its closure manifest. " \
                                  "No C compilation, test or application execution; not a kernel generation."
         else:
-            paths = [Path(path) for path in request["sources"]]
-            common = Path(os.path.commonpath([path.parent for path in paths]))
-            sources = [(path.relative_to(common).as_posix(), path.read_text(encoding="utf-8-sig")) for path in paths]
             if phase == "syntax":
+                trees = {}
                 for name, text in sources:
-                    parse_source(text, name)
+                    trees[name] = parse_source(text, name)
+                save_catalogue(request, sources, trees=trees)
                 report["coverage"] = "The bootstrap parser only. No name/type analysis, C generation or execution. " \
                                      "A syntax pass does not establish support by the semantic subset."
             else:
@@ -71,8 +74,28 @@ def main() -> int:
                                     "message": error.message, "phase": phase, "severity": "error",
                                     "code": None, "coordinateUnit": "bootstrap source coordinates"}])
         print(str(error), file=sys.stderr)
+    if code == 1 and request.get("catalogue_output") and not Path(request["catalogue_output"]).is_file():
+        # A refused semantic phase still contributes the exact syntax facts it
+        # can establish. This uses the same parser, never another grammar.
+        trees = {}
+        for name, text in sources:
+            try:
+                trees[name] = parse_source(text, name)
+            except BootstrapError:
+                pass
+        save_catalogue(request, sources, trees=trees, diagnostics=report["diagnostics"], phase="syntax")
     Path(request["report"]).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return code
+
+
+def save_catalogue(request, sources, **kwargs):
+    if not request.get("catalogue_output"):
+        return
+    from catalogue import export_graph
+    data = export_graph(sources, phase=kwargs.pop("phase", request["phase"]), **kwargs)
+    data["producer"] = request.get("producer")
+    Path(request["catalogue_output"]).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+                                                encoding="utf-8", newline="\n")
 
 
 def check_static(request, sources, report):
@@ -97,7 +120,9 @@ def check_static(request, sources, report):
     validate_entry(program, entries[0])
     # Some subset/admission checks live in lowering. Exercise them without
     # publishing C, invoking a compiler or running the body.
-    Backend(program, NumericABI.for_model(request["data_model"])).compile(entries[0], [])
+    backend = Backend(program, NumericABI.for_model(request["data_model"]))
+    backend.compile(entries[0], [])
+    save_catalogue(request, sources, program=program, backend=backend)
     report["coverage"] = "Complete bootstrap subset analysis and C lowering in memory, including " \
                          "selected-entry initialization flow. C is discarded; no C file, compiler, " \
                          "test or application execution. Not the complete language sys\\check."

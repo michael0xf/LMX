@@ -5,82 +5,85 @@ Names:
         @c.KernelArena: arena
         @char: bytes
         size_t: count
-        return: @c.KernelHeader
+        return: @c.lmx
         intern:
             if: arena = 0 || (bytes = 0 && count != 0U)
                 return: 0
-            @c.KernelArena: canonical Message\context\canonical(arena)
+            @c.KernelArena: canonical Types\context\canonical(arena)
             if: canonical = 0
                 return: 0
-            if: canonical != arena
-                return: intern(canonical; bytes; count)
-            @@: roots (cast: (@@) arena.root.storage)
-            @@: head_place (cast: (@@) roots[13])
-            @c.KernelHeader: head (cast: (@c.KernelHeader) \head_place)
-            @c.KernelHeader: entry head
-            while: entry != 0
-                @@: fields (cast: (@@) entry.storage)
-                @c.KernelHeader: existing (cast: (@c.KernelHeader) fields[0])
-                if: existing.length = count && (count = 0U || c.memcmp(existing.storage; bytes; count) = 0)
-                    return: existing
-                @@: next_place (cast: (@@) fields[1])
-                entry := (cast: (@c.KernelHeader) \next_place)
-            @c.KernelHeader: backing_type 0
-            if: count != 0U
-                backing_type := Types\buffer\intern(arena; count; 1U)
-                if: backing_type = 0
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) canonical\root\storage)
+            Gate\place\enter(roots\gate)
+            @c.lmx: result canonical_text\intern(canonical)
+            Gate\place\leave(roots\gate)
+            return: result
+        canonical_text:
+            @c.KernelArena: arena
+            return: @c.lmx
+            intern:
+                @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+                @@: head_place roots\names
+                @c.lmx: head (cast: (@c.lmx) \head_place)
+                @c.lmx: entry head
+                while: entry != 0
+                    @c.KernelLinkFields: fields (cast: (@c.KernelLinkFields) entry\storage)
+                    @c.lmx: existing fields\value
+                    if: existing\length = count && (count = 0U || c.memcmp(existing\storage; bytes; count) = 0)
+                        return: existing
+                    entry := (cast: (@c.lmx) \fields\next)
+                @c.lmx: spelling Records\header\create(arena; Types\owner\characters(arena); arena\root; count)
+                if: spelling = 0
                     return: 0
+                if: count != 0U
+                    c.memcpy(spelling\storage; bytes; count)
+                @c.lmx: added links\create(spelling; head)
+                if: added = 0
+                    return: 0
+                \head_place := added
+                return: spelling
             ---
-            @c.KernelHeader: spelling Records\header\create(arena; Types\owner\characters(arena); backing_type; 0; count)
-            if: spelling = 0
-                return: 0
-            if: count != 0U
-                c.memcpy(spelling.storage; bytes; count)
-            @c.KernelHeader: added links\create(spelling; head)
-            if: added = 0
-                return: 0
-            \head_place := added
-            return: spelling
-        ---
-        links:
-            @c.KernelHeader: spelling
-            @c.KernelHeader: next
-            return: @c.KernelHeader
-            create:
-                @: next_address next
-                @byte: next_record Records\typed\write(arena; Types\owner\pointer(arena); @next_address)
-                if: next_record = 0
-                    return: 0
-                @c.KernelHeader: backing_type Types\buffer\intern(arena; 2U * c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value))
-                if: backing_type = 0
-                    return: 0
-                @c.KernelHeader: entry Records\header\create(arena; Types\owner\structure(arena); backing_type; 0; 2U)
-                if: entry = 0
-                    return: 0
-                @@: fields (cast: (@@) entry.storage)
-                fields[0] := spelling
-                fields[1] := next_record
-                return: entry
+            links:
+                @c.lmx: spelling
+                @c.lmx: next
+                return: @c.lmx
+                create:
+                    @: next_address next
+                    @byte: next_record Records\typed\write(arena; Types\owner\pointer(arena); @next_address)
+                    if: next_record = 0
+                        return: 0
+                    @c.lmx: entry Records\header\create(arena; Types\owner\structure(arena); arena\root; c.sizeof(c.KernelLinkFields) / c.sizeof(@))
+                    if: entry = 0
+                        return: 0
+                    @c.KernelLinkFields: fields (cast: (@c.KernelLinkFields) entry\storage)
+                    fields\value := spelling
+                    fields\next := (cast: (@@) next_record)
+                    return: entry
     ---
     slot:
         @c.KernelArena: arena
         @@: slot
-        return: @c.KernelHeader
+        return: @c.lmx
         lookup:
+            if: arena = 0 || arena\root = 0 || slot = 0
+                return: 0
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            Gate\place\enter(roots\gate)
+            @c.lmx: result lookup_locked()
+            Gate\place\leave(roots\gate)
+            return: result
+        lookup_locked:
             if: arena = 0 || slot = 0
                 return: 0
-            if: arena.root = 0 || arena.root.length < 15U
+            if: arena\root = 0
                 return: 0
-            @@: roots (cast: (@@) arena.root.storage)
-            @@: head_place (cast: (@@) roots[14])
-            @c.KernelHeader: entry (cast: (@c.KernelHeader) \head_place)
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            @@: head_place roots\slot_names
+            @c.lmx: entry (cast: (@c.lmx) \head_place)
             while: entry != 0
-                @@: fields (cast: (@@) entry.storage)
-                @@: slot_place (cast: (@@) fields[0])
-                if: \slot_place = slot
-                    return: (cast: (@c.KernelHeader) fields[1])
-                @@: next_place (cast: (@@) fields[2])
-                entry := (cast: (@c.KernelHeader) \next_place)
+                @c.KernelAssociationFields: fields (cast: (@c.KernelAssociationFields) entry\storage)
+                if: \fields\key = slot
+                    return: (cast: (@c.lmx) fields\value)
+                entry := (cast: (@c.lmx) \fields\next)
             return: 0
     ---
     binding:
@@ -92,32 +95,41 @@ Names:
         bind:
             if: arena = 0 || slot = 0 || (bytes = 0 && count != 0U)
                 return: 1
-            if: arena.root = 0 || arena.root.length < 15U
+            if: arena\root = 0
                 return: 1
             if: Arena\address\owns(arena; (cast: (@byte) slot)) = 0
                 return: 1
-            @c.KernelHeader: existing Names\slot\lookup(arena; slot)
+            @c.lmx: existing Names\slot\lookup(arena; slot)
             if: existing != 0
-                if: existing.length = count && (count = 0U || c.memcmp(existing.storage; bytes; count) = 0)
+                if: existing\length = count && (count = 0U || c.memcmp(existing\storage; bytes; count) = 0)
                     return: 0
                 return: 1
+            if: Retention\record\contains(arena; (cast: (@byte) slot)) != 0
+                return: 1
             ---
-            @c.KernelHeader: spelling Names\text\intern(arena; bytes; count)
+            @c.lmx: spelling Names\text\intern(arena; bytes; count)
             if: spelling = 0
                 return: 1
-            @@: roots (cast: (@@) arena.root.storage)
-            @@: head_place (cast: (@@) roots[14])
-            @c.KernelHeader: head (cast: (@c.KernelHeader) \head_place)
-            @c.KernelHeader: added links\create(spelling; head)
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            Gate\place\enter(roots\gate)
+            existing := Names\slot\lookup_locked(arena; slot)
+            if: existing != 0
+                Gate\place\leave(roots\gate)
+                return: (cast: (int) (existing != spelling))
+            @@: head_place roots\slot_names
+            @c.lmx: head (cast: (@c.lmx) \head_place)
+            @c.lmx: added links\create(spelling; head)
             if: added = 0
+                Gate\place\leave(roots\gate)
                 return: 1
             \head_place := added
+            Gate\place\leave(roots\gate)
             return: 0
         ---
         links:
-            @c.KernelHeader: spelling
-            @c.KernelHeader: next
-            return: @c.KernelHeader
+            @c.lmx: spelling
+            @c.lmx: next
+            return: @c.lmx
             create:
                 @: slot_address slot
                 @: next_address next
@@ -127,50 +139,53 @@ Names:
                 @byte: next_record Records\typed\write(arena; Types\owner\pointer(arena); @next_address)
                 if: next_record = 0
                     return: 0
-                @c.KernelHeader: backing_type Types\buffer\intern(arena; 3U * c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value))
-                if: backing_type = 0
-                    return: 0
-                @c.KernelHeader: entry Records\header\create(arena; Types\owner\structure(arena); backing_type; 0; 3U)
+                @c.lmx: entry Records\header\create(arena; Types\owner\structure(arena); arena\root; c.sizeof(c.KernelAssociationFields) / c.sizeof(@))
                 if: entry = 0
                     return: 0
-                @@: fields (cast: (@@) entry.storage)
-                fields[0] := slot_record
-                fields[1] := spelling
-                fields[2] := next_record
+                @c.KernelAssociationFields: fields (cast: (@c.KernelAssociationFields) entry\storage)
+                fields\key := (cast: (@@) slot_record)
+                fields\value := spelling
+                fields\next := (cast: (@@) next_record)
                 return: entry
     ---
     structure:
         @c.KernelArena: arena
-        @c.KernelHeader: structure
+        @c.lmx: structure
         return: @@
         find:
+            if: arena = 0 || arena\root = 0 || structure = 0
+                return: 0
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            Gate\place\enter(roots\gate)
+            @@: result find_locked()
+            Gate\place\leave(roots\gate)
+            return: result
+        find_locked:
             if: arena = 0 || structure = 0
                 return: 0
-            if: arena.root = 0 || arena.root.length < 16U
+            if: arena\root = 0
                 return: 0
-            @@: roots (cast: (@@) arena.root.storage)
-            @@: head_place (cast: (@@) roots[15])
-            @c.KernelHeader: entry (cast: (@c.KernelHeader) \head_place)
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            @@: head_place roots\declarations
+            @c.lmx: entry (cast: (@c.lmx) \head_place)
             while: entry != 0
-                @@: fields (cast: (@@) entry.storage)
-                @@: structure_place (cast: (@@) fields[0])
-                if: \structure_place = structure
-                    @@: slot_place (cast: (@@) fields[1])
+                @c.KernelAssociationFields: fields (cast: (@c.KernelAssociationFields) entry\storage)
+                if: \fields\key = structure
+                    @@: slot_place (cast: (@@) fields\value)
                     return: (cast: (@@) \slot_place)
                 ---
-                @@: next_place (cast: (@@) fields[2])
-                entry := (cast: (@c.KernelHeader) \next_place)
+                entry := (cast: (@c.lmx) \fields\next)
             return: 0
     ---
     structure_slot:
         @c.KernelArena: arena
-        @c.KernelHeader: structure
+        @c.lmx: structure
         @@: slot
         return: int
         register:
             if: arena = 0 || structure = 0 || slot = 0
                 return: 1
-            if: arena.root = 0 || arena.root.length < 16U
+            if: arena\root = 0
                 return: 1
             if: Arena\address\owns(arena; (cast: (@byte) structure)) = 0 || Arena\address\owns(arena; (cast: (@byte) slot)) = 0
                 return: 1
@@ -181,18 +196,27 @@ Names:
             @@: existing Names\structure\find(arena; structure)
             if: existing != 0
                 return: (cast: (int) (existing != slot))
-            @@: roots (cast: (@@) arena.root.storage)
-            @@: head_place (cast: (@@) roots[15])
-            @c.KernelHeader: head (cast: (@c.KernelHeader) \head_place)
-            @c.KernelHeader: added links\create(head)
+            if: Retention\record\contains(arena; (cast: (@byte) structure)) != 0 || Retention\record\contains(arena; (cast: (@byte) slot)) != 0
+                return: 1
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            Gate\place\enter(roots\gate)
+            existing := Names\structure\find_locked(arena; structure)
+            if: existing != 0
+                Gate\place\leave(roots\gate)
+                return: (cast: (int) (existing != slot))
+            @@: head_place roots\declarations
+            @c.lmx: head (cast: (@c.lmx) \head_place)
+            @c.lmx: added links\create(head)
             if: added = 0
+                Gate\place\leave(roots\gate)
                 return: 1
             \head_place := added
+            Gate\place\leave(roots\gate)
             return: 0
         ---
         links:
-            @c.KernelHeader: next
-            return: @c.KernelHeader
+            @c.lmx: next
+            return: @c.lmx
             create:
                 @: structure_address structure
                 @: slot_address slot
@@ -206,14 +230,11 @@ Names:
                 @byte: next_record Records\typed\write(arena; Types\owner\pointer(arena); @next_address)
                 if: next_record = 0
                     return: 0
-                @c.KernelHeader: backing_type Types\buffer\intern(arena; 3U * c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value))
-                if: backing_type = 0
-                    return: 0
-                @c.KernelHeader: entry Records\header\create(arena; Types\owner\structure(arena); backing_type; 0; 3U)
+                @c.lmx: entry Records\header\create(arena; Types\owner\structure(arena); arena\root; c.sizeof(c.KernelAssociationFields) / c.sizeof(@))
                 if: entry = 0
                     return: 0
-                @@: fields (cast: (@@) entry.storage)
-                fields[0] := structure_record
-                fields[1] := slot_record
-                fields[2] := next_record
+                @c.KernelAssociationFields: fields (cast: (@c.KernelAssociationFields) entry\storage)
+                fields\key := (cast: (@@) structure_record)
+                fields\value := slot_record
+                fields\next := (cast: (@@) next_record)
                 return: entry

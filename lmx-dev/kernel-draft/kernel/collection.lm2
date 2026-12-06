@@ -1,0 +1,568 @@
+include: "<stdlib.h>"
+include: "<stdint.h>"
+include: "<string.h>"
+
+Collection:
+    owner:
+        @c.KernelArena: arena
+        @c.lmx: thread
+        return: int
+        collect:
+            if: arena = 0 || arena\root = 0 || arena\ready = 0 || Ownership\arena\valid_chain(arena) = 0
+                return: 1
+            @c.KernelArena: canonical Types\context\canonical(arena)
+            if: canonical = 0
+                return: 1
+            if: canonical = arena
+                return: 0
+            if: thread != 0 && (Message\value\is_thread(thread) = 0 || Arena\value\owns(arena; (cast: (@byte) thread)) = 0)
+                return: 1
+            @c.KernelArena: scratch Message\parent\open(canonical; 8192U)
+            if: scratch = 0
+                return: 1
+            @c.lmx: scratch_owner Message\arena_graph\plain(scratch; scratch\root)
+            if: scratch_owner = 0
+                Ownership\arena\release(scratch)
+                return: 1
+            @c.lmx: state creation\create(scratch; arena)
+            if: state = 0
+                Ownership\arena\release(scratch)
+                return: 1
+            int: result roots\mark(state; thread)
+            if: result = 0
+                result := Collection\state\finish(state)
+            if: Ownership\arena\release(scratch) != 0
+                return: 1
+            return: result
+    creation:
+        @c.KernelArena: scratch
+        @c.KernelArena: arena
+        return: @c.lmx
+        create:
+            @c.lmx: state RuntimeRecords\shape\create(scratch; scratch\root; c.sizeof(c.CollectionFields) / c.sizeof(@))
+            if: state = 0
+                return: 0
+            @c.CollectionFields: fields (cast: (@c.CollectionFields) state\storage)
+            @c.lmx: queue RuntimeRecords\array\create(scratch; state; 0U)
+            @c.lmx: visited RuntimeRecords\array\create(scratch; state; 0U)
+            @c.lmx: chunks RuntimeRecords\array\create(scratch; state; 0U)
+            if: queue = 0 || visited = 0 || chunks = 0
+                return: 0
+            size_t: budget 1U
+            @c.KernelChunk: chunk arena\first
+            while: chunk != 0
+                if: budget > (cast: (size_t) -1) - chunk\used / c.sizeof(c.lmx)
+                    return: 0
+                budget := budget + chunk\used / c.sizeof(c.lmx)
+                chunk := chunk\next
+            fields\arena := RuntimeRecords\pointer\make(scratch; arena)
+            fields\scratch := RuntimeRecords\pointer\make(scratch; scratch)
+            fields\queue := RuntimeRecords\pointer\make(scratch; queue)
+            fields\visited := RuntimeRecords\pointer\make(scratch; visited)
+            fields\chunks := RuntimeRecords\pointer\make(scratch; chunks)
+            fields\cursor := RuntimeRecords\number\make(scratch; 0U)
+            fields\budget := RuntimeRecords\number\make(scratch; budget)
+            if: RuntimeRecords\fields\complete(state) = 0
+                return: 0
+            return: state
+    set:
+        @c.lmx: values
+        @: value
+        return: int
+        contains:
+            if: values = 0
+                return: 0
+            @@: entries (cast: (@@) values\storage)
+            size_t: index 0U
+            while: index < values\length
+                if: entries[index] = value
+                    return: 1
+                index += 1U
+            return: 0
+    append:
+        @c.KernelArena: arena
+        @c.lmx: values
+        @: value
+        return: int
+        unique:
+            if: set\contains(values; value) != 0
+                return: 0
+            size_t: index values\length
+            if: index = (cast: (size_t) -1) || Arrays\size\resize(arena; values; index + 1U) != 0
+                return: 1
+            @@: entries (cast: (@@) values\storage)
+            entries[index] := value
+            return: 0
+    span:
+        @c.KernelArena: arena
+        @byte: address
+        size_t: count
+        return: @c.KernelChunk
+        find:
+            if: arena = 0 || address = 0
+                return: 0
+            uintptr_t: at (cast: (uintptr_t) address)
+            @c.KernelChunk: chunk c.__atomic_load_n(@arena\first; c.__ATOMIC_ACQUIRE)
+            while: chunk != 0
+                uintptr_t: first (cast: (uintptr_t) chunk\bytes)
+                if: at >= first
+                    uintptr_t: distance at - first
+                    if: distance <= chunk\used && count <= chunk\used - (cast: (size_t) distance)
+                        return: chunk
+                chunk := c.__atomic_load_n(@chunk\next; c.__ATOMIC_ACQUIRE)
+            return: 0
+    memory:
+        @c.lmx: state
+        @byte: address
+        size_t: count
+        return: int
+        keep:
+            @c.CollectionFields: fields (cast: (@c.CollectionFields) state\storage)
+            @c.KernelArena: arena (cast: (@c.KernelArena) \fields\arena)
+            @c.KernelChunk: chunk span\find(arena; address; count)
+            if: chunk = 0
+                return: 1
+            return: append\unique((cast: (@c.KernelArena) \fields\scratch); (cast: (@c.lmx) \fields\chunks); chunk)
+    membership:
+        @c.lmx: state
+        @: address
+        return: int
+        live:
+            @c.CollectionFields: fields (cast: (@c.CollectionFields) state\storage)
+            @c.KernelChunk: chunk span\find((cast: (@c.KernelArena) \fields\arena); (cast: (@byte) address); 1U)
+            if: chunk = 0 && (cast: (uintptr_t) address) >= c.sizeof(@)
+                chunk := span\find((cast: (@c.KernelArena) \fields\arena); (cast: (@byte) address) - c.sizeof(@); c.sizeof(@))
+            if: chunk = 0
+                return: 0
+            return: set\contains((cast: (@c.lmx) \fields\chunks); chunk)
+    description:
+        @c.KernelArena: arena
+        @c.lmx: item
+        return: int
+        known:
+            if: item = 0
+                return: 0
+            @c.KernelArena: canonical Types\context\canonical(arena)
+            if: canonical = 0 || canonical\root = 0
+                return: 0
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) canonical\root\storage)
+            if: item = roots\meta || item = roots\size || item = roots\pointer || item = roots\structure || item = roots\character || item = roots\integer || item = roots\unsigned_integer || item = roots\long_integer || item = roots\real || item = roots\characters || item = roots\absent_size || item = roots\message || item = roots\thread_type
+                return: 1
+            Gate\place\enter(roots\gate)
+            @c.lmx: row (cast: (@c.lmx) \roots\type_rows)
+            int: found 0
+            while: row != 0 && found = 0
+                @c.KernelLinkFields: link (cast: (@c.KernelLinkFields) row\storage)
+                if: link\value = item
+                    found := 1
+                row := (cast: (@c.lmx) \link\next)
+            Gate\place\leave(roots\gate)
+            return: found
+    queue:
+        @c.lmx: state
+        @: value
+        return: int
+        push:
+            if: value = 0
+                return: 0
+            @c.CollectionFields: fields (cast: (@c.CollectionFields) state\storage)
+            @c.KernelArena: arena (cast: (@c.KernelArena) \fields\arena)
+            if: (cast: (uintptr_t) value) < c.sizeof(@)
+                return: 0
+            @byte: prefix (cast: (@byte) value) - c.sizeof(@)
+            if: span\find(arena; prefix; c.sizeof(@)) = 0 && span\find(arena; (cast: (@byte) value); 0U) = 0
+                return: 0
+            return: append\unique((cast: (@c.KernelArena) \fields\scratch); (cast: (@c.lmx) \fields\queue); value)
+    record:
+        @c.lmx: state
+        @byte: value
+        return: int
+        shallow:
+            @c.CollectionFields: fields (cast: (@c.CollectionFields) state\storage)
+            @c.KernelArena: arena (cast: (@c.KernelArena) \fields\arena)
+            if: value = 0 || (cast: (uintptr_t) value) < c.sizeof(@)
+                return: 1
+            @byte: prefix value - c.sizeof(@)
+            if: span\find(arena; prefix; c.sizeof(@)) = 0
+                return: 1
+            @c.lmx: type 0
+            c.memcpy(@type; prefix; c.sizeof(@))
+            if: description\known(arena; type) = 0
+                return: 1
+            size_t: alignment Types\description\alignment(type)
+            if: alignment = 0U || ((cast: (uintptr_t) value) % alignment) != 0U
+                return: 1
+            size_t: count Types\description\bytes(type)
+            if: count > (cast: (size_t) -1) - c.sizeof(@)
+                return: 1
+            return: memory\keep(state; prefix; count + c.sizeof(@))
+        scan:
+            @c.CollectionFields: fields (cast: (@c.CollectionFields) state\storage)
+            @c.KernelArena: arena (cast: (@c.KernelArena) \fields\arena)
+            if: value = (cast: (@byte) arena\root)
+                return: 0
+            if: Retention\record\contains(arena; value) != 0
+                return: 0
+            if: shallow() != 0
+                return: 1
+            @c.lmx: type Records\address\type_of(value)
+            @c.KernelTypeFields: shape (cast: (@c.KernelTypeFields) type\storage)
+            @c.lmx: family shape\family
+            if: family = Types\owner\absent_size(arena)
+                return: 0
+            if: family = Types\owner\pointer(arena)
+                @@: pointer (cast: (@@) value)
+                return: queue\push(state; \pointer)
+            if: family = Types\owner\structure(arena) || family = Types\owner\meta(arena) || family = Types\owner\characters(arena)
+                return: structure\scan(state; (cast: (@c.lmx) value); family)
+            if: family = Types\owner\size(arena) || family = Types\owner\character(arena) || family = Types\owner\integer(arena) || family = Types\owner\unsigned_integer(arena) || family = Types\owner\long_integer(arena) || family = Types\owner\real(arena)
+                return: 0
+            return: 1
+    structure:
+        @c.lmx: state
+        @c.lmx: item
+        @c.lmx: family
+        return: int
+        scan:
+            @c.CollectionFields: context (cast: (@c.CollectionFields) state\storage)
+            @c.KernelArena: arena (cast: (@c.KernelArena) \context\arena)
+            if: span\find(arena; (cast: (@byte) item); c.sizeof(c.lmx)) = 0
+                return: 1
+            if: queue\push(state; item\parent) != 0
+                return: 1
+            size_t: width c.sizeof(@)
+            int: pointers 1
+            if: family = Types\owner\characters(arena)
+                @c.lmx: type Records\address\type_of((cast: (@byte) item))
+                @c.KernelTypeFields: shape (cast: (@c.KernelTypeFields) type\storage)
+                @c.lmx: target (cast: (@c.lmx) \shape\target)
+                if: description\known(arena; target) = 0
+                    return: 1
+                width := Types\description\bytes(target)
+                @c.KernelTypeFields: element (cast: (@c.KernelTypeFields) target\storage)
+                pointers := (cast: (int) (element\family = Types\owner\pointer(arena)))
+                if: element\family = Types\owner\structure(arena) || element\family = Types\owner\meta(arena) || element\family = Types\owner\characters(arena)
+                    return: 1
+            if: width = 0U || item\length > (cast: (size_t) -1) / width
+                return: 1
+            if: item\storage != 0
+                size_t: extent item\length * width
+                if: extent = 0U
+                    extent := 1U
+                if: memory\keep(state; (cast: (@byte) item\storage); extent) != 0
+                    return: 1
+            else:
+                if: item\length != 0U
+                    return: 1
+            if: pointers != 0
+                @@: values (cast: (@@) item\storage)
+                size_t: index 0U
+                while: index < item\length
+                    if: queue\push(state; values[index]) != 0
+                        return: 1
+                    index += 1U
+            return: 0
+    roots:
+        @c.lmx: state
+        @c.lmx: thread
+        return: int
+        mark:
+            @c.CollectionFields: context (cast: (@c.CollectionFields) state\storage)
+            @c.KernelArena: arena (cast: (@c.KernelArena) \context\arena)
+            @c.KernelArena: scratch (cast: (@c.KernelArena) \context\scratch)
+            @c.lmx: root arena\root
+            if: record\shallow(state; (cast: (@byte) root)) != 0 || root\length != c.sizeof(c.KernelRootFields) / c.sizeof(@)
+                return: 1
+            if: memory\keep(state; (cast: (@byte) root\storage); c.sizeof(c.KernelRootFields)) != 0
+                return: 1
+            @@: values (cast: (@@) root\storage)
+            size_t: index 0U
+            while: index < root\length
+                @byte: value (cast: (@byte) values[index])
+                if: value != 0 && span\find(arena; value - c.sizeof(@); c.sizeof(@)) != 0
+                    if: record\shallow(state; value) != 0
+                        return: 1
+                index += 1U
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) root\storage)
+            if: queue\push(state; \roots\owner) != 0 || queue\push(state; \roots\thread) != 0 || queue\push(state; \roots\absents) != 0 || queue\push(state; \roots\execution_roots) != 0 || queue\push(state; thread) != 0
+                return: 1
+            if: retained\mark(state; roots\retained) != 0
+                return: 1
+            @c.lmx: own_thread (cast: (@c.lmx) \roots\thread)
+            if: own_thread != 0
+                @c.ThreadFields: fields Thread\value\fields(own_thread)
+                if: fields = 0
+                    return: 1
+                if: \fields\mail != 0
+                    if: mail\mark(state; (cast: (@c.lmx) \fields\mail)) != 0
+                        return: 1
+                    @c.lmx: snapshot Post\snapshot\inbox(scratch; (cast: (@c.lmx) \fields\mail); state)
+                    if: snapshot = 0
+                        return: 1
+                    @@: letters (cast: (@@) snapshot\storage)
+                    index := 0U
+                    while: index < snapshot\length
+                        if: queue\push(state; letters[index]) != 0
+                            return: 1
+                        index += 1U
+            return: 0
+    mail:
+        @c.lmx: state
+        @c.lmx: box
+        return: int
+        mark:
+            @c.CollectionFields: context (cast: (@c.CollectionFields) state\storage)
+            @c.KernelArena: scratch (cast: (@c.KernelArena) \context\scratch)
+            if: metadata\keep(state; box; c.sizeof(c.PostFields)) != 0
+                return: 1
+            @@: cells (cast: (@@) box\storage)
+            size_t: index 0U
+            while: index < box\length
+                if: record\shallow(state; (cast: (@byte) cells[index])) != 0
+                    return: 1
+                if: append\unique(scratch; (cast: (@c.lmx) \context\visited); cells[index]) != 0
+                    return: 1
+                index += 1U
+            if: append\unique(scratch; (cast: (@c.lmx) \context\visited); box) != 0
+                return: 1
+            @c.PostFields: fields (cast: (@c.PostFields) box\storage)
+            if: queue\push(state; box\parent) != 0 || queue\push(state; \fields\outbox) != 0 || queue\push(state; \fields\outbox_tail) != 0 || queue\push(state; \fields\staged) != 0 || queue\push(state; \fields\staged_tail) != 0 || queue\push(state; \fields\free_nodes) != 0 || queue\push(state; \fields\api) != 0
+                return: 1
+            return: 0
+    retained:
+        @c.lmx: state
+        @@: head
+        return: int
+        mark:
+            @c.CollectionFields: context (cast: (@c.CollectionFields) state\storage)
+            size_t: left \context\budget
+            @c.lmx: item (cast: (@c.lmx) c.__atomic_load_n(head; c.__ATOMIC_ACQUIRE))
+            while: item != 0
+                if: left = 0U || metadata\keep(state; item; c.sizeof(c.KernelLinkFields)) != 0
+                    return: 1
+                left -= 1U
+                @c.KernelLinkFields: link (cast: (@c.KernelLinkFields) item\storage)
+                if: record\shallow(state; (cast: (@byte) link\next)) != 0
+                    return: 1
+                @c.lmx: proof link\value
+                if: metadata\keep(state; proof; c.sizeof(c.RetentionProofFields)) != 0
+                    return: 1
+                @c.RetentionProofFields: fields (cast: (@c.RetentionProofFields) proof\storage)
+                @c.lmx: records fields\records
+                if: record\shallow(state; (cast: (@byte) records)) != 0 || records\length > (cast: (size_t) -1) / c.sizeof(@)
+                    return: 1
+                if: records\length != 0U && memory\keep(state; (cast: (@byte) records\storage); records\length * c.sizeof(@)) != 0
+                    return: 1
+                @@: values (cast: (@@) records\storage)
+                size_t: index 0U
+                while: index < records\length
+                    @c.lmx: row (cast: (@c.lmx) values[index])
+                    if: metadata\keep(state; row; c.sizeof(c.RetentionVisitFields)) != 0
+                        return: 1
+                    @c.RetentionVisitFields: visit (cast: (@c.RetentionVisitFields) row\storage)
+                    if: record\shallow(state; (cast: (@byte) visit\value)) != 0 || record\shallow(state; (cast: (@byte) visit\description)) != 0 || record\shallow(state; (cast: (@byte) visit\bytes)) != 0
+                        return: 1
+                    @byte: address (cast: (@byte) \visit\value)
+                    if: \visit\description = 0
+                        size_t: extent \visit\bytes
+                        if: extent = 0U
+                            extent := 1U
+                        if: memory\keep(state; address; extent) != 0
+                            return: 1
+                    else:
+                        if: (cast: (uintptr_t) address) < c.sizeof(@) || \visit\bytes > (cast: (size_t) -1) - c.sizeof(@)
+                            return: 1
+                        if: memory\keep(state; address - c.sizeof(@); \visit\bytes + c.sizeof(@)) != 0
+                            return: 1
+                    index += 1U
+                item := (cast: (@c.lmx) \link\next)
+            return: 0
+    metadata:
+        @c.lmx: state
+        @c.lmx: item
+        size_t: width
+        return: int
+        keep:
+            if: row\valid(state; item; width) = 0 || record\shallow(state; (cast: (@byte) item)) != 0
+                return: 1
+            return: memory\keep(state; (cast: (@byte) item\storage); width)
+    work:
+        @c.lmx: state
+        return: int
+        drain:
+            @c.CollectionFields: context (cast: (@c.CollectionFields) state\storage)
+            @c.KernelArena: scratch (cast: (@c.KernelArena) \context\scratch)
+            @c.lmx: queue (cast: (@c.lmx) \context\queue)
+            @c.lmx: visited (cast: (@c.lmx) \context\visited)
+            while: \context\cursor < queue\length
+                @@: values (cast: (@@) queue\storage)
+                @byte: value (cast: (@byte) values[\context\cursor])
+                \context\cursor := \context\cursor + 1U
+                if: set\contains(visited; value) = 0
+                    if: append\unique(scratch; visited; value) != 0 || record\scan(state; value) != 0
+                        return: 1
+            return: 0
+    row:
+        @c.lmx: state
+        @c.lmx: item
+        size_t: width
+        return: int
+        valid:
+            @c.CollectionFields: context (cast: (@c.CollectionFields) state\storage)
+            @c.KernelArena: arena (cast: (@c.KernelArena) \context\arena)
+            if: item = 0 || span\find(arena; (cast: (@byte) item) - c.sizeof(@); c.sizeof(@) + c.sizeof(c.lmx)) = 0
+                return: 0
+            @c.lmx: type Records\address\type_of((cast: (@byte) item))
+            if: description\known(arena; type) = 0
+                return: 0
+            @c.KernelTypeFields: shape (cast: (@c.KernelTypeFields) type\storage)
+            if: shape\family != Types\owner\structure(arena) || item\length != width / c.sizeof(@)
+                return: 0
+            return: span\find(arena; (cast: (@byte) item\storage); width) != 0
+    weak:
+        @c.lmx: state
+        @@: head
+        return: int
+        associations:
+            @c.CollectionFields: context (cast: (@c.CollectionFields) state\storage)
+            @c.KernelArena: arena (cast: (@c.KernelArena) \context\arena)
+            size_t: left \context\budget
+            @c.lmx: item (cast: (@c.lmx) \head)
+            while: item != 0
+                if: left = 0U || row\valid(state; item; c.sizeof(c.KernelAssociationFields)) = 0
+                    return: 1
+                left -= 1U
+                @c.KernelAssociationFields: fields (cast: (@c.KernelAssociationFields) item\storage)
+                if: span\find(arena; (cast: (@byte) fields\key); c.sizeof(@)) = 0 || span\find(arena; (cast: (@byte) fields\next); c.sizeof(@)) = 0
+                    return: 1
+                if: membership\live(state; \fields\key) != 0
+                    if: record\shallow(state; (cast: (@byte) item)) != 0 || memory\keep(state; (cast: (@byte) item\storage); c.sizeof(c.KernelAssociationFields)) != 0
+                        return: 1
+                    if: record\shallow(state; (cast: (@byte) fields\key)) != 0 || record\shallow(state; (cast: (@byte) fields\next)) != 0 || queue\push(state; fields\value) != 0
+                        return: 1
+                item := (cast: (@c.lmx) \fields\next)
+            return: 0
+        declarations:
+            @c.CollectionFields: context (cast: (@c.CollectionFields) state\storage)
+            @c.KernelArena: arena (cast: (@c.KernelArena) \context\arena)
+            size_t: left \context\budget
+            @c.lmx: item (cast: (@c.lmx) \head)
+            while: item != 0
+                if: left = 0U || row\valid(state; item; c.sizeof(c.KernelAssociationFields)) = 0
+                    return: 1
+                left -= 1U
+                @c.KernelAssociationFields: fields (cast: (@c.KernelAssociationFields) item\storage)
+                if: span\find(arena; (cast: (@byte) fields\key); c.sizeof(@)) = 0 || span\find(arena; (cast: (@byte) fields\next); c.sizeof(@)) = 0
+                    return: 1
+                if: membership\live(state; \fields\key) != 0
+                    if: record\shallow(state; (cast: (@byte) item)) != 0 || memory\keep(state; (cast: (@byte) item\storage); c.sizeof(c.KernelAssociationFields)) != 0
+                        return: 1
+                    if: record\shallow(state; (cast: (@byte) fields\key)) != 0 || record\shallow(state; (cast: (@byte) fields\next)) != 0 || record\shallow(state; (cast: (@byte) fields\value)) != 0
+                        return: 1
+                    @@: slot (cast: (@@) fields\value)
+                    if: memory\keep(state; (cast: (@byte) \slot); c.sizeof(@)) != 0
+                        return: 1
+                item := (cast: (@c.lmx) \fields\next)
+            return: 0
+        reserves:
+            @c.CollectionFields: context (cast: (@c.CollectionFields) state\storage)
+            @c.KernelArena: arena (cast: (@c.KernelArena) \context\arena)
+            size_t: left \context\budget
+            @c.lmx: item (cast: (@c.lmx) \head)
+            while: item != 0
+                if: left = 0U || row\valid(state; item; c.sizeof(c.KernelReserveFields)) = 0
+                    return: 1
+                left -= 1U
+                @c.KernelReserveFields: fields (cast: (@c.KernelReserveFields) item\storage)
+                if: span\find(arena; (cast: (@byte) fields\key); c.sizeof(@)) = 0 || span\find(arena; (cast: (@byte) fields\next); c.sizeof(@)) = 0
+                    return: 1
+                if: membership\live(state; \fields\key) != 0
+                    if: record\shallow(state; (cast: (@byte) item)) != 0 || memory\keep(state; (cast: (@byte) item\storage); c.sizeof(c.KernelReserveFields)) != 0
+                        return: 1
+                    if: record\shallow(state; (cast: (@byte) fields\key)) != 0 || record\shallow(state; (cast: (@byte) fields\capacity)) != 0 || record\shallow(state; (cast: (@byte) fields\next)) != 0
+                        return: 1
+                item := (cast: (@c.lmx) \fields\next)
+            return: 0
+    pruning:
+        @c.lmx: state
+        @@: head
+        associations:
+            @c.lmx: item (cast: (@c.lmx) \head)
+            @c.KernelAssociationFields: tail 0
+            \head := 0
+            while: item != 0
+                @c.KernelAssociationFields: fields (cast: (@c.KernelAssociationFields) item\storage)
+                @c.lmx: next (cast: (@c.lmx) \fields\next)
+                if: membership\live(state; \fields\key) != 0
+                    if: tail = 0
+                        \head := item
+                    else:
+                        \tail\next := item
+                    tail := fields
+                item := next
+            if: tail != 0
+                \tail\next := 0
+        reserves:
+            @c.lmx: item (cast: (@c.lmx) \head)
+            @c.KernelReserveFields: tail 0
+            \head := 0
+            while: item != 0
+                @c.KernelReserveFields: fields (cast: (@c.KernelReserveFields) item\storage)
+                @c.lmx: next (cast: (@c.lmx) \fields\next)
+                if: membership\live(state; \fields\key) != 0
+                    if: tail = 0
+                        \head := item
+                    else:
+                        \tail\next := item
+                    tail := fields
+                item := next
+            if: tail != 0
+                \tail\next := 0
+    state:
+        @c.lmx: state
+        return: int
+        finish:
+            @c.CollectionFields: context (cast: (@c.CollectionFields) state\storage)
+            @c.KernelArena: arena (cast: (@c.KernelArena) \context\arena)
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            @c.lmx: chunks (cast: (@c.lmx) \context\chunks)
+            @c.lmx: queue (cast: (@c.lmx) \context\queue)
+            int: growing 1
+            while: growing != 0
+                if: work\drain(state) != 0
+                    return: 1
+                size_t: before chunks\length
+                if: weak\associations(state; roots\slot_names) != 0 || weak\declarations(state; roots\declarations) != 0 || weak\associations(state; roots\native) != 0 || weak\associations(state; roots\comments) != 0 || weak\reserves(state; roots\reserves) != 0
+                    return: 1
+                growing := (cast: (int) (chunks\length != before || \context\cursor < queue\length))
+            @c.KernelArena: canonical Types\context\canonical(arena)
+            if: canonical = 0
+                return: 1
+            @c.KernelRootFields: canonical_roots (cast: (@c.KernelRootFields) canonical\root\storage)
+            Gate\place\enter(canonical_roots\gate)
+            pruning\associations(state; roots\slot_names)
+            pruning\associations(state; roots\declarations)
+            pruning\associations(state; roots\native)
+            pruning\associations(state; roots\comments)
+            pruning\reserves(state; roots\reserves)
+            @c.KernelChunk: chunk arena\first
+            @c.KernelChunk: previous 0
+            while: chunk != 0
+                @c.KernelChunk: next chunk\next
+                if: set\contains(chunks; chunk) != 0
+                    if: previous = 0
+                        c.__atomic_store_n(@arena\first; chunk; c.__ATOMIC_RELEASE)
+                    else:
+                        c.__atomic_store_n(@previous\next; chunk; c.__ATOMIC_RELEASE)
+                    previous := chunk
+                else:
+                    c.free(chunk\bytes)
+                    c.free(chunk)
+                chunk := next
+            if: previous = 0
+                c.__atomic_store_n(@arena\first; 0; c.__ATOMIC_RELEASE)
+            else:
+                c.__atomic_store_n(@previous\next; 0; c.__ATOMIC_RELEASE)
+            arena\last := previous
+            Gate\place\leave(canonical_roots\gate)
+            return: 0

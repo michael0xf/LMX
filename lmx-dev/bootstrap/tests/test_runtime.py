@@ -8,6 +8,9 @@ import tempfile
 import unittest
 
 
+ROOT = Path(__file__).resolve().parents[3]
+OUTPUT = ROOT / 'build2/lmx_dev/bootstrap-tests'
+OUTPUT.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from runtime import PRELUDE
 from graph import GraphEmitter, _items
@@ -32,18 +35,18 @@ static int inspect_type_index(const Lmx *node) {
     size_t i, left_height, right_height;
     if (!node) return 0;
     REQUIRE(record_has_size(node, sizeof(Lmx)));
-    REQUIRE(record_has_size(node->storage, 4 * sizeof(void *)));
+    REQUIRE(node->length == 4 && node->storage);
     description = (const Lmx *)node->storage[0];
     REQUIRE(record_has_size(description, sizeof(Lmx)));
-    REQUIRE(record_has_size(description->storage, 6 * sizeof(void *)));
-    REQUIRE(record_has_size(description->storage[0], strlen((char *)description->storage[0]) + 1));
+    REQUIRE(description->length == 6 && description->storage);
+    REQUIRE(description->storage[0]);
     REQUIRE(record_has_size(description->storage[1], sizeof(size_t)));
     REQUIRE(record_has_size(description->storage[2], sizeof(size_t)));
     REQUIRE(record_has_size(description->storage[3], sizeof(TypeRef)));
     REQUIRE(record_has_size(description->storage[4], sizeof(size_t)));
     dimensions = (const Lmx *)description->storage[5];
     REQUIRE(record_has_size(dimensions, sizeof(Lmx)));
-    if (dimensions->length) REQUIRE(record_has_size(dimensions->storage, dimensions->length * sizeof(void *)));
+    if (dimensions->length) REQUIRE(dimensions->storage);
     for (i = 0; i < dimensions->length; ++i) REQUIRE(record_has_size(dimensions->storage[i], sizeof(size_t)));
     REQUIRE(record_has_size(node->storage[1], sizeof(void *)));
     REQUIRE(record_has_size(node->storage[2], sizeof(void *)));
@@ -71,6 +74,7 @@ int main(int argc, char **argv) {
         char name[80];
         char *stable;
         absence = lm_absent_type(&e, integer);
+        (void)lm_record(&e, absence, 0, 1, NULL);
         before = e.message.last->used;
         empty = lm_record(&e, absence, 0, 1, NULL);
         REQUIRE(observed_type(empty) == absence);
@@ -79,15 +83,14 @@ int main(int argc, char **argv) {
         stable = lm_intern(&e, "stable canonical spelling");
         for (i = 1; i <= 4096; ++i) {
             void *bytes = lm_backing(&e, i, LM_ALIGN(char), NULL);
-            REQUIRE(record_has_size(bytes, i));
-            REQUIRE(*(size_t *)observed_type(bytes)->storage[2] == LM_ALIGN(char));
+            REQUIRE(bytes);
             memset(bytes, 17, i);
             snprintf(name, sizeof name, "source_name_%zu", i);
             REQUIRE(lm_intern(&e, name) == lm_intern(&e, name));
         }
         REQUIRE(stable == lm_intern(&e, "stable canonical spelling"));
         REQUIRE(!strcmp(stable, "stable canonical spelling"));
-        REQUIRE(record_has_size(e.strings->storage, e.strings->length * sizeof(void *)));
+        REQUIRE(e.strings->storage && e.strings->length >= 4096);
         e.root = lm_structure(&e, e.structure_type, NULL, 4096);
         for (i = 0; i < e.root->length; ++i) {
             e.root->storage[i] = lm_record(&e, e.name_type, 0, 1, NULL);
@@ -96,7 +99,7 @@ int main(int argc, char **argv) {
             lm_name(&e, &e.root->storage[i], name);
         }
         REQUIRE(e.names->length == e.root->length);
-        REQUIRE(record_has_size(e.reserves->storage, e.reserves->length * sizeof(void *)));
+        REQUIRE(e.reserves->storage);
         REQUIRE(inspect_type_index(*(Lmx **)e.type_index->storage[0]) == 0);
     } else if (!strcmp(argv[1], "arrays")) {
         size_t shape[] = { SIZE_MAX, 3 }, reverse[] = { 3, 2 }, fixed[] = { 2, 3 };
@@ -107,8 +110,7 @@ int main(int argc, char **argv) {
         second = lm_array(&e, type, NULL, 6, sizeof(int), LM_ALIGN(int), values, 1);
         REQUIRE(first->length == 0 && second->length == 6);
         REQUIRE(observed_type(first) == observed_type(second));
-        REQUIRE(record_has_size(first->storage, 3 * sizeof(int)));
-        REQUIRE(record_has_size(second->storage, 6 * sizeof(int)));
+        REQUIRE(first->storage && second->storage);
         REQUIRE(*lm_reserve_slot(&e, first, 0) == 3);
         REQUIRE(lm_array_dimension(&e, first, 0) == 0);
         REQUIRE(lm_array_dimension(&e, second, 0) == 2);
@@ -139,7 +141,7 @@ int main(int argc, char **argv) {
 class RuntimeRecords(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.directory = tempfile.TemporaryDirectory(prefix='lmx-runtime-contract-')
+        cls.directory = tempfile.TemporaryDirectory(dir=OUTPUT, prefix='lmx-runtime-contract-')
         cls.executable = Path(cls.directory.name) / 'contract'
         compiled = subprocess.run(
             ['cc', '-std=c99', '-Wall', '-Wextra', '-Wno-unused-function', '-x', 'c', '-',
@@ -158,7 +160,8 @@ class RuntimeRecords(unittest.TestCase):
         self.assertEqual(completed.returncode, expected, completed.stderr)
         return completed
 
-    def test_all_record_and_backing_types_describe_their_exact_size(self):
+    def test_value_records_have_types_and_backing_is_raw(self):
+        self.assertNotIn('nativeBuffer', PRELUDE)
         self.run_case('records')
 
     def test_array_shape_uses_type_and_length_without_instance_shape(self):
@@ -182,6 +185,82 @@ class SourceHeads(unittest.TestCase):
                 self.assertEqual(head.children[0].value.text, '@')
                 self.assertEqual(body.children[0].value.text, 'stream')
                 self.assertEqual(body.children[1].kind, 'Frame')
+
+
+@unittest.skipUnless(shutil.which('cc'), 'C99 host compiler unavailable')
+class CallbackContexts(unittest.TestCase):
+    def test_forks_share_canonical_records_and_keep_private_allocations(self):
+        self.check_contexts('canonical', 0)
+
+    def test_source_owner_cannot_be_released_before_callbacks(self):
+        self.assertIn('still has native callback borrowers', self.check_contexts('lifetime', 70).stderr)
+
+    def check_contexts(self, case, status):
+        driver = r'''
+typedef struct Probe { LmContext context; TypeRef types[128]; char *names[128]; Lmx *local; } Probe;
+static void *fill(void *argument) {
+    Probe *probe = (Probe *)argument;
+    size_t i;
+    char spelling[64];
+    for (i = 0; i < 128; ++i) {
+        snprintf(spelling, sizeof spelling, "concurrent-type-%zu", i);
+        probe->types[i] = lm_type(&probe->context, spelling, i + 1, 1);
+        probe->names[i] = lm_intern(&probe->context, spelling);
+        probe->local = lm_structure(&probe->context, probe->context.structure_type, NULL, i);
+    }
+    return NULL;
+}
+int main(int argc, char **argv) {
+    LmContext owner;
+    Probe a, b;
+    pthread_t one, two;
+    LmActivation active;
+    LmBinding binding;
+    Lmx *root;
+    TypeRef keep;
+    size_t i;
+    if (argc != 2) return 2;
+    lm_context_init(&owner);
+    root = owner.root = lm_structure(&owner, owner.structure_type, NULL, 0);
+    owner.active = &active;
+    owner.bindings = &binding;
+    lm_context_fork(&a.context, &owner);
+    if (!strcmp(argv[1], "lifetime")) { lm_context_destroy(&owner); return 3; }
+    lm_context_fork(&b.context, &owner);
+    REQUIRE(a.context.root == root && b.context.root == root && !root->parent);
+    REQUIRE(!a.context.active && !b.context.active && !a.context.bindings && !b.context.bindings);
+    REQUIRE(a.context.reserves != b.context.reserves && a.context.reserves != owner.reserves);
+    REQUIRE(a.context.message.first != b.context.message.first && a.context.message.first != owner.message.first);
+    REQUIRE(a.context.types == b.context.types && a.context.types == owner.types);
+    REQUIRE(a.context.strings == owner.strings && owner.borrowers == 2);
+    REQUIRE(!pthread_create(&one, NULL, fill, &a) && !pthread_create(&two, NULL, fill, &b));
+    REQUIRE(!pthread_join(one, NULL) && !pthread_join(two, NULL));
+    for (i = 0; i < 128; ++i) {
+        REQUIRE(a.types[i] == b.types[i] && a.names[i] == b.names[i]);
+    }
+    keep = a.types[127];
+    REQUIRE(a.local != b.local);
+    lm_context_destroy(&a.context);
+    lm_context_destroy(&b.context);
+    REQUIRE(!owner.borrowers && owner.active == &active && owner.bindings == &binding);
+    REQUIRE(keep == lm_type(&owner, "concurrent-type-127", 128, 1));
+    REQUIRE(!strcmp((char *)keep->storage[0], "concurrent-type-127"));
+    REQUIRE(inspect_type_index(*(Lmx **)owner.type_index->storage[0]) == 0);
+    lm_context_destroy(&owner);
+    return 0;
+}
+'''
+        helpers = DRIVER[:DRIVER.index('int main(')]
+        with tempfile.TemporaryDirectory(dir=OUTPUT, prefix='lmx-callback-context-') as directory:
+            executable = Path(directory) / 'context'
+            compiled = subprocess.run(['cc', '-std=c99', '-Wall', '-Wextra', '-Wno-unused-function',
+                                       '-pthread', '-x', 'c', '-', '-o', str(executable)],
+                                      input='#define LMX_CALLBACKS 1\n' + PRELUDE + helpers + driver,
+                                      text=True, capture_output=True, timeout=30)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            result = subprocess.run([str(executable), case], text=True, capture_output=True, timeout=30)
+            self.assertEqual(result.returncode, status, result.stderr)
+            return result
 
 
 @unittest.skipUnless(shutil.which('cc'), 'C99 host compiler unavailable')
@@ -245,7 +324,7 @@ int main(void) {
         REQUIRE(*(size_t *)row->storage[5] > 0 && *(size_t *)row->storage[6] > 0);
         REQUIRE(text->parent == row && text->length == strlen(expected[ordinal]));
         REQUIRE(!memcmp(text->storage, expected[ordinal], text->length));
-        REQUIRE(record_has_size(text->storage, text->length));
+        REQUIRE(text->storage);
         REQUIRE(!strcmp((char *)observed_type(text)->storage[0], "Array"));
     }
     REQUIRE(seen == 511);
@@ -254,7 +333,7 @@ int main(void) {
 }
 '''
         helpers = DRIVER[:DRIVER.index('int main(')]
-        with tempfile.TemporaryDirectory(prefix='lmx-comments-') as directory:
+        with tempfile.TemporaryDirectory(dir=OUTPUT, prefix='lmx-comments-') as directory:
             executable = Path(directory) / 'comments'
             compiled = subprocess.run(
                 ['cc', '-std=c99', '-Wall', '-Wextra', '-Wno-unused-function', '-x', 'c', '-',
@@ -344,7 +423,7 @@ class RuntimeRequirements(unittest.TestCase):
         generated = '#include <assert.h>\n' + backend.compile(children['run'], [])
         self.assertEqual(generated.count('    lm_context_destroy(e);'), 1)
         generated = generated.replace('    lm_context_destroy(e);', checks + '\n    lm_context_destroy(e);')
-        with tempfile.TemporaryDirectory(prefix='lmx-canonical-types-') as directory:
+        with tempfile.TemporaryDirectory(dir=OUTPUT, prefix='lmx-canonical-types-') as directory:
             executable = Path(directory) / 'canonical'
             compiled = subprocess.run(
                 ['cc', '-std=c99', '-Wall', '-Wextra', '-Wno-unused-function', '-x', 'c', '-',

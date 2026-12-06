@@ -1,265 +1,328 @@
-# Перенос механизмов старого ядра в черновик
+# Перенос действующего ядра в новую семантику
 
-База описи: **`ec8cd47d66f29ec427b6e62feaceaff95922f0eb`**.
-Этот документ связывает прочитанные участки прежней реализации с новым кодом.
-Он не объявляет перенесённым весь старый модуль по наличию похожего нового имени.
-Полная машинная опись приведена в [module-ledger.json](module-ledger.json):
-путь каждого старого файла, его Git blob на указанной базе, предполагаемый компонент,
-состояние переноса и конкретные основания для `PARTIAL`.
+База исходников — **`74a9cd6c880d872e2c3d12a605a213e89b4c9995`**. Донор — эффективное
+дерево прежней линии, которое составляет
+[`start_pf_s5.sh`](../../dev/leaf_writer/opus/l1/start_pf_s5.sh). Опись находится в
+[module-ledger.json](module-ledger.json): для каждого модуля сохранены путь донора, Git blob,
+SHA-256, цепочка наложений, прежняя запись описи и конкретные новые API.
 
-Исходники черновика находятся в [kernel/](kernel/). `src/` этим переносом не пополняется.
-Правила преобразования задают [инструкция по L2/L3](../../docs/spec/L2_L3_CODING_INSTRUCTION.md#from-c-scheme)
-и [договоры ядра](../../docs/spec/CORE.md#base-contracts).
+Новый код находится в [kernel/](kernel/), его программы проверок — в [tests/](tests/).
+`src/` предназначен для принятой сборки. Договор преобразования задают
+[инструкция по L2/L3](../../docs/spec/L2_L3_CODING_INSTRUCTION.md#from-c-scheme),
+[CORE](../../docs/spec/CORE.md#base-contracts) и
+[физические записи](../../docs/spec/kernel-implementation.en.md#value-record).
 
-## Как читать состояние
+## Как восстановить донора
+
+Рецепт берёт только зафиксированные Git-объекты. `tree1c/` содержит базовое дерево и
+`inputs.sha256`; отсутствующий в нём файл поступает из закреплённого base stage с проверкой
+этого SHA. Затем [`overlay_tree.py`](../../dev/leaf_writer/opus/l1/overlay_tree.py) накладывает
+следующие каталоги в указанном порядке:
+
+1. `dev/leaf_writer/{sonnet,helper,haiku}/l1_3/`;
+2. `dev/pointer_forms/{sonnet,helper,haiku}/` — их деревья `src/` и `tools/`;
+3. `dev/pointer_forms/{sonnet,helper,haiku}/s5/`.
+
+В каждой строке порядок исполнителей — `sonnet`, `helper`, `haiku`; более поздний файл
+заменяет более ранний. `LW_EXTRA_OVERLAY` для этой описи пуст. Дополнительный путь принимается
+рецептом через `NEW-FILES.txt` соответствующего слоя. При реконструкции следует повторить
+эти правила, а не объединять произвольные рабочие каталоги `dev/`.
+
+В области `src/l2src/*.lm2` получено **78 поддерживаемых модулей**: 76 общих с `selfbuild/`,
+из них 32 имеют другой Git blob, и два дополнительных — `convert_impl.lm2` и
+`l2_graph_emit.lm2`. Для 36 эффективных модулей путь описи остался в `selfbuild/`: их SHA-256
+побайтно совпал с записью базового `tree1c/inputs.sha256`. В данном случае это проверенный
+доступный экземпляр закреплённого содержимого base stage.
+
+Число 98 в [разборе Fable](../../design/astra/from_fable_to_astra_about_kernel_redesign.md)
+относится к сборке `win-s5-19`, включая 20 модулей проверок. Здесь измерена область
+поддерживаемых runtime-исходников. Сам прежний build и его 20 порождённых модулей заново
+не выполнялись; их исторический результат не считается проверкой нового ядра.
+
+Доставка имеет отдельный донор прежнего L1: `dev/l2src_sandbox/lmx_deliver.lm1`;
+его header печатает `tools/build.lm2:decl_deliver` действующего слоя s5. Он сохранён
+в `routing_donors` ledger с отдельным blob/SHA и не потерян из-за границы списка LM2.
+
+## Как читать состояния
 
 | Состояние | Значение |
 | --- | --- |
-| `PARTIAL` | Указанные ниже механизмы имеют новую реализацию. Остальные обязанности старого модуля остаются открытыми. |
-| `OPEN` | Перенос модуля не принят. Наличие вспомогательного нового компонента не закрывает его обязанности. |
-| `COMPLETE` | Вся применимая функциональность модуля перенесена, запрещённые носители заменены, проверки выполнены. Таких модулей в этой описи нет. |
-| `MAPPED` | Прочитан участок, достаточный для указанного соответствия компонентов. Это не статус завершения кода. |
-| `NEEDS_MAP` | Компонент в описи — предложение для следующего разбора, обычно по названию файла. Тела модуля и его потребители требуют предметной описи. |
+| `PARTIAL` | Названные механизмы имеют новую реализацию; остальные обязанности модуля остаются открытыми. |
+| `OPEN` | Перенос целого модуля ещё не принят. |
+| `COMPLETE` | Принята вся применимая функциональность модуля. Таких записей пока нет. |
+| `MAPPED` | Указаны проверенные точки соответствия исходных механизмов. |
+| `NEEDS_MAP` | Предложенное разделение требует чтения тела и его потребителей. |
 
-Состояние исходного модуля и результат конкретного прогона различаются. Результаты запусков
-публикуются в отчёте проверки; эта опись не заменяет их словом «перенесено».
+Результат отдельной программы и завершение переноса старого модуля различаются. Нативные
+прогоны и проверки MCP записываются в [VERIFICATION.md](VERIFICATION.md), дальнейшие ворота —
+в [HANDOFF.md](HANDOFF.md). Наличие теста с похожим названием не закрывает старый модуль.
 
-## Что именно перенесено и преобразовано
+В текущем отчёте `verification-20261206-184228-6313fbe88276` принято замыкание из 53 LM2:
+source-перевод, одна сборка GCC с AddressSanitizer/UndefinedBehaviorSanitizer и 14/14
+нативных cases, `stale=false`. Это сохраняет состояния описи: **28 PARTIAL, 50 OPEN,
+31 MAPPED, 47 NEEDS_MAP, 0 COMPLETE**. Приёмка конечных случаев не доказывает всех
+оставшихся consumers старого модуля; проверка утечек в этом запуске отключена.
 
-Старые имена в таблице — адреса для поиска исходных алгоритмов, а не формы, допустимые в новом коде.
-Все перечисленные старые файлы относятся к `selfbuild/src/l2src/` на закреплённой базе.
+## Что изменено по разбору Fable
 
-| Участок прежнего кода | Новый путь | Сохранённый механизм и изменение носителя | Осталось открытым |
-| --- | --- | --- | --- |
-| `lmx_arena_blocks.lm2`: `lmx_arena_blocks_dispose_all`; `lmx_arena.lm2`: `lmx_arena_release` | `Arena\owner\release` | Владелец сначала отсоединяет список, затем освобождает его элементы. Чанки больше не принадлежат пулам отдельных типов. | Общий disposer, передача блоков, sweep, откат и удаление связанных строк таблиц. |
-| `lmx_pool.lm2`: `lmx_pool_add_chunk`; `lmx_arena.lm2`: `lmx_arena_take_n_profiled` | `Arena\configuration\create`, `Arena\request\allocate`, вложенный `room\take` | Проверка размера, подготовка нового блока до его публикации, сохранение уже выданных адресов. Выдаётся общий байтовый поток с выравниванием, без поиска пула по `kind/type`. | Изъятие свободных участков, mark/revert, attachment и общий индекс владельцев. |
-| `lmx_range.lm2`: `lmx_range_entry_at`, `lmx_range_home` | `Arena\address\owns` | Сохраняется только вопрос принадлежности физического интервала владельцу. Черновик проходит список чанков; старый индекс и его сложность поиска не перенесены. | Поиск истинного владельца внешней ссылки, импорт/отзыв диапазонов, ancestry preflight. Определение TYPE по диапазону исключено. |
-| `lmx_pool.lm2`: `lmx_pool_record_payload`; `lmx_types.lm2`: `lmx_types_record_reference` | `Records\request\write`, `Records\typed\write`, `Records\address\type_of` | Один непосредственный TypeRef перед payload. Размер и alignment берутся из описания TYPE. Проверка/восстановление типа через pool удалены. | Полный restorer сериализованных записей и все старые семейства примитивов. |
-| `lmx_graph.lm2`: `lmx_graph_lmx`, `lmx_graph_get`, `lmx_graph_put`; `lmx_arena_refs.lm2`: `lmx_arena_refs_open_profiled`, `lmx_arena_ref_cell`, `lmx_arena_ref_store` | `Records\header\create`, `Records\slot\address`, `Records\value\read`, `Graph\shape\create`, `Graph\slot\put` | Заголовок и storage разделены. Индекс выбирает настоящий slot; запись адреса не меняет parent его цели. Новый заголовок плоский: parent, length, storage. Новые незаполненные slots получают TypeRef-only `uninit:pointer`, а не фиктивную ячейку T. | P0 → чистый граф, все written Frames/комментарии, общий codec, контракты языковых присваиваний и admission. |
-| `lmx_types.lm2`: `lmx_types_fixed_description`, `lmx_types_bootstrap_references`, `lmx_types_composed_description`, `lmx_types_composed_row` | `Types\initialization\start`, `Types\seed\build`, `Types\composition\intern`, группы `target`, `array`, `buffer` | Конечное замыкание первичных описаний; TYPE — обычная Structure. Составной TYPE сохраняет target и написанные оси. Канонический адрес заменяет числовой код. Исходная identity модели не используется как эквивалентность полного требования. | Полные модели и сигнатуры, рекурсивные требования, квалифицированные TYPE, `satisfies`, таблица преобразований. Неподдержанное полное требование не объявляется проверенным. |
-| `lmx_graph.lm2`: `lmx_graph_intern_find`, `lmx_graph_intern_in` | `Names\text\intern` | Сравнение длины и всех байтов; равное написание получает одну каноническую строку процесса. Новый результат — обычный Array<char> без завершающего NUL. Индекс и строки находятся в графе канонического владельца. | Словарь всех операторов/ресиверов и его подключение к парсеру; масштабируемый индекс. |
-| `lmx_graph.lm2`: `lmx_graph_name_address`, `lmx_graph_name_of`; `lmx_source_names.lm2`: `lmx_source_name_prepare_at`, `lmx_source_name_publish` | `Names\binding\bind`, `Names\slot\lookup` | Новая строка публикуется после подготовки. Ключ — адрес slot, а не referent, имя либо occurrence/port code. Уже занятое имя не перезаписывается молча. | GC слабых ключей, names при arena attachment, полный input/output boundary. Старые static place tables не переносятся. |
-| Норма второй таблицы имени, [§5.1](../../docs/spec/kernel-implementation.en.md#names-not-at-execution) | `Names\structure_slot\register`, `Names\structure\find` | Явная связь Structure → её именованный declaration-slot. Второй alias не объявляется новым собственным slot автоматически. | Вызовы из будущего source builder, удаление умерших записей. В старой таблице referent-name готового правильного аналога нет. |
-| `lmx_call.lm2`: `lmx_native_table_set`, `lmx_native_descriptor`, `lmx_native_bind` | `Tables\association\lookup`, `Tables\installation\install` | Поиск ассоциации не выделяет память. Явная установка меняет отдельную строку, а не заголовок CODE. Строки — обычные записи той же арены. | Старый hash index, native variants/signatures, публикация после приёмки, lookup настоящего `sys\native`, вызов C-entry, удаление и GC ключей. Таблица комментариев здесь имеет только такую же ассоциативную основу. |
-| `lmx_array_owned.lm2`: `lmx_array_new_physical_profiled`, `lmx_array_new_child_profiled`; `lmx_types.lm2`: составные описания и оси | `Arrays\creation\create`, `Arrays\facts\read`, `Arrays\constraint\admits`, `Arrays\extent\read` | Дескриптор существует и для пустого Array; плотное backing и parent сохраняют свои роли; размер проверяется на переполнение. Ограничения текущего TYPE читаются из его записанных осей. Неизвестная ось не уточняется по строкам инициализатора. | Структурные элементы, полный набор примитивов, conversion/admission, все операции последовательностей. |
-| `lmx_list_owned.lm2`: `lmx_list_grow` | `Arrays\size_change\resize`, `Arrays\capacity\read`, `Arrays\reserve\put` | Сохранена последовательность подготовить storage → скопировать старые элементы → опубликовать новый storage. Вместо отдельного List kind и capacity в заголовке используется единый Array и обычная таблица резерва. Рост черновика — до удвоенной ёмкости с округлением к известному произведению осей; старый коэффициент 1,5 не переносится. | Полный `sys\reserve`, element references после роста, GC прежнего backing, полный набор операций динамических Array. |
-| Текущие нормы [Array assignment](../../docs/spec/ARRAY_STORAGE.en.md) и [хранимых адресов, CORE §2](../../docs/spec/CORE.md) | `Arrays\pair\assign`, `Graph\span\copy_slots` | `assign` копирует плотные элементы, сохраняя дескриптор назначения. `copy_slots` копирует только адреса в уже существующие slots, включая перекрытие; не меняет их имена и parent целей. Это адаптация по действующему договору, а не перенос полного graph-copy walker. | Общий receiver `copy`, `merge`, единая source-to-copy map и qualified-branch preflight. `lmx_graph_copy_owned.lm2` остаётся OPEN. |
-| Договоры владельца и supervision из [CORE §7](../../docs/spec/CORE.md) и [Message/Thread](../../docs/spec/LMX_semantics.en.md#messages) | `Message\process\open`, `Message\parent\open`, `Message\owner\close`, группы `context` и `count` | Минимальная граница владения ареной: родитель живёт до закрытия детей; canonical context, supervisor и счётчик детей представлены обычными типизированными записями служебного корня. TYPE/name context выбран явно для первой арены и доступен последующим аренам этого процесса. Это не полная реализация старого `lmx_thread_init`. | Настоящие Message/Thread записи, обычный Array `Thread.children`, mail, serial turns, scheduler, stop/adopt, сохранение и восстановление Thread. `lmx_thread.lm2` остаётся OPEN. |
-
-### Границы соответствия
-
-`lmx_arena_refs_open_profiled` создавал storage фиксированного числа полей; алгоритма роста в этом
-участке нет. Для роста прочитан именно `lmx_list_grow`. Старое различение List/Array, старые typed pools
-и capacity в `VoidDynamicArray` противоречат текущему договору и не сохраняются.
-
-Копирование массива байтов в `Arrays\pair\assign` не доказывает перенос
-`lmx_copy_struct_storage` или `lmx_copy_value`. Эти большие операции прежней линии обходили граф,
-использовали общий map, учитывали sharing, циклы и qualified profiles. В черновике их нет.
-
-`Graph\shape\create` — общий конструктор будущего единственного builder. Парсер и транслятор нового
-ядра ещё не используют его как завершённый source pipeline. Python-затравка проверяет и переводит
-сам черновик; наличие её собственного разбора не закрывает компонент `parser` нового ядра.
-
-## Замена запрещённых носителей
-
-| Старый носитель | Что используется в черновике |
-| --- | --- |
-| `fn`/`sub` и отдельный список процедурных параметров | Родительская группа DATA и дочерние CODE; методы с одинаковым полным DATA разделяют одну группу. |
-| Типизированные pools и диапазоны как TYPE | Общий поток выровненных записей; прямой TypeRef перед значением. Интервал отвечает только за владение. |
-| Числовые `tcode`, identifier/port codes | Канонические описания TYPE и строки; физические адреса слотов и записей. |
-| `Lmx.array`, capacity/native внутри compiled Structure | Единственный плоский заголовок; отдельные обычные таблицы по адресу. |
-| Uninit с отдельно зарезервированным T-cell | Запись отсутствия без payload. Array сохраняет свой настоящий дескриптор. |
-| Внешние C-массивы метаданных TYPE/name/native | Обычные Structures, строки, scalar/pointer records и backing той же арены. Native layouts описывают только физический Header и границу управления памятью. |
-| Семантическое owner-state в native `KernelArena` | `canonical` и `supervisor` — обычные pointer records, число открытых детей — обычная запись `size_t`. C carrier хранит только chunks, размер выделения, адрес root и флаг готовности. |
-| Сохранённая карта lexical resolution и второй исполняемый граф | Не создаются. Перенос `binding`/`interpreter` остаётся отдельной открытой работой. |
-
-Числа 12–22 в корне служебных данных — позиции полей конкретной внутренней записи.
-Они не кодируют пользовательские имена или операции. Каждый такой slot содержит адрес настоящей записи;
-он не добавляет скрытых полей к пользовательскому Lmx.
-
-### Служебный корень и конечное начальное связывание
-
-Служебный корень — обычная Structure с **23 slots**. Её backing имеет отдельный канонический TYPE
-`native-buffer` размером `23 * sizeof(pointer)`. Фиксированный состав этой внутренней записи не задаёт
-предел числа полей пользовательских Structures или числа строк служебных таблиц.
-
-| Slot | Содержимое | Представление |
+| Замечание | Новое представление | Следующая проверяемая граница |
 | --- | --- | --- |
-| 0–11 | Первичные TYPE: meta, size, pointer, structure, char, int, double, dynamic char Array, backing описания TYPE, backing корня, initial text backing, uninit:size | Адреса обычных описаний TYPE с шестью полями |
-| 12 | Голова канонических составных TYPE | Pointer record; строки списка — обычные Structures |
-| 13 | Голова канонических строк | Pointer record; строки и список находятся в канонической арене |
-| 14 | Имена по адресу slot | Pointer record головы локальной таблицы |
-| 15 | Structure → именованный declaration-slot | Pointer record головы локальной таблицы |
-| 16 | Native associations | Pointer record головы локальной таблицы |
-| 17 | Резерв dynamic Array | Pointer record головы локальной таблицы |
-| 18 | Comment associations | Pointer record головы локальной таблицы |
-| 19 | Место будущих graph roots | Pointer record; пока содержит нулевой адрес |
-| 20 | Владелец канонического TYPE/name context | Pointer record с адресом native arena handle |
-| 21 | Непосредственный supervisor минимальной owner boundary | Pointer record с адресом arena handle либо нулём |
-| 22 | Число незакрытых непосредственных детей этой boundary | Запись `size_t` |
+| Донор выбран по старому `selfbuild/` | Эффективный donor с полной цепочкой слоёв и точными blob/SHA каждого модуля | Включать новые участки по этой описи, сверяя их потребителей. |
+| Backing был отдельной записью `native-buffer` | Storage — сырые выровненные байты значения своей Structure/Array. TypeRef стоит перед основной записью. | `Collection` сохраняет storage вместе с основной записью; остальные виды dense elements требуют расширения walker. |
+| Под именем Message стояла модель владения ареной | Message имеет ровно четыре поля; Thread сохраняет этот префикс и собственные механизмы. Надзор задают `parent` и единственный `children`. | Функциональные проверки всей матрицы Thread ниже. |
+| Общий TYPE/name context не был защищён | Интернирование TYPE и строки проходит через общий Gate канонической арены; опубликованные описания неизменяемы. | Проверка нескольких потоков ОС, публикации чанков и lifetime канонического владельца. |
+| Семейство TYPE было строковым кодом | `family` хранит адрес первичного описания; сравнение выполняется по адресу. | Полные требования и модели пока расширяют этот договор. |
+| Корень и таблицы выбирались числами | `KernelRootFields`, `KernelTypeFields` и записи таблиц имеют имена полей; native/comment — отдельные методы общего DATA. | Числа остаются индексами пользовательских последовательностей и размерами, а не кодами таблиц. |
 
-Все эти записи, включая поля 20–22, выдаёт тот же writer с TypeRef непосредственно перед payload.
-`Message\context\canonical`, `Message\context\supervisor` и `Message\count\children` читают их через
-обычный root storage и проверяют TYPE записи. В `KernelArena` нет параллельной копии этих полей.
-Их адреса стабильны при расширении chunks.
+Дополнительно writer проверяет TypeRef описания и ожидаемую форму meta; владелец записи
+без payload проверяется по адресу её префикса. Пустой динамический Array сохраняет настоящий
+дескриптор без запасного элемента и строки резерва. Неизменяемая запись отсутствия разделяется
+по типу внутри арены. Служебные строки, снимки осей и канонические имена получают определённого
+структурного родителя. Индекс интернирования остаётся отдельным расширением: сейчас поиск линейный.
 
-`Types\initialization\start` сначала резервирует 12 ещё не опубликованных Header первичных описаний.
-`Types\seed\build` связывает их TypeRef и шесть обычных полей каждого описания, создаёт root и его
-23 slots, первичные списки и три записи owner-state. Для начальной арены context указывает на неё саму,
-supervisor равен нулю и число детей равно нулю. Только после завершения этого конечного цикла
-`start` публикует `arena.root` и `arena.ready`. Неполные ссылки разрешены writer только до этой
-публикации; отдельной служебной C-таблицы для начальных TYPE нет.
+## Физические механизмы и TYPE
 
-Дочерняя арена разделяет с каноническим владельцем адреса первичных описаний и **сами head records 12/13**.
-Для полей 14–22 создаются собственные записи. Поэтому имена слотов, native/reserve/comments и
-состояние её детей локальны, а равные TYPE и написания получают общий адрес. Child root и все его
-записи подготавливаются до публикации и увеличения счётчика supervisor. `close` отказывает владельцу
-с открытыми детьми; при успешном закрытии уменьшает счётчик непосредственного родителя и освобождает
-только собственную арену. Это обычное отношение времени жизни, без особого освобождения canonical
-storage по числу заимствований.
+В таблице указаны символы **эффективного** донора; его полный путь находится в JSON-описи.
 
-Этот счётчик ограничивает минимальную внутреннюю owner boundary. Он не является полной реализацией
-`Thread.children`, mailbox или supervision API; перенос `Thread` остаётся OPEN. Проверки root-state,
-общих TYPE/name адресов и цепочки parent → child → grandchild не закрывают qualification/merge/adopt.
-
-## Группы и вложенные помощники
-
-Полный общий DATA учитывает типы, порядок и имена входов, результат и значения объявления.
-Совпадение одного имени аргумента недостаточно для объединения.
-
-- `Arena\request` содержит arena/count/alignment; `room` добавляет только chunk и читает внешние
-  count/alignment лексически.
-- `Names\text` содержит arena/bytes/count; его `links` добавляет spelling/next. Аналогичный помощник
-  регистрации имени читает свой slot из активной группы `binding`.
-- `Tables\association\lookup` вызывает `find()` без повторной передачи того же DATA.
-- Группы Array разделены по полному договору: создание, пара источника/назначения, запрос оси,
-  изменение длины. Физическое чтение общего TYPE вынесено в `facts`.
-
-Старые имена процедур не сохранены в виде сотен однооперационных обёрток. При повторном входе в ту же
-DATA-группу explicit actual изменяет её места; возврат их не восстанавливает. Поэтому необходимые
-локальные снимки входов в `Types\composition` остаются CODE-локалями. Это соблюдение общего договора,
-а не дополнительная копия программы.
-
-## `independent: immutable`: общий договор владельца
-
-Действующая норма — [семантика §23](../../docs/spec/LMX_semantics.en.md#eternal),
-[квалификация](../../docs/spec/LMX_semantics.en.md#qualification),
-[collection](../../docs/spec/kernel-implementation.en.md#arena) и [CORE §7](../../docs/spec/CORE.md).
-
-Комбинация `independent: immutable`, с `const` или без него, сохраняет каждое созданное вхождение
-ветви у его владельца до уничтожения всей этой арены. Это верно и для ветви, объявленной внутри
-обычного тела. Потеря ссылки из окружающего графа не отменяет удержание. `independent` задаёт нулевой
-структурный parent корня; достаточное время жизни внешних сохранённых ссылок и immutable preflight
-остаются обязательными. Одна из двух квалификаций по отдельности не даёт всего этого договора.
-
-R0 не получает отдельный класс хранения или исключительный механизм. Время жизни начального модуля
-следует из обычного владения его ареной. Ветвь другого владельца остаётся у него; получатель хранит
-физическую ссылку. При `adopt` владельцы используемых ветвей должны оставаться в допустимой новой
-цепочке Message-предков. Отказ предшествует изменению supervision. Явная подготовка `independent`
-копирует только мешающие такому переносу ветви и не выполняет `adopt` сама.
-
-Прочитанные старые точки для дальнейшего переноса:
-
-| Старый участок | Что требуется сохранить при замене носителя |
-| --- | --- |
-| `lmx_gc_graph.lm2`: `lmx_gc_mark_value`, `lmx_gc_mark_pool`, `lmx_gc_block_live` | Владелец удерживает квалифицированные ветви; чужое заимствование не делает получателя владельцем. Старый sealed pool не может остаться способом определения TYPE. |
-| `lmx_range.lm2`: `lmx_range_sealed_profile`, `lmx_range_import_selected`, `lmx_range_home` | Различение владельца и заимствованного диапазона, достаточное время жизни. Membership квалифицированного типа читается из TypeRef, а не выводится из `pool.profile/sealed`. |
-| `lmx_graph_copy_owned.lm2`: `lmx_copy_profiles_valid`, `lmx_copy_retained_profiles`, `lmx_copy_is_terminal_profiles`, `lmx_qualify_tree_preflight_full` | Полный preflight перед публикацией; удержание разрешённых внешних целей как terminals; единый map для остальных копий и сохранение циклов/sharing. |
-| `lmx_thread.lm2`: `lmx_thread_adopt`; `lmx_reparent.lm2` | Предметный перенос ancestry preflight и изменения supervision ещё OPEN; `lmx_reparent` требует дополнительной описи потребителей. |
-
-**Черновик пока не исполняет квалификаторы, `merge`, `adopt` или GC.** Его простой режим сохраняет все
-выданные записи до уничтожения владельца. Проверка родитель → ребёнок → внук проверяет обычную
-границу жизни владельца и общий доступ к каноническим описаниям; она не является проверкой
-`independent: immutable`. Поля canonical context не объявляются наследованием пользовательских
-значений при создании Message. Полная конструкция L3 Thread, передача разрешённых ссылок и правила
-retention должны быть перенесены до заявления о поддержке этих операций.
-
-## Полная опись выбранной базы
-
-Область описи — **все 76 файлов `.lm2` непосредственно под деревом `selfbuild/src/l2src/`**
-на закреплённой базе. Она не включает `selfbuild/tools/`, прежние L1-входы, overlay-кандидаты под
-`dev/` и тестовые деревья. Их нельзя считать удалёнными или перенесёнными на основании этой таблицы.
-
-Для `NEEDS_MAP` колонка компонента является предложением. Следующий исполнитель сначала читает
-тела и реальные вызовы, затем уточняет разделение. Нельзя считать компонент выбранным только по префиксу файла.
-
-**Итого: 76 модулей; 11 PARTIAL, 65 OPEN, 0 COMPLETE. Для 60 модулей предметная опись распределения ещё NEEDS_MAP.**
-
-| Старый модуль | Компонент / предложение | Перенос | Опись |
+| Донор и прочитанный механизм | Новый API | Сохранённый договор | Открытая обязанность |
 | --- | --- | --- | --- |
-| `convert.lm2` | types, expression | `OPEN` | `NEEDS_MAP` |
-| `l1_backend_emit.lm2` | l1, cdoor | `OPEN` | `NEEDS_MAP` |
-| `l1_backend_platform_posix.lm2` | l1, cdoor | `OPEN` | `NEEDS_MAP` |
-| `l1_backend_platform_win.lm2` | l1, cdoor | `OPEN` | `NEEDS_MAP` |
-| `l1_backend_state_helpers.lm2` | l1, cdoor | `OPEN` | `NEEDS_MAP` |
-| `l1_backend_text.lm2` | l1, cdoor | `OPEN` | `NEEDS_MAP` |
-| `l2_consumer_uses.lm2` | binding, types | `OPEN` | `NEEDS_MAP` |
-| `l2_copy_uses.lm2` | binding, translator | `OPEN` | `NEEDS_MAP` |
-| `l2_driver.lm2` | tool, translator | `OPEN` | `NEEDS_MAP` |
-| `l2_frontend_alloc.lm2` | translator, binding, expression | `OPEN` | `NEEDS_MAP` |
-| `l2_frontend_context.lm2` | translator, binding, expression | `OPEN` | `NEEDS_MAP` |
-| `l2_frontend_coords.lm2` | translator, binding, expression | `OPEN` | `NEEDS_MAP` |
-| `l2_frontend_core.lm2` | translator, binding, expression | `OPEN` | `NEEDS_MAP` |
-| `l2_frontend_emit.lm2` | translator, binding, expression | `OPEN` | `NEEDS_MAP` |
-| `l2_frontend_graph.lm2` | translator, binding, expression | `OPEN` | `NEEDS_MAP` |
-| `l2_frontend_helpers.lm2` | translator, binding, expression | `OPEN` | `NEEDS_MAP` |
-| `l2_frontend_intern.lm2` | translator, binding, expression | `OPEN` | `NEEDS_MAP` |
-| `l2_frontend_lower.lm2` | translator, binding, expression | `OPEN` | `NEEDS_MAP` |
-| `l2_frontend_resolve.lm2` | translator, binding, expression | `OPEN` | `NEEDS_MAP` |
-| `l2_frontend_types.lm2` | translator, binding, expression | `OPEN` | `NEEDS_MAP` |
-| `l2_frontend_useplan.lm2` | translator, binding, expression | `OPEN` | `NEEDS_MAP` |
-| `l2_frontend_values.lm2` | translator, binding, expression | `OPEN` | `NEEDS_MAP` |
-| `l2_frontend_views.lm2` | translator, binding, expression | `OPEN` | `NEEDS_MAP` |
-| `l2_graph_build.lm2` | graph | `OPEN` | `NEEDS_MAP` |
-| `l2_graph_retype.lm2` | types, graph | `OPEN` | `NEEDS_MAP` |
-| `l2_graph_tool.lm2` | tool, graph | `OPEN` | `NEEDS_MAP` |
-| `l2_libc.lm2` | cdoor | `OPEN` | `NEEDS_MAP` |
-| `l2_machine_types.lm2` | types, cdoor | `OPEN` | `NEEDS_MAP` |
-| `l2_receiving_source.lm2` | binding | `OPEN` | `NEEDS_MAP` |
-| `lmx_arena.lm2` | arena | `PARTIAL` | `MAPPED` |
-| `lmx_arena_blocks.lm2` | arena | `PARTIAL` | `MAPPED` |
-| `lmx_arena_refs.lm2` | records, graph | `PARTIAL` | `MAPPED` |
-| `lmx_array_owned.lm2` | records/arrays | `PARTIAL` | `MAPPED` |
-| `lmx_array_ref_owned.lm2` | records/arrays | `OPEN` | `MAPPED` |
-| `lmx_call.lm2` | translator/native, binding | `PARTIAL` | `MAPPED` |
-| `lmx_chars.lm2` | names, records | `OPEN` | `NEEDS_MAP` |
-| `lmx_chars_owned.lm2` | records | `OPEN` | `NEEDS_MAP` |
-| `lmx_checks.lm2` | types, binding | `OPEN` | `NEEDS_MAP` |
-| `lmx_child.lm2` | thread | `OPEN` | `NEEDS_MAP` |
-| `lmx_clock.lm2` | thread | `OPEN` | `NEEDS_MAP` |
-| `lmx_gc.lm2` | arena, thread | `OPEN` | `NEEDS_MAP` |
-| `lmx_gc_graph.lm2` | arena, thread | `OPEN` | `MAPPED` |
-| `lmx_graph.lm2` | graph, names, binding | `PARTIAL` | `MAPPED` |
-| `lmx_graph_copy_owned.lm2` | interpreter/composition, arena | `OPEN` | `MAPPED` |
-| `lmx_graph_run.lm2` | interpreter | `OPEN` | `NEEDS_MAP` |
-| `lmx_ids.lm2` | names | `OPEN` | `MAPPED` |
-| `lmx_implements.lm2` | types, binding | `OPEN` | `NEEDS_MAP` |
-| `lmx_language_words.lm2` | parser, names | `OPEN` | `NEEDS_MAP` |
-| `lmx_list_owned.lm2` | records/arrays | `PARTIAL` | `MAPPED` |
-| `lmx_manager.lm2` | thread | `OPEN` | `NEEDS_MAP` |
-| `lmx_manager_running.lm2` | thread | `OPEN` | `NEEDS_MAP` |
-| `lmx_manager_running_lane.lm2` | thread | `OPEN` | `NEEDS_MAP` |
-| `lmx_merge_owned.lm2` | interpreter/composition | `OPEN` | `NEEDS_MAP` |
-| `lmx_orphan.lm2` | thread | `OPEN` | `NEEDS_MAP` |
-| `lmx_platform.lm2` | thread | `OPEN` | `NEEDS_MAP` |
-| `lmx_pool.lm2` | arena, records | `PARTIAL` | `MAPPED` |
-| `lmx_post.lm2` | thread | `OPEN` | `NEEDS_MAP` |
-| `lmx_process_deadline.lm2` | thread | `OPEN` | `NEEDS_MAP` |
-| `lmx_range.lm2` | arena | `PARTIAL` | `MAPPED` |
-| `lmx_reparent.lm2` | thread | `OPEN` | `NEEDS_MAP` |
-| `lmx_root.lm2` | thread | `OPEN` | `NEEDS_MAP` |
-| `lmx_schedule.lm2` | thread | `OPEN` | `NEEDS_MAP` |
-| `lmx_scratch.lm2` | arena | `OPEN` | `NEEDS_MAP` |
-| `lmx_service.lm2` | thread | `OPEN` | `NEEDS_MAP` |
-| `lmx_settle.lm2` | thread | `OPEN` | `NEEDS_MAP` |
-| `lmx_source_names.lm2` | names, binding | `PARTIAL` | `MAPPED` |
-| `lmx_thread.lm2` | thread | `OPEN` | `MAPPED` |
-| `lmx_turn.lm2` | thread | `OPEN` | `NEEDS_MAP` |
-| `lmx_types.lm2` | types | `PARTIAL` | `MAPPED` |
-| `lmx_value_owned.lm2` | records, binding | `OPEN` | `NEEDS_MAP` |
-| `lmx_walk_values.lm2` | binding, interpreter | `OPEN` | `NEEDS_MAP` |
-| `p0_own.lm2` | parser | `OPEN` | `NEEDS_MAP` |
-| `p0_parser.lm2` | parser | `OPEN` | `NEEDS_MAP` |
-| `p0_scan.lm2` | parser | `OPEN` | `NEEDS_MAP` |
-| `p0_text.lm2` | parser | `OPEN` | `NEEDS_MAP` |
-| `primitive.lm2` | types, interpreter | `OPEN` | `NEEDS_MAP` |
+| `lmx_arena_blocks_dispose_all`, `lmx_arena_release` | `Arena\owner\release` | Сначала отсоединение принадлежащих владельцу чанков, затем освобождение. | Все consumers освобождения, rollback и завершение внешних связей. |
+| `lmx_pool_add_chunk`, `lmx_arena_take_n_profiled` | `Arena\request\allocate` и вложенный `room\take` | Проверка размеров, выравнивание, подготовка до публикации, стабильность уже выданных адресов. | Индекс свободных интервалов и оставшиеся consumers выделения. |
+| `lmx_arena_mark`, `lmx_arena_revert` | `Checkpoint\pair\mark`, `Checkpoint\point\revert` | Откат выделенного хвоста и локальных голов публикации, без перемещения старых значений. | Подключение всех конструкторных отказов; локальные model rows ещё не поддерживаются. |
+| `lmx_range_entry_at`, `lmx_range_home` | `Arena\address\owns`, `Arena\value\owns` | Различение физической принадлежности; для TypeRef-only проверяется префикс. | Полный индекс владельцев внешних ссылок; диапазон не определяет TYPE. |
+| `lmx_pool_record_payload`, `lmx_types_record_reference` | `Records\request\write`, `Records\typed\write`, `Records\address\type_of` | Один TypeRef непосредственно перед value. Размер и alignment из описания. | Полный restorer и оставшиеся примитивы. |
+| `lmx_graph_lmx`, `lmx_graph_get`, `lmx_graph_put`, `lmx_arena_refs_open_profiled` | `Records\header\create`, `Records\slot\address`, `Graph\shape\create`, `Graph\slot\put` | Плоский заголовок `parent/length/storage`; настоящий слот хранит адрес значения. | Единственный source builder, все written Frames/комментарии, codec. |
+| `lmx_types_fixed_description`, `lmx_types_bootstrap_references` | `Types\arena\start`, `Types\seed\build` | Конечное связывание обычных описаний; публикация корня после подготовки. | Полный набор исходных C-дверей и примитивов. |
+| `lmx_types_ref_intern`, `lmx_types_pointer_of`, `lmx_types_array_of` | `Types\composition\intern`, `Types\target`, `Types\array` | Канонический адрес полного поддерживаемого требования, сохранение написанных осей. | Модели, signatures, qualification, `satisfies`, conversion table. |
+| `lmx_types_enter`, `lmx_types_leave` | `Gate\place\enter`, `Gate\place\leave` | Сериализация общего изменяемого TYPE/name context. | Масштабируемый индекс; lifetime строк над локальными моделями. |
+| `lmx_graph_intern_find`, `lmx_graph_intern_in` | `Names\text\intern` | Один адрес равного написания процесса; обычный Array<char>. | Полный словарь операторов и индекс. |
+| `lmx_graph_name_address`, `lmx_graph_name_of`, `lmx_source_name_publish` | `Names\binding\bind`, `Names\slot\lookup` | Ключ — адрес слота; публикация после подготовки; collector удаляет ключи из освобождаемого чанка. | Полный input/output boundary и более точная граница живого ключа внутри чанка. |
+| Норма Structure → declaration-slot | `Names\structure_slot\register`, `Names\structure\find` | Второй alias не заменяет собственное объявление структуры; collector сохраняет raw storage слота. | Подключение source builder. |
+| `lmx_native_table_set`, `lmx_native_descriptor`, `lmx_native_bind` | `Tables\key\native`, `Tables\entry\native`; пара `comment` | Отдельные обычные ассоциации, named API при общем DATA. | Native signatures, variants и полный `sys\native` consumer. |
+| `lmx_array_new_physical_profiled`, `lmx_array_new_child_profiled`, `lmx_array_new_declared` | `Arrays\value\create`, `Arrays\facts`, `Arrays\constraint`, `Arrays\extent` | Экземпляр Array с момента объявления, плотные элементы, ограничения по написанному TYPE. | Все виды элементов, admission/conversion и consumer объявления. |
+| `lmx_list_grow` | `Arrays\size\resize`, `Arrays\capacity`, `Arrays\reserve` | Новое storage подготавливается до публикации; резерв хранится отдельно. | Полный `sys\reserve`, операции последовательностей и element references после роста. |
+| Договор Array assignment и адресов в слотах | `Arrays\pair\assign`, `Graph\span\copy_slots` | Identity назначения, имена слотов и parent целей сохраняются. | Used-field/selectors и семантические consumers merge поверх общего physical map. |
+
+`lmx_types_composed_description` и `lmx_types_composed_row` отсутствуют в действующем donor.
+Их прежние ссылки заменены на действительные `ref_intern`, `pointer_of`, `array_of` и их
+потребителей. Механическое совпадение имени типа с моделью не становится полным `satisfies`.
+Требования, которым черновик ещё не умеет дать корректный смысл, должны получать явный отказ.
+
+### Служебные данные
+
+`layout.lm2` задаёт именованные физические views обычных записей: `KernelRootFields`,
+`KernelTypeFields`, строки имён/ассоциаций/резерва, Message и Thread. Значения этих записей
+лежат в том же потоке арены. Native view не является отдельным C-владельцем семантики.
+
+`KernelArena` управляет чанками и хранит адрес корня и факт завершённого начального связывания.
+Родственные отношения Thread в него не записываются. Корень различает канонические описания,
+головы таблиц, канонический context и текущего владельца именами полей. Полный список полей
+снят из `layout.lm2` в `draft_root` машинной описи; его нельзя подменять ручной таблицей номеров.
+
+TYPE имеет обычный структурный parent. Storage TYPE и Array не получает своего семейства или
+размера в ключе канонизации. Для локальных моделей ещё требуется перенос адресного допуска,
+retire/rollback/attach строк модели; вечное сохранение модельного описания не объявляется решением
+этой обязанности.
+
+## Message, Thread и их механизмы
+
+Message содержит только `running`, `success`, `handoff_ready`, `graph`. Первые три поля —
+**независимые атомики**: наблюдение одного флага не публикует другой флаг или граф и не задаёт
+порядок их чтения. Для них используется relaxed-доступ. Время жизни передаваемого графа,
+передача владения и handshake с ответом родителя в `Thread.alive` ребёнка имеют собственные договоры.
+
+Thread начинается ровно с этого Message-префикса. После него идут почта, расписание, ход,
+состояние, подготовленные дети, `parent`, service, единственный Array `children`, `alive`,
+остановка и deadline, orphan-поля, result, manager и две отдельные API-таблицы. Арена — контекст
+действия; собственного поля арены в Thread нет. `alive` относится к существующему handshake,
+а количество детей читается из Array.
+
+Ниже — матрица обязанностей переноса. Столбец назначения фиксирует новые компоненты; завершение
+конкретных проверок отмечается в VERIFICATION, а принятие целого старого модуля — в ledger.
+
+| Действующий донор / механизм | Назначение в новом ядре | Сохраняемый договор |
+| --- | --- | --- |
+| `tools/build.lm2: decl_message`, `decl_thread`; `lmx_thread_init` | `layout.lm2`, `message.lm2`, `thread.lm2` | Четыре поля Message, точный префикс Thread, общий путь построения. |
+| `lmx_thread_current`, `lmx_thread_enter/leave`, `lmx_thread_dispatch_native` | `thread.lm2`, `thread_tls.lm2`, `calls.lm2`, `platform.lm2` | Текущий Thread на поток ОС; последовательные входы и восстановление контекста. |
+| `lmx_thread_children_*`, `lmx_thread_child_add/remove` | `thread.lm2`, `child.lm2` | Единственный Array членов; `parent` согласован с ним; подготовка до публикации. |
+| `lmx_schedule_init/wait/tick/state` | `schedule.lm2` | Собственный slot каждого Thread, часы, лимит и состояние планирования. |
+| `lmx_turn_end_status`, `lmx_thread_turn`, `lmx_msg_poll_escape/abort` | `turn.lm2`, `thread.lm2` | Граница хода, итог тела, polling и завершение текущего исполнения. |
+| `lmx_child_create/reserve`, `publish_prepared`, `drop_prepared`, `handoff` | `child.lm2`, `ownership.lm2` | Подготовленные дети публикуются при успешном ходе; передача готового Message имеет отдельную границу владения. |
+| `lmx_post_accept_transfer`, `take_owned`, `publish/discard`, cursor | `post.lm2` | Inbox/outbox/staged, монитор inbox, сохранение source arena и курсор. |
+| `lmx_service_register/find/post/unregister` | `service.lm2` | Адресная доставка, регистрация до доступа, отдельное освобождение service. |
+| `lmx_deliver_child_on_path/step/hop` и `decl_deliver` | `deliver.lm2` | Любой Thread может быть почтовым сервисом: HERE себе, DOWN опубликованному прямому ребёнку по parent-цепочке назначения, иначе UP родителю. Hop использует арену принимающего mailbox. |
+| `lmx_manager_add/remove/take/step/round` | `manager.lm2` | Планировщик владельца, справедливый обход его children, без второго списка членства. |
+| `lmx_manager_running.lm2`, `lmx_manager_running_lane.lm2` | `manager_running.lm2`, `running_lane.lm2`, `running_work.lm2` | Настоящий поток ОС для running lane, отдельное завершение и join. |
+| `lmx_root_open_graph/turn/cycle/close` | `executor.lm2` | R0 — обычный Thread под структурной заглушкой; OPEN публикуется последним. |
+| `lmx_root_host_take`, `exit_model/admit/write`, `settings`, mainArgs из `launch_result` | `executor_mail.lm2` | Входы через обычное письмо, typed sender, три используемых поля exit, вывод точного числа байтов; graph письма не исполняется. |
+| `lmx_stop_request`, `close_deadline_publish`, `lmx_settle_*` | `settle.lm2`, `thread.lm2` | Первая отметка остановки сохраняется; унаследованный deadline не запускается заново; одностороннее завершение детей. |
+| `lmx_orphan_adopt/reclaim/maintain/release` | `orphan.lm2` | Учёт завершения после выхода надзирателя, retention и безопасное освобождение. |
+| `lmx_reparent_preflight/prepare`, `lmx_thread_adopt` | `reparent.lm2`, `retention.lm2`, `graph_transfer.lm2`, `thread.lm2` | Preflight внешних ссылок до изменения supervision; отдельная подготовка independent. |
+| `lmx_gc.lm2`, `lmx_gc_graph.lm2` | `collection.lm2`, `execution_roots.lm2` | Стабильные адреса; общий marker, явные корни исполнения, mailbox snapshot, слабые таблицы до sweep. |
+| `lmx_graph_copy_owned.lm2`, `lmx_merge_owned.lm2` | `graph_transfer.lm2`, `retention.lm2`, `ownership.lm2` | Единый map поддержанного физического переноса, циклы/sharing и retention; семантический merge ещё требует своего consumer. |
+| `lmx_platform.lm2`, `lmx_clock.lm2` | `platform.lm2`, `clock.lm2` | Нативные потоки, TLS, атомики, монотонное время; policy остаётся в LMX. |
+| `lmx_process_deadline.lm2` | `process_deadline.lm2` | Процессный deadline, насыщение времени и повторные запросы без нового отсчёта. |
+
+`Thread.service` — стабильная обратная ссылка на реестр регистрации данного Thread.
+Она не заменяется полем «мой почтовый сервис». Роль сервиса доступна обычному Thread;
+R0 не является обязательным центральным маршрутизатором.
+
+У `Deliver\program\create(arena; limit)` собственный пустой graph с `parent=0`.
+Зарегистрированный body берёт `Thread\context\current()` и вызывает
+`Deliver\postman_call\turn(postman)`. Шаг маршрутизации зависит от физического пути
+Thread, а registry/API не захватываются в graph ребёнка. Отдельная связка
+`Deliver\service\create(caller_arena; postman; registry)` принадлежит вызывающему,
+как и её registry; `service_call\turn(binding)` лишь передаёт выбранного postman
+общему шагу. Проверка переноса чужих изменяемых DATA остаётся строгой.
+
+После неуспешного завершения ребёнка его почта закрывается, lane присоединяется, membership
+удаляется и арена передаётся родителю. Бывший Thread остаётся снимком завершившегося Message:
+TYPE, graph, три флага и физические адреса сохраняются; `slot.arena` становится нулём,
+состояние — `done`. Это не оставляет ссылку на освобождённый KernelArena после нескольких
+уровней join и не требует второго реестра Thread. `ThreadCheck` содержит самостоятельную
+остановку ребёнка, каскад его собственного внука и присоединение обеих неуспешных арен;
+результат исполнения этих случаев берётся только из итоговой native-матрицы.
+
+Нативные callback/TLS/atomic двери Python-затравки служат переводу написанных LMX-методов.
+Наличие такой двери само по себе не переносит алгоритм Thread в C и не доказывает работу его
+планировщика. Нужны проверки поведения всей цепочки: подготовка, ход, почта, остановка,
+завершение, orphan и освобождение.
+
+### Checkpoint, collector и корни исполнения
+
+`Checkpoint\pair\mark(scratch; arena)` записывает обычную Structure в другой арене:
+последний чанк, использованный хвост, корень и локальные головы таблиц, owner/thread,
+retention и execution roots. `Checkpoint\point\revert` сначала проверяет принадлежность
+снимка и цепочку. Новая retained-публикация или изменённая голова execution roots вызывает
+отказ до освобождения памяти: допуск immutable и активный token нельзя отменить откатом.
+При успешной проверке освобождаются новые чанки и восстанавливаются остальные локальные
+места; retention/execution heads не перезаписываются. Снимок относится
+к подготовке выделений и публикаций. Между mark/revert не выполняются collection, attach
+и необратимое изменение уже опубликованного старого графа. Каноническая арена не откатывается;
+имя, интернированное после mark, остаётся каноническим именем процесса.
+
+`Collection\owner\collect(arena; thread)` сохраняет адреса живых записей и освобождает
+только целые недостижимые чанки. Очередь, множество посещённых значений и отметки чанков —
+обычные типизированные Structure/Array в отдельной scratch-арене. Сканируются parent,
+слоты Structure, поддержанные плотные Arrays и их raw storage. Корни включают владельца,
+Thread, Message.graph, подготовленных детей, outbox/staged, snapshot inbox под монитором,
+неизменяемые retained-интервалы и явные native continuation roots. На входе в допущенную
+`independent: immutable` ветвь обход останавливается. Её содержимое GC не читает:
+физические интервалы из готовой описи сохраняются до смерти арены владельца. Канонический context и
+чужие арены остаются под управлением их владельцев.
+
+Post текущего Thread обрабатывается как отдельный конечный root contract: header, backing
+и все ячейки полей сохраняются без чтения изменяемого содержимого inbox. Обычный обход
+этой Structure и её ячеек исключён. Outbox/staged/free nodes обходятся как данные владельца,
+а входящие targets получаются только снимком под монитором Post. Это устраняет гонку
+обычного чтения inbox-указателя с заменой кольца другим потоком.
+
+Слабые native/comment/name/declaration/reserve таблицы рассматриваются после сильных
+рёбер до неподвижной точки: значение записи становится сильным при живом ключе. Для адреса
+внутри storage пока применяется консервативный критерий живого чанка. Удаляются только
+строки с ключом в недостижимом чанке; отдельный мёртвый ключ в живом чанке может сохраниться.
+Ошибка маркировки, неподдержанный dense composite или неизвестный interior pointer дают
+`partial` до pruning и sweep. Scratch-арена освобождается и на этой ветви отказа.
+
+`ExecutionRoots\record\retain` и `ExecutionRoots\token\release` регистрируют обычный
+linked token в `KernelRootFields.execution_roots`. Так RootHandle, native locals и
+continuations остаются живыми между ходами, хотя они не являются пользовательским
+Message.graph. Активный token запрещает attach и release его арены. Это явное удержание
+runtime state; оно не добавляет полей в Message/Thread и не дублирует их надзор.
+
+`tests/memory.lm2` проверяет откат хвоста, сохранение канонического имени, слабые metadata,
+raw storage, retained-вхождение, освобождение continuation после release token и отказ
+без sweep на неизвестном interior pointer. Отдельно проверяются отказ rollback после
+retention admission и opaque retained backing с внутренним указателем. `tests/mail.lm2` проверяет donor/target pair,
+rollback отказа, staged publication, stable service row, selective receive и доставку
+обычным промежуточным Thread. Обе программы прошли в текущем полном нативном прогоне;
+его снимок, sanitizer coverage и границы приведены в VERIFICATION.
+
+### Входы процесса и ответ R0
+
+`ExecutorMail\settings\post` получает argc/argv от host и передаёт R0 обычный Message.
+Его envelope содержит типизированную ячейку указателя на отправителя и payload с mainArgs
+и рабочим каталогом. Каждый аргумент — Array<char> точной длины без завершающего NUL;
+все входные байты принадлежат арене письма. Пользовательский граф R0 и его аргументы этим
+не заполняются. Поля нативного `ExecutorSettingsFields` именуют только этот интерфейс данных.
+
+`ExecutorMail\admission\exit` проверяет три используемых поля `{code, stdout, stderr}`:
+int и два Array<char>, а также typed sender и ожидаемый адрес R0. Прямой Message в sender
+slot, другой отправитель и другой тип code не принимаются. Host читает inbox по порядку,
+передаёт принятые байты в FILE handles и снимает временный execution token после записи.
+При отсутствии подходящего письма действует ответ по независимому success R0.
+Это конечный потребитель конкретной модели первой сборки; общий `implements` остаётся
+отдельной обязанностью нового ядра.
+
+## `independent: immutable` и время жизни
+
+Общий договор задан [семантикой](../../docs/spec/LMX_semantics.en.md#qualification),
+[CORE §7](../../docs/spec/CORE.md) и [владением арены](../../docs/spec/kernel-implementation.en.md#arena).
+Такая ветвь при merge сохраняет исходный адрес и остаётся в исходной арене. Получатель не
+становится её владельцем и не освобождает её при закрытии своего Message. R0 подчиняется тому
+же правилу. Достаточное время жизни внешних ссылок проверяется до публикации переноса.
+
+`independent` задаёт нулевой структурный parent корня ветви; `immutable` запрещает изменение.
+Комбинация удерживает каждое созданное вхождение до уничтожения его арены, в том числе после
+потери обычной ссылки из окружающего графа. Проверка этой комбинации не заменяется проверкой
+простого разделения TYPE/name context между родителем и ребёнком.
+
+`Retention\qualified\keep` получает уже семантически допущенную ветвь и сохраняет
+физическую опись её значений и raw spans в обычных `RetentionProofFields` и
+`RetentionVisitFields`. Collector отмечает чанки по сохранённым `value`/`bytes`; он не
+обходит ветвь повторно и не читает TYPE из её raw backing. Само построение физической описи не доказывает квалификацию:
+полный semantic qualifier, модели и все consumers допуска остаются отдельной работой.
+Source-to-copy map физического переноса также не заменяет семантику полного merge.
+
+Чужая допущенная ветвь определяется по неизменяемой описи интервалов и сохранённому
+`Visit.description`; поиск не читает изменяемую цепь чужих чанков или префикс payload.
+Локальная классификация владельца и канонические TYPE имеют свои пути. Graph slot/copy,
+Array assign/resize/reserve и новые name/declaration записи проверяют уже допущенную
+неизменяемость, включая адреса внутри backing. Производный native CODE cache остаётся
+отдельной изменяемой таблицей; его body читается как снимок под Gate.
+Эти guards не являются общим source qualifier или физической защитой страниц памяти.
+
+`GraphTransfer\request\copy` строит глубокую копию поддержанного физического среза для
+конструирования merge: один map сохраняет циклы и sharing, переносит lexical parents,
+имена, declaration slots и native entries, восстанавливает указатели внутрь backing.
+Обычная retained-ветвь остаётся по исходному адресу. Это внутренний механизм переноса;
+его имя не переопределяет языковой `copy`, который читает граф с сохранением parent.
+
+`Reparent\pair\preflight/prepare` проверяет перенос Thread с потомками и подготавливает
+потерянные допустимые ссылки до изменения parent/membership. Отдельные
+`Reparent\external\preflight/prepare` материализуют допущенные внешние immutable-ветви
+для внешней границы. Для plain Message используются `Reparent\message\preflight/prepare`
+с явным view текущего Thread: он даёт известное происхождение внешней ветви. Это не
+глобальная таблица владельцев и не wire encoding; физический указатель на Thread и
+неизвестная mutable-ветвь на внешней границе получают отказ.
+
+## Группы DATA и границы языка
+
+Группируется весь совпадающий DATA: типы, порядок, имена входов, return и начальные данные.
+Вложенный метод получает дополнительный срез и читает общий внешний кадр лексически.
+`Arena\request\room`, `Names\text\canonical_text` и `Types\composition\locked` показывают это
+на сохранённых алгоритмах. Семейство адресуется каноническим описанием, выбор native/comment —
+именем метода при одинаковых `arena/key`.
+
+Явный actual заполняет существующее место, возврат не восстанавливает прежнее содержимое DATA.
+Значение, нужное после повторного входа, сохраняется в CODE-локали. По инструкции 0.4 actual
+не вызывает метод той же группы, чей вызов сейчас заполняет: промежуточный результат вычисляется
+заранее. Частный порядок lowering затравки не объявляется новой нормой порядка вычислений языка.
+
+Двери `c.*` и `py.*` сохраняются единым атомом. После места LMX поле нативной записи записывается
+`p\field`. Блоки образуются по отступам; `return` остаётся на написанном уровне, `end` получает
+смысл у семантического consumer, `---` сохраняет структурную роль. Непотребляемые данные
+разбираются как граф и не требуют имитации исполняемого тела.
+
+## Полная опись
+
+JSON содержит все **78 runtime-модулей**, включая пока не описанные части parser, binding,
+interpreter, translator и conversion. Поле `counts` пересчитывается из строк описи.
+`PARTIAL` у новых механизмов фиксирует написанные алгоритмы и точные API; завершение старого
+модуля требует сопоставления поведения и результата принимающей проверки. Записи parser,
+binding, interpreter и translator сохраняют отдельные открытые обязанности.
+
+Для продолжения сначала читается эффективный donor из `source` и `source_blob`, затем его
+consumer и нормативный договор. Переносятся алгоритм и требуемое поведение, а старые type codes,
+pools, рабочие графы, side tables привязки и процедурные `fn/sub` заменяются сразу. Расширение
+черновика не должно заново менять основу хранения или смысл кадра DATA.

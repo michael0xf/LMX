@@ -148,9 +148,14 @@ def run(runner, operation: str, file: str, cancel, closure: str, entry: str) -> 
             producer_files = sorted(bootstrap.glob("*.py")) + sorted(Path(__file__).parent.glob("*.py"))
             producer_hashes = {str(path): sha(path) for path in producer_files}
             effective = hashlib.sha256(json.dumps(producer_hashes, sort_keys=True).encode()).hexdigest()
+            bootstrap_hashes = {path.relative_to(runner.root).as_posix(): sha(path)
+                                for path in sorted(bootstrap.glob("*.py"))}
+            bootstrap_hash = hashlib.sha256(json.dumps(bootstrap_hashes, sort_keys=True,
+                                                       separators=(",", ":")).encode()).hexdigest()
             result.update(runId=run_dir.name, runDirectory=str(run_dir), receipt=str(run_dir / "receipt.json"),
                           log=str(run_dir / "output.log"), entry=request["entry"],
                           sourceFiles=request["sources"], sourceManifest=request["manifest"],
+                          bootstrapProducerSha256=bootstrap_hash,
                           closure={"name": NAME, "role": "bootstrap", "selection": "explicit" if closure else "automatic",
                                    "effectiveHash": effective, "producers": producer_hashes,
                                    "permit": "source-only route; legacy compiler permit unchanged"})
@@ -161,6 +166,13 @@ def run(runner, operation: str, file: str, cancel, closure: str, entry: str) -> 
                 watch.append(runner.config)
             before = snapshot(watch)
             write_json(run_dir / "inputs-before.json", before)
+            common = Path(os.path.commonpath([Path(path).parent for path in request["sources"]]))
+            request.update(sourceMapping={Path(path).relative_to(common).as_posix():
+                                          Path(path).relative_to(runner.root).as_posix() for path in request["sources"]},
+                           sourceHashes={Path(path).relative_to(runner.root).as_posix(): sha(Path(path))
+                                         for path in request["sources"]},
+                           producer=bootstrap_hash, producerHashes=bootstrap_hashes,
+                           catalogue_output=str(run_dir / "catalogue.json"))
             request.update(root=str(runner.root), phase=phase, output=str(run_dir / "output.c"),
                            output_manifest=str(run_dir / "closure.json"), report=str(run_dir / "validation.json"))
             request_path = run_dir / "request.json"
@@ -187,6 +199,10 @@ def run(runner, operation: str, file: str, cancel, closure: str, entry: str) -> 
                     if report.get("format") != "lmx-bootstrap-validation-1" or report.get("result") != expected:
                         raise ValueError("Bootstrap report contradicts its process exit")
                     result.update({key: value for key, value in report.items() if key != "format"})
+                    for diagnostic in result.get("diagnostics", []):
+                        file = diagnostic.get("file")
+                        if file in request["sourceMapping"]:
+                            diagnostic["file"] = request["sourceMapping"][file]
                     if code == 0:
                         result["achievedPhase"] = PHASES[phase]
                         if phase == "translate":
@@ -204,6 +220,11 @@ def run(runner, operation: str, file: str, cancel, closure: str, entry: str) -> 
                 result["stale"] = True
             if result["stale"]:
                 result.update(result="indeterminate", message="Inputs changed during this run; not a verdict on the current tree.")
+            elif state == "completed" and result.get("result") in ("passed", "rejected"):
+                export = Path(request["catalogue_output"])
+                if export.is_file():
+                    from .graph_tools import GraphTools
+                    result["catalogue"] = GraphTools(runner.root, runner.config).ingest_export(export, request)
     except Unavailable as error:
         result["message"] = str(error)
     except KeyboardInterrupt:

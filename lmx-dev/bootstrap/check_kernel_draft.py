@@ -40,7 +40,18 @@ CASES = {
     "graph_tables": "GraphTablesCheck\\run",
     "arrays": "ArrayCheck\\run",
     "places": "PlacesCheck\\run",
+    "mail": "MailCheck\\run",
+    "memory": "MemoryCheck\\run",
+    "ownership": "OwnershipCheck\\run",
+    "thread": "ThreadCheck\\run",
+    "running": "RunningCheck\\run",
+    "executor": "ExecutorCheck\\R0",
+    "executor_mail": "ExecutorMailCheck\\run",
+    "deadline_expiry": "RunningCheck\\expired",
 }
+
+ACCEPTANCE_ENTRY = "DraftAcceptance\\run"
+DEADLINE_DIAGNOSTIC = "the overall close deadline expired with the close still running"
 
 
 def utc_now() -> str:
@@ -68,8 +79,8 @@ def git_state() -> dict:
 
 def source_inventory(selected: str, runner: Runner) -> tuple[dict, dict]:
     draft = ROOT / "lmx-dev/kernel-draft"
-    source = draft / "tests" / (selected + ".lm2")
-    request = source_set(ROOT, source, CASES[selected])
+    source = draft / "tests/acceptance.lm2"
+    request = source_set(ROOT, source, ACCEPTANCE_ENTRY)
     if request["manifest"] != str(draft / "bootstrap-check.json"):
         raise ValueError("The draft check must use its explicit bootstrap-check.json closure")
     sources = [Path(name) for name in request["sources"]]
@@ -156,12 +167,14 @@ def verified_artifacts(service: dict, request: dict, before: dict, directory: Pa
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=tuple(CASES), action="append", dest="cases",
-                        help="Run a selected entry; repeatable. Every translation still checks the complete manifest closure.")
+                        help="Run a selected program in its own process; repeatable. One shared translation checks the complete manifest closure.")
     parser.add_argument("--cc", default=os.environ.get("CC", "cc"),
                         help="One GCC/Clang executable or path (default: CC, then cc); not a shell command.")
     parser.add_argument("--no-sanitizers", action="store_true", help="Disable ASAN/UBSAN; record that reduced coverage.")
-    parser.add_argument("--timeout", type=float, default=300,
-                        help="Timeout in seconds per native compilation/execution (default: 300).")
+    parser.add_argument("--timeout", type=float, default=900,
+                        help="Timeout in seconds per native compilation/execution (default: 900).")
+    parser.add_argument("--config", type=Path, default=ROOT / "build2/lmx_dev/config.json",
+                        help="Service configuration, including bootstrapSourceChecks.timeout and the shared machine lock.")
     args = parser.parse_args(argv)
     if not math.isfinite(args.timeout) or args.timeout <= 0:
         parser.error("--timeout must be a positive finite number")
@@ -175,7 +188,7 @@ def main(argv=None) -> int:
     for number in (signal.SIGINT, signal.SIGTERM):
         previous_handlers[number] = signal.getsignal(number)
         signal.signal(number, lambda *_: cancel.set())
-    runner = Runner(ROOT, ROOT / "build2/lmx_dev/config.json")
+    runner = Runner(ROOT, args.config.resolve())
     report = {"format": "lmx-kernel-draft-verification-1", "root": str(ROOT), "runId": run_id,
               "directory": str(output), "startedUtc": utc_now(), "result": "notRun", "stale": None,
               "python": {"executable": sys.executable, "version": sys.version},
@@ -207,6 +220,33 @@ def main(argv=None) -> int:
                               "versionProcess": version}
         write_json(report_path, report)
         print("Report: " + str(report_path), flush=True)
+        directory = output / "build"
+        directory.mkdir()
+        print("all: lmx-dev translate", flush=True)
+        service = runner.run("check:translate", str(ROOT / "lmx-dev/kernel-draft/tests/acceptance.lm2"),
+                             cancel=cancel, closure=NAME, entry=ACCEPTANCE_ENTRY)
+        write_json(directory / "service-result.json", service)
+        report["service"] = service
+        artifacts = verified_artifacts(service, request, before, directory)
+        report["artifacts"] = artifacts
+        executable = directory / ("program.exe" if os.name == "nt" else "program")
+        flags = ["-std=c99", "-O0", "-g0", "-Wall", "-Wextra", "-Werror=implicit-function-declaration",
+                 "-Wno-unused-function", "-Wno-unused-variable", "-Wno-unused-parameter", "-Wno-unused-but-set-variable"]
+        if os.name != "nt":
+            flags += ["-pthread"]
+        if not args.no_sanitizers:
+            flags += ["-fsanitize=address,undefined", "-fno-sanitize-recover=all", "-fno-omit-frame-pointer"]
+        config = settings(runner)
+        with machine_lock(Path(config["lock"]), [Path(path) for path in config.get("busy_markers", [])]):
+            print("all: C compilation", flush=True)
+            compilation = process([compiler, *flags, artifacts["c"]["path"], "-o", str(executable)],
+                                  directory, "compile", args.timeout, cancel,
+                                  memory_floor=config.get("memory_floor_mb", 0))
+            report["compilation"] = compilation
+            if not passed(compilation) or not executable.is_file():
+                raise ValueError("Native C compilation did not complete successfully")
+            binary = {"path": str(executable), "sha256": sha(executable)}
+            report["executable"] = binary
         for case in report["cases"]:
             if cancel.is_set():
                 case.update(result="notRun", message="Verification cancelled")
@@ -215,44 +255,46 @@ def main(argv=None) -> int:
             directory = output / name
             directory.mkdir()
             case["directory"] = str(directory)
+            case["executable"] = binary
+            case["dispatcher"] = ACCEPTANCE_ENTRY
             try:
-                request, current = source_inventory(name, runner)
-                if current != before:
-                    raise ValueError("Source membership or source/producer bytes changed before this case")
-                print(name + ": lmx-dev translate", flush=True)
-                service = runner.run("check:translate", str(ROOT / "lmx-dev/kernel-draft/tests" / (name + ".lm2")),
-                                     cancel=cancel, closure=NAME, entry=CASES[name])
-                write_json(directory / "service-result.json", service)
-                case["service"] = service
-                artifacts = verified_artifacts(service, request, before, directory)
-                case["artifacts"] = artifacts
-                executable = directory / ("program.exe" if os.name == "nt" else "program")
-                flags = ["-std=c99", "-O0", "-g0", "-Wall", "-Wextra", "-Werror=implicit-function-declaration",
-                         "-Wno-unused-function", "-Wno-unused-variable", "-Wno-unused-parameter", "-Wno-unused-but-set-variable"]
-                if not args.no_sanitizers:
-                    flags += ["-fsanitize=address,undefined", "-fno-sanitize-recover=all", "-fno-omit-frame-pointer"]
-                config = settings(runner)
-                with machine_lock(Path(config["lock"]), [Path(path) for path in config.get("busy_markers", [])]):
-                    print(name + ": C compilation", flush=True)
-                    compilation = process([compiler, *flags, artifacts["c"]["path"], "-o", str(executable)],
-                                          directory, "compile", args.timeout, cancel,
-                                          memory_floor=config.get("memory_floor_mb", 0))
-                    case["compilation"] = compilation
-                    if not passed(compilation) or not executable.is_file():
-                        raise ValueError("Native C compilation did not complete successfully")
-                    case["executable"] = {"path": str(executable), "sha256": sha(executable)}
-                    environment = dict(os.environ)
-                    if not args.no_sanitizers:
-                        environment["ASAN_OPTIONS"] = "detect_leaks=0"
-                        environment["UBSAN_OPTIONS"] = "halt_on_error=1:print_stacktrace=1"
-                    print(name + ": native execution", flush=True)
-                    case["execution"] = process([str(executable)], directory, "execute", args.timeout, cancel,
-                                                env=environment, memory_floor=config.get("memory_floor_mb", 0))
-                    if not passed(case["execution"]):
-                        raise ValueError("Native test did not complete with exit 0")
                 _, current = source_inventory(name, runner)
-                if current != before:
-                    raise ValueError("Source membership or source/producer bytes changed during this case")
+                if current != before or sha(executable) != binary["sha256"]:
+                    raise ValueError("Source/producer bytes or the shared executable changed before this case")
+                environment = dict(os.environ)
+                environment["LMX_KERNEL_TEST_CASE"] = name
+                if not args.no_sanitizers:
+                    environment["ASAN_OPTIONS"] = "detect_leaks=0"
+                    environment["UBSAN_OPTIONS"] = "halt_on_error=1:print_stacktrace=1"
+                native_argv = [str(executable)]
+                expected_exit = 0
+                native_timeout = args.timeout
+                if name == "deadline_expiry":
+                    if os.name == "nt":
+                        raise ValueError("The current deadline expiry probe requires the POSIX platform implementation")
+                    expected_exit = -signal.SIGABRT
+                    native_timeout = min(args.timeout, 5.0)
+                    native_argv = [sys.executable, "-c",
+                                   "import os,resource,sys; "
+                                   "resource.setrlimit(resource.RLIMIT_CORE,(0,resource.getrlimit(resource.RLIMIT_CORE)[1])); "
+                                   "os.execv(sys.argv[1],[sys.argv[1]])", str(executable)]
+                case["expectedExitCode"] = expected_exit
+                case["environment"] = {"LMX_KERNEL_TEST_CASE": name}
+                with machine_lock(Path(config["lock"]), [Path(path) for path in config.get("busy_markers", [])]):
+                    print(name + ": native execution", flush=True)
+                    case["execution"] = process(native_argv, directory, "execute", native_timeout, cancel,
+                                                env=environment, memory_floor=config.get("memory_floor_mb", 0))
+                if (case["execution"].get("execution") != "completed"
+                        or case["execution"].get("exitCode") != expected_exit):
+                    raise ValueError(f"Native test did not complete with its expected exit {expected_exit}")
+                if name == "deadline_expiry":
+                    output_text = Path(case["execution"]["log"]).read_text(encoding="utf-8", errors="replace")
+                    if DEADLINE_DIAGNOSTIC not in output_text:
+                        raise ValueError("Deadline probe aborted without the expected watchdog diagnostic")
+                    case["deadlineDiagnostic"] = DEADLINE_DIAGNOSTIC
+                _, current = source_inventory(name, runner)
+                if current != before or sha(executable) != binary["sha256"]:
+                    raise ValueError("Source/producer bytes or the shared executable changed during this case")
                 case["result"] = "passed"
             except Exception as error:
                 case.update(result="failed", message=str(error))

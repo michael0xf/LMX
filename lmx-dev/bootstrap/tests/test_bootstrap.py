@@ -75,6 +75,7 @@ FIXTURE_EXPECTATIONS = {
     "source_method_pointer_refresh": {"active": 1, "fresh": 2},
     "string_array_length": {"count": 3},
     "named_current_then_positional": {"value": 12},
+    "helper_tree_active_owner": {"value": 7},
 }
 
 UNSUPPORTED_SOURCES = {
@@ -88,7 +89,7 @@ UNSUPPORTED_SOURCES = {
     "dynamic": "probe:\n    dynamic: int: x\n    run:\n        x := 1\n",
     "fn": "fn: run () int\n    return: 0\n",
     "sub": "sub: run\n    return\n",
-    "unused_test": "probe:\n    unused:\n        test:\n            return: 1\n    run:\n        int: x 0\n",
+    "unused_test": "probe:\n    unused:\n        test:\n            return: 1\n    run:\n        unused()\n",
 }
 
 
@@ -102,7 +103,9 @@ class BootstrapTests(unittest.TestCase):
             raise RuntimeError("gcc is unavailable; native verification was not run")
 
     def setUp(self):
-        self.temporary = tempfile.TemporaryDirectory(prefix="lmx-bootstrap-check-")
+        output = ROOT / "build2/lmx_dev/bootstrap-tests"
+        output.mkdir(parents=True, exist_ok=True)
+        self.temporary = tempfile.TemporaryDirectory(dir=output, prefix="lmx-bootstrap-check-")
         self.addCleanup(self.temporary.cleanup)
         self.work = Path(self.temporary.name)
 
@@ -178,6 +181,104 @@ class BootstrapTests(unittest.TestCase):
     def test_c_math_door(self):
         self.native([FIXTURES / "c_math_door.lm2"], {"root": 9, "cosine": 1}, libraries=["-lm"])
 
+    def test_native_callbacks_have_private_frames_and_tls(self):
+        self.native([FIXTURES / "native_tls.lm2", FIXTURES / "native_callback.lm2"],
+                    {"first": 2001, "second": 2005, "status": 14, "parent_tls": 1, "pointer_result": 1}, libraries=["-pthread"])
+
+    def test_synchronous_callback_has_private_lexical_data(self):
+        self.native([FIXTURES / "native_callback_sync.lm2"],
+                    {"child": 5, "parent": 37, "status": 7}, libraries=["-pthread"])
+
+    def test_native_callback_does_not_capture_active_data(self):
+        source = self.work / "callback_capture.lm2"
+        source.write_text('''probe:
+    int: secret
+    worker:
+        @: payload
+        return: int
+        good:
+            return: 0
+        run:
+            return: secret
+    Work :: worker
+    run:
+        secret := 73
+        @Work: initial @worker\\good
+        @c.LmxCallback: first sys\\c\\callback(initial; 0)
+        c.lmx_callback_release(first)
+        @Work: target @worker\\run
+        @: payload @secret
+        @c.LmxCallback: packet sys\\c\\callback(target; payload)
+''')
+        rejected = self.translate([source], self.work / "rejected.c")
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn("uninitialized place 'secret'", rejected.stderr)
+        self.assertFalse((self.work / "rejected.c").exists())
+
+    def test_repeated_callback_still_reads_its_explicit_actual(self):
+        source = self.work / "callback_actual.lm2"
+        source.write_text('''probe:
+    Work :: worker
+    worker:
+        @: payload
+        return: int
+        run:
+            return: 0
+    run:
+        @Work: target @worker\\run
+        @: ready 0
+        @c.LmxCallback: first sys\\c\\callback(target; ready)
+        c.lmx_callback_release(first)
+        @: missing
+        @c.LmxCallback: second sys\\c\\callback(target; missing)
+''')
+        rejected = self.translate([source], self.work / "rejected.c")
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn("uninitialized place 'missing'", rejected.stderr)
+        self.assertFalse((self.work / "rejected.c").exists())
+
+    def test_optional_flow_diagnostics_preserve_c_and_refusals(self):
+        source = FIXTURES / "native_callback_sync.lm2"
+        plain = self.work / "plain.c"
+        observed = self.work / "observed.c"
+        self.require_success(self.translate([source], plain), "plain translation")
+        environment = dict(os.environ, LMX_BOOTSTRAP_FLOW_DIAGNOSTICS="1")
+        argv = [sys.executable, "-B", BOOTSTRAP, source, "--entry", ENTRY, "-o", observed]
+        diagnostic = self.run_process(argv, env=environment)
+        self.require_success(diagnostic, "observed translation")
+        self.assertEqual(observed.read_bytes(), plain.read_bytes())
+        events = [json.loads(line) for line in diagnostic.stderr.splitlines() if line.startswith("{")]
+        self.assertEqual(events[-1]["status"], "complete")
+        self.assertGreater(events[-1]["calls"], 0)
+        self.assertGreater(events[-1]["callbackComplete"], 0)
+        refused = self.work / "refused.c"
+        argv = [sys.executable, "-B", BOOTSTRAP, FIXTURES / "branch_uninitialized.lm2",
+                "--entry", ENTRY, "-o", refused]
+        failure = self.run_process(argv, env=environment)
+        self.assertNotEqual(failure.returncode, 0)
+        self.assertIn("uninitialized place", failure.stderr)
+        self.assertFalse(refused.exists())
+
+    def test_typed_api_roundtrip_through_native_pointer_cell(self):
+        self.native([FIXTURES / "typed_api_pointer.lm2"], {"entered": 9, "left": 7})
+
+    def test_compatible_signature_aliases_preserve_the_target_data(self):
+        source = FIXTURES / "signature_alias_receive.lm2"
+        self.native([source], {"value": 42})
+        wrong = self.work / "wrong_signature.lm2"
+        wrong.write_text(source.read_text().replace("int: y", "double: y"))
+        self.assert_rejected(wrong)
+
+    def test_atomic_result_keeps_the_integer_pointee_width(self):
+        self.native([FIXTURES / "native_atomic.lm2"],
+                    {"loaded": 4294967297, "previous": 4294967297, "stored": 4294967301})
+
+    def test_native_clock_uses_header_defined_timespec(self):
+        self.native([FIXTURES / "native_clock.lm2"], {"positive": 1, "ordered": 1})
+
+    def test_named_copy_and_unconsumed_data_keep_ordinary_roles(self):
+        self.native([FIXTURES / "named_copy_data.lm2"], {"value": 41})
+
     def test_described_native_c_layout(self):
         self.native([FIXTURES / "c_layout_registry.lm2", FIXTURES / "c_layout_use.lm2"],
                     {"value": 11, "address": 1, "offsets": 1, "recursive": 1},
@@ -241,14 +342,14 @@ class BootstrapTests(unittest.TestCase):
                 self.assertNotIn("Traceback", result.stderr)
                 self.assertFalse(output.exists())
 
-    def test_c_layout_unknown_fields_and_by_value_are_rejected(self):
+    def test_c_layout_unknown_fields_and_uninitialized_values_are_rejected(self):
         cases = {
-            "member": "        @c.BootstrapHeader: p 0\n        p.absent := 1\n",
+            "member": "        @c.BootstrapHeader: p 0\n        p\\absent := 1\n",
             "offset": "        size_t: x c.offsetof(c.BootstrapHeader; absent)\n",
             "offset_value": "        size_t: x c.offsetof(7; length)\n",
-            "value": "        c.BootstrapHeader: p\n",
-            "unknown_base": "        @c.FILE: p 0\n        p.absent := 1\n",
-            "uninitialized_pointer": "        @c.BootstrapHeader: p\n        p.length := 1\n",
+            "value": "        c.BootstrapHeader: p\n        size_t: count p\\length\n",
+            "unknown_base": "        @c.FILE: p 0\n        p\\absent := 1\n",
+            "uninitialized_pointer": "        @c.BootstrapHeader: p\n        p\\length := 1\n",
             "executed_facts": "        layout\\BootstrapHeader()\n",
         }
         for name, body in cases.items():
@@ -415,7 +516,8 @@ for _name, _expected in PROBE_EXPECTATIONS.items():
 for _name, _expected in FIXTURE_EXPECTATIONS.items():
     setattr(BootstrapTests, f"test_{_name}", fixture_test(_name, _expected))
 for _name in ("uninitialized_graph_write", "uninitialized_read", "wrong_actual_type", "unknown_actual",
-              "branch_uninitialized", "loop_uninitialized", "recursive_pointer_uninitialized",
+              "branch_uninitialized", "loop_uninitialized", "recursive_pointer_uninitialized", "leaf_recheck_uninitialized",
+              "helper_tree_uninitialized", "helper_tree_known_alias", "helper_tree_free_lexical",
               "fixed_string_extent_mismatch", "unknown_array_coordinates", "named_noncurrent_then_positional",
               "data_forward_atom", "compact_pointer_declaration"):
     setattr(BootstrapTests, f"test_reject_{_name}", rejected_fixture_test(_name))

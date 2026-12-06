@@ -1,0 +1,530 @@
+include: "<stdio.h>"
+include: "<string.h>"
+
+OwnershipCheck:
+    context:
+        @c.KernelArena: canonical
+        return: @c.KernelArena
+        plain:
+            @c.KernelArena: arena Message\parent\open(canonical; 8192U)
+            if: arena = 0
+                return: 0
+            @c.lmx: graph Graph\shape\create(arena; 0; 0U)
+            if: Message\arena_graph\plain(arena; graph) = 0
+                Ownership\arena\release(arena)
+                return: 0
+            return: arena
+    thread:
+        @c.KernelArena: canonical
+        size_t: count
+        return: @c.KernelArena
+        create:
+            @c.KernelArena: arena Message\parent\open(canonical; 8192U)
+            if: arena = 0
+                return: 0
+            @c.lmx: graph Graph\shape\create(arena; 0; count)
+            if: Thread\creation\create(arena; graph; 10000U) = 0
+                Ownership\arena\release(arena)
+                return: 0
+            return: arena
+    actor:
+        @c.KernelArena: arena
+        return: @c.lmx
+        owner:
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            return: (cast: (@c.lmx) \roots\thread)
+        graph:
+            @c.lmx: thread owner()
+            @c.MessageFields: message Message\reference\fields(thread)
+            return: (cast: (@c.lmx) \message\graph)
+    closing:
+        @c.KernelArena: arena
+        return: int
+        thread:
+            @c.lmx: item actor\owner(arena)
+            Thread\control\finish(item)
+            Thread\control\leave(item)
+            @c.ThreadFields: fields Thread\value\fields(item)
+            if: \fields\mail != 0 && ThreadMail\owned\close(arena; item) != 0
+                return: 1
+            return: Ownership\arena\release(arena)
+    branch:
+        @c.KernelArena: arena
+        int: number
+        return: @c.lmx
+        create:
+            @c.lmx: item Graph\shape\create(arena; 0; 2U)
+            @int: scalar RuntimeRecords\flag\make(arena; number)
+            if: item = 0 || scalar = 0
+                return: 0
+            @@: slots (cast: (@@) item\storage)
+            slots[0] := scalar
+            slots[1] := item
+            return: item
+    body:
+        @c.KernelArena: arena
+        @c.lmx: lexical
+        @int: result
+        return: int
+        run:
+            if: arena = 0 || lexical = 0 || result = 0
+                return: 1
+            \result := 42
+            return: 0
+        read:
+            if: arena = 0 || lexical = 0 || result = 0 || lexical\length = 0U
+                return: 1
+            @@: slots (cast: (@@) lexical\storage)
+            @int: first (cast: (@int) slots[0])
+            \result := \first
+            return: 0
+    merge:
+        @c.KernelArena: canonical
+        return: int
+        run:
+            @c.KernelArena: source context\plain(canonical)
+            @c.KernelArena: destination context\plain(canonical)
+            if: source = 0 || destination = 0
+                return: 101
+            @c.lmx: parent Graph\shape\create(source; 0; 3U)
+            @c.lmx: child Graph\shape\create(source; parent; 2U)
+            @int: scalar RuntimeRecords\flag\make(source; 42)
+            @c.lmx: characters Arrays\value\create(source; Types\owner\characters(source); parent; 4U; "abcd")
+            if: parent = 0 || child = 0 || scalar = 0 || characters = 0
+                return: 102
+            @char: interior (cast: (@char) characters\storage) + 1U
+            @c.lmx: pointer_type Types\target\pointer(source; Types\owner\character(source))
+            @byte: pointer Records\typed\write(source; pointer_type; @interior)
+            if: pointer = 0
+                return: 103
+            @@: parent_slots (cast: (@@) parent\storage)
+            @@: child_slots (cast: (@@) child\storage)
+            parent_slots[0] := child
+            parent_slots[1] := scalar
+            parent_slots[2] := characters
+            child_slots[0] := scalar
+            child_slots[1] := pointer
+            if: Names\binding\bind(source; @parent_slots[0]; "child"; 5U) != 0 || Names\structure_slot\register(source; child; @parent_slots[0]) != 0
+                return: 104
+            if: Names\binding\bind(source; @child_slots[0]; "shared"; 6U) != 0 || Calls\registration\put(source; child; @body\run) != 0
+                return: 105
+            @c.lmx: copied GraphTransfer\request\copy(source; destination; child; 0)
+            if: copied = 0 || copied = child || copied\parent = 0 || copied\parent = parent || child\parent != parent
+                return: 106
+            @c.lmx: copied_parent copied\parent
+            @@: outer (cast: (@@) copied_parent\storage)
+            @@: inner (cast: (@@) copied\storage)
+            if: outer[0] != copied || outer[1] != inner[0] || inner[0] = scalar
+                return: 107
+            @int: result (cast: (@int) inner[0])
+            if: \result != 42 || copied_parent\parent != 0
+                return: 108
+            @c.lmx: copied_characters (cast: (@c.lmx) outer[2])
+            @@: copied_pointer (cast: (@@) inner[1])
+            if: copied_characters = characters || \copied_pointer != (cast: (@byte) copied_characters\storage) + 1U || \copied_pointer = interior
+                return: 109
+            if: c.memcmp(copied_characters\storage; "abcd"; 4U) != 0 || Records\address\type_of((cast: (@byte) copied_characters)) != Types\owner\characters(source)
+                return: 110
+            if: Names\slot\lookup(destination; @inner[0]) != Names\slot\lookup(source; @child_slots[0]) || Names\structure\find(destination; copied) != @outer[0]
+                return: 111
+            int: answer 0
+            if: Calls\graph\invoke(destination; copied; @answer) != 0 || answer != 42
+                return: 112
+            @c.KernelArena: child_arena Message\parent\open(canonical; 8192U)
+            if: child_arena = 0
+                return: 114
+            @c.lmx: actor Child\source\create(source; child_arena; child; 0; 10000U)
+            @c.MessageFields: message Message\reference\fields(actor)
+            if: actor = 0 || message = 0
+                return: 115
+            @c.lmx: child_copy (cast: (@c.lmx) \message\graph)
+            if: child_copy = child || child_copy\parent = 0 || child_copy\parent = parent || child_copy\parent\parent != 0 || child\parent != parent
+                return: 116
+            if: Calls\graph\invoke(child_arena; child_copy; @answer) != 0 || answer != 42 || closing\thread(child_arena) != 0
+                return: 117
+            if: Ownership\arena\release(destination) != 0 || Ownership\arena\release(source) != 0
+                return: 113
+            return: 0
+    retained:
+        @c.KernelArena: canonical
+        return: int
+        run:
+            @c.KernelArena: source context\plain(canonical)
+            @c.KernelArena: destination context\plain(canonical)
+            @c.lmx: immutable branch\create(source; 73)
+            if: source = 0 || destination = 0 || immutable = 0
+                return: 201
+            @c.lmx: arbitrary GraphTransfer\request\copy(source; destination; immutable; 0)
+            if: arbitrary = 0 || arbitrary = immutable
+                return: 202
+            if: Retention\qualified\keep(source; immutable) != 0
+                return: 203
+            @@: original (cast: (@@) immutable\storage)
+            if: Retention\record\contains(source; (cast: (@byte) original[0])) = 0 || Retention\record\contains(source; (cast: (@byte) immutable\storage) + 1U) = 0
+                return: 204
+            @: unchanged original[0]
+            if: Graph\slot\put(source; immutable; 0U; (cast: (@byte) immutable)) = 0 || original[0] != unchanged
+                return: 210
+            if: Graph\span\copy_slots(source; immutable; 0U; immutable; 1U; 1U) = 0 || original[1] != immutable || Names\binding\bind(source; @original[0]; "late"; 4U) = 0
+                return: 211
+            @c.lmx: frozen_array RuntimeRecords\array\create(source; 0; 2U)
+            @c.lmx: mutable_array RuntimeRecords\array\create(source; 0; 2U)
+            if: frozen_array = 0 || mutable_array = 0 || Retention\qualified\keep(source; frozen_array) != 0
+                return: 212
+            @: saved_storage frozen_array\storage
+            if: Arrays\size\resize(source; frozen_array; 3U) = 0 || Arrays\pair\assign(source; frozen_array; mutable_array) = 0 || frozen_array\storage != saved_storage || frozen_array\length != 2U
+                return: 213
+            mutable_array\storage := frozen_array\storage
+            if: Arrays\pair\assign(source; mutable_array; frozen_array) = 0
+                return: 214
+            @c.lmx: collector Graph\shape\create(source; 0; 3U)
+            @@: collected (cast: (@@) collector\storage)
+            collected[0] := immutable
+            collected[1] := original[0]
+            @: physical original[0]
+            collected[2] := RuntimeRecords\pointer\make(source; physical)
+            @c.lmx: copied GraphTransfer\request\copy(source; destination; collector; 0)
+            if: copied = 0 || copied = collector
+                return: 205
+            @@: copy_slots (cast: (@@) copied\storage)
+            @@: retained_pointer (cast: (@@) copy_slots[2])
+            if: copy_slots[0] != immutable || copy_slots[1] != original[0] || \retained_pointer != original[0]
+                return: 206
+            @c.lmx: not_independent Graph\shape\create(source; immutable; 0U)
+            if: Retention\qualified\keep(source; not_independent) = 0
+                return: 207
+            @c.lmx: bad branch\create(source; 5)
+            @int: foreign RuntimeRecords\flag\make(destination; 9)
+            @@: bad_slots (cast: (@@) bad\storage)
+            bad_slots[0] := foreign
+            if: Retention\qualified\keep(source; bad) = 0 || Retention\record\contains(source; (cast: (@byte) bad)) != 0
+                return: 208
+            if: Ownership\arena\release(destination) != 0 || Ownership\arena\release(source) != 0
+                return: 209
+            return: 0
+    transition:
+        @c.KernelArena: canonical
+        return: int
+        run:
+            @c.KernelArena: old_arena thread\create(canonical; 0U)
+            @c.KernelArena: new_arena thread\create(canonical; 0U)
+            @c.KernelArena: child_arena thread\create(canonical; 3U)
+            @c.KernelArena: grand_arena thread\create(canonical; 1U)
+            if: old_arena = 0 || new_arena = 0 || child_arena = 0 || grand_arena = 0
+                return: 301
+            @c.lmx: old_parent actor\owner(old_arena)
+            @c.lmx: new_parent actor\owner(new_arena)
+            @c.lmx: child actor\owner(child_arena)
+            @c.lmx: grandchild actor\owner(grand_arena)
+            if: Thread\membership\add(old_arena; old_parent; child) != 0 || Thread\membership\add(child_arena; child; grandchild) != 0
+                return: 302
+            @c.lmx: immutable branch\create(old_arena; 91)
+            if: Retention\qualified\keep(old_arena; immutable) != 0
+                return: 303
+            @c.lmx: child_graph actor\graph(child_arena)
+            @c.lmx: grand_graph actor\graph(grand_arena)
+            @@: child_slots (cast: (@@) child_graph\storage)
+            @@: grand_slots (cast: (@@) grand_graph\storage)
+            @@: original (cast: (@@) immutable\storage)
+            child_slots[0] := immutable
+            child_slots[1] := original[0]
+            grand_slots[0] := immutable
+            @: absent child_slots[2]
+            @int: unqualified RuntimeRecords\flag\make(old_arena; 92)
+            child_slots[2] := unqualified
+            if: Reparent\pair\preflight(child; new_parent) != Reparent\status\invalid || Reparent\pair\prepare(child; new_parent) != Reparent\status\invalid
+                return: 304
+            if: child_slots[0] != immutable || child_slots[2] != unqualified || Thread\references\parent(child) != old_parent
+                return: 305
+            child_slots[2] := absent
+            if: Reparent\pair\preflight(child; new_parent) != Reparent\status\owner_refused
+                return: 306
+            if: Thread\adoption\move(child; new_parent) != Thread\status\owner_refused || Thread\pair\contains(old_parent; child) = 0 || Thread\members\count(new_parent) != 0U
+                return: 307
+            if: Reparent\pair\prepare(child; new_parent) != 0
+                return: 308
+            @c.lmx: materialized (cast: (@c.lmx) child_slots[0])
+            if: materialized = immutable || materialized = 0 || grand_slots[0] != materialized || Arena\value\owns(child_arena; (cast: (@byte) materialized)) = 0
+                return: 309
+            @@: materialized_slots (cast: (@@) materialized\storage)
+            if: child_slots[1] != materialized_slots[0] || materialized_slots[1] != materialized || Retention\record\contains(child_arena; (cast: (@byte) materialized)) = 0
+                return: 310
+            if: Thread\references\parent(child) != old_parent || Thread\references\parent(grandchild) != child || actor\graph(child_arena) != child_graph
+                return: 311
+            if: Reparent\pair\preflight(child; new_parent) != 0 || Thread\adoption\move(child; new_parent) != 0
+                return: 312
+            if: Thread\references\parent(child) != new_parent || Thread\pair\contains(old_parent; child) != 0 || Thread\pair\contains(new_parent; child) = 0 || Thread\references\parent(grandchild) != child
+                return: 313
+            if: Thread\pair\remove(child; grandchild) != 0 || Thread\pair\remove(new_parent; child) != 0
+                return: 314
+            if: closing\thread(grand_arena) != 0 || closing\thread(child_arena) != 0 || closing\thread(new_arena) != 0 || closing\thread(old_arena) != 0
+                return: 315
+            return: 0
+    outside:
+        @c.KernelArena: canonical
+        return: int
+        run:
+            @c.KernelArena: parent_arena thread\create(canonical; 0U)
+            @c.KernelArena: child_arena thread\create(canonical; 2U)
+            if: parent_arena = 0 || child_arena = 0
+                return: 401
+            @c.lmx: parent actor\owner(parent_arena)
+            @c.lmx: child actor\owner(child_arena)
+            if: Thread\membership\add(parent_arena; parent; child) != 0
+                return: 402
+            @c.lmx: immutable branch\create(parent_arena; 110)
+            if: Retention\qualified\keep(parent_arena; immutable) != 0
+                return: 403
+            @c.lmx: graph actor\graph(child_arena)
+            @@: slots (cast: (@@) graph\storage)
+            slots[0] := immutable
+            @: absent slots[1]
+            if: Reparent\external\preflight(child) != Reparent\status\owner_refused || Reparent\external\prepare(child) != 0
+                return: 404
+            @c.lmx: prepared (cast: (@c.lmx) slots[0])
+            if: prepared = immutable || Arena\value\owns(child_arena; (cast: (@byte) prepared)) = 0 || Thread\references\parent(child) != parent || actor\graph(child_arena) != graph
+                return: 405
+            if: Reparent\external\preflight(child) != 0
+                return: 406
+            @: physical parent
+            slots[1] := RuntimeRecords\pointer\make(child_arena; physical)
+            @: before slots[1]
+            if: Reparent\external\prepare(child) = 0 || slots[1] != before || slots[0] != prepared || Thread\references\parent(child) != parent
+                return: 407
+            slots[1] := absent
+            if: Calls\registration\put(child_arena; graph; @body\run) != 0
+                return: 408
+            if: Reparent\external\prepare(child) = 0 || slots[0] != prepared || Thread\references\parent(child) != parent
+                return: 409
+            if: Thread\pair\remove(parent; child) != 0 || closing\thread(child_arena) != 0 || closing\thread(parent_arena) != 0
+                return: 410
+            return: 0
+    plain_external:
+        @c.KernelArena: canonical
+        return: int
+        run:
+            @c.KernelArena: creator thread\create(canonical; 0U)
+            @c.KernelArena: arena Message\parent\open(canonical; 8192U)
+            if: creator = 0 || arena = 0
+                return: 501
+            @c.lmx: graph Graph\shape\create(arena; 0; 3U)
+            @c.lmx: item Message\arena_graph\plain(arena; graph)
+            @c.lmx: immutable branch\create(creator; 123)
+            if: item = 0 || immutable = 0 || Retention\qualified\keep(creator; immutable) != 0
+                return: 502
+            @@: source (cast: (@@) immutable\storage)
+            @@: slots (cast: (@@) graph\storage)
+            slots[0] := immutable
+            slots[1] := source[0]
+            @: absent slots[2]
+            if: Reparent\message\preflight(arena; item; arena) != Reparent\status\invalid || slots[0] != immutable
+                return: 503
+            if: Reparent\message\preflight(arena; item; creator) != Reparent\status\owner_refused || Reparent\message\prepare(arena; item; creator) != 0
+                return: 504
+            @c.lmx: copied (cast: (@c.lmx) slots[0])
+            if: copied = 0 || copied = immutable || Arena\value\owns(arena; (cast: (@byte) copied)) = 0
+                return: 505
+            @@: copied_slots (cast: (@@) copied\storage)
+            if: copied_slots[1] != copied || slots[1] != copied_slots[0] || Reparent\message\preflight(arena; item; arena) != 0
+                return: 506
+            @c.MessageFields: message Message\reference\fields(item)
+            if: \message\graph != graph || Message\value\is_thread(item) != 0 || graph\parent != 0
+                return: 507
+            if: c.__atomic_load_n(message\running; c.__ATOMIC_RELAXED) != 1 || c.__atomic_load_n(message\success; c.__ATOMIC_RELAXED) != 0 || c.__atomic_load_n(message\handoff_ready; c.__ATOMIC_RELAXED) != 0
+                return: 508
+            @int: foreign RuntimeRecords\flag\make(creator; 124)
+            slots[2] := foreign
+            if: Reparent\message\prepare(arena; item; creator) != Reparent\status\invalid || slots[0] != copied || slots[2] != foreign
+                return: 509
+            slots[2] := absent
+            if: Ownership\arena\release(arena) != 0 || closing\thread(creator) != 0
+                return: 510
+            return: 0
+    shared_root:
+        @c.KernelArena: canonical
+        return: int
+        run:
+            @c.KernelArena: creator thread\create(canonical; 0U)
+            @c.KernelArena: following thread\create(canonical; 0U)
+            @c.KernelArena: arena Message\parent\open(canonical; 8192U)
+            if: creator = 0 || following = 0 || arena = 0
+                return: 601
+            @c.lmx: root branch\create(creator; 147)
+            @c.lmx: method Graph\shape\create(creator; root; 0U)
+            if: root = 0 || method = 0 || Thread\source\create(arena; method; 10000U; creator) != 0
+                return: 602
+            @@: source (cast: (@@) root\storage)
+            source[1] := method
+            if: Calls\registration\put(creator; method; @body\read) != 0
+                return: 610
+            @c.KernelRootFields: fields (cast: (@c.KernelRootFields) arena\root\storage)
+            if: \fields\owner != 0 || Retention\qualified\keep(creator; root) != 0
+                return: 603
+            if: Thread\creation\create(arena; method; 10000U) != 0 || \fields\owner != 0
+                return: 604
+            @c.lmx: child Thread\source\create(arena; method; 10000U; creator)
+            @c.lmx: parent actor\owner(creator)
+            @c.lmx: next_parent actor\owner(following)
+            if: child = 0
+                return: 613
+            if: Thread\membership\add(creator; parent; child) != 0
+                return: 605
+            @c.MessageFields: message Message\reference\fields(child)
+            if: \message\graph != method || Arena\value\owns(arena; (cast: (@byte) method)) != 0 || method\parent != root || root\parent != 0
+                return: 606
+            int: answer 0
+            if: Calls\graph\invoke(arena; method; @answer) != 0 || answer != 147
+                return: 611
+            if: Reparent\pair\preflight(child; next_parent) != Reparent\status\owner_refused || Reparent\pair\prepare(child; next_parent) != 0
+                return: 607
+            @c.lmx: local (cast: (@c.lmx) \message\graph)
+            if: local = method || local = 0 || Arena\value\owns(arena; (cast: (@byte) local)) = 0 || local\parent = root || local\parent = 0 || Thread\references\parent(child) != parent || method\parent != root
+                return: 608
+            if: Calls\graph\invoke(arena; local; @answer) != 0 || answer != 147 || Thread\adoption\move(child; next_parent) != 0
+                return: 612
+            if: Thread\pair\remove(next_parent; child) != 0 || closing\thread(arena) != 0 || closing\thread(creator) != 0 || closing\thread(following) != 0
+                return: 609
+            return: 0
+    orphan:
+        @c.KernelArena: canonical
+        return: int
+        run:
+            @c.KernelArena: root_arena thread\create(canonical; 0U)
+            @c.KernelArena: old_arena thread\create(canonical; 0U)
+            @c.KernelArena: new_arena thread\create(canonical; 0U)
+            @c.KernelArena: child_arena thread\create(canonical; 0U)
+            if: root_arena = 0 || old_arena = 0 || new_arena = 0 || child_arena = 0
+                return: 701
+            @c.lmx: root actor\owner(root_arena)
+            @c.lmx: previous actor\owner(old_arena)
+            @c.lmx: owner actor\owner(new_arena)
+            @c.lmx: child actor\owner(child_arena)
+            if: Thread\membership\add(root_arena; root; previous) != 0 || Thread\membership\add(root_arena; root; owner) != 0 || Thread\membership\add(old_arena; previous; child) != 0
+                return: 702
+            @c.lmx: ledger Orphan\creation\create(new_arena; owner)
+            @c.lmx: registry Service\arena\create(new_arena)
+            if: ledger = 0 || registry = 0 || Orphan\adoption\adopt(ledger; child; registry; 100U; 10U) != 0
+                return: 703
+            if: Thread\references\parent(child) != owner || Thread\pair\contains(previous; child) != 0 || Thread\members\count(previous) != 0U || Thread\members\count(owner) != 1U || Thread\members\count(root) != 2U
+                return: 704
+            if: Orphan\counters\count(ledger) != 1U || Orphan\counters\reclaimed(ledger) != 0U || Service\key\find(registry; child) != child
+                return: 705
+            if: Thread\stop\request(child; 101U; 0U) != 0 || Thread\control\leave(child) != 0
+                return: 706
+            @c.ThreadFields: child_fields Thread\value\fields(child)
+            if: Settle\value\ready(child) = 0 || c.__atomic_load_n(child_fields\success; c.__ATOMIC_RELAXED) != 0
+                return: 707
+            if: Orphan\cycle\maintain(ledger; 109U) != 0 || Settle\cycle\children(owner; new_arena; 109U) != 0
+                return: 708
+            if: Thread\members\count(owner) != 1U || Orphan\counters\count(ledger) != 1U || Orphan\counters\reclaimed(ledger) != 0U
+                return: 709
+            if: Orphan\cycle\maintain(ledger; 110U) != 0 || Thread\members\count(owner) != 0U || Orphan\counters\count(ledger) != 0U || Orphan\counters\reclaimed(ledger) != 1U || Service\population\count(registry) != 0U
+                return: 710
+            @c.KernelArena: second_arena thread\create(canonical; 0U)
+            if: second_arena = 0
+                return: 711
+            @c.lmx: second actor\owner(second_arena)
+            if: Thread\membership\add(old_arena; previous; second) != 0 || Orphan\adoption\adopt(ledger; second; registry; 200U; 1000U) != 0
+                return: 712
+            if: Orphan\owner\release(ledger) != 0 || Orphan\counters\count(ledger) != 0U || Thread\members\count(owner) != 1U || Thread\references\parent(second) != owner || Thread\control\running(second) = 0
+                return: 713
+            @c.ThreadFields: second_fields Thread\value\fields(second)
+            if: \second_fields\orphaned != 0 || \second_fields\orphan_started != 0U || \second_fields\orphan_limit != 0U
+                return: 714
+            size_t: deadline Clock\word\now() + 5000U
+            if: deadline = 0U
+                deadline := 1U
+            if: Settle\closing\one_level(owner; new_arena; deadline) != 0
+                return: 715
+            if: Thread\members\count(owner) != 0U || Orphan\counters\reclaimed(ledger) != 1U || Service\population\count(registry) != 0U
+                return: 716
+            if: Message\value\is_message(second) = 0 || Thread\storage\arena(second) != 0 || Thread\references\parent(second) != 0 || Thread\deadline\read(second) != deadline || Arena\value\owns(new_arena; (cast: (@byte) second)) = 0
+                return: 717
+            if: Thread\pair\remove(root; previous) != 0 || Thread\pair\remove(root; owner) != 0
+                return: 718
+            if: closing\thread(old_arena) != 0 || closing\thread(new_arena) != 0 || closing\thread(root_arena) != 0
+                return: 719
+            return: 0
+    cascade:
+        @c.KernelArena: canonical
+        return: int
+        run:
+            @c.KernelArena: root_arena thread\create(canonical; 1U)
+            @c.KernelArena: child_arena thread\create(canonical; 2U)
+            @c.KernelArena: grand_arena thread\create(canonical; 1U)
+            if: root_arena = 0 || child_arena = 0 || grand_arena = 0
+                return: 801
+            @c.lmx: root actor\owner(root_arena)
+            @c.lmx: child actor\owner(child_arena)
+            @c.lmx: grandchild actor\owner(grand_arena)
+            if: Thread\membership\add(root_arena; root; child) != 0 || Thread\membership\add(child_arena; child; grandchild) != 0
+                return: 802
+            @c.lmx: root_graph actor\graph(root_arena)
+            @c.lmx: child_graph actor\graph(child_arena)
+            @c.lmx: grand_graph actor\graph(grand_arena)
+            @@: root_slots (cast: (@@) root_graph\storage)
+            @@: child_slots (cast: (@@) child_graph\storage)
+            @@: grand_slots (cast: (@@) grand_graph\storage)
+            @@: child_result RuntimeRecords\pointer\make(root_arena; child)
+            @@: grand_result RuntimeRecords\pointer\make(child_arena; grandchild)
+            @int: child_payload RuntimeRecords\flag\make(child_arena; 111)
+            @int: grand_payload RuntimeRecords\flag\make(grand_arena; 222)
+            if: child_result = 0 || grand_result = 0 || child_payload = 0 || grand_payload = 0
+                return: 803
+            root_slots[0] := child_result
+            child_slots[0] := child_payload
+            child_slots[1] := grand_result
+            grand_slots[0] := grand_payload
+            @c.ThreadFields: child_fields Thread\value\fields(child)
+            @c.ThreadFields: grand_fields Thread\value\fields(grandchild)
+            \child_fields\result := child_result
+            \grand_fields\result := grand_result
+            size_t: deadline Clock\word\now() + 5000U
+            if: deadline = 0U
+                deadline := 1U
+            if: Settle\closing\one_level(root; root_arena; deadline) != 0
+                return: 804
+            if: Thread\members\count(root) != 0U || \child_result != child || \grand_result != grandchild
+                return: 805
+            if: Thread\references\parent(child) != 0 || Thread\references\parent(grandchild) != 0 || Thread\members\count(child) != 0U || Thread\members\count(grandchild) != 0U
+                return: 806
+            if: Arena\value\owns(root_arena; (cast: (@byte) child)) = 0 || Arena\value\owns(root_arena; (cast: (@byte) grandchild)) = 0 || Arena\value\owns(root_arena; (cast: (@byte) child_graph)) = 0 || Arena\value\owns(root_arena; (cast: (@byte) grand_graph)) = 0
+                return: 807
+            if: Message\value\is_message(child) = 0 || Message\value\is_message(grandchild) = 0 || \child_fields\graph != child_graph || \grand_fields\graph != grand_graph || \child_payload != 111 || \grand_payload != 222
+                return: 808
+            if: Thread\deadline\read(child) != deadline || Thread\deadline\read(grandchild) != deadline || Thread\storage\arena(child) != 0 || Thread\storage\arena(grandchild) != 0
+                return: 809
+            if: c.__atomic_load_n(child_fields\running; c.__ATOMIC_RELAXED) != 0 || c.__atomic_load_n(grand_fields\running; c.__ATOMIC_RELAXED) != 0 || c.__atomic_load_n(child_fields\success; c.__ATOMIC_RELAXED) != 0 || c.__atomic_load_n(grand_fields\success; c.__ATOMIC_RELAXED) != 0
+                return: 810
+            if: c.__atomic_load_n(child_fields\handoff_ready; c.__ATOMIC_RELAXED) = 0 || c.__atomic_load_n(grand_fields\handoff_ready; c.__ATOMIC_RELAXED) = 0 || Thread\control\enter(child) != Thread\status\stopped || Thread\control\enter(grandchild) != Thread\status\stopped
+                return: 811
+            if: closing\thread(root_arena) != 0
+                return: 812
+            return: 0
+    return: int
+    run:
+        @c.KernelArena: canonical Message\process\open(8192U)
+        if: canonical = 0
+            return: 1
+        int: result merge\run(canonical)
+        if: result = 0
+            result := retained\run(canonical)
+        if: result = 0
+            result := transition\run(canonical)
+        if: result = 0
+            result := outside\run(canonical)
+        if: result = 0
+            result := plain_external\run(canonical)
+        if: result = 0
+            result := shared_root\run(canonical)
+        if: result = 0
+            result := orphan\run(canonical)
+        if: result = 0
+            result := cascade\run(canonical)
+        if: result != 0
+            c.printf("ownership: FAIL %d\n"; result)
+            return: result
+        if: Ownership\arena\release(canonical) != 0
+            return: 2
+        c.puts("ownership: PASS")
+        return: 0

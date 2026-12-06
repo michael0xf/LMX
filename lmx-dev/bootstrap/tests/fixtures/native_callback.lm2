@@ -1,0 +1,60 @@
+include: "<pthread.h>"
+probe:
+    worker:
+        @int: payload
+        return: int
+        run:
+            c.lmx_test_current := payload
+            int: i 0
+            while: i < 1000
+                []int: scratch [1; 2; 3]
+                \payload := \payload + scratch[1]
+                i += 1
+            if: c.lmx_test_current != payload
+                return: 8
+            return: 7
+    Work :: worker
+    echo:
+        @: payload
+        return: @
+        run:
+            return: payload
+    Echo :: echo
+    api:
+        @Work: invoke @worker\run
+    Seen:
+        int: first 0
+        int: second 0
+        int: status 0
+        int: parent_tls 0
+        int: pointer_result 0
+    run:
+        int: first 1
+        int: second 5
+        c.lmx_test_current := @first
+        @api: methods @api
+        @Work: target methods\invoke
+        @c.LmxCallback: a sys\c\callback(target; @first)
+        @c.LmxCallback: b sys\c\callback(target; @second)
+        c.pthread_t: one (cast: (c.pthread_t) 0)
+        c.pthread_t: two (cast: (c.pthread_t) 0)
+        if: c.pthread_create(@one; c.NULL; c.lmx_callback_posix; a) != 0
+            c.exit(90)
+        if: c.pthread_create(@two; c.NULL; c.lmx_callback_posix; b) != 0
+            c.exit(91)
+        c.pthread_join(one; c.NULL)
+        c.pthread_join(two; c.NULL)
+        Seen\first := first
+        Seen\second := second
+        Seen\status := c.lmx_callback_status(a) + c.lmx_callback_status(b)
+        Seen\parent_tls := c.lmx_test_current = @first
+        c.lmx_callback_release(a)
+        c.lmx_callback_release(b)
+        @Echo: echo_target @echo\run
+        @c.LmxCallback: echo_packet sys\c\callback(echo_target; @first)
+        @: echoed 0
+        if: c.pthread_create(@one; c.NULL; c.lmx_callback_posix; echo_packet) != 0
+            c.exit(92)
+        c.pthread_join(one; @echoed)
+        Seen\pointer_result := echoed = @first && c.lmx_callback_result(echo_packet) = @first
+        c.lmx_callback_release(echo_packet)

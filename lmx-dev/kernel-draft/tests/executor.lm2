@@ -1,0 +1,74 @@
+include: "<stdio.h>"
+
+ExecutorCheck:
+    R0:
+        @c.lmx: launch Executor\configuration\open(8192U; 1000U; 10000U)
+        if: launch = 0
+            c.exit(201)
+        @c.ExecutorFields: fields Executor\value\fields(launch)
+        @c.KernelArena: arena (cast: (@c.KernelArena) \fields\arena)
+        @c.KernelArena: canonical (cast: (@c.KernelArena) \fields\canonical)
+        @c.KernelArena: parent_arena (cast: (@c.KernelArena) \fields\parent_arena)
+        @c.lmx: item (cast: (@c.lmx) \fields\thread)
+        @c.lmx: parent (cast: (@c.lmx) \fields\parent)
+        @c.ThreadFields: thread Thread\value\fields(item)
+        @c.ThreadFields: stub Thread\value\fields(parent)
+        @c.lmx: graph (cast: (@c.lmx) \thread\graph)
+        @c.lmx: upper_graph (cast: (@c.lmx) \stub\graph)
+        if: item = parent || arena = parent_arena || arena = canonical || parent_arena = canonical
+            c.exit(202)
+        if: graph\parent != 0 || upper_graph\parent != 0 || graph\length != 0U || upper_graph\length != 0U
+            c.exit(203)
+        if: Thread\references\parent(item) != parent || Thread\references\parent(parent) != 0 || Thread\pair\contains(parent; item) = 0
+            c.exit(204)
+        if: \thread\mail = \stub\mail || \thread\manager = \stub\manager || \thread\slot = \stub\slot || \thread\children = \stub\children
+            c.exit(205)
+        @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+        if: \roots\owner != item || \roots\thread != item || \roots\opened != 1
+            c.exit(206)
+        @@: result RuntimeRecords\pointer\make(arena; 0)
+        @c.lmx: token ExecutionRoots\record\retain(arena; (cast: (@byte) result))
+        if: result = 0 || token = 0 || Thread\control\enter(item) != 0
+            c.exit(207)
+        @c.KernelArena: child_arena Message\parent\open(canonical; 8192U)
+        @c.lmx: child Child\reservation\reserve(item; arena; child_arena; result; graph; 0; (cast: (@c.lmx) \fields\service); 1000U)
+        if: child = 0 || Thread\members\count(item) != 0U || \result != 0
+            c.exit(208)
+        if: Thread\control\leave(item) != 0 || Turn\boundary\finish(item; 10U; 0) != 0
+            c.exit(209)
+        if: Thread\members\count(item) != 1U || \result != child || Thread\references\parent(child) != item
+            c.exit(210)
+        @c.ThreadFields: child_fields Thread\value\fields(child)
+        @c.lmx: child_graph (cast: (@c.lmx) \child_fields\graph)
+        if: child_graph = graph || child_graph\parent != 0 || graph\length != 0U || child_graph\length != 0U
+            c.exit(211)
+        if: Thread\control\enter(child) != 0
+            c.exit(212)
+        c.__atomic_store_n(child_fields\success; 1; c.__ATOMIC_RELAXED)
+        if: Thread\control\leave(child) != 0 || Turn\boundary\finish(child; 11U; 0) != 0
+            c.exit(213)
+        if: Settle\cycle\children(item; arena; 12U) != 0 || Thread\members\count(item) != 0U || \result != 0
+            c.exit(214)
+        if: Thread\control\enter(item) != 0
+            c.exit(215)
+        child_arena := Message\parent\open(canonical; 8192U)
+        child := Child\reservation\reserve(item; arena; child_arena; result; graph; 0; (cast: (@c.lmx) \fields\service); 1000U)
+        if: child = 0 || Thread\control\leave(item) != 0 || Turn\boundary\finish(item; 20U; 0) != 0
+            c.exit(216)
+        child_fields := Thread\value\fields(child)
+        if: Thread\control\enter(child) != 0
+            c.exit(217)
+        c.__atomic_store_n(child_fields\running; 0; c.__ATOMIC_RELAXED)
+        if: Thread\control\leave(child) != 0 || Turn\boundary\finish(child; 21U; 17) != 0
+            c.exit(218)
+        if: Settle\cycle\children(item; arena; 22U) != 0 || Thread\members\count(item) != 0U || \result != child
+            c.exit(219)
+        if: Arena\value\owns(arena; (cast: (@byte) child)) = 0 || Thread\storage\arena(child) != 0
+            c.exit(220)
+        if: ExecutionRoots\token\release(arena; token) != 0
+            c.exit(221)
+        if: Executor\cycle\step(launch; ThreadCheck\bindings\success; 30U) != 0 || c.__atomic_load_n(thread\success; c.__ATOMIC_RELAXED) != 1
+            c.exit(222)
+        if: Executor\owner\close(launch) != 0
+            c.exit(223)
+        c.puts("kernel executor: PASS")

@@ -1,0 +1,11 @@
+probe:
+    Seen:
+        size_t: loaded 0
+        size_t: previous 0
+        size_t: stored 0
+    run:
+        size_t: owner (cast: (size_t) 4294967297ULL)
+        Seen\loaded := c.__atomic_load_n(@owner; c.__ATOMIC_RELAXED)
+        Seen\previous := c.__atomic_exchange_n(@owner; (cast: (size_t) 4294967299ULL); c.__ATOMIC_ACQUIRE)
+        c.__atomic_store_n(@owner; (cast: (size_t) 4294967301ULL); c.__ATOMIC_RELEASE)
+        Seen\stored := owner

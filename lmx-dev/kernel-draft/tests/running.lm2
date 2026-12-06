@@ -1,0 +1,164 @@
+include: "<stdio.h>"
+
+RunningCheck:
+    int: isolation 5
+    work:
+        @: argument
+        return: int
+        run:
+            if: argument != 0
+                return: 8
+            return: 23
+    body:
+        @c.KernelArena: arena
+        @c.lmx: graph
+        @int: result
+        return: int
+        finish:
+            @c.lmx: thread Thread\context\current()
+            @c.ThreadFields: fields Thread\value\fields(thread)
+            if: fields = 0 || result = 0
+                return: 1
+            \result := 42
+            c.__atomic_store_n(fields\success; 1; c.__ATOMIC_RELAXED)
+            c.__atomic_store_n(fields\running; 0; c.__ATOMIC_RELAXED)
+            return: 0
+    nested:
+        @c.KernelArena: arena
+        @c.lmx: lexical
+        @int: result
+        return: int
+        child:
+            @c.lmx: current Thread\context\current()
+            @c.ThreadFields: fields Thread\value\fields(current)
+            if: fields = 0 || arena != Thread\storage\arena(current) || lexical != 0
+                return: 1
+            @c.lmx: graph (cast: (@c.lmx) \fields\graph)
+            @int: written (cast: (@int) Records\value\read(graph; 0U))
+            if: written = 0
+                return: 2
+            \written := isolation
+            isolation := 9
+            \result := 0
+            return: 0
+        parent:
+            @c.lmx: current Thread\context\current()
+            @c.ThreadFields: fields Thread\value\fields(current)
+            if: fields = 0 || arena != Thread\storage\arena(current) || lexical != 0
+                return: 1
+            @c.lmx: child Thread\indexed\at(current; 0U)
+            if: child = 0
+                return: 2
+            isolation := 37
+            if: Thread\execution\turn(child; 0; Clock\ticks\now()) != 0
+                return: 3
+            if: Thread\context\current() != current || isolation != 37
+                return: 4
+            @c.ThreadFields: child_fields Thread\value\fields(child)
+            @c.lmx: child_graph (cast: (@c.lmx) \child_fields\graph)
+            @int: child_value (cast: (@int) Records\value\read(child_graph; 0U))
+            if: child_value = 0 || \child_value != 5
+                return: 5
+            @c.lmx: graph (cast: (@c.lmx) \fields\graph)
+            @int: written (cast: (@int) Records\value\read(graph; 0U))
+            if: written = 0
+                return: 6
+            \written := isolation
+            \result := 0
+            return: 0
+    return: int
+    run:
+        size_t: before Clock\word\now()
+        if: before = 0U || Clock\word\half() = 0U
+            return: 1
+        if: Clock\elapsed\between(100U; 99U) != 0U || Clock\elapsed\between(10U; 25U) != 15U
+            return: 2
+        if: Clock\deadline\passed(2U; 1U) != 0 || Clock\deadline\passed(2U; 2U) = 0
+            return: 3
+        size_t: maximum (cast: (size_t) -1)
+        if: Clock\deadline\passed(2U; maximum) != 0 || Clock\waiting\milliseconds(2U; maximum) != 3U
+            return: 4
+        if: Clock\waiting\milliseconds(before - 1U; before) != 0U
+            return: 5
+        if: Clock\stamp_age\read(1U; 0U) != 0U || Clock\stamp_age\read((cast: (ulong) -1); 0U) != 1U || Clock\stamp_age\read(100U; 120U) != 20U
+            return: 18
+        @c.KernelArena: arena Arena\configuration\create(4096U)
+        if: arena = 0 || Types\arena\start(arena) != 0
+            return: 6
+        @c.lmx: graph Graph\shape\create(arena; 0; 0U)
+        @c.lmx: thread Thread\creation\create(arena; graph; 200U)
+        if: thread = 0
+            return: 7
+        @Calls\Body: entry @body\finish
+        if: Calls\registration\put(arena; graph; entry) != 0
+            return: 8
+        @c.lmx: schedule Thread\references\schedule(thread)
+        if: Schedule\cycle\wait(schedule; Clock\ticks\now()) != 0
+            return: 9
+        if: RunningLane\owned\start(arena; schedule) != 0
+            return: 10
+        size_t: bound Clock\word\now() + 2000U
+        while: RunningLane\value\ended(schedule) = 0
+            if: Clock\deadline\passed(bound; Clock\word\now()) != 0
+                return: 11
+            Platform\pause\milliseconds(1U)
+        if: RunningLane\value\join(schedule) != 0 || Thread\context\current() != 0
+            return: 12
+        @c.ThreadFields: fields Thread\value\fields(thread)
+        if: c.__atomic_load_n(fields\running; c.__ATOMIC_RELAXED) != 0 || c.__atomic_load_n(fields\success; c.__ATOMIC_RELAXED) != 1
+            return: 13
+        if: c.__atomic_load_n(fields\handoff_ready; c.__ATOMIC_RELAXED) != 1
+            return: 14
+        @c.lmx: watch ProcessDeadline\bound\arm(arena; Clock\word\now() + 50U)
+        if: watch = 0 || ProcessDeadline\value\disarm(watch) != 0 || ProcessDeadline\value\disarm(watch) != 0
+            return: 15
+        Platform\pause\milliseconds(75U)
+        @c.lmx: work RunningWork\work\start(arena; @RunningCheck\work\run)
+        if: work = 0 || RunningWork\value\join(work) != 0 || RunningWork\value\running(work) != 0 || RunningWork\value\result(work) != 23
+            return: 17
+        if: Post\owned\close(arena; (cast: (@c.lmx) \fields\mail)) != 0
+            return: 16
+        Arena\owner\release(arena)
+        int: nested_result nested_check()
+        if: nested_result != 0
+            return: nested_result
+        c.puts("kernel running lanes, TLS, clocks and deadline disarm: PASS")
+        return: 0
+    nested_check:
+        @c.KernelArena: canonical Message\process\open(4096U)
+        @c.KernelArena: parent_arena Message\parent\open(canonical; 4096U)
+        @c.KernelArena: child_arena Message\parent\open(canonical; 4096U)
+        if: canonical = 0 || parent_arena = 0 || child_arena = 0
+            return: 20
+        @c.lmx: parent_graph Graph\shape\create(parent_arena; 0; 1U)
+        @c.lmx: child_graph Graph\shape\create(child_arena; 0; 1U)
+        @int: parent_value RuntimeRecords\flag\make(parent_arena; 0)
+        @int: child_value RuntimeRecords\flag\make(child_arena; 0)
+        if: Graph\slot\put(parent_arena; parent_graph; 0U; (cast: (@byte) parent_value)) != 0 || Graph\slot\put(child_arena; child_graph; 0U; (cast: (@byte) child_value)) != 0
+            return: 21
+        @c.lmx: parent Thread\creation\create(parent_arena; parent_graph; 1000U)
+        @c.lmx: child Thread\creation\create(child_arena; child_graph; 1000U)
+        if: parent = 0 || child = 0 || Thread\membership\add(parent_arena; parent; child) != 0
+            return: 22
+        if: Calls\registration\put(parent_arena; parent_graph; @nested\parent) != 0 || Calls\registration\put(child_arena; child_graph; @nested\child) != 0
+            return: 23
+        isolation := 11
+        if: Thread\execution\turn(parent; 0; Clock\ticks\now()) != 0
+            return: 24
+        if: Thread\context\current() != 0 || isolation != 11 || \parent_value != 37 || \child_value != 5
+            return: 25
+        if: Thread\pair\remove(parent; child) != 0 || ThreadMail\owned\close(child_arena; child) != 0 || ThreadMail\owned\close(parent_arena; parent) != 0
+            return: 26
+        if: Ownership\arena\release(child_arena) != 0 || Ownership\arena\release(parent_arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 27
+        return: 0
+    expired:
+        @c.KernelArena: arena Arena\configuration\create(4096U)
+        if: arena = 0 || Types\arena\start(arena) != 0
+            return: 1
+        @c.lmx: watch ProcessDeadline\bound\arm(arena; Clock\word\now() + 20U)
+        if: watch = 0
+            return: 2
+        while: 1
+            Platform\pause\milliseconds(100U)
+        return: 3

@@ -190,6 +190,12 @@ def lex(text: str, source: str = "<input>", *,
             advance(piece)
             continue
         if ch.isalpha() or ch == "_":
+            door = re.match(r"(?:c|py)\.[A-Za-z_][A-Za-z_0-9]*(?:(?:\.|->)[A-Za-z_][A-Za-z_0-9]*)*", text[pos:])
+            if door:
+                piece = door.group()
+                result.append(Token("name", piece, line, column, source))
+                advance(piece)
+                continue
             end = pos + 1
             while end < len(text) and (text[end].isalnum() or text[end] == "_"):
                 end += 1
@@ -197,6 +203,8 @@ def lex(text: str, source: str = "<input>", *,
             result.append(Token("name", piece, line, column, source))
             advance(piece)
             continue
+        if ch == "." and re.match(r"\.\s*[A-Za-z_`]", text[pos:]):
+            raise BootstrapError("unexpected dot before a designator; native fields use a backslash", location)
         op = next((op for op in _OPERATORS if text.startswith(op, pos)), None)
         if op is None:
             raise BootstrapError(f"unsupported source character {ch!r}", location)
@@ -455,8 +463,7 @@ class _ExpressionParser:
                 self.take()
                 if op == "(":
                     contents = self.region(following)
-                    if (left.kind == "path" and left.value == "sizeof" and left.token.text == "."
-                            and left.args[0].kind == "name" and left.args[0].value == "c"):
+                    if left.kind == "name" and left.value == "c.sizeof":
                         # sizeof has a TYPE-or-expression operand. Keep its
                         # written region until the common TYPE reader has the
                         # lexical namespace; raw @ and []T are not expressions.

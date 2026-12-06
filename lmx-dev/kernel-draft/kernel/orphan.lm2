@@ -1,0 +1,179 @@
+Orphan:
+    status:
+        int: ok 0
+        int: invalid 1
+        int: owner_refused 2
+    creation:
+        @c.KernelArena: arena
+        @c.lmx: owner
+        return: @c.lmx
+        create:
+            if: arena = 0 || Thread\references\children(owner) = 0 || Thread\storage\arena(owner) != arena
+                return: 0
+            @c.lmx: ledger RuntimeRecords\shape\create(arena; owner; c.sizeof(c.OrphanFields) / c.sizeof(@))
+            if: ledger = 0
+                return: 0
+            @c.OrphanFields: fields (cast: (@c.OrphanFields) ledger\storage)
+            fields\owner := RuntimeRecords\pointer\make(arena; owner)
+            fields\reclaimed := RuntimeRecords\number\make(arena; 0U)
+            if: RuntimeRecords\fields\complete(ledger) = 0
+                return: 0
+            return: ledger
+    value:
+        @c.lmx: ledger
+        return: @c.OrphanFields
+        fields:
+            if: ledger = 0 || ledger\length != c.sizeof(c.OrphanFields) / c.sizeof(@) || ledger\storage = 0
+                return: 0
+            return: (cast: (@c.OrphanFields) ledger\storage)
+    counters:
+        @c.lmx: ledger
+        return: size_t
+        count:
+            @c.OrphanFields: fields value\fields(ledger)
+            if: fields = 0
+                return: 0U
+            @c.lmx: owner (cast: (@c.lmx) \fields\owner)
+            size_t: index 0U
+            size_t: total 0U
+            while: index < Thread\members\count(owner)
+                @c.lmx: child Thread\indexed\at(owner; index)
+                @c.ThreadFields: thread Thread\value\fields(child)
+                if: thread != 0 && \thread\orphaned != 0
+                    total += 1U
+                index += 1U
+            return: total
+        reclaimed:
+            @c.OrphanFields: fields value\fields(ledger)
+            if: fields = 0
+                return: 0U
+            return: \fields\reclaimed
+    adoption:
+        @c.lmx: ledger
+        @c.lmx: child
+        @c.lmx: registry
+        ulong: now
+        ulong: limit
+        return: int
+        adopt:
+            @c.OrphanFields: fields value\fields(ledger)
+            @c.ThreadFields: thread Thread\value\fields(child)
+            if: fields = 0 || thread = 0 || limit = 0U || \thread\orphaned != 0
+                return: status\invalid
+            @c.lmx: owner (cast: (@c.lmx) \fields\owner)
+            @c.lmx: previous Thread\references\parent(child)
+            if: previous = 0 || previous = owner
+                return: status\invalid
+            if: Reparent\pair\preflight(child; owner) != 0
+                return: status\owner_refused
+            @c.KernelArena: arena Thread\storage\arena(owner)
+            @c.KernelArena: child_arena Thread\storage\arena(child)
+            if: arena = 0 || child_arena = 0
+                return: status\invalid
+            if: registry != 0 && Arena\value\owns(arena; (cast: (@byte) registry)) = 0
+                return: status\invalid
+            if: Thread\adoption\move(child; owner) != 0
+                return: status\invalid
+            int: registered 0
+            if: registry != 0 && \thread\service = 0
+                if: Service\registration\register(arena; registry; child; child_arena) != 0
+                    Thread\adoption\move(child; previous)
+                    return: status\invalid
+                registered := 1
+            @c.lmx: schedule (cast: (@c.lmx) \thread\slot)
+            int: outcome Schedule\cycle\wait(schedule; now)
+            @c.lmx: manager Thread\references\manager(owner)
+            if: outcome = 0 && manager != 0
+                outcome := Manager\pair\add(manager; schedule)
+            if: outcome != 0
+                if: registered != 0
+                    Service\target\unregister(registry; child)
+                Thread\adoption\move(child; previous)
+                return: status\invalid
+            \thread\orphaned := 1
+            \thread\orphan_started := now
+            \thread\orphan_limit := limit
+            return: status\ok
+    reclamation:
+        @c.lmx: ledger
+        @c.lmx: child
+        return: int
+        reclaim:
+            @c.OrphanFields: fields value\fields(ledger)
+            @c.ThreadFields: thread Thread\value\fields(child)
+            if: fields = 0 || thread = 0 || \thread\orphaned = 0
+                return: status\invalid
+            if: Thread\members\count(child) != 0U || Thread\control\lane_ended(child) = 0
+                return: status\invalid
+            @c.lmx: schedule (cast: (@c.lmx) \thread\slot)
+            if: RunningLane\value\join(schedule) != 0
+                return: status\invalid
+            @c.KernelArena: arena Thread\storage\arena(child)
+            if: arena = 0
+                return: status\invalid
+            if: \thread\mail != 0
+                if: ThreadMail\owned\close(arena; child) != 0
+                    return: status\invalid
+            @c.lmx: registry (cast: (@c.lmx) \thread\service)
+            if: registry != 0 && Service\target\unregister(registry; child) != 0
+                return: status\invalid
+            @c.lmx: owner (cast: (@c.lmx) \fields\owner)
+            if: Thread\pair\remove(owner; child) != 0
+                return: status\invalid
+            \thread\orphaned := 0
+            \thread\orphan_started := 0U
+            \thread\orphan_limit := 0U
+            if: Ownership\arena\release(arena) != 0
+                return: status\invalid
+            \fields\reclaimed += 1U
+            return: status\ok
+    cycle:
+        @c.lmx: ledger
+        ulong: now
+        return: int
+        maintain:
+            @c.OrphanFields: fields value\fields(ledger)
+            if: fields = 0
+                return: status\invalid
+            @c.lmx: owner (cast: (@c.lmx) \fields\owner)
+            size_t: index 0U
+            while: index < Thread\members\count(owner)
+                @c.lmx: child Thread\indexed\at(owner; index)
+                @c.ThreadFields: thread Thread\value\fields(child)
+                if: thread = 0
+                    return: status\invalid
+                int: reclaimed 0
+                if: \thread\orphaned != 0
+                    if: \thread\orphan_limit = 0U
+                        return: status\invalid
+                    if: Settle\value\ready(child) != 0
+                        if: c.__atomic_load_n(thread\success; c.__ATOMIC_RELAXED) != 0 || now - \thread\orphan_started >= \thread\orphan_limit
+                            if: reclamation\reclaim(ledger; child) != 0
+                                return: status\invalid
+                            reclaimed := 1
+                    else:
+                        if: now - \thread\orphan_started >= \thread\orphan_limit
+                            if: Thread\stop\request(child; now; 0U) != 0 || Thread\cycle\close(child; now) != 0
+                                return: status\invalid
+                if: reclaimed = 0
+                    index += 1U
+            return: status\ok
+    owner:
+        @c.lmx: ledger
+        return: int
+        release:
+            @c.OrphanFields: fields value\fields(ledger)
+            if: fields = 0
+                return: status\invalid
+            @c.lmx: subject (cast: (@c.lmx) \fields\owner)
+            size_t: index 0U
+            while: index < Thread\members\count(subject)
+                @c.lmx: child Thread\indexed\at(subject; index)
+                @c.ThreadFields: thread Thread\value\fields(child)
+                if: thread = 0
+                    return: status\invalid
+                \thread\orphaned := 0
+                \thread\orphan_started := 0U
+                \thread\orphan_limit := 0U
+                index += 1U
+            return: status\ok

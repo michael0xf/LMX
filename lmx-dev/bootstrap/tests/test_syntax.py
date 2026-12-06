@@ -18,6 +18,20 @@ BootstrapError = syntax.BootstrapError
 
 
 class LexicalTests(unittest.TestCase):
+    def test_foreign_doors_are_single_atoms(self):
+        tokens = lex('c.item->length c.item.length py.a.b c.sizeof(@)')
+        self.assertEqual([t.text for t in tokens[:4]], ['c.item->length', 'c.item.length', 'py.a.b', 'c.sizeof'])
+        self.assertTrue(all(t.kind == 'name' for t in tokens[:4]))
+
+    def test_native_fields_use_lmx_path(self):
+        for source in ('item.length', 'item . length', 'item. length'):
+            with self.subTest(source=source), self.assertRaisesRegex(BootstrapError, 'unexpected dot'):
+                parse_source('P:\n    value: ' + source + '\n')
+        expression = parse_expression(lex(r'item\parent\length'))
+        self.assertEqual(expression.kind, 'path')
+        self.assertEqual(expression.value, 'length')
+        self.assertEqual(expression.args[0].value, 'parent')
+
     def test_c99_spellings_and_locations(self):
         tokens = lex('0xffULL 0123 1.25e-3 .5 0x1.8p+2\n  L"hi" \'a\'', 'example.lm2')
         self.assertEqual([t.text for t in tokens],
@@ -166,7 +180,7 @@ class ExpressionTests(unittest.TestCase):
         self.assertEqual(tree.args[0].kind, 'path')
         self.assertEqual(tree.args[0].value, 'sum')
         self.assertEqual([a.value for a in tree.args[1:]], ['b', 'a'])
-        self.assertEqual(tree.args[2].args[0].args[0].value, 'strlen')
+        self.assertEqual(tree.args[2].args[0].args[0].value, 'c.strlen')
 
     def test_comma_does_not_close_named_actual(self):
         with self.assertRaisesRegex(BootstrapError, 'comma does not close'):

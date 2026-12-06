@@ -1,20 +1,102 @@
 {
-  "schema": "lmx-kernel-draft-module-ledger/1",
-  "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
-  "scope": "All tracked .lm2 files below selfbuild/src/l2src/; excludes tools, L1, overlays and tests.",
-  "draft_root": {
-    "slot_count": 23,
-    "primary_type_slots": [0, 11],
-    "canonical_shared_head_slots": [12, 13],
-    "owner_local_table_slots": [14, 19],
-    "owner_state": [
-      {"slot": 20, "meaning": "canonical arena context", "record_type": "pointer"},
-      {"slot": 21, "meaning": "direct supervisor arena or zero", "record_type": "pointer"},
-      {"slot": 22, "meaning": "open direct child count", "record_type": "size_t"}
+  "schema": "lmx-kernel-draft-module-ledger/2",
+  "baseline_commit": "74a9cd6c880d872e2c3d12a605a213e89b4c9995",
+  "scope": "Effective maintained .lm2 modules at src/l2src/ from the committed start_pf_s5.sh overlay recipe, with LW_EXTRA_OVERLAY empty. Generated test sources and build tools are tracked separately; no old build was executed.",
+  "donor_recipe": {
+    "script": "dev/leaf_writer/opus/l1/start_pf_s5.sh",
+    "overlay_tool": "dev/leaf_writer/opus/l1/overlay_tree.py",
+    "base_tree": "dev/leaf_writer/opus/l1/tree1c",
+    "base_manifest": "dev/leaf_writer/opus/l1/tree1c/inputs.sha256",
+    "overlays": [
+      "dev/leaf_writer/sonnet/l1_3",
+      "dev/leaf_writer/helper/l1_3",
+      "dev/leaf_writer/haiku/l1_3",
+      "dev/pointer_forms/sonnet",
+      "dev/pointer_forms/helper",
+      "dev/pointer_forms/haiku",
+      "dev/pointer_forms/sonnet/s5",
+      "dev/pointer_forms/helper/s5",
+      "dev/pointer_forms/haiku/s5"
     ],
-    "native_arena_fields": ["first", "last", "chunk_size", "root", "ready"],
-    "finite_seed": "Reserve 12 unpublished primary TYPE Headers; fill ordinary descriptor records, the 23-slot root, list rows and owner-state records; publish root/ready only after completion.",
-    "boundary": "Internal arena ownership foundation only; not Thread.children, qualification, merge or adopt. No canonical-specific reference-count destruction."
+    "extra_overlays": [],
+    "fallback_rule": "Missing base-tree files come from the pinned base stage. The 36 source files represented by selfbuild paths here have identical SHA-256 to that base manifest; current selfbuild is only their byte-identical tracked locator.",
+    "new_files_rule": "A new overlay path must be declared in that overlay NEW-FILES.txt."
+  },
+  "draft_root": {
+    "layout": "kernel/layout.lm2:KernelRootFields",
+    "named_fields": [
+      "meta",
+      "size",
+      "pointer",
+      "structure",
+      "character",
+      "integer",
+      "unsigned_integer",
+      "long_integer",
+      "real",
+      "characters",
+      "absent_size",
+      "message",
+      "thread_type",
+      "type_rows",
+      "names",
+      "slot_names",
+      "declarations",
+      "native",
+      "reserves",
+      "comments",
+      "absents",
+      "retained",
+      "execution_roots",
+      "canonical",
+      "owner",
+      "thread",
+      "gate",
+      "opened"
+    ],
+    "native_arena_fields": [
+      "first",
+      "last",
+      "chunk_size",
+      "root",
+      "ready"
+    ],
+    "storage": "Raw backing belonging to its Structure value; no separate TYPE or native-buffer family.",
+    "finite_seed": "Allocate unpublished primary descriptions, fill typed fields and named root, then publish arena/root and ready.",
+    "message_fields": [
+      "running",
+      "success",
+      "handoff_ready",
+      "graph"
+    ],
+    "thread_fields": [
+      "running",
+      "success",
+      "handoff_ready",
+      "graph",
+      "mail",
+      "slot",
+      "turn",
+      "state",
+      "body_status",
+      "prepared",
+      "parent",
+      "service",
+      "children",
+      "alive",
+      "stopped",
+      "close_deadline",
+      "orphaned",
+      "orphan_started",
+      "orphan_limit",
+      "result",
+      "manager",
+      "api",
+      "mail_api"
+    ],
+    "message_flags": "running, success and handoff_ready are independent atomics; relaxed access does not order graph or other flags.",
+    "supervision": "Thread.parent and the unique Array Thread.children. No child counter in the arena root.",
+    "execution_roots": "Ordinary KernelLinkFields tokens for explicit native locals and continuations; active roots prohibit owner attach/release. The token list is a collector root, separate from Message.graph."
   },
   "status_meaning": {
     "PARTIAL": "Only named mechanisms have draft implementations; not whole-module acceptance.",
@@ -26,16 +108,29 @@
     "NEEDS_MAP": "The proposed owner is a filename-based planning suggestion, not a verified mapping."
   },
   "counts": {
-    "modules": 76,
+    "modules": 78,
+    "selfbuild_modules": 76,
+    "changed_common_modules": 32,
+    "additional_runtime_modules": [
+      "convert_impl.lm2",
+      "l2_graph_emit.lm2"
+    ],
+    "base_stage_verified_locators": 36,
     "transfer": {
-      "OPEN": 65,
-      "PARTIAL": 11,
-      "COMPLETE": 0
+      "OPEN": 50,
+      "PARTIAL": 28
     },
     "mapping": {
-      "NEEDS_MAP": 60,
-      "MAPPED": 16
+      "MAPPED": 31,
+      "NEEDS_MAP": 47
     }
+  },
+  "historical_build_scope": {
+    "report": "design/astra/from_fable_to_astra_about_kernel_redesign.md",
+    "build": "win-s5-19",
+    "reported_modules": 98,
+    "reported_generated_checks": 20,
+    "comparison": "78 maintained runtime modules are the reproducible source-tree count here. The reported 20 generated check modules are not claimed to be additional runtime modules or rebuilt in this revision."
   },
   "modules": [
     {
@@ -49,10 +144,57 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "convert.lm2",
+      "tree_path": "src/l2src/convert.lm2",
+      "source_sha256": "e866b7b9de4e6c7c2f86686d45c6f14d626fdc566ba96049922d53705894b76c",
+      "source_lines": 126,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/convert.lm2",
+            "blob": "8e4670cf2fd640bfd9502e8bcc7864243d02f416"
+          }
+        ],
+        "base_stage_sha256": "e866b7b9de4e6c7c2f86686d45c6f14d626fdc566ba96049922d53705894b76c",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/convert.lm2",
+        "source_blob": "8e4670cf2fd640bfd9502e8bcc7864243d02f416"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/l1_backend_emit.lm2",
+      "module": "convert_impl.lm2",
+      "tree_path": "src/l2src/convert_impl.lm2",
+      "source": "dev/pointer_forms/sonnet/s5/src/l2src/convert_impl.lm2",
+      "source_blob": "0a9c933c2c3e75c7d7ab7d526199c4e8adad7fe5",
+      "source_sha256": "a95fb09f6dc2286e6f1fbca63ebf99ae378f32b23ba18c5fd2bac3f0ea7d160f",
+      "source_lines": 394,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "dev/pointer_forms/sonnet/s5/src/l2src/convert_impl.lm2",
+            "blob": "0a9c933c2c3e75c7d7ab7d526199c4e8adad7fe5"
+          }
+        ],
+        "base_stage_sha256": null,
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "conversion"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Дополнительный модуль действующего дерева; перенос целого модуля не принят."
+    },
+    {
+      "source": "dev/leaf_writer/opus/l1/tree1c/src/l2src/l1_backend_emit.lm2",
       "source_blob": "b93360c0cbc749059da2321a072cf61f3492cd82",
       "transfer_state": "OPEN",
       "mapping_state": "NEEDS_MAP",
@@ -62,7 +204,31 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "l1_backend_emit.lm2",
+      "tree_path": "src/l2src/l1_backend_emit.lm2",
+      "source_sha256": "226b6c5c5aeaaf4b9c7c37f5b519c73cb3519b6386620e3b9729d6fb30d83f91",
+      "source_lines": 3908,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/l1_backend_emit.lm2",
+            "blob": "b93360c0cbc749059da2321a072cf61f3492cd82"
+          },
+          {
+            "path": "dev/leaf_writer/opus/l1/tree1c/src/l2src/l1_backend_emit.lm2",
+            "blob": "b93360c0cbc749059da2321a072cf61f3492cd82"
+          }
+        ],
+        "base_stage_sha256": "bf3c3f74ea2fa237739dba146a8f925b638c03bbf852310ca8442e2033c53ee0",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/l1_backend_emit.lm2",
+        "source_blob": "b93360c0cbc749059da2321a072cf61f3492cd82"
+      }
     },
     {
       "source": "selfbuild/src/l2src/l1_backend_platform_posix.lm2",
@@ -75,7 +241,27 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "l1_backend_platform_posix.lm2",
+      "tree_path": "src/l2src/l1_backend_platform_posix.lm2",
+      "source_sha256": "78984c1f2f07435d1025a89d2c82821886472735f23695794c48f32f60eecb2a",
+      "source_lines": 18,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/l1_backend_platform_posix.lm2",
+            "blob": "75500ff4b481d85e2bd054433b1828849ee736cf"
+          }
+        ],
+        "base_stage_sha256": "78984c1f2f07435d1025a89d2c82821886472735f23695794c48f32f60eecb2a",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/l1_backend_platform_posix.lm2",
+        "source_blob": "75500ff4b481d85e2bd054433b1828849ee736cf"
+      }
     },
     {
       "source": "selfbuild/src/l2src/l1_backend_platform_win.lm2",
@@ -88,10 +274,30 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "l1_backend_platform_win.lm2",
+      "tree_path": "src/l2src/l1_backend_platform_win.lm2",
+      "source_sha256": "fbe967d3efd9042d5369926b05d6136f62ec670e7f6ff1fff496f8bb6f77120c",
+      "source_lines": 22,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/l1_backend_platform_win.lm2",
+            "blob": "894ff8ad7793b8314c6da6b075543ae86fec2dcf"
+          }
+        ],
+        "base_stage_sha256": "fbe967d3efd9042d5369926b05d6136f62ec670e7f6ff1fff496f8bb6f77120c",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/l1_backend_platform_win.lm2",
+        "source_blob": "894ff8ad7793b8314c6da6b075543ae86fec2dcf"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/l1_backend_state_helpers.lm2",
+      "source": "dev/leaf_writer/opus/l1/tree1c/src/l2src/l1_backend_state_helpers.lm2",
       "source_blob": "405b1d378bae7b776f8055054347d05e1cbae612",
       "transfer_state": "OPEN",
       "mapping_state": "NEEDS_MAP",
@@ -101,10 +307,34 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "l1_backend_state_helpers.lm2",
+      "tree_path": "src/l2src/l1_backend_state_helpers.lm2",
+      "source_sha256": "2c1cbc8c58bd847524cfea2dd8e4f841cabb9bb1fc3a574cf3230c8627ba5c6d",
+      "source_lines": 1810,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/l1_backend_state_helpers.lm2",
+            "blob": "405b1d378bae7b776f8055054347d05e1cbae612"
+          },
+          {
+            "path": "dev/leaf_writer/opus/l1/tree1c/src/l2src/l1_backend_state_helpers.lm2",
+            "blob": "405b1d378bae7b776f8055054347d05e1cbae612"
+          }
+        ],
+        "base_stage_sha256": "86bef3bf07131f263dd6c277168b1db6231cabc48078f53e6677d47938246a2e",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/l1_backend_state_helpers.lm2",
+        "source_blob": "405b1d378bae7b776f8055054347d05e1cbae612"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/l1_backend_text.lm2",
+      "source": "dev/leaf_writer/opus/l1/tree1c/src/l2src/l1_backend_text.lm2",
       "source_blob": "f8e04e90cfdca7e179046a32014699d291751c1e",
       "transfer_state": "OPEN",
       "mapping_state": "NEEDS_MAP",
@@ -114,7 +344,31 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "l1_backend_text.lm2",
+      "tree_path": "src/l2src/l1_backend_text.lm2",
+      "source_sha256": "dd0d49f28d1577b85b1cf017c1c3b84e6fe8c06d3c10bcb3a03dd005366a4655",
+      "source_lines": 1792,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/l1_backend_text.lm2",
+            "blob": "f8e04e90cfdca7e179046a32014699d291751c1e"
+          },
+          {
+            "path": "dev/leaf_writer/opus/l1/tree1c/src/l2src/l1_backend_text.lm2",
+            "blob": "f8e04e90cfdca7e179046a32014699d291751c1e"
+          }
+        ],
+        "base_stage_sha256": "5857d8f3f66d777494fd5b843289dff7df935273cc3f7f5fadb47453870648ac",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/l1_backend_text.lm2",
+        "source_blob": "f8e04e90cfdca7e179046a32014699d291751c1e"
+      }
     },
     {
       "source": "selfbuild/src/l2src/l2_consumer_uses.lm2",
@@ -127,7 +381,27 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "l2_consumer_uses.lm2",
+      "tree_path": "src/l2src/l2_consumer_uses.lm2",
+      "source_sha256": "fdefdec7ba11079429434ff3b53904ac81117e1dd20c44fe68d88b9529cce33c",
+      "source_lines": 413,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/l2_consumer_uses.lm2",
+            "blob": "b98f416cd01bf1b1d7c83954a61c82d469efa461"
+          }
+        ],
+        "base_stage_sha256": "fdefdec7ba11079429434ff3b53904ac81117e1dd20c44fe68d88b9529cce33c",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/l2_consumer_uses.lm2",
+        "source_blob": "b98f416cd01bf1b1d7c83954a61c82d469efa461"
+      }
     },
     {
       "source": "selfbuild/src/l2src/l2_copy_uses.lm2",
@@ -140,7 +414,27 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "l2_copy_uses.lm2",
+      "tree_path": "src/l2src/l2_copy_uses.lm2",
+      "source_sha256": "6993862b3f488cc9e2b4b2a10a69a3bf76d36d45d047aea77222a49f314788bc",
+      "source_lines": 178,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/l2_copy_uses.lm2",
+            "blob": "7ad194cce6e88e060ec1ba0ef55075379f8ee4d2"
+          }
+        ],
+        "base_stage_sha256": "6993862b3f488cc9e2b4b2a10a69a3bf76d36d45d047aea77222a49f314788bc",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/l2_copy_uses.lm2",
+        "source_blob": "7ad194cce6e88e060ec1ba0ef55075379f8ee4d2"
+      }
     },
     {
       "source": "selfbuild/src/l2src/l2_driver.lm2",
@@ -153,10 +447,30 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "l2_driver.lm2",
+      "tree_path": "src/l2src/l2_driver.lm2",
+      "source_sha256": "bb97493c650353207163f1a33b2158eae414745efb6c4aa039c0c42d33a6e246",
+      "source_lines": 3470,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/l2_driver.lm2",
+            "blob": "3ce3074af9c46e5ae3f361329627fe2757719b2c"
+          }
+        ],
+        "base_stage_sha256": "bb97493c650353207163f1a33b2158eae414745efb6c4aa039c0c42d33a6e246",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/l2_driver.lm2",
+        "source_blob": "3ce3074af9c46e5ae3f361329627fe2757719b2c"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/l2_frontend_alloc.lm2",
+      "source": "dev/leaf_writer/opus/l1/tree1c/src/l2src/l2_frontend_alloc.lm2",
       "source_blob": "892dda2aa3e4194b3190ee4f816c7091879b45ee",
       "transfer_state": "OPEN",
       "mapping_state": "NEEDS_MAP",
@@ -167,7 +481,31 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "l2_frontend_alloc.lm2",
+      "tree_path": "src/l2src/l2_frontend_alloc.lm2",
+      "source_sha256": "64782217b15b4742e4f8d3d731acf062f7a337b04c24321912dd9329d4dab454",
+      "source_lines": 518,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/l2_frontend_alloc.lm2",
+            "blob": "892dda2aa3e4194b3190ee4f816c7091879b45ee"
+          },
+          {
+            "path": "dev/leaf_writer/opus/l1/tree1c/src/l2src/l2_frontend_alloc.lm2",
+            "blob": "892dda2aa3e4194b3190ee4f816c7091879b45ee"
+          }
+        ],
+        "base_stage_sha256": "74230f5e3bb9ed3642b94634fa7633badfae2924024f9b2318ee462a3c137fc5",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/l2_frontend_alloc.lm2",
+        "source_blob": "892dda2aa3e4194b3190ee4f816c7091879b45ee"
+      }
     },
     {
       "source": "selfbuild/src/l2src/l2_frontend_context.lm2",
@@ -181,7 +519,27 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "l2_frontend_context.lm2",
+      "tree_path": "src/l2src/l2_frontend_context.lm2",
+      "source_sha256": "60584ad5a4ab6ecb90ef565ff2d557d261938c404e03fc8d6a6741d69a85f1f3",
+      "source_lines": 2736,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/l2_frontend_context.lm2",
+            "blob": "f8a6c69ba38d456a38796e24c9153f54a2eadb3a"
+          }
+        ],
+        "base_stage_sha256": "60584ad5a4ab6ecb90ef565ff2d557d261938c404e03fc8d6a6741d69a85f1f3",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/l2_frontend_context.lm2",
+        "source_blob": "f8a6c69ba38d456a38796e24c9153f54a2eadb3a"
+      }
     },
     {
       "source": "selfbuild/src/l2src/l2_frontend_coords.lm2",
@@ -195,11 +553,31 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "l2_frontend_coords.lm2",
+      "tree_path": "src/l2src/l2_frontend_coords.lm2",
+      "source_sha256": "0c499546da9db9f0f986a94ace1843ef16239ee4ed54fba8e38f66760af488f6",
+      "source_lines": 2201,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/l2_frontend_coords.lm2",
+            "blob": "15851e57be8c9367874035c6e00399d3e416775b"
+          }
+        ],
+        "base_stage_sha256": "0c499546da9db9f0f986a94ace1843ef16239ee4ed54fba8e38f66760af488f6",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/l2_frontend_coords.lm2",
+        "source_blob": "15851e57be8c9367874035c6e00399d3e416775b"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/l2_frontend_core.lm2",
-      "source_blob": "8a07eb1dcaf187d85809a247206023b6c8d7462c",
+      "source": "dev/pointer_forms/sonnet/s5/src/l2src/l2_frontend_core.lm2",
+      "source_blob": "d6230e0239fd9abd32605f4d800641c3a65e258f",
       "transfer_state": "OPEN",
       "mapping_state": "NEEDS_MAP",
       "proposed_components": [
@@ -209,11 +587,39 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "l2_frontend_core.lm2",
+      "tree_path": "src/l2src/l2_frontend_core.lm2",
+      "source_sha256": "d64da88290eb22eddd0ae511ab095644f4bd0996488a8230849b7ba74e5b475e",
+      "source_lines": 16747,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/l2_frontend_core.lm2",
+            "blob": "8a07eb1dcaf187d85809a247206023b6c8d7462c"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/src/l2src/l2_frontend_core.lm2",
+            "blob": "3116f1c15b9c757335e8b580c2c3be7095283f58"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/s5/src/l2src/l2_frontend_core.lm2",
+            "blob": "d6230e0239fd9abd32605f4d800641c3a65e258f"
+          }
+        ],
+        "base_stage_sha256": "ac68036cb377c46315e627bc59332d8c396d46bdcce67567eabd05a23265b7a7",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/l2_frontend_core.lm2",
+        "source_blob": "8a07eb1dcaf187d85809a247206023b6c8d7462c"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/l2_frontend_emit.lm2",
-      "source_blob": "cfc6793e5af3554d0f85fee0045a0863a7b01511",
+      "source": "dev/pointer_forms/sonnet/s5/src/l2src/l2_frontend_emit.lm2",
+      "source_blob": "471e3bf85c40dffe9a3494bdf8a8277c6112c3bb",
       "transfer_state": "OPEN",
       "mapping_state": "NEEDS_MAP",
       "proposed_components": [
@@ -223,11 +629,47 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "l2_frontend_emit.lm2",
+      "tree_path": "src/l2src/l2_frontend_emit.lm2",
+      "source_sha256": "4d4b06921d0a5987d3f09e373443ca572515ad205cdef2519a045b35c47c24b5",
+      "source_lines": 21090,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/l2_frontend_emit.lm2",
+            "blob": "cfc6793e5af3554d0f85fee0045a0863a7b01511"
+          },
+          {
+            "path": "dev/leaf_writer/opus/l1/tree1c/src/l2src/l2_frontend_emit.lm2",
+            "blob": "5d579da38d16144599b6b6cabb28c4a9b339adff"
+          },
+          {
+            "path": "dev/leaf_writer/sonnet/l1_3/src/l2src/l2_frontend_emit.lm2",
+            "blob": "0ad32cefb0642dca4c0d47b697ab3a0b9eed7d73"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/src/l2src/l2_frontend_emit.lm2",
+            "blob": "d05a8b8841b292833f03f2958eb2e9e446a96d5c"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/s5/src/l2src/l2_frontend_emit.lm2",
+            "blob": "471e3bf85c40dffe9a3494bdf8a8277c6112c3bb"
+          }
+        ],
+        "base_stage_sha256": "42ada94e085a66477cd7dee84922cb09aa8db563627f4deda8c6d04554e264ed",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/l2_frontend_emit.lm2",
+        "source_blob": "cfc6793e5af3554d0f85fee0045a0863a7b01511"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/l2_frontend_graph.lm2",
-      "source_blob": "77fc5330b8772adec520b369a630bb91b976e07d",
+      "source": "dev/pointer_forms/sonnet/s5/src/l2src/l2_frontend_graph.lm2",
+      "source_blob": "797afacebd70954b2573443b1c97b09ec9e2ca9e",
       "transfer_state": "OPEN",
       "mapping_state": "NEEDS_MAP",
       "proposed_components": [
@@ -237,11 +679,43 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "l2_frontend_graph.lm2",
+      "tree_path": "src/l2src/l2_frontend_graph.lm2",
+      "source_sha256": "ee8da3de6a5e4a52e8f3c40b8cf8ea5dff64ed7a8f9932aeeb2048b120ac7955",
+      "source_lines": 1580,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/l2_frontend_graph.lm2",
+            "blob": "77fc5330b8772adec520b369a630bb91b976e07d"
+          },
+          {
+            "path": "dev/leaf_writer/opus/l1/tree1c/src/l2src/l2_frontend_graph.lm2",
+            "blob": "67d30b5db500b5d4baa10db4d1e6c0a5982d7e68"
+          },
+          {
+            "path": "dev/leaf_writer/haiku/l1_3/src/l2src/l2_frontend_graph.lm2",
+            "blob": "10e04a4b58c9ad2335df63a55056fd77fc280482"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/s5/src/l2src/l2_frontend_graph.lm2",
+            "blob": "797afacebd70954b2573443b1c97b09ec9e2ca9e"
+          }
+        ],
+        "base_stage_sha256": "3a32fdbcd0c6211abd56984a95660c761eb1d0f79ba26bcd724eb55e9ba378c5",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/l2_frontend_graph.lm2",
+        "source_blob": "77fc5330b8772adec520b369a630bb91b976e07d"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/l2_frontend_helpers.lm2",
-      "source_blob": "e20bac7caa1e83c7f4773d9bff0ca039fbee865d",
+      "source": "dev/pointer_forms/sonnet/src/l2src/l2_frontend_helpers.lm2",
+      "source_blob": "06ff586e4c64c9b34d81fc27984ce6773f49fec0",
       "transfer_state": "OPEN",
       "mapping_state": "NEEDS_MAP",
       "proposed_components": [
@@ -251,7 +725,31 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "l2_frontend_helpers.lm2",
+      "tree_path": "src/l2src/l2_frontend_helpers.lm2",
+      "source_sha256": "65f20e5d9d6f0ac411929d12a8dcefa147a95a1bb84488b34cbc9d57ca305500",
+      "source_lines": 4111,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/l2_frontend_helpers.lm2",
+            "blob": "e20bac7caa1e83c7f4773d9bff0ca039fbee865d"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/src/l2src/l2_frontend_helpers.lm2",
+            "blob": "06ff586e4c64c9b34d81fc27984ce6773f49fec0"
+          }
+        ],
+        "base_stage_sha256": "cb6aec72ff65a9d03a3c728ea48d20a67b5b0d8e672ac7a2a4242ad9a4dbabca",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/l2_frontend_helpers.lm2",
+        "source_blob": "e20bac7caa1e83c7f4773d9bff0ca039fbee865d"
+      }
     },
     {
       "source": "selfbuild/src/l2src/l2_frontend_intern.lm2",
@@ -265,11 +763,31 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "l2_frontend_intern.lm2",
+      "tree_path": "src/l2src/l2_frontend_intern.lm2",
+      "source_sha256": "3895c7ee32092b5ad43aac93e91b89daf324faeb4d519a89c90c949351011e73",
+      "source_lines": 803,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/l2_frontend_intern.lm2",
+            "blob": "441214d7a80b500017ce087271d2152b8e34c680"
+          }
+        ],
+        "base_stage_sha256": "3895c7ee32092b5ad43aac93e91b89daf324faeb4d519a89c90c949351011e73",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/l2_frontend_intern.lm2",
+        "source_blob": "441214d7a80b500017ce087271d2152b8e34c680"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/l2_frontend_lower.lm2",
-      "source_blob": "64408c6a899522fbb8258a443d1633bf3479437f",
+      "source": "dev/pointer_forms/sonnet/s5/src/l2src/l2_frontend_lower.lm2",
+      "source_blob": "bf94dd595e86e3daa757b09a3941aaff86047605",
       "transfer_state": "OPEN",
       "mapping_state": "NEEDS_MAP",
       "proposed_components": [
@@ -279,11 +797,35 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "l2_frontend_lower.lm2",
+      "tree_path": "src/l2src/l2_frontend_lower.lm2",
+      "source_sha256": "4fe825a31d66fa89cb61ba19d8f826d6a64d0670ccc88867c42723d0a5127360",
+      "source_lines": 22295,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/l2_frontend_lower.lm2",
+            "blob": "64408c6a899522fbb8258a443d1633bf3479437f"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/s5/src/l2src/l2_frontend_lower.lm2",
+            "blob": "bf94dd595e86e3daa757b09a3941aaff86047605"
+          }
+        ],
+        "base_stage_sha256": "a315a2bfd914b399256629651f6fc847dc44dcbade12a4a06af2003230214623",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/l2_frontend_lower.lm2",
+        "source_blob": "64408c6a899522fbb8258a443d1633bf3479437f"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/l2_frontend_resolve.lm2",
-      "source_blob": "f3c13394707ee743740539883a31fb2026b3fe5c",
+      "source": "dev/pointer_forms/sonnet/src/l2src/l2_frontend_resolve.lm2",
+      "source_blob": "78dc081fd812b5a7cef692e5c913363840697800",
       "transfer_state": "OPEN",
       "mapping_state": "NEEDS_MAP",
       "proposed_components": [
@@ -293,11 +835,35 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "l2_frontend_resolve.lm2",
+      "tree_path": "src/l2src/l2_frontend_resolve.lm2",
+      "source_sha256": "428f1928301889cae8baea530ed83076014790a3c25bc40e7b0ede67865af16c",
+      "source_lines": 5690,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/l2_frontend_resolve.lm2",
+            "blob": "f3c13394707ee743740539883a31fb2026b3fe5c"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/src/l2src/l2_frontend_resolve.lm2",
+            "blob": "78dc081fd812b5a7cef692e5c913363840697800"
+          }
+        ],
+        "base_stage_sha256": "a85d7b5ea5d23c3ef2a4b419c6ef1a6c85adfe380d4f9cbe30a20a1d2bb16909",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/l2_frontend_resolve.lm2",
+        "source_blob": "f3c13394707ee743740539883a31fb2026b3fe5c"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/l2_frontend_types.lm2",
-      "source_blob": "843c50796868bce41a38eb35eb051c0568529d98",
+      "source": "dev/pointer_forms/sonnet/src/l2src/l2_frontend_types.lm2",
+      "source_blob": "0d99db0a0ca82ced133e2f6f78df9092c225a79c",
       "transfer_state": "OPEN",
       "mapping_state": "NEEDS_MAP",
       "proposed_components": [
@@ -307,7 +873,31 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "l2_frontend_types.lm2",
+      "tree_path": "src/l2src/l2_frontend_types.lm2",
+      "source_sha256": "2dcf75fa31098bad99ff8218e32cb8debb838dee89ccb54ec7cdfcfdca76d4bc",
+      "source_lines": 2579,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/l2_frontend_types.lm2",
+            "blob": "843c50796868bce41a38eb35eb051c0568529d98"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/src/l2src/l2_frontend_types.lm2",
+            "blob": "0d99db0a0ca82ced133e2f6f78df9092c225a79c"
+          }
+        ],
+        "base_stage_sha256": "adb19ccf525b6514ee709d54a79d7a372ba1075616138ce564f481c1767afbd5",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/l2_frontend_types.lm2",
+        "source_blob": "843c50796868bce41a38eb35eb051c0568529d98"
+      }
     },
     {
       "source": "selfbuild/src/l2src/l2_frontend_useplan.lm2",
@@ -321,11 +911,31 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "l2_frontend_useplan.lm2",
+      "tree_path": "src/l2src/l2_frontend_useplan.lm2",
+      "source_sha256": "2e480ce4f9d0c381b2e5d9d4be65cff8a853adbf728f1fca04ad9cf729fc6398",
+      "source_lines": 4938,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/l2_frontend_useplan.lm2",
+            "blob": "b8cba095daec948afdea399ba17260956480d996"
+          }
+        ],
+        "base_stage_sha256": "2e480ce4f9d0c381b2e5d9d4be65cff8a853adbf728f1fca04ad9cf729fc6398",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/l2_frontend_useplan.lm2",
+        "source_blob": "b8cba095daec948afdea399ba17260956480d996"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/l2_frontend_values.lm2",
-      "source_blob": "f45c223891f514d65ab92c668e75c090187191f0",
+      "source": "dev/pointer_forms/sonnet/src/l2src/l2_frontend_values.lm2",
+      "source_blob": "549d039f84adec085d167f06fa9b95838f6bb37e",
       "transfer_state": "OPEN",
       "mapping_state": "NEEDS_MAP",
       "proposed_components": [
@@ -335,11 +945,35 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "l2_frontend_values.lm2",
+      "tree_path": "src/l2src/l2_frontend_values.lm2",
+      "source_sha256": "4e49366f39f51e1200f82999524fe89763b54fa4ce819c1b711b884e25d01d99",
+      "source_lines": 4229,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/l2_frontend_values.lm2",
+            "blob": "f45c223891f514d65ab92c668e75c090187191f0"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/src/l2src/l2_frontend_values.lm2",
+            "blob": "549d039f84adec085d167f06fa9b95838f6bb37e"
+          }
+        ],
+        "base_stage_sha256": "95fdb0af05d1ef6199b6f97fc5aefdf576ca2dc59d07a2c60effaf836f788035",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/l2_frontend_values.lm2",
+        "source_blob": "f45c223891f514d65ab92c668e75c090187191f0"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/l2_frontend_views.lm2",
-      "source_blob": "49c3976203c54fb79e8fad41cc6c6b460bb633e8",
+      "source": "dev/pointer_forms/sonnet/src/l2src/l2_frontend_views.lm2",
+      "source_blob": "70e881ce5288d1ccab6c46bcaca06409bcfeb8f6",
       "transfer_state": "OPEN",
       "mapping_state": "NEEDS_MAP",
       "proposed_components": [
@@ -349,11 +983,35 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "l2_frontend_views.lm2",
+      "tree_path": "src/l2src/l2_frontend_views.lm2",
+      "source_sha256": "ae56edf14f7a1033214dc1f5ce369d4d7955aa8f1ce9e346a43602166d9cb4fb",
+      "source_lines": 1351,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/l2_frontend_views.lm2",
+            "blob": "49c3976203c54fb79e8fad41cc6c6b460bb633e8"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/src/l2src/l2_frontend_views.lm2",
+            "blob": "70e881ce5288d1ccab6c46bcaca06409bcfeb8f6"
+          }
+        ],
+        "base_stage_sha256": "d00fb10a7a2553b0db6db7349e5cbc76081aa40fe2d62218de76d6a75ac23103",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/l2_frontend_views.lm2",
+        "source_blob": "49c3976203c54fb79e8fad41cc6c6b460bb633e8"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/l2_graph_build.lm2",
-      "source_blob": "0fd67d066aeabefab3bb9a9b9368f718172e6c6f",
+      "source": "dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_build.lm2",
+      "source_blob": "6d915db873a866fdfba06ed95a88b52099a3aff0",
       "transfer_state": "OPEN",
       "mapping_state": "NEEDS_MAP",
       "proposed_components": [
@@ -361,7 +1019,70 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "l2_graph_build.lm2",
+      "tree_path": "src/l2src/l2_graph_build.lm2",
+      "source_sha256": "27b151130fe456b5ed917fc3c46f246dc641b8eae4972d81903f44e98d622d85",
+      "source_lines": 2371,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/l2_graph_build.lm2",
+            "blob": "0fd67d066aeabefab3bb9a9b9368f718172e6c6f"
+          },
+          {
+            "path": "dev/leaf_writer/opus/l1/tree1c/src/l2src/l2_graph_build.lm2",
+            "blob": "c6c5b093fd081c51f75bca8048b2a630b22d40e2"
+          },
+          {
+            "path": "dev/leaf_writer/sonnet/l1_3/src/l2src/l2_graph_build.lm2",
+            "blob": "1ce7780bfc6007b0e586536580c596f051dfc53b"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/src/l2src/l2_graph_build.lm2",
+            "blob": "7059e8e35548bc8a756593f4bcd98ca5b39ded60"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_build.lm2",
+            "blob": "6d915db873a866fdfba06ed95a88b52099a3aff0"
+          }
+        ],
+        "base_stage_sha256": "09c179f8f962bf2bcc81ec3cabd1aa7e95f44b6609013730b6cb48243f780e7d",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/l2_graph_build.lm2",
+        "source_blob": "0fd67d066aeabefab3bb9a9b9368f718172e6c6f"
+      }
+    },
+    {
+      "module": "l2_graph_emit.lm2",
+      "tree_path": "src/l2src/l2_graph_emit.lm2",
+      "source": "dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_emit.lm2",
+      "source_blob": "7b9cc69eeadbeaf6b2898e5ceb997fcc47f97973",
+      "source_sha256": "5640e223a856ab9ce9bc3075a9b9ed6167a6e862278f540de08a09e7125b7786",
+      "source_lines": 3618,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_emit.lm2",
+            "blob": "7b9cc69eeadbeaf6b2898e5ceb997fcc47f97973"
+          }
+        ],
+        "base_stage_sha256": null,
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "transfer_state": "OPEN",
+      "mapping_state": "NEEDS_MAP",
+      "proposed_components": [
+        "translator"
+      ],
+      "old_symbols": [],
+      "draft_apis": [],
+      "note": "Дополнительный модуль действующего дерева; перенос целого модуля не принят."
     },
     {
       "source": "selfbuild/src/l2src/l2_graph_retype.lm2",
@@ -374,11 +1095,31 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "l2_graph_retype.lm2",
+      "tree_path": "src/l2src/l2_graph_retype.lm2",
+      "source_sha256": "ccc4e6d8c56e3d6ef440ad7cc37d24135dafd4ffc612b53f272de88728235dbf",
+      "source_lines": 648,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/l2_graph_retype.lm2",
+            "blob": "d7d1abce7c7b2a4cab2fd9516466675e4f13b9dc"
+          }
+        ],
+        "base_stage_sha256": "ccc4e6d8c56e3d6ef440ad7cc37d24135dafd4ffc612b53f272de88728235dbf",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/l2_graph_retype.lm2",
+        "source_blob": "d7d1abce7c7b2a4cab2fd9516466675e4f13b9dc"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/l2_graph_tool.lm2",
-      "source_blob": "65463068ea98575e4daa66e695d7f02e606f8607",
+      "source": "dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_tool.lm2",
+      "source_blob": "8de02f0ffed65b45402497a548b9b40c8c3e948f",
       "transfer_state": "OPEN",
       "mapping_state": "NEEDS_MAP",
       "proposed_components": [
@@ -387,7 +1128,43 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "l2_graph_tool.lm2",
+      "tree_path": "src/l2src/l2_graph_tool.lm2",
+      "source_sha256": "970bed11e11c4f142841cd482b40c32805bf754835786f1971979cbd6058c3ec",
+      "source_lines": 2241,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/l2_graph_tool.lm2",
+            "blob": "65463068ea98575e4daa66e695d7f02e606f8607"
+          },
+          {
+            "path": "dev/leaf_writer/opus/l1/tree1c/src/l2src/l2_graph_tool.lm2",
+            "blob": "13ddf49d25d1ee1c209ad9ca2026539c5c5a18f6"
+          },
+          {
+            "path": "dev/leaf_writer/sonnet/l1_3/src/l2src/l2_graph_tool.lm2",
+            "blob": "a6abf970183ec6d1202fac29dd1f3f31e310883d"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/src/l2src/l2_graph_tool.lm2",
+            "blob": "952a8d59aa82c4b00efc38076e7a1bdee987426c"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/s5/src/l2src/l2_graph_tool.lm2",
+            "blob": "8de02f0ffed65b45402497a548b9b40c8c3e948f"
+          }
+        ],
+        "base_stage_sha256": "8e9302bccf9bd8dd1cf42a2c491a3547b7cbc469c5dbae7c9d33862755b4b84c",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/l2_graph_tool.lm2",
+        "source_blob": "65463068ea98575e4daa66e695d7f02e606f8607"
+      }
     },
     {
       "source": "selfbuild/src/l2src/l2_libc.lm2",
@@ -399,7 +1176,27 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "l2_libc.lm2",
+      "tree_path": "src/l2src/l2_libc.lm2",
+      "source_sha256": "abf51d46c60ba6b9063e2a878c42c245db89e6eefdb0f7e5a60459643a3d287a",
+      "source_lines": 11,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/l2_libc.lm2",
+            "blob": "07b8b480d8acdf41697e89552938c5c881ea8b7e"
+          }
+        ],
+        "base_stage_sha256": "abf51d46c60ba6b9063e2a878c42c245db89e6eefdb0f7e5a60459643a3d287a",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/l2_libc.lm2",
+        "source_blob": "07b8b480d8acdf41697e89552938c5c881ea8b7e"
+      }
     },
     {
       "source": "selfbuild/src/l2src/l2_machine_types.lm2",
@@ -412,7 +1209,27 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "l2_machine_types.lm2",
+      "tree_path": "src/l2src/l2_machine_types.lm2",
+      "source_sha256": "80974c57f0efa5b0145e1748d289e8d1a092f8912817ee447fe797cc17c691a1",
+      "source_lines": 22,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/l2_machine_types.lm2",
+            "blob": "61f9552068de790d7ba00fa87f80a1829b59c062"
+          }
+        ],
+        "base_stage_sha256": "80974c57f0efa5b0145e1748d289e8d1a092f8912817ee447fe797cc17c691a1",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/l2_machine_types.lm2",
+        "source_blob": "61f9552068de790d7ba00fa87f80a1829b59c062"
+      }
     },
     {
       "source": "selfbuild/src/l2src/l2_receiving_source.lm2",
@@ -424,25 +1241,82 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "l2_receiving_source.lm2",
+      "tree_path": "src/l2src/l2_receiving_source.lm2",
+      "source_sha256": "d3012462ad44a9906345833f103fcb78abb1204756b0df0e52e80056812adb4f",
+      "source_lines": 152,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/l2_receiving_source.lm2",
+            "blob": "ba772f801ab4fd02333329c2529d89f73ff00fce"
+          }
+        ],
+        "base_stage_sha256": "d3012462ad44a9906345833f103fcb78abb1204756b0df0e52e80056812adb4f",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/l2_receiving_source.lm2",
+        "source_blob": "ba772f801ab4fd02333329c2529d89f73ff00fce"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/lmx_arena.lm2",
-      "source_blob": "f4b41ec83f883dcf961efe87efb89b1e554ede20",
+      "source": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_arena.lm2",
+      "source_blob": "726ad77053f0a19558fb6deadb7d79a609d782a6",
       "transfer_state": "PARTIAL",
       "mapping_state": "MAPPED",
       "proposed_components": [
-        "arena"
+        "arena",
+        "ownership",
+        "checkpoint"
       ],
       "old_symbols": [
         "lmx_arena_take_n_profiled",
-        "lmx_arena_release"
+        "lmx_arena_release",
+        "lmx_arena_mark",
+        "lmx_arena_revert",
+        "lmx_arena_attach"
       ],
       "draft_apis": [
         "Arena\\request\\allocate",
-        "Arena\\owner\\release"
+        "Arena\\owner\\release",
+        "Ownership\\pair\\preflight",
+        "Ownership\\pair\\attach",
+        "Checkpoint\\pair\\mark",
+        "Checkpoint\\point\\revert"
       ],
-      "note": "Часть владения и выдачи перенесена на общий поток. Mark/revert, attach и типизированные pools не перенесены."
+      "note": "Выдача, владение, attach и откат хвоста перенесены в единый поток. Checkpoint восстанавливает локальные головы, не отменяет старые мутации и каноническое интернирование; полные local model rows остаются открытыми.",
+      "module": "lmx_arena.lm2",
+      "tree_path": "src/l2src/lmx_arena.lm2",
+      "source_sha256": "a7fd87bf1cca4d90ed38b47fa56b5c4f6b5d2d009ee75e793ac41bd47653d787",
+      "source_lines": 1166,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_arena.lm2",
+            "blob": "f4b41ec83f883dcf961efe87efb89b1e554ede20"
+          },
+          {
+            "path": "dev/leaf_writer/opus/l1/tree1c/src/l2src/lmx_arena.lm2",
+            "blob": "2b59e6bb3d30527d6c7ee2e925007b71e54b9625"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_arena.lm2",
+            "blob": "726ad77053f0a19558fb6deadb7d79a609d782a6"
+          }
+        ],
+        "base_stage_sha256": "daa6965d8e3739a2fe1943aa7f91985fb82c5b7f3ed4b4dc4eb251e475208e13",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_arena.lm2",
+        "source_blob": "f4b41ec83f883dcf961efe87efb89b1e554ede20"
+      }
     },
     {
       "source": "selfbuild/src/l2src/lmx_arena_blocks.lm2",
@@ -458,11 +1332,31 @@
       "draft_apis": [
         "Arena\\owner\\release"
       ],
-      "note": "Сохранено отсоединение списка до освобождения. Остальные операции списка и disposer остаются открытыми."
+      "note": "Сохранено отсоединение списка до освобождения. Остальные операции списка и disposer остаются открытыми.",
+      "module": "lmx_arena_blocks.lm2",
+      "tree_path": "src/l2src/lmx_arena_blocks.lm2",
+      "source_sha256": "62349cf3dc05083f003ecdb4ec1bd8b950687404e4126478f92c5def019a20a7",
+      "source_lines": 139,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_arena_blocks.lm2",
+            "blob": "a57fd1200d6fd928f2e1516d230d4144998e019e"
+          }
+        ],
+        "base_stage_sha256": "62349cf3dc05083f003ecdb4ec1bd8b950687404e4126478f92c5def019a20a7",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_arena_blocks.lm2",
+        "source_blob": "a57fd1200d6fd928f2e1516d230d4144998e019e"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/lmx_arena_refs.lm2",
-      "source_blob": "67ba7925a206fd47e36f5775a057acb70fe932e8",
+      "source": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_arena_refs.lm2",
+      "source_blob": "c43296b9c1238aab9ad5d46a7c9f72e7e1d1f779",
       "transfer_state": "PARTIAL",
       "mapping_state": "MAPPED",
       "proposed_components": [
@@ -479,11 +1373,35 @@
         "Records\\slot\\address",
         "Graph\\slot\\put"
       ],
-      "note": "Перенесены физические slots и конструкторное заполнение; старые type/pool/FN-role способы определения удалены."
+      "note": "Перенесены физические slots и конструкторное заполнение; старые type/pool/FN-role способы определения удалены.",
+      "module": "lmx_arena_refs.lm2",
+      "tree_path": "src/l2src/lmx_arena_refs.lm2",
+      "source_sha256": "90a769bc78dcd3ba0f941b4c694e4ff1857495076e46c55a81449b3f3e591566",
+      "source_lines": 343,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_arena_refs.lm2",
+            "blob": "67ba7925a206fd47e36f5775a057acb70fe932e8"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_arena_refs.lm2",
+            "blob": "c43296b9c1238aab9ad5d46a7c9f72e7e1d1f779"
+          }
+        ],
+        "base_stage_sha256": "94395606c5c060301d69bcad779a60125d1e830617f40db6b241527f4272b61a",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_arena_refs.lm2",
+        "source_blob": "67ba7925a206fd47e36f5775a057acb70fe932e8"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/lmx_array_owned.lm2",
-      "source_blob": "fef89087c42931ffcd07f2d0fe70111d7719494f",
+      "source": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_array_owned.lm2",
+      "source_blob": "94e76c86c683bc50c2c27e99be85fb3c082f0822",
       "transfer_state": "PARTIAL",
       "mapping_state": "MAPPED",
       "proposed_components": [
@@ -491,12 +1409,40 @@
       ],
       "old_symbols": [
         "lmx_array_new_physical_profiled",
-        "lmx_array_new_child_profiled"
+        "lmx_array_new_child_profiled",
+        "lmx_array_new_declared"
       ],
       "draft_apis": [
-        "Arrays\\creation\\create"
+        "Arrays\\value\\create",
+        "Arrays\\facts\\read",
+        "Arrays\\constraint\\admits",
+        "Arrays\\extent\\read"
       ],
-      "note": "Дескриптор, parent, плотное backing и проверка размера. Не все семейства и режимы старого модуля перенесены."
+      "note": "Часть договора экземпляра Array и написанных осей; conversion/admission, все семейства элементов и полный источник объявлений остаются OPEN.",
+      "module": "lmx_array_owned.lm2",
+      "tree_path": "src/l2src/lmx_array_owned.lm2",
+      "source_sha256": "f88d3c6ccaff50d3567a5ee1cd04c053405275c02dbdd5d3cfec7d48b0125a13",
+      "source_lines": 395,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_array_owned.lm2",
+            "blob": "fef89087c42931ffcd07f2d0fe70111d7719494f"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_array_owned.lm2",
+            "blob": "94e76c86c683bc50c2c27e99be85fb3c082f0822"
+          }
+        ],
+        "base_stage_sha256": "cc6ec8757625fd0bfa69004a811f0f69c5405bd433980ea2ac610d8a2a7fabd3",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_array_owned.lm2",
+        "source_blob": "fef89087c42931ffcd07f2d0fe70111d7719494f"
+      }
     },
     {
       "source": "selfbuild/src/l2src/lmx_array_ref_owned.lm2",
@@ -508,11 +1454,31 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Прочитаны формы конструкторов reference Array. Полное представление структурных элементов и соответствующие операции ещё OPEN."
+      "note": "Прочитаны формы конструкторов reference Array. Полное представление структурных элементов и соответствующие операции ещё OPEN.",
+      "module": "lmx_array_ref_owned.lm2",
+      "tree_path": "src/l2src/lmx_array_ref_owned.lm2",
+      "source_sha256": "d421e3499bc1c8fe44a66927ca2d202ec8828fc747cf0596ba0df60f6ba8ef6f",
+      "source_lines": 78,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_array_ref_owned.lm2",
+            "blob": "9242b7b912d6d67071ca46c379959c3a05bd671c"
+          }
+        ],
+        "base_stage_sha256": "d421e3499bc1c8fe44a66927ca2d202ec8828fc747cf0596ba0df60f6ba8ef6f",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_array_ref_owned.lm2",
+        "source_blob": "9242b7b912d6d67071ca46c379959c3a05bd671c"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/lmx_call.lm2",
-      "source_blob": "d0968fc91488656fc752a4ec25883b0498630a1a",
+      "source": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_call.lm2",
+      "source_blob": "acc5c9ee6f23cb463bc3cc41b074daa500b8a4ae",
       "transfer_state": "PARTIAL",
       "mapping_state": "MAPPED",
       "proposed_components": [
@@ -525,10 +1491,34 @@
         "lmx_native_bind"
       ],
       "draft_apis": [
-        "Tables\\association\\lookup",
-        "Tables\\installation\\install"
+        "Tables\\key\\native",
+        "Tables\\entry\\native"
       ],
-      "note": "Только договор lookup/install обычного дескриптора. Native dispatch, variants, публикация и приёмка OPEN."
+      "note": "Именованная ассоциативная основа native/comment; native signatures, общий вызов sys/native и GC ключей остаются OPEN.",
+      "module": "lmx_call.lm2",
+      "tree_path": "src/l2src/lmx_call.lm2",
+      "source_sha256": "7f2b762321b42068145dc3dce71e5ac982c63b6901893bb9ac5b2e733200208e",
+      "source_lines": 743,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_call.lm2",
+            "blob": "d0968fc91488656fc752a4ec25883b0498630a1a"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_call.lm2",
+            "blob": "acc5c9ee6f23cb463bc3cc41b074daa500b8a4ae"
+          }
+        ],
+        "base_stage_sha256": "bcd15807df917a1fc6db74fe96f0ecd95da16ea8e9625ff1854bad12e60f0a85",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_call.lm2",
+        "source_blob": "d0968fc91488656fc752a4ec25883b0498630a1a"
+      }
     },
     {
       "source": "selfbuild/src/l2src/lmx_chars.lm2",
@@ -541,7 +1531,27 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "lmx_chars.lm2",
+      "tree_path": "src/l2src/lmx_chars.lm2",
+      "source_sha256": "9dfe17089a1ba079a30cbb93e9e63f1988422616236dad7cdb94c6061bb5cb99",
+      "source_lines": 94,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_chars.lm2",
+            "blob": "274d3234e6264151f29a1dfe85aa927075eaf18c"
+          }
+        ],
+        "base_stage_sha256": "9dfe17089a1ba079a30cbb93e9e63f1988422616236dad7cdb94c6061bb5cb99",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_chars.lm2",
+        "source_blob": "274d3234e6264151f29a1dfe85aa927075eaf18c"
+      }
     },
     {
       "source": "selfbuild/src/l2src/lmx_chars_owned.lm2",
@@ -553,11 +1563,31 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "lmx_chars_owned.lm2",
+      "tree_path": "src/l2src/lmx_chars_owned.lm2",
+      "source_sha256": "a4eeb3b229c74776651cbf53ff1abfa925e0589ea1894b2db75ac7d7658c929b",
+      "source_lines": 44,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_chars_owned.lm2",
+            "blob": "1965167849f6b7533502a08abc04066c24e8d6ac"
+          }
+        ],
+        "base_stage_sha256": "a4eeb3b229c74776651cbf53ff1abfa925e0589ea1894b2db75ac7d7658c929b",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_chars_owned.lm2",
+        "source_blob": "1965167849f6b7533502a08abc04066c24e8d6ac"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/lmx_checks.lm2",
-      "source_blob": "ec7ceabaad170fb23cec3cb7ca8519b975fe5f72",
+      "source": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_checks.lm2",
+      "source_blob": "eef73d9297924966b3524936b89133ea3c75ba3a",
       "transfer_state": "OPEN",
       "mapping_state": "NEEDS_MAP",
       "proposed_components": [
@@ -566,22 +1596,84 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "lmx_checks.lm2",
+      "tree_path": "src/l2src/lmx_checks.lm2",
+      "source_sha256": "db9e0d6578b5a3f816228ea394aa51807a89ad7f2af595ea91d68bea3b539e5b",
+      "source_lines": 101,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_checks.lm2",
+            "blob": "ec7ceabaad170fb23cec3cb7ca8519b975fe5f72"
+          },
+          {
+            "path": "dev/leaf_writer/opus/l1/tree1c/src/l2src/lmx_checks.lm2",
+            "blob": "adb79c7184d57a0260ffe9dcdd2aa15516842d56"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_checks.lm2",
+            "blob": "eef73d9297924966b3524936b89133ea3c75ba3a"
+          }
+        ],
+        "base_stage_sha256": "db9a04165d5dd546a33c9f2f9fd4696954ebec2c28d9e1659294d99f6d42254a",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_checks.lm2",
+        "source_blob": "ec7ceabaad170fb23cec3cb7ca8519b975fe5f72"
+      }
     },
     {
       "source": "selfbuild/src/l2src/lmx_child.lm2",
       "source_blob": "3404b6d61f16717ae532a59a5fed90a0a1342b03",
-      "transfer_state": "OPEN",
-      "mapping_state": "NEEDS_MAP",
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
       "proposed_components": [
-        "thread"
+        "child",
+        "ownership"
       ],
-      "old_symbols": [],
-      "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "old_symbols": [
+        "lmx_child_create",
+        "lmx_child_reserve",
+        "lmx_child_publish_prepared",
+        "lmx_child_drop_prepared",
+        "lmx_child_handoff"
+      ],
+      "draft_apis": [
+        "Child\\source\\create",
+        "Child\\reservation\\reserve",
+        "Child\\publication\\publish",
+        "Child\\owner\\drop_prepared",
+        "Child\\handoff\\attach"
+      ],
+      "note": "Подготовленные дети, публикация успешного хода, discard и отдельный handoff реализованы; итоговая приёмка механизма записывается отдельно.",
+      "module": "lmx_child.lm2",
+      "tree_path": "src/l2src/lmx_child.lm2",
+      "source_sha256": "715a0f4769ea2dec299ff70b0b3671e2365b08c5c7b3da31987ec051373daf5f",
+      "source_lines": 188,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_child.lm2",
+            "blob": "3404b6d61f16717ae532a59a5fed90a0a1342b03"
+          }
+        ],
+        "base_stage_sha256": "715a0f4769ea2dec299ff70b0b3671e2365b08c5c7b3da31987ec051373daf5f",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_child.lm2",
+        "source_blob": "3404b6d61f16717ae532a59a5fed90a0a1342b03"
+      },
+      "thread_workstream": true
     },
     {
-      "source": "selfbuild/src/l2src/lmx_clock.lm2",
+      "source": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_clock.lm2",
       "source_blob": "529d95ea5f469476e221043aeb24f3c9e362cf91",
       "transfer_state": "OPEN",
       "mapping_state": "NEEDS_MAP",
@@ -590,37 +1682,137 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Механизмы Message/Thread и их владельцев сверяются отдельно по PORTING.md; до функциональной приёмки перенос модуля остаётся OPEN.",
+      "module": "lmx_clock.lm2",
+      "tree_path": "src/l2src/lmx_clock.lm2",
+      "source_sha256": "ff67fb529a133219b0b70013ca2389a576311bed4179a57873e9d7234c678fcc",
+      "source_lines": 37,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_clock.lm2",
+            "blob": "529d95ea5f469476e221043aeb24f3c9e362cf91"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_clock.lm2",
+            "blob": "529d95ea5f469476e221043aeb24f3c9e362cf91"
+          }
+        ],
+        "base_stage_sha256": "e1acd077f8adb6b763b46b2f3e08780db6f50f8b49a797883f071494e69e6667",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_clock.lm2",
+        "source_blob": "529d95ea5f469476e221043aeb24f3c9e362cf91"
+      },
+      "thread_workstream": true
     },
     {
       "source": "selfbuild/src/l2src/lmx_gc.lm2",
       "source_blob": "bfe439b63d2852a9ccde03821299b0ccc93626b0",
-      "transfer_state": "OPEN",
-      "mapping_state": "NEEDS_MAP",
-      "proposed_components": [
-        "arena",
-        "thread"
-      ],
-      "old_symbols": [],
-      "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
-    },
-    {
-      "source": "selfbuild/src/l2src/lmx_gc_graph.lm2",
-      "source_blob": "c32676eb65a4f00b5d2b466253b6fb871fd0f2d1",
-      "transfer_state": "OPEN",
+      "transfer_state": "PARTIAL",
       "mapping_state": "MAPPED",
       "proposed_components": [
-        "arena",
-        "thread"
+        "collection"
       ],
-      "old_symbols": [],
-      "draft_apis": [],
-      "note": "Прочитаны правила mark/retention. GC отсутствует; sealed pool не может заменять TypeRef квалифицированного значения."
+      "old_symbols": [
+        "lmx_gc_mark",
+        "lmx_gc_collect"
+      ],
+      "draft_apis": [
+        "Collection\\owner\\collect",
+        "Collection\\roots\\mark"
+      ],
+      "note": "Root set включает Message/Thread, graph, отдельный Post contract со shallow field cells и snapshot inbox под монитором, execution tokens. Independent immutable непрозрачен для GC: сохраняются готовые Retention proof spans без повторного обхода ветви. Ошибка маркировки запрещает sweep. Общая квалификация и remaining value families OPEN.",
+      "module": "lmx_gc.lm2",
+      "tree_path": "src/l2src/lmx_gc.lm2",
+      "source_sha256": "601a6e08aeb7689ba9b2b73bd3be532079541162cfb741e6b07a8af4b55be5cb",
+      "source_lines": 67,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_gc.lm2",
+            "blob": "bfe439b63d2852a9ccde03821299b0ccc93626b0"
+          }
+        ],
+        "base_stage_sha256": "601a6e08aeb7689ba9b2b73bd3be532079541162cfb741e6b07a8af4b55be5cb",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_gc.lm2",
+        "source_blob": "bfe439b63d2852a9ccde03821299b0ccc93626b0"
+      },
+      "thread_workstream": true
     },
     {
-      "source": "selfbuild/src/l2src/lmx_graph.lm2",
-      "source_blob": "429c939a9787116813db22f3e8b35403d2037fd9",
+      "source": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_gc_graph.lm2",
+      "source_blob": "08c9450e74a5324458214578a58f9707751cd72a",
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
+      "proposed_components": [
+        "collection",
+        "execution_roots"
+      ],
+      "old_symbols": [
+        "lmx_gc_mark_value",
+        "lmx_gc_cells",
+        "lmx_gc_mark_native",
+        "lmx_gc_mark_metadata",
+        "lmx_gc_mark_execution",
+        "lmx_gc_sweep"
+      ],
+      "draft_apis": [
+        "Collection\\record\\scan",
+        "Collection\\structure\\scan",
+        "Collection\\weak\\associations",
+        "Collection\\weak\\declarations",
+        "Collection\\weak\\reserves",
+        "Collection\\state\\finish",
+        "ExecutionRoots\\record\\retain",
+        "ExecutionRoots\\token\\release"
+      ],
+      "note": "Стабильные адреса; ordinary typed scratch worklists; raw backing следует владельцу. Слабые таблицы достигают неподвижной точки по живым чанкам. Неподдержанный interior pointer или dense composite возвращает partial без pruning/sweep.",
+      "module": "lmx_gc_graph.lm2",
+      "tree_path": "src/l2src/lmx_gc_graph.lm2",
+      "source_sha256": "9604b487eae7d88ff5c37c32bec3cf4982ab229130bab7eef9581e6bbf37cb11",
+      "source_lines": 673,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_gc_graph.lm2",
+            "blob": "c32676eb65a4f00b5d2b466253b6fb871fd0f2d1"
+          },
+          {
+            "path": "dev/leaf_writer/opus/l1/tree1c/src/l2src/lmx_gc_graph.lm2",
+            "blob": "672ece68c84b40e7d829a38f6f9aa4ed187f073e"
+          },
+          {
+            "path": "dev/leaf_writer/sonnet/l1_3/src/l2src/lmx_gc_graph.lm2",
+            "blob": "2f64c78907fded1be4f2558233217900f6a5fc2b"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_gc_graph.lm2",
+            "blob": "08c9450e74a5324458214578a58f9707751cd72a"
+          }
+        ],
+        "base_stage_sha256": "b5293b22d77ebb9444d29eecd5b7da97ad8ea4d1f49341c0c30b7da0d335d8cf",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_gc_graph.lm2",
+        "source_blob": "c32676eb65a4f00b5d2b466253b6fb871fd0f2d1"
+      },
+      "thread_workstream": true
+    },
+    {
+      "source": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_graph.lm2",
+      "source_blob": "b5b7a2640b1007905507c3392125eb497d75689d",
       "transfer_state": "PARTIAL",
       "mapping_state": "MAPPED",
       "proposed_components": [
@@ -645,24 +1837,107 @@
         "Names\\binding\\bind",
         "Names\\slot\\lookup"
       ],
-      "note": "Конструкторы и именование. Source builder, namespace, receiving, execution и codec не объявлены перенесёнными."
+      "note": "Конструкторы и именование. Source builder, namespace, receiving, execution и codec не объявлены перенесёнными.",
+      "module": "lmx_graph.lm2",
+      "tree_path": "src/l2src/lmx_graph.lm2",
+      "source_sha256": "401e353d14f6d6074e31633f7d4e5f6b97284d79a409597f69fc57dde7e5cf56",
+      "source_lines": 7222,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_graph.lm2",
+            "blob": "429c939a9787116813db22f3e8b35403d2037fd9"
+          },
+          {
+            "path": "dev/leaf_writer/opus/l1/tree1c/src/l2src/lmx_graph.lm2",
+            "blob": "2c15c0d0e226660a928da9d0869f0c448476966f"
+          },
+          {
+            "path": "dev/leaf_writer/sonnet/l1_3/src/l2src/lmx_graph.lm2",
+            "blob": "0fd4bd78f88f799b3dfb8e2feb6ce1d5c36ad8a1"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/src/l2src/lmx_graph.lm2",
+            "blob": "be245e62ff5491a5287c52d3515deac0544999c5"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_graph.lm2",
+            "blob": "b5b7a2640b1007905507c3392125eb497d75689d"
+          }
+        ],
+        "base_stage_sha256": "8a2d6aa6f09a71c6dc82d01370cfdf82f6f00f36590145265b90ee68e4dd26d4",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_graph.lm2",
+        "source_blob": "429c939a9787116813db22f3e8b35403d2037fd9"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/lmx_graph_copy_owned.lm2",
-      "source_blob": "2ce5051dee80972d445ff20d1712663adad1204f",
-      "transfer_state": "OPEN",
+      "source": "dev/pointer_forms/helper/s5/src/l2src/lmx_graph_copy_owned.lm2",
+      "source_blob": "4e96eb3c0f86ee90a1b8fa10b9fed52bc0c5b9c9",
+      "transfer_state": "PARTIAL",
       "mapping_state": "MAPPED",
       "proposed_components": [
-        "interpreter/composition",
-        "arena"
+        "graph_transfer",
+        "retention"
       ],
-      "old_symbols": [],
-      "draft_apis": [],
-      "note": "Прочитаны retention/qualification preflight и опорные точки graph copy. Ни единый map, ни deep copy/merge, ни квалификация не перенесены."
+      "old_symbols": [
+        "lmx_copy_map_get",
+        "lmx_copy_map_put",
+        "lmx_copy_retained_profiles",
+        "lmx_graph_copy_value_mapped_staged",
+        "lmx_graph_copy_drain_mapped",
+        "lmx_graph_copy_owned"
+      ],
+      "draft_apis": [
+        "GraphTransfer\\mapping\\find",
+        "GraphTransfer\\entry\\append",
+        "GraphTransfer\\record\\copy",
+        "GraphTransfer\\targets\\copy",
+        "GraphTransfer\\repair\\pointers",
+        "GraphTransfer\\request\\copy",
+        "Retention\\qualified\\keep"
+      ],
+      "note": "Единый map поддержанного physical copy, циклы/sharing и retained profile. Physical proof строится после semantic qualifier admission; полный qualifier и full merge не заявлены реализованными.",
+      "module": "lmx_graph_copy_owned.lm2",
+      "tree_path": "src/l2src/lmx_graph_copy_owned.lm2",
+      "source_sha256": "5e068493376da3051eafadb4f9c2a36f4a917ebbb7a32578acd3880c224c5a42",
+      "source_lines": 4900,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_graph_copy_owned.lm2",
+            "blob": "2ce5051dee80972d445ff20d1712663adad1204f"
+          },
+          {
+            "path": "dev/leaf_writer/opus/l1/tree1c/src/l2src/lmx_graph_copy_owned.lm2",
+            "blob": "573408901f0179c8a3d0c1580f6de5f4be79ecdb"
+          },
+          {
+            "path": "dev/leaf_writer/helper/l1_3/src/l2src/lmx_graph_copy_owned.lm2",
+            "blob": "21f2658c87fa4c4556e0ce5992b2473527ce039f"
+          },
+          {
+            "path": "dev/pointer_forms/helper/s5/src/l2src/lmx_graph_copy_owned.lm2",
+            "blob": "4e96eb3c0f86ee90a1b8fa10b9fed52bc0c5b9c9"
+          }
+        ],
+        "base_stage_sha256": "1b665aef9aa18de2fc11eb1470f6245adc3e3a8ef8af858ca9210bb5cd5c3e51",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_graph_copy_owned.lm2",
+        "source_blob": "2ce5051dee80972d445ff20d1712663adad1204f"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/lmx_graph_run.lm2",
-      "source_blob": "d07ed265eb1a2534ad46b9cc0e33c4b747fa41c1",
+      "source": "dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2",
+      "source_blob": "ab6ec0511c2d3bf7714ce2dfe4bf12c23c47ac7c",
       "transfer_state": "OPEN",
       "mapping_state": "NEEDS_MAP",
       "proposed_components": [
@@ -670,7 +1945,39 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "lmx_graph_run.lm2",
+      "tree_path": "src/l2src/lmx_graph_run.lm2",
+      "source_sha256": "7c247275c78ac3698dc6dd981e4d5c97a23d785e45d0e77e230b9a1c1e6dd91f",
+      "source_lines": 19222,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_graph_run.lm2",
+            "blob": "d07ed265eb1a2534ad46b9cc0e33c4b747fa41c1"
+          },
+          {
+            "path": "dev/leaf_writer/opus/l1/tree1c/src/l2src/lmx_graph_run.lm2",
+            "blob": "7612fe0cddf9bebf1573fad594802f7e3b682ae9"
+          },
+          {
+            "path": "dev/leaf_writer/helper/l1_3/src/l2src/lmx_graph_run.lm2",
+            "blob": "7f3a6248222896844262173133226c44b57eafd4"
+          },
+          {
+            "path": "dev/pointer_forms/helper/s5/src/l2src/lmx_graph_run.lm2",
+            "blob": "ab6ec0511c2d3bf7714ce2dfe4bf12c23c47ac7c"
+          }
+        ],
+        "base_stage_sha256": "71836f7fecdbd8740ea5660209942c199660d830fbba76fa8c5964cda9057275",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_graph_run.lm2",
+        "source_blob": "d07ed265eb1a2534ad46b9cc0e33c4b747fa41c1"
+      }
     },
     {
       "source": "selfbuild/src/l2src/lmx_ids.lm2",
@@ -682,11 +1989,31 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Прочитаны order/put и старый numbered registry. Numeric identity не переносится; подготовка всего словаря и потребителей ещё OPEN."
+      "note": "Прочитаны order/put и старый numbered registry. Numeric identity не переносится; подготовка всего словаря и потребителей ещё OPEN.",
+      "module": "lmx_ids.lm2",
+      "tree_path": "src/l2src/lmx_ids.lm2",
+      "source_sha256": "a26f19a9ca3e45a7613747b1d81d04c294309da41dbe4655b59ed5161d5f4ece",
+      "source_lines": 302,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_ids.lm2",
+            "blob": "6a9cc65f7e8f58a7bc4195c5e1a812048504cfdb"
+          }
+        ],
+        "base_stage_sha256": "a26f19a9ca3e45a7613747b1d81d04c294309da41dbe4655b59ed5161d5f4ece",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_ids.lm2",
+        "source_blob": "6a9cc65f7e8f58a7bc4195c5e1a812048504cfdb"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/lmx_implements.lm2",
-      "source_blob": "4ed8c204a014d1112fab8ada817e00ada408f891",
+      "source": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_implements.lm2",
+      "source_blob": "6aa059a84ac9c4f1a7f74f4500f9611f471be7f2",
       "transfer_state": "OPEN",
       "mapping_state": "NEEDS_MAP",
       "proposed_components": [
@@ -695,11 +2022,35 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "lmx_implements.lm2",
+      "tree_path": "src/l2src/lmx_implements.lm2",
+      "source_sha256": "87791dec95532c38b2318efc64307c42f38379e1df190a7a4a0e71368e4ff04c",
+      "source_lines": 7761,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_implements.lm2",
+            "blob": "4ed8c204a014d1112fab8ada817e00ada408f891"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_implements.lm2",
+            "blob": "6aa059a84ac9c4f1a7f74f4500f9611f471be7f2"
+          }
+        ],
+        "base_stage_sha256": "6b9ab744baf3094e0b06484524a68e37bf837f7939b1d1966b7a39166e238fd8",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_implements.lm2",
+        "source_blob": "4ed8c204a014d1112fab8ada817e00ada408f891"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/lmx_language_words.lm2",
-      "source_blob": "593c38842f99e5f42c232eedb46041518048d19f",
+      "source": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_language_words.lm2",
+      "source_blob": "d2a00d4b7a11d49b3927ce003870f9dc856d943f",
       "transfer_state": "OPEN",
       "mapping_state": "NEEDS_MAP",
       "proposed_components": [
@@ -708,7 +2059,31 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "lmx_language_words.lm2",
+      "tree_path": "src/l2src/lmx_language_words.lm2",
+      "source_sha256": "142333483a02ac136e98035643d1f1e3286089735e282f12cadcc4e4fcdc6de1",
+      "source_lines": 67,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_language_words.lm2",
+            "blob": "593c38842f99e5f42c232eedb46041518048d19f"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_language_words.lm2",
+            "blob": "d2a00d4b7a11d49b3927ce003870f9dc856d943f"
+          }
+        ],
+        "base_stage_sha256": "32f61528bdf926171622804783ca9b919d3851d6a68c99cdc54bd5b65f9827d0",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_language_words.lm2",
+        "source_blob": "593c38842f99e5f42c232eedb46041518048d19f"
+      }
     },
     {
       "source": "selfbuild/src/l2src/lmx_list_owned.lm2",
@@ -722,72 +2097,267 @@
         "lmx_list_grow"
       ],
       "draft_apis": [
-        "Arrays\\size_change\\resize"
+        "Arrays\\size\\resize",
+        "Arrays\\reserve\\put"
       ],
-      "note": "Адаптирован порядок prepare/copy/publish. Старые List kind, capacity в заголовке, append/remove и коэффициент роста не перенесены."
+      "note": "Подготовка нового storage до публикации; единый Array и резерв по адресу вместо List kind. Полный набор последовательностных операций остаётся OPEN.",
+      "module": "lmx_list_owned.lm2",
+      "tree_path": "src/l2src/lmx_list_owned.lm2",
+      "source_sha256": "c03bc9ca79c1e9cac2d0b12674f4359d3e8077ccf4859bd984318c598b71a009",
+      "source_lines": 293,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_list_owned.lm2",
+            "blob": "87723fc40ac1c5b3e4f5f1bf05b22dc27e6c7f9d"
+          }
+        ],
+        "base_stage_sha256": "c03bc9ca79c1e9cac2d0b12674f4359d3e8077ccf4859bd984318c598b71a009",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_list_owned.lm2",
+        "source_blob": "87723fc40ac1c5b3e4f5f1bf05b22dc27e6c7f9d"
+      }
     },
     {
       "source": "selfbuild/src/l2src/lmx_manager.lm2",
       "source_blob": "fd934502921e31b741467ba2389cbcc397294213",
-      "transfer_state": "OPEN",
-      "mapping_state": "NEEDS_MAP",
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
       "proposed_components": [
-        "thread"
+        "manager"
       ],
-      "old_symbols": [],
-      "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "old_symbols": [
+        "lmx_manager_init",
+        "lmx_manager_bind",
+        "lmx_manager_add",
+        "lmx_manager_remove",
+        "lmx_manager_take",
+        "lmx_manager_count",
+        "lmx_manager_step",
+        "lmx_manager_round"
+      ],
+      "draft_apis": [
+        "Manager\\control\\init",
+        "Manager\\binding\\bind",
+        "Manager\\pair\\add",
+        "Manager\\pair\\remove",
+        "Manager\\reference\\take",
+        "Manager\\members\\count",
+        "Manager\\cycle\\step",
+        "Manager\\round\\run"
+      ],
+      "note": "Политика обхода реализована над единственным children Array; native callback не заменяет алгоритм LMX.",
+      "module": "lmx_manager.lm2",
+      "tree_path": "src/l2src/lmx_manager.lm2",
+      "source_sha256": "8a8ed635a820087661349ea6d38111509262148bcc7dbcc0c18a034f1939bc4d",
+      "source_lines": 134,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_manager.lm2",
+            "blob": "fd934502921e31b741467ba2389cbcc397294213"
+          }
+        ],
+        "base_stage_sha256": "8a8ed635a820087661349ea6d38111509262148bcc7dbcc0c18a034f1939bc4d",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_manager.lm2",
+        "source_blob": "fd934502921e31b741467ba2389cbcc397294213"
+      },
+      "thread_workstream": true
     },
     {
-      "source": "selfbuild/src/l2src/lmx_manager_running.lm2",
-      "source_blob": "78b11d672bec9a49e59f467abe300a58a2c44ffe",
-      "transfer_state": "OPEN",
-      "mapping_state": "NEEDS_MAP",
+      "source": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_manager_running.lm2",
+      "source_blob": "90752842f96cb73e8698e1bdb0b2ceca13bdbaa1",
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
       "proposed_components": [
-        "thread"
+        "manager_running",
+        "running_lane"
       ],
-      "old_symbols": [],
-      "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "old_symbols": [
+        "lmx_manager_running_init",
+        "lmx_manager_running_add",
+        "lmx_manager_running_take",
+        "lmx_manager_running_remove",
+        "lmx_manager_running_count",
+        "lmx_manager_running_step",
+        "lmx_manager_running_round",
+        "lmx_manager_running_close"
+      ],
+      "draft_apis": [
+        "RunningManager\\control\\init",
+        "RunningManager\\pair\\add",
+        "RunningManager\\reference\\take",
+        "RunningManager\\pair\\remove",
+        "RunningManager\\members\\count",
+        "RunningManager\\cycle\\step",
+        "RunningManager\\round\\run",
+        "RunningManager\\control\\close"
+      ],
+      "note": "Реализация запуска и завершения lane связана с настоящим OS Thread; окончательные native результаты хранятся в VERIFICATION.",
+      "module": "lmx_manager_running.lm2",
+      "tree_path": "src/l2src/lmx_manager_running.lm2",
+      "source_sha256": "9788081a79a6ffdc94926e53535ad8b7e1fbeab170c1d3b4c084e691d6f8c89f",
+      "source_lines": 243,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_manager_running.lm2",
+            "blob": "78b11d672bec9a49e59f467abe300a58a2c44ffe"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_manager_running.lm2",
+            "blob": "90752842f96cb73e8698e1bdb0b2ceca13bdbaa1"
+          }
+        ],
+        "base_stage_sha256": "f314056373ce401c006a9bac65a927678a6a83752199a6c493994700d6c6363e",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_manager_running.lm2",
+        "source_blob": "78b11d672bec9a49e59f467abe300a58a2c44ffe"
+      },
+      "thread_workstream": true
     },
     {
-      "source": "selfbuild/src/l2src/lmx_manager_running_lane.lm2",
-      "source_blob": "3b63cbc6799374b9bcde661ad898db3be5fbe2b5",
-      "transfer_state": "OPEN",
-      "mapping_state": "NEEDS_MAP",
+      "source": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_manager_running_lane.lm2",
+      "source_blob": "f3efc5d7eb135a0ca0a8e0560671008776409603",
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
       "proposed_components": [
-        "thread"
+        "running_lane",
+        "running_work"
       ],
-      "old_symbols": [],
-      "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "old_symbols": [
+        "lmx_mgr_work_entry"
+      ],
+      "draft_apis": [
+        "RunningLane\\owned\\start",
+        "RunningLane\\execution\\begin",
+        "RunningLane\\value\\join",
+        "RunningWork\\execution\\begin"
+      ],
+      "note": "Typed callback, TLS context, завершение, join и освобождение физического lane; native проверка обязательна.",
+      "module": "lmx_manager_running_lane.lm2",
+      "tree_path": "src/l2src/lmx_manager_running_lane.lm2",
+      "source_sha256": "5f706ed265a44a69f8c23b80be719a6e7a0d07d8cdbb8ac40e19a365fdaf4794",
+      "source_lines": 124,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_manager_running_lane.lm2",
+            "blob": "3b63cbc6799374b9bcde661ad898db3be5fbe2b5"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_manager_running_lane.lm2",
+            "blob": "f3efc5d7eb135a0ca0a8e0560671008776409603"
+          }
+        ],
+        "base_stage_sha256": "86a27e6529dce91a4d1c6978c35d2dbc26be92207a880f88e39623d3c77ce21e",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_manager_running_lane.lm2",
+        "source_blob": "3b63cbc6799374b9bcde661ad898db3be5fbe2b5"
+      },
+      "thread_workstream": true
     },
     {
       "source": "selfbuild/src/l2src/lmx_merge_owned.lm2",
       "source_blob": "e2a9b54ba2b7f960d5490a52294323d521c1951d",
       "transfer_state": "OPEN",
-      "mapping_state": "NEEDS_MAP",
+      "mapping_state": "MAPPED",
       "proposed_components": [
         "interpreter/composition"
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Физический GraphTransfer с map является общей основой переноса. Полная семантика merge, CODE selection, model execution и consumer merge остаются OPEN; copy не выдаётся за реализованный merge.",
+      "module": "lmx_merge_owned.lm2",
+      "tree_path": "src/l2src/lmx_merge_owned.lm2",
+      "source_sha256": "002f7996fe0f2f5e51c06ad6ad8d6c4c61efd53abfcfc5643964ab976e2e63ee",
+      "source_lines": 1793,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_merge_owned.lm2",
+            "blob": "e2a9b54ba2b7f960d5490a52294323d521c1951d"
+          }
+        ],
+        "base_stage_sha256": "002f7996fe0f2f5e51c06ad6ad8d6c4c61efd53abfcfc5643964ab976e2e63ee",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_merge_owned.lm2",
+        "source_blob": "e2a9b54ba2b7f960d5490a52294323d521c1951d"
+      },
+      "thread_workstream": true
     },
     {
       "source": "selfbuild/src/l2src/lmx_orphan.lm2",
       "source_blob": "6b56566d9814e019b6525bfa50ef6bafae95f2dc",
-      "transfer_state": "OPEN",
-      "mapping_state": "NEEDS_MAP",
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
       "proposed_components": [
-        "thread"
+        "orphan"
       ],
-      "old_symbols": [],
-      "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "old_symbols": [
+        "lmx_orphan_init",
+        "lmx_orphan_count",
+        "lmx_orphan_reclaimed",
+        "lmx_orphan_adopt",
+        "lmx_orphan_reclaim",
+        "lmx_orphan_maintain",
+        "lmx_orphan_release"
+      ],
+      "draft_apis": [
+        "Orphan\\creation\\create",
+        "Orphan\\counters\\count",
+        "Orphan\\counters\\reclaimed",
+        "Orphan\\adoption\\adopt",
+        "Orphan\\reclamation\\reclaim",
+        "Orphan\\cycle\\maintain",
+        "Orphan\\owner\\release"
+      ],
+      "note": "Обычный ledger удерживает адреса и завершает осиротевших исполнителей; его lifetime обеспечен явным root token RootHandle.",
+      "module": "lmx_orphan.lm2",
+      "tree_path": "src/l2src/lmx_orphan.lm2",
+      "source_sha256": "e0c01d4cd8b422b8a2002b3b0b2fb45c3680e09118d9069902679c006f6200a5",
+      "source_lines": 185,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_orphan.lm2",
+            "blob": "6b56566d9814e019b6525bfa50ef6bafae95f2dc"
+          }
+        ],
+        "base_stage_sha256": "e0c01d4cd8b422b8a2002b3b0b2fb45c3680e09118d9069902679c006f6200a5",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_orphan.lm2",
+        "source_blob": "6b56566d9814e019b6525bfa50ef6bafae95f2dc"
+      },
+      "thread_workstream": true
     },
     {
-      "source": "selfbuild/src/l2src/lmx_platform.lm2",
+      "source": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_platform.lm2",
       "source_blob": "a5f5fe9b35f5c553accf6cc99e3111822b86c9a0",
       "transfer_state": "OPEN",
       "mapping_state": "NEEDS_MAP",
@@ -796,11 +2366,36 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Механизмы Message/Thread и их владельцев сверяются отдельно по PORTING.md; до функциональной приёмки перенос модуля остаётся OPEN.",
+      "module": "lmx_platform.lm2",
+      "tree_path": "src/l2src/lmx_platform.lm2",
+      "source_sha256": "c7cf94735b73eb1adb162b3f8feb72edf792de5095ff6f6c5c89cc9b7d7ddd4e",
+      "source_lines": 224,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_platform.lm2",
+            "blob": "a5f5fe9b35f5c553accf6cc99e3111822b86c9a0"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_platform.lm2",
+            "blob": "a5f5fe9b35f5c553accf6cc99e3111822b86c9a0"
+          }
+        ],
+        "base_stage_sha256": null,
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_platform.lm2",
+        "source_blob": "a5f5fe9b35f5c553accf6cc99e3111822b86c9a0"
+      },
+      "thread_workstream": true
     },
     {
-      "source": "selfbuild/src/l2src/lmx_pool.lm2",
-      "source_blob": "7802dc13cff9b90f7922d469032c4989b668b390",
+      "source": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_pool.lm2",
+      "source_blob": "86253b4ad553302a9a51ae15c308fb7915e0d955",
       "transfer_state": "PARTIAL",
       "mapping_state": "MAPPED",
       "proposed_components": [
@@ -815,35 +2410,138 @@
         "Arena\\request\\allocate",
         "Records\\request\\write"
       ],
-      "note": "Подготовка чанка и запись TypeRef. Типизированный pool как носитель отсутствует; остальные обязанности требуют разбора."
+      "note": "Подготовка чанка и запись TypeRef. Типизированный pool как носитель отсутствует; остальные обязанности требуют разбора.",
+      "module": "lmx_pool.lm2",
+      "tree_path": "src/l2src/lmx_pool.lm2",
+      "source_sha256": "b6b20649804c21b332a75f3756d88a3d1eb4be30952d8c88601e75628b973de9",
+      "source_lines": 807,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_pool.lm2",
+            "blob": "7802dc13cff9b90f7922d469032c4989b668b390"
+          },
+          {
+            "path": "dev/leaf_writer/opus/l1/tree1c/src/l2src/lmx_pool.lm2",
+            "blob": "4e21680a637cfb61357f2532cf9f73301e46c692"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_pool.lm2",
+            "blob": "86253b4ad553302a9a51ae15c308fb7915e0d955"
+          }
+        ],
+        "base_stage_sha256": "2a108d19d538690713de59d06b43ad236a687a937bc68877bc4a494e7cbdff4f",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_pool.lm2",
+        "source_blob": "7802dc13cff9b90f7922d469032c4989b668b390"
+      }
     },
     {
       "source": "selfbuild/src/l2src/lmx_post.lm2",
       "source_blob": "8fe8b25679bce88214b2d17d5abb4b48c54094a6",
-      "transfer_state": "OPEN",
-      "mapping_state": "NEEDS_MAP",
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
       "proposed_components": [
-        "thread"
+        "post",
+        "thread_mail"
       ],
-      "old_symbols": [],
-      "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "old_symbols": [
+        "lmx_post_accept_transfer",
+        "lmx_post_take_owned",
+        "lmx_post_snapshot_inbox",
+        "lmx_post_publish",
+        "lmx_post_discard",
+        "lmx_post_cursor_open",
+        "lmx_post_cursor_next",
+        "lmx_post_cursor_take",
+        "lmx_post_close"
+      ],
+      "draft_apis": [
+        "Post\\transfer\\accept",
+        "Post\\receive\\take",
+        "Post\\snapshot\\inbox",
+        "Post\\box\\publish",
+        "Post\\box\\discard",
+        "Post\\cursor\\open",
+        "Post\\cursor_value\\next",
+        "Post\\cursor_owned\\take",
+        "Post\\owned\\close"
+      ],
+      "note": "Inbox хранит target/donor пару; отказ attach её сохраняет. Staged publication, discard, snapshot и cursor перенесены. MailCheck проверяет настоящие kernel API.",
+      "module": "lmx_post.lm2",
+      "tree_path": "src/l2src/lmx_post.lm2",
+      "source_sha256": "f2a997fe9b9b06bcfe01f7f5991a4f8d99c77ca25cb8ed5eccd9f39632e29120",
+      "source_lines": 824,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_post.lm2",
+            "blob": "8fe8b25679bce88214b2d17d5abb4b48c54094a6"
+          }
+        ],
+        "base_stage_sha256": "f2a997fe9b9b06bcfe01f7f5991a4f8d99c77ca25cb8ed5eccd9f39632e29120",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_post.lm2",
+        "source_blob": "8fe8b25679bce88214b2d17d5abb4b48c54094a6"
+      },
+      "thread_workstream": true
     },
     {
-      "source": "selfbuild/src/l2src/lmx_process_deadline.lm2",
+      "source": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_process_deadline.lm2",
       "source_blob": "9fb337050196e5a7fed69026b5c03bb3162244b3",
-      "transfer_state": "OPEN",
-      "mapping_state": "NEEDS_MAP",
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
       "proposed_components": [
-        "thread"
+        "process_deadline"
       ],
-      "old_symbols": [],
-      "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "old_symbols": [
+        "lmx_process_deadline_arm",
+        "lmx_process_deadline_disarm",
+        "lmx_process_deadline_body"
+      ],
+      "draft_apis": [
+        "ProcessDeadline\\bound\\arm",
+        "ProcessDeadline\\value\\disarm",
+        "ProcessDeadline\\execution\\watch"
+      ],
+      "note": "Monotonic native wait с отдельной disarm/join; политика deadline написана на LMX. Повторный запрос не перезапускает исходный отсчёт.",
+      "module": "lmx_process_deadline.lm2",
+      "tree_path": "src/l2src/lmx_process_deadline.lm2",
+      "source_sha256": "ebd2c806207f666bba04752c20e7f2fca8a6096df15e046ce12137bf9c1ded5f",
+      "source_lines": 14,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_process_deadline.lm2",
+            "blob": "9fb337050196e5a7fed69026b5c03bb3162244b3"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_process_deadline.lm2",
+            "blob": "9fb337050196e5a7fed69026b5c03bb3162244b3"
+          }
+        ],
+        "base_stage_sha256": "bdb28c680c721986544665374ecd6c5af0c17311abd510303333b17f4495ead4",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_process_deadline.lm2",
+        "source_blob": "9fb337050196e5a7fed69026b5c03bb3162244b3"
+      },
+      "thread_workstream": true
     },
     {
-      "source": "selfbuild/src/l2src/lmx_range.lm2",
-      "source_blob": "8a9dee46d4b595668a0ad283616c3935b9c91c81",
+      "source": "dev/leaf_writer/opus/l1/tree1c/src/l2src/lmx_range.lm2",
+      "source_blob": "198e9da0944d64ad3fa6df59b02bc0c48091b1a6",
       "transfer_state": "PARTIAL",
       "mapping_state": "MAPPED",
       "proposed_components": [
@@ -856,43 +2554,182 @@
       "draft_apis": [
         "Arena\\address\\owns"
       ],
-      "note": "Только принадлежность интервалу владельца; новый линейный проход чанков. Старый индекс, import и qualification OPEN; type-by-range запрещён."
+      "note": "Только принадлежность интервалу владельца; новый линейный проход чанков. Старый индекс, import и qualification OPEN; type-by-range запрещён.",
+      "module": "lmx_range.lm2",
+      "tree_path": "src/l2src/lmx_range.lm2",
+      "source_sha256": "faaf0ec13a5fac6c5b1a95dcd575ba5ea4c2db5cc508263f89dfae1d111f19db",
+      "source_lines": 804,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_range.lm2",
+            "blob": "8a9dee46d4b595668a0ad283616c3935b9c91c81"
+          },
+          {
+            "path": "dev/leaf_writer/opus/l1/tree1c/src/l2src/lmx_range.lm2",
+            "blob": "198e9da0944d64ad3fa6df59b02bc0c48091b1a6"
+          }
+        ],
+        "base_stage_sha256": "faaf0ec13a5fac6c5b1a95dcd575ba5ea4c2db5cc508263f89dfae1d111f19db",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_range.lm2",
+        "source_blob": "8a9dee46d4b595668a0ad283616c3935b9c91c81"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/lmx_reparent.lm2",
-      "source_blob": "975cc929233280291838b5503ca49c389fc7992e",
-      "transfer_state": "OPEN",
-      "mapping_state": "NEEDS_MAP",
+      "source": "dev/pointer_forms/sonnet/src/l2src/lmx_reparent.lm2",
+      "source_blob": "d8d1ae6d830c04da27b78603efa356c435b6ebcf",
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
       "proposed_components": [
-        "thread"
+        "reparent",
+        "retention",
+        "graph_transfer"
       ],
-      "old_symbols": [],
-      "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "old_symbols": [
+        "lmx_reparent_graph_preflight",
+        "lmx_reparent_prepare",
+        "lmx_reparent_preflight"
+      ],
+      "draft_apis": [
+        "Reparent\\graph\\scan",
+        "Reparent\\pair\\prepare",
+        "Reparent\\pair\\preflight",
+        "Reparent\\external\\prepare",
+        "Reparent\\external\\preflight",
+        "Reparent\\message\\preflight",
+        "Reparent\\message\\prepare"
+      ],
+      "note": "Сначала проверка видимости moved Thread с потомками, затем staged copy/edit без изменения parent/membership. Explicit external mode материализует допущенные immutable ссылки; plain Message получает явный current Thread view. Неизвестные mutable/Thread/native адреса на внешней границе отвергаются. Полный semantic qualifier и wire encoding остаются OPEN.",
+      "module": "lmx_reparent.lm2",
+      "tree_path": "src/l2src/lmx_reparent.lm2",
+      "source_sha256": "aa142696c315a05f10f387adc0f8717508e8f734bde933180dc967e487d11dc0",
+      "source_lines": 1296,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_reparent.lm2",
+            "blob": "975cc929233280291838b5503ca49c389fc7992e"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/src/l2src/lmx_reparent.lm2",
+            "blob": "d8d1ae6d830c04da27b78603efa356c435b6ebcf"
+          }
+        ],
+        "base_stage_sha256": "65bd0c151b29b59a08a0c841e8afd1c23fb450f79fa1916a5c2f0a50072ae7a6",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_reparent.lm2",
+        "source_blob": "975cc929233280291838b5503ca49c389fc7992e"
+      },
+      "thread_workstream": true
     },
     {
       "source": "selfbuild/src/l2src/lmx_root.lm2",
       "source_blob": "77cb71d70121bdd07fe11ed7a49096d238544095",
-      "transfer_state": "OPEN",
-      "mapping_state": "NEEDS_MAP",
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
       "proposed_components": [
-        "thread"
+        "executor",
+        "executor_mail"
       ],
-      "old_symbols": [],
-      "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "old_symbols": [
+        "lmx_root_open_graph",
+        "lmx_root_turn",
+        "lmx_root_cycle",
+        "lmx_root_close",
+        "lmx_root_launch",
+        "lmx_root_host_take",
+        "lmx_root_exit_model",
+        "lmx_root_exit_admit",
+        "lmx_root_exit_write",
+        "lmx_root_settings",
+        "lmx_root_launch_result"
+      ],
+      "draft_apis": [
+        "Executor\\configuration\\open",
+        "Executor\\cycle\\step",
+        "Executor\\owner\\close",
+        "Executor\\launch\\run",
+        "ExecutorMail\\settings\\post",
+        "ExecutorMail\\reply\\send",
+        "ExecutorMail\\model\\exit",
+        "ExecutorMail\\admission\\exit",
+        "ExecutorMail\\output\\write",
+        "ExecutorMail\\host\\take"
+      ],
+      "note": "R0 строится как обычный Thread под structural stub. RootHandle — ordinary runtime data с execution root. argc/argv/cwd передаются обычным письмом; конечный typed exit consumer проверяет sender и code/stdout/stderr, не исполняет граф. Общий implements, source program consumer и wire interface остаются отдельными обязанностями.",
+      "module": "lmx_root.lm2",
+      "tree_path": "src/l2src/lmx_root.lm2",
+      "source_sha256": "7b1e365f63917b5ac084e0ca05114cac254de1b2bd87099c372a2d7e4f73193f",
+      "source_lines": 1448,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_root.lm2",
+            "blob": "77cb71d70121bdd07fe11ed7a49096d238544095"
+          }
+        ],
+        "base_stage_sha256": "7b1e365f63917b5ac084e0ca05114cac254de1b2bd87099c372a2d7e4f73193f",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_root.lm2",
+        "source_blob": "77cb71d70121bdd07fe11ed7a49096d238544095"
+      },
+      "thread_workstream": true
     },
     {
       "source": "selfbuild/src/l2src/lmx_schedule.lm2",
       "source_blob": "6ecf6e32cbf157e65678a7265dd81695f2dabf5a",
-      "transfer_state": "OPEN",
-      "mapping_state": "NEEDS_MAP",
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
       "proposed_components": [
-        "thread"
+        "schedule"
       ],
-      "old_symbols": [],
-      "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "old_symbols": [
+        "lmx_schedule_init",
+        "lmx_schedule_wait",
+        "lmx_schedule_tick",
+        "lmx_schedule_state"
+      ],
+      "draft_apis": [
+        "Schedule\\creation\\create",
+        "Schedule\\cycle\\wait",
+        "Schedule\\cycle\\tick",
+        "Schedule\\current\\read"
+      ],
+      "note": "Обычный slot с лимитом, часами и состоянием; живёт в арене владельца.",
+      "module": "lmx_schedule.lm2",
+      "tree_path": "src/l2src/lmx_schedule.lm2",
+      "source_sha256": "26b90e36bc841d7c2094b08aaf74442758cf5b45f869096e66a578dd06a240fd",
+      "source_lines": 36,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_schedule.lm2",
+            "blob": "6ecf6e32cbf157e65678a7265dd81695f2dabf5a"
+          }
+        ],
+        "base_stage_sha256": "26b90e36bc841d7c2094b08aaf74442758cf5b45f869096e66a578dd06a240fd",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_schedule.lm2",
+        "source_blob": "6ecf6e32cbf157e65678a7265dd81695f2dabf5a"
+      },
+      "thread_workstream": true
     },
     {
       "source": "selfbuild/src/l2src/lmx_scratch.lm2",
@@ -904,31 +2741,115 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "lmx_scratch.lm2",
+      "tree_path": "src/l2src/lmx_scratch.lm2",
+      "source_sha256": "16ba474a200d93ffeaff89c3f87fb0d29639bb2348b37bcd35ff4aa0b5d28c24",
+      "source_lines": 138,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_scratch.lm2",
+            "blob": "7c444afe5a9f27ecf71693f5004b29db527fbc0d"
+          }
+        ],
+        "base_stage_sha256": "16ba474a200d93ffeaff89c3f87fb0d29639bb2348b37bcd35ff4aa0b5d28c24",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_scratch.lm2",
+        "source_blob": "7c444afe5a9f27ecf71693f5004b29db527fbc0d"
+      }
     },
     {
       "source": "selfbuild/src/l2src/lmx_service.lm2",
       "source_blob": "ab797c707e6abc3d9dadc164d6d5852691f6b5ff",
-      "transfer_state": "OPEN",
-      "mapping_state": "NEEDS_MAP",
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
       "proposed_components": [
-        "thread"
+        "service"
       ],
-      "old_symbols": [],
-      "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "old_symbols": [
+        "lmx_service_register",
+        "lmx_service_find",
+        "lmx_service_post",
+        "lmx_service_unregister",
+        "lmx_service_release"
+      ],
+      "draft_apis": [
+        "Service\\registration\\register",
+        "Service\\key\\find",
+        "Service\\delivery\\post",
+        "Service\\target\\unregister",
+        "Service\\value\\release"
+      ],
+      "note": "Реестр с устойчивыми адресами строк при росте/перестановке; Thread.service остаётся обратной ссылкой реестра.",
+      "module": "lmx_service.lm2",
+      "tree_path": "src/l2src/lmx_service.lm2",
+      "source_sha256": "41746c063aef9374892b74cf6187bb0471c085fb665ff1d14dfe586b6753ab97",
+      "source_lines": 276,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_service.lm2",
+            "blob": "ab797c707e6abc3d9dadc164d6d5852691f6b5ff"
+          }
+        ],
+        "base_stage_sha256": "41746c063aef9374892b74cf6187bb0471c085fb665ff1d14dfe586b6753ab97",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_service.lm2",
+        "source_blob": "ab797c707e6abc3d9dadc164d6d5852691f6b5ff"
+      },
+      "thread_workstream": true
     },
     {
       "source": "selfbuild/src/l2src/lmx_settle.lm2",
       "source_blob": "f82a1c6447b58ff8aa6b8fd9a8a2c3182f4bbf66",
-      "transfer_state": "OPEN",
-      "mapping_state": "NEEDS_MAP",
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
       "proposed_components": [
-        "thread"
+        "settle"
       ],
-      "old_symbols": [],
-      "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "old_symbols": [
+        "lmx_settle_ready",
+        "lmx_settle_close_one_level",
+        "lmx_settle_one",
+        "lmx_settle_children"
+      ],
+      "draft_apis": [
+        "Settle\\value\\ready",
+        "Settle\\closing\\one_level",
+        "Settle\\pair\\one",
+        "Settle\\cycle\\children"
+      ],
+      "note": "Первая stop-метка и deadline сохраняются. После mail close/lane join/membership removal неуспешная арена присоединяется владельцу; прежний Thread остаётся terminal Message snapshot с тем же TYPE/graph/flags/addresses, slot.arena=0 и state=done. Многоуровневый join не сохраняет освобождённые KernelArena handles. Приёмка новых self-stop/cascade cases ожидает общего native-прогона.",
+      "module": "lmx_settle.lm2",
+      "tree_path": "src/l2src/lmx_settle.lm2",
+      "source_sha256": "f2a611c6c041e1f197b02c4288a97e400f94d342e320748f2ce9a0a3d1020cfd",
+      "source_lines": 189,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_settle.lm2",
+            "blob": "f82a1c6447b58ff8aa6b8fd9a8a2c3182f4bbf66"
+          }
+        ],
+        "base_stage_sha256": "f2a611c6c041e1f197b02c4288a97e400f94d342e320748f2ce9a0a3d1020cfd",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_settle.lm2",
+        "source_blob": "f82a1c6447b58ff8aa6b8fd9a8a2c3182f4bbf66"
+      },
+      "thread_workstream": true
     },
     {
       "source": "selfbuild/src/l2src/lmx_source_names.lm2",
@@ -947,58 +2868,200 @@
         "Names\\binding\\bind",
         "Names\\slot\\lookup"
       ],
-      "note": "Подготовка до публикации применена к slot→canonical-string. Occurrence/port codes и постоянные place tables не перенесены."
+      "note": "Подготовка до публикации применена к slot→canonical-string. Occurrence/port codes и постоянные place tables не перенесены.",
+      "module": "lmx_source_names.lm2",
+      "tree_path": "src/l2src/lmx_source_names.lm2",
+      "source_sha256": "70fb63c13e744ff3de6d3a896d1e96e97ad939b013821d5f8a037ae9f88047e5",
+      "source_lines": 352,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_source_names.lm2",
+            "blob": "08ce6e7681a948545abf06b395b53c5d2a32e52c"
+          }
+        ],
+        "base_stage_sha256": "70fb63c13e744ff3de6d3a896d1e96e97ad939b013821d5f8a037ae9f88047e5",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_source_names.lm2",
+        "source_blob": "08ce6e7681a948545abf06b395b53c5d2a32e52c"
+      }
     },
     {
       "source": "selfbuild/src/l2src/lmx_thread.lm2",
       "source_blob": "53540b0cea43a916da7955ea45b0ceabf2c61237",
-      "transfer_state": "OPEN",
+      "transfer_state": "PARTIAL",
       "mapping_state": "MAPPED",
       "proposed_components": [
-        "thread"
+        "thread",
+        "thread_tls",
+        "calls",
+        "thread_mail"
       ],
-      "old_symbols": [],
-      "draft_apis": [],
-      "note": "Минимальная owner boundary хранит context/supervisor/child count обычными typed records root[20..22]. Она не закрывает Thread, единственный Array children, membership, mailbox, turn, stop и adopt старого модуля."
+      "old_symbols": [
+        "lmx_thread_current",
+        "lmx_thread_init",
+        "lmx_thread_child_add",
+        "lmx_thread_child_remove",
+        "lmx_thread_adopt",
+        "lmx_thread_enter",
+        "lmx_thread_leave",
+        "lmx_thread_dispatch_native",
+        "lmx_thread_turn",
+        "lmx_stop_request",
+        "lmx_thread_close_deadline_publish",
+        "lmx_msg_poll_escape",
+        "lmx_msg_poll_abort"
+      ],
+      "draft_apis": [
+        "Thread\\creation\\create",
+        "Thread\\context\\current",
+        "Thread\\membership\\add",
+        "Thread\\pair\\remove",
+        "Thread\\adoption\\move",
+        "Thread\\control\\enter",
+        "Thread\\control\\leave",
+        "Thread\\invocation\\dispatch",
+        "Thread\\execution\\turn",
+        "Thread\\stop\\request",
+        "Thread\\bound\\publish",
+        "Thread\\poll\\escape",
+        "Thread\\poll\\abort"
+      ],
+      "note": "Реальный Message prefix и единственный children Array; отдельные mail API и body API, handshake parent.alive, stop/deadline. Наличие реализации не закрывает полную old consumer surface.",
+      "module": "lmx_thread.lm2",
+      "tree_path": "src/l2src/lmx_thread.lm2",
+      "source_sha256": "d27a72c08867d1882669fb6d8ff83ada03400f1dd9ce03095f291e19f48cc194",
+      "source_lines": 1133,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_thread.lm2",
+            "blob": "53540b0cea43a916da7955ea45b0ceabf2c61237"
+          }
+        ],
+        "base_stage_sha256": "d27a72c08867d1882669fb6d8ff83ada03400f1dd9ce03095f291e19f48cc194",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_thread.lm2",
+        "source_blob": "53540b0cea43a916da7955ea45b0ceabf2c61237"
+      },
+      "thread_workstream": true
     },
     {
       "source": "selfbuild/src/l2src/lmx_turn.lm2",
       "source_blob": "3c9f06d1888ade21da2441515914370261ab54f9",
-      "transfer_state": "OPEN",
-      "mapping_state": "NEEDS_MAP",
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
       "proposed_components": [
-        "thread"
+        "turn"
       ],
-      "old_symbols": [],
-      "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "old_symbols": [
+        "lmx_turn_outcome",
+        "lmx_turn_end_status"
+      ],
+      "draft_apis": [
+        "Turn\\outcome\\successful",
+        "Turn\\boundary\\finish"
+      ],
+      "note": "Успех тела определяет публикацию staged/prepared; отрицательный исход сбрасывает подготовленное. Проверки взаимодействия выполняются с настоящим Thread.",
+      "module": "lmx_turn.lm2",
+      "tree_path": "src/l2src/lmx_turn.lm2",
+      "source_sha256": "f1850d8c4ffdc5f1f73994dc2a77413a7c96acf00964cb9d5da0136ddeae683e",
+      "source_lines": 102,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_turn.lm2",
+            "blob": "3c9f06d1888ade21da2441515914370261ab54f9"
+          }
+        ],
+        "base_stage_sha256": "f1850d8c4ffdc5f1f73994dc2a77413a7c96acf00964cb9d5da0136ddeae683e",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_turn.lm2",
+        "source_blob": "3c9f06d1888ade21da2441515914370261ab54f9"
+      },
+      "thread_workstream": true
     },
     {
-      "source": "selfbuild/src/l2src/lmx_types.lm2",
-      "source_blob": "4d0a2aa1c0cfed1bd27b483bceac9c9682dd768b",
+      "source": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_types.lm2",
+      "source_blob": "53dfafb80e7a8baf04ad2954b88aa56b573fa911",
       "transfer_state": "PARTIAL",
       "mapping_state": "MAPPED",
       "proposed_components": [
         "types"
       ],
       "old_symbols": [
+        "lmx_types_enter",
+        "lmx_types_leave",
         "lmx_types_fixed_description",
         "lmx_types_bootstrap_references",
-        "lmx_types_composed_description",
-        "lmx_types_composed_row",
+        "lmx_types_ref_intern",
+        "lmx_types_pointer_of",
+        "lmx_types_array_of",
         "lmx_types_record_reference"
       ],
       "draft_apis": [
-        "Types\\initialization\\start",
+        "Types\\arena\\start",
         "Types\\seed\\build",
         "Types\\composition\\intern",
-        "Records\\address\\type_of"
+        "Types\\target\\pointer",
+        "Types\\array\\intern",
+        "Records\\address\\type_of",
+        "Gate\\place\\enter",
+        "Gate\\place\\leave"
       ],
-      "note": "Часть канонических описаний и составных TYPE. Числовые type codes удалены; полные модели, сигнатуры, квалификация и satisfies OPEN."
+      "note": "Канонические адреса семейства, единый затвор TYPE/name и named root. Модели, signatures, квалификация, conversion table и lifetime строк над локальными моделями остаются OPEN; unsupported requirements отвергаются.",
+      "module": "lmx_types.lm2",
+      "tree_path": "src/l2src/lmx_types.lm2",
+      "source_sha256": "d57f6f9b129f42a254aa561db492473f67fa5a4101e904ecc636e43c3e09928c",
+      "source_lines": 2398,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_types.lm2",
+            "blob": "4d0a2aa1c0cfed1bd27b483bceac9c9682dd768b"
+          },
+          {
+            "path": "dev/leaf_writer/opus/l1/tree1c/src/l2src/lmx_types.lm2",
+            "blob": "320fa83b5d1a15bd04cfe242fcd1d09ea1493076"
+          },
+          {
+            "path": "dev/leaf_writer/sonnet/l1_3/src/l2src/lmx_types.lm2",
+            "blob": "17af7bbb7dd810ba612df9e37c95ea1aa11c02ac"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/src/l2src/lmx_types.lm2",
+            "blob": "d020bd1f6331d44432ff47b94c48a5e0bcc01171"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_types.lm2",
+            "blob": "53dfafb80e7a8baf04ad2954b88aa56b573fa911"
+          }
+        ],
+        "base_stage_sha256": "cedcb4af2bc4ad5af1e6947ea3fc8a3a5215ecc2c2992ff9a8d1d8694c7d662e",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_types.lm2",
+        "source_blob": "4d0a2aa1c0cfed1bd27b483bceac9c9682dd768b"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/lmx_value_owned.lm2",
-      "source_blob": "6ce6048f6d59dfa87382f90cdc7f5880cf5cceeb",
+      "source": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_value_owned.lm2",
+      "source_blob": "4380c53d60ed06dfc51bd85bb4b7534f2f969d2b",
       "transfer_state": "OPEN",
       "mapping_state": "NEEDS_MAP",
       "proposed_components": [
@@ -1007,11 +3070,43 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "lmx_value_owned.lm2",
+      "tree_path": "src/l2src/lmx_value_owned.lm2",
+      "source_sha256": "7b6ae3351eb2b091eea64e1830ac860959aeb35e11bba5d101bf457281e62133",
+      "source_lines": 715,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_value_owned.lm2",
+            "blob": "6ce6048f6d59dfa87382f90cdc7f5880cf5cceeb"
+          },
+          {
+            "path": "dev/leaf_writer/opus/l1/tree1c/src/l2src/lmx_value_owned.lm2",
+            "blob": "62c4d7ac88f14a1cf8fe3f75d12298f3205c3103"
+          },
+          {
+            "path": "dev/leaf_writer/helper/l1_3/src/l2src/lmx_value_owned.lm2",
+            "blob": "62c4d7ac88f14a1cf8fe3f75d12298f3205c3103"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/s5/src/l2src/lmx_value_owned.lm2",
+            "blob": "4380c53d60ed06dfc51bd85bb4b7534f2f969d2b"
+          }
+        ],
+        "base_stage_sha256": "ca99930bbe311fd8706ff91320e1853fa9a9dfcb3f1c24784b0f1c4348378e4e",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_value_owned.lm2",
+        "source_blob": "6ce6048f6d59dfa87382f90cdc7f5880cf5cceeb"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/lmx_walk_values.lm2",
-      "source_blob": "5c9672f3f2d8428c5a9e5ae37919b7a28d059a26",
+      "source": "dev/pointer_forms/haiku/s5/src/l2src/lmx_walk_values.lm2",
+      "source_blob": "3a0b964ba3ddefffc1ffbb0f539407897c2c6ac3",
       "transfer_state": "OPEN",
       "mapping_state": "NEEDS_MAP",
       "proposed_components": [
@@ -1020,7 +3115,39 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "lmx_walk_values.lm2",
+      "tree_path": "src/l2src/lmx_walk_values.lm2",
+      "source_sha256": "94b51fb96d6c27869e9cd2f62eac60b1c79881860d973ee759e58322319db264",
+      "source_lines": 11604,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/lmx_walk_values.lm2",
+            "blob": "5c9672f3f2d8428c5a9e5ae37919b7a28d059a26"
+          },
+          {
+            "path": "dev/leaf_writer/opus/l1/tree1c/src/l2src/lmx_walk_values.lm2",
+            "blob": "cb0f591b5bd82f1d0a5618f31d2956e17e19949f"
+          },
+          {
+            "path": "dev/leaf_writer/haiku/l1_3/src/l2src/lmx_walk_values.lm2",
+            "blob": "f65b82bd487131d975fdca8bae0ec0d99e5243c1"
+          },
+          {
+            "path": "dev/pointer_forms/haiku/s5/src/l2src/lmx_walk_values.lm2",
+            "blob": "3a0b964ba3ddefffc1ffbb0f539407897c2c6ac3"
+          }
+        ],
+        "base_stage_sha256": "6c5bb0fe67de281e1fe995b8880bbcb23ff4e753bdc0758fb81bd69260e6edc9",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/lmx_walk_values.lm2",
+        "source_blob": "5c9672f3f2d8428c5a9e5ae37919b7a28d059a26"
+      }
     },
     {
       "source": "selfbuild/src/l2src/p0_own.lm2",
@@ -1032,11 +3159,31 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "p0_own.lm2",
+      "tree_path": "src/l2src/p0_own.lm2",
+      "source_sha256": "9b7f4c8bb607343675d7b2f302674361d7ce16e2a77c038dd700eec952037419",
+      "source_lines": 321,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/p0_own.lm2",
+            "blob": "5cdbb7fc64d27ccb39a2cac2ed6ce0a6d3578382"
+          }
+        ],
+        "base_stage_sha256": "9b7f4c8bb607343675d7b2f302674361d7ce16e2a77c038dd700eec952037419",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/p0_own.lm2",
+        "source_blob": "5cdbb7fc64d27ccb39a2cac2ed6ce0a6d3578382"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/p0_parser.lm2",
-      "source_blob": "6e55ffdf3ac4cc72522f28400c9f2cf315863ac8",
+      "source": "dev/pointer_forms/sonnet/src/l2src/p0_parser.lm2",
+      "source_blob": "a5b7de9d23f5b5ecb85699d56c30ad6bb471ec40",
       "transfer_state": "OPEN",
       "mapping_state": "NEEDS_MAP",
       "proposed_components": [
@@ -1044,11 +3191,35 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "p0_parser.lm2",
+      "tree_path": "src/l2src/p0_parser.lm2",
+      "source_sha256": "7a17e118e6ae63ba2d24dca16ec0d9242ae8e88a0c9c211c7954baa45e3f468d",
+      "source_lines": 8913,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/p0_parser.lm2",
+            "blob": "6e55ffdf3ac4cc72522f28400c9f2cf315863ac8"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/src/l2src/p0_parser.lm2",
+            "blob": "a5b7de9d23f5b5ecb85699d56c30ad6bb471ec40"
+          }
+        ],
+        "base_stage_sha256": "51b2bca31b1ad8be102b9596953db9e305b97cc10f4aad63945621dcc62684fd",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/p0_parser.lm2",
+        "source_blob": "6e55ffdf3ac4cc72522f28400c9f2cf315863ac8"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/p0_scan.lm2",
-      "source_blob": "5f2a1e0b6deaf8009f441ad345b574bea8340dba",
+      "source": "dev/pointer_forms/sonnet/s5/src/l2src/p0_scan.lm2",
+      "source_blob": "470ed1b5eb3de5c6a53f65131c00f940f1b5a806",
       "transfer_state": "OPEN",
       "mapping_state": "NEEDS_MAP",
       "proposed_components": [
@@ -1056,10 +3227,34 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "p0_scan.lm2",
+      "tree_path": "src/l2src/p0_scan.lm2",
+      "source_sha256": "839afdd8ac0472a71163dd6beb42a1a4e15c8f1173f77bccec71cc39345a2b8e",
+      "source_lines": 306,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/p0_scan.lm2",
+            "blob": "5f2a1e0b6deaf8009f441ad345b574bea8340dba"
+          },
+          {
+            "path": "dev/pointer_forms/sonnet/s5/src/l2src/p0_scan.lm2",
+            "blob": "470ed1b5eb3de5c6a53f65131c00f940f1b5a806"
+          }
+        ],
+        "base_stage_sha256": "29c88ca2ec84b75da039f623ea9fb92b33a7ae92ec52ccf8ed2c16a822ead895",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": true
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/p0_scan.lm2",
+        "source_blob": "5f2a1e0b6deaf8009f441ad345b574bea8340dba"
+      }
     },
     {
-      "source": "selfbuild/src/l2src/p0_text.lm2",
+      "source": "dev/leaf_writer/opus/l1/tree1c/src/l2src/p0_text.lm2",
       "source_blob": "7cb555997a447f8199a08f60c4cb5518fea647d6",
       "transfer_state": "OPEN",
       "mapping_state": "NEEDS_MAP",
@@ -1068,7 +3263,31 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "p0_text.lm2",
+      "tree_path": "src/l2src/p0_text.lm2",
+      "source_sha256": "b9271091f5857f69a5972ecc1e7cd607722e9084e5424652584c9c923cfc1482",
+      "source_lines": 109,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/p0_text.lm2",
+            "blob": "7cb555997a447f8199a08f60c4cb5518fea647d6"
+          },
+          {
+            "path": "dev/leaf_writer/opus/l1/tree1c/src/l2src/p0_text.lm2",
+            "blob": "7cb555997a447f8199a08f60c4cb5518fea647d6"
+          }
+        ],
+        "base_stage_sha256": "364ac443c275d3dc53b72fa491353a8127d7b2700c93050516271b5c676ec4ab",
+        "base_stage_content_verified": null,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/p0_text.lm2",
+        "source_blob": "7cb555997a447f8199a08f60c4cb5518fea647d6"
+      }
     },
     {
       "source": "selfbuild/src/l2src/primitive.lm2",
@@ -1081,7 +3300,186 @@
       ],
       "old_symbols": [],
       "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена."
+      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "module": "primitive.lm2",
+      "tree_path": "src/l2src/primitive.lm2",
+      "source_sha256": "43b60dbed533bfdd17546442ff2cd6fd90736b012f3bde54dbe29c52aa18cb4d",
+      "source_lines": 52,
+      "provenance": {
+        "overlay_chain": [
+          {
+            "path": "selfbuild/src/l2src/primitive.lm2",
+            "blob": "20cd3b260cbbdda103b032aae8da34f73f941241"
+          }
+        ],
+        "base_stage_sha256": "43b60dbed533bfdd17546442ff2cd6fd90736b012f3bde54dbe29c52aa18cb4d",
+        "base_stage_content_verified": true,
+        "differs_from_selfbuild": false
+      },
+      "previous_inventory": {
+        "baseline_commit": "ec8cd47d66f29ec427b6e62feaceaff95922f0eb",
+        "source": "selfbuild/src/l2src/primitive.lm2",
+        "source_blob": "20cd3b260cbbdda103b032aae8da34f73f941241"
+      }
     }
-  ]
+  ],
+  "routing_donors": [
+    {
+      "source": "dev/l2src_sandbox/lmx_deliver.lm1",
+      "source_blob": "c4c7259e3ffa33d4b150a6c723d995104c3af583",
+      "source_sha256": "c337e1e042b263c89b18d3757b21f041379a9cd6cf5219bfd84994d7bda1b099",
+      "old_symbols": [
+        "lmx_deliver_child_on_path",
+        "lmx_deliver_step",
+        "lmx_deliver_hop"
+      ],
+      "header_producer": {
+        "source": "dev/pointer_forms/sonnet/s5/tools/build.lm2",
+        "source_blob": "1bbae95a31fad86ceb05bb1689b46dbd9ae6a299",
+        "symbol": "decl_deliver"
+      },
+      "draft_component": "kernel/deliver.lm2",
+      "transfer_state": "PARTIAL",
+      "contract": "Any Thread can be a postal service. HERE targets self; DOWN follows destination.parent to a published direct child in the unique children Array; otherwise UP uses parent. Hop uses the receiving mailbox arena. Thread.service is the stable registry back-reference, not an owned-service field.",
+      "draft_apis": [
+        "Deliver\\path\\child",
+        "Deliver\\route\\step",
+        "Deliver\\hop\\send",
+        "Deliver\\service_call\\turn",
+        "Deliver\\program\\create"
+      ]
+    }
+  ],
+  "acceptance": {
+    "state": "passed",
+    "scope": "Current draft component closure; not full donor modules or generations B1/B2/B3.",
+    "source": {
+      "result": "passed",
+      "phase": "translate",
+      "entry": "DraftAcceptance\\run",
+      "file_count": 53,
+      "stale": false,
+      "duration_seconds": 544.49,
+      "receipt": "build2/lmx_dev/runs/20261206-154229-2feb7ff02ac9/receipt.json",
+      "producer_sha256": "af82282d92d9deee7a6f997579c3537de13bfc32352219ccb0064d06add3b5a2"
+    },
+    "native": {
+      "result": "passed",
+      "stale": false,
+      "report": "build2/kernel-draft/verification-20261206-184228-6313fbe88276/report.json",
+      "case_count": 14,
+      "passed": 14,
+      "compilation_seconds": 437.3,
+      "sanitizers": [
+        "address",
+        "undefined"
+      ],
+      "leak_check": false,
+      "cases": [
+        {
+          "name": "base",
+          "entry": "DraftChecks\\run",
+          "result": "passed",
+          "expected_exit_code": 0,
+          "observed_exit_code": 0
+        },
+        {
+          "name": "physical",
+          "entry": "PhysicalCheck\\run",
+          "result": "passed",
+          "expected_exit_code": 0,
+          "observed_exit_code": 0
+        },
+        {
+          "name": "names",
+          "entry": "NamesCheck\\run",
+          "result": "passed",
+          "expected_exit_code": 0,
+          "observed_exit_code": 0
+        },
+        {
+          "name": "graph_tables",
+          "entry": "GraphTablesCheck\\run",
+          "result": "passed",
+          "expected_exit_code": 0,
+          "observed_exit_code": 0
+        },
+        {
+          "name": "arrays",
+          "entry": "ArrayCheck\\run",
+          "result": "passed",
+          "expected_exit_code": 0,
+          "observed_exit_code": 0
+        },
+        {
+          "name": "places",
+          "entry": "PlacesCheck\\run",
+          "result": "passed",
+          "expected_exit_code": 0,
+          "observed_exit_code": 0
+        },
+        {
+          "name": "mail",
+          "entry": "MailCheck\\run",
+          "result": "passed",
+          "expected_exit_code": 0,
+          "observed_exit_code": 0
+        },
+        {
+          "name": "memory",
+          "entry": "MemoryCheck\\run",
+          "result": "passed",
+          "expected_exit_code": 0,
+          "observed_exit_code": 0
+        },
+        {
+          "name": "ownership",
+          "entry": "OwnershipCheck\\run",
+          "result": "passed",
+          "expected_exit_code": 0,
+          "observed_exit_code": 0
+        },
+        {
+          "name": "thread",
+          "entry": "ThreadCheck\\run",
+          "result": "passed",
+          "expected_exit_code": 0,
+          "observed_exit_code": 0
+        },
+        {
+          "name": "running",
+          "entry": "RunningCheck\\run",
+          "result": "passed",
+          "expected_exit_code": 0,
+          "observed_exit_code": 0
+        },
+        {
+          "name": "executor",
+          "entry": "ExecutorCheck\\R0",
+          "result": "passed",
+          "expected_exit_code": 0,
+          "observed_exit_code": 0
+        },
+        {
+          "name": "executor_mail",
+          "entry": "ExecutorMailCheck\\run",
+          "result": "passed",
+          "expected_exit_code": 0,
+          "observed_exit_code": 0
+        },
+        {
+          "name": "deadline_expiry",
+          "entry": "RunningCheck\\expired",
+          "result": "passed",
+          "expected_exit_code": -6,
+          "observed_exit_code": -6
+        }
+      ]
+    },
+    "inputs_before_sha256": "a4edaf30431d625e4d184af10704dec6c8c8ca48effd272c92f14636e1e5fd30",
+    "inputs_after_sha256": "a4edaf30431d625e4d184af10704dec6c8c8ca48effd272c92f14636e1e5fd30",
+    "c_sha256": "8fe163edcce2a4352cf6cfd1ec6c7265d0311d8a6c5d91f9ec3f79f52bd94793",
+    "executable_sha256": "275ced3ff818a833470bba23df24e03f516b28382160b297dfcdd2c1b89578da",
+    "note": "All 14 component cases passed on one accepted translation and one native build. The deadline case requires SIGABRT and its diagnostic. Module transfer/mapping states remain unchanged; full parser, binding, TYPE/qualifier consumers and self-build remain open."
+  }
 }

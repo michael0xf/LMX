@@ -1,0 +1,23 @@
+probe:
+    int: shared 5
+    child:
+        @int: result
+        return: int
+        run:
+            \result := shared
+            shared := 9
+            return: 7
+    Child :: child
+    Seen:
+        int: child 0
+        int: parent 0
+        int: status 0
+    run:
+        shared := 37
+        int: result 0
+        @Child: target @child\run
+        @c.LmxCallback: packet sys\c\callback(target; @result)
+        Seen\status := c.lmx_callback_call(packet)
+        c.lmx_callback_release(packet)
+        Seen\child := result
+        Seen\parent := shared

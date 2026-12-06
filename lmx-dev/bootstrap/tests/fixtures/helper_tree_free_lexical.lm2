@@ -1,0 +1,20 @@
+Outer:
+    int: secret
+    shared:
+        core:
+            int: x
+            return: int
+            run:
+                return: secret + x
+        wrapped:
+            int: x
+            return: int
+            run:
+                return: core\run(x)
+    warm:
+        secret := 7
+        shared\wrapped\run(1)
+probe:
+    run:
+        Outer\warm()
+        Outer\shared\wrapped\run(1)

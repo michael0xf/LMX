@@ -1,0 +1,84 @@
+include: "<stdlib.h>"
+
+Checkpoint:
+    pair:
+        @c.KernelArena: scratch
+        @c.KernelArena: arena
+        return: @c.lmx
+        mark:
+            if: scratch = 0 || arena = 0 || scratch = arena || arena\root = 0 || arena\ready = 0 || arena\last = 0
+                return: 0
+            if: Types\context\canonical(arena) = arena || Ownership\arena\valid_chain(arena) = 0
+                return: 0
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            @c.lmx: point RuntimeRecords\shape\create(scratch; scratch\root; c.sizeof(c.CheckpointFields) / c.sizeof(@))
+            if: point = 0
+                return: 0
+            @c.CheckpointFields: saved (cast: (@c.CheckpointFields) point\storage)
+            saved\arena := RuntimeRecords\pointer\make(scratch; arena)
+            saved\last := RuntimeRecords\pointer\make(scratch; arena\last)
+            saved\used := RuntimeRecords\number\make(scratch; arena\last\used)
+            saved\root := RuntimeRecords\pointer\make(scratch; arena\root)
+            saved\ready := RuntimeRecords\flag\make(scratch; arena\ready)
+            saved\slot_names := RuntimeRecords\pointer\make(scratch; \roots\slot_names)
+            saved\declarations := RuntimeRecords\pointer\make(scratch; \roots\declarations)
+            saved\native := RuntimeRecords\pointer\make(scratch; \roots\native)
+            saved\reserves := RuntimeRecords\pointer\make(scratch; \roots\reserves)
+            saved\comments := RuntimeRecords\pointer\make(scratch; \roots\comments)
+            saved\absents := RuntimeRecords\pointer\make(scratch; \roots\absents)
+            saved\owner := RuntimeRecords\pointer\make(scratch; \roots\owner)
+            saved\thread := RuntimeRecords\pointer\make(scratch; \roots\thread)
+            saved\retained := RuntimeRecords\pointer\make(scratch; c.__atomic_load_n(roots\retained; c.__ATOMIC_ACQUIRE))
+            saved\execution_roots := RuntimeRecords\pointer\make(scratch; \roots\execution_roots)
+            saved\opened := RuntimeRecords\flag\make(scratch; \roots\opened)
+            if: RuntimeRecords\fields\complete(point) = 0
+                return: 0
+            return: point
+    point:
+        @c.KernelArena: arena
+        @c.lmx: point
+        return: int
+        revert:
+            if: arena = 0 || point = 0 || point\length != c.sizeof(c.CheckpointFields) / c.sizeof(@) || point\storage = 0
+                return: 1
+            if: Types\context\canonical(arena) = arena || Ownership\arena\valid_chain(arena) = 0
+                return: 1
+            @c.CheckpointFields: saved (cast: (@c.CheckpointFields) point\storage)
+            if: \saved\arena != arena || \saved\root != arena\root || \saved\last = 0
+                return: 1
+            @c.KernelChunk: last (cast: (@c.KernelChunk) \saved\last)
+            @c.KernelChunk: scan arena\first
+            while: scan != 0 && scan != last
+                scan := scan\next
+            if: scan = 0 || \saved\used > last\used || \saved\used > last\capacity
+                return: 1
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            if: c.__atomic_load_n(roots\retained; c.__ATOMIC_ACQUIRE) != \saved\retained || \roots\execution_roots != \saved\execution_roots
+                return: 1
+            @c.KernelArena: canonical Types\context\canonical(arena)
+            if: canonical = 0
+                return: 1
+            @c.KernelRootFields: canonical_roots (cast: (@c.KernelRootFields) canonical\root\storage)
+            Gate\place\enter(canonical_roots\gate)
+            @c.KernelChunk: chunk last\next
+            c.__atomic_store_n(@last\next; 0; c.__ATOMIC_RELEASE)
+            arena\last := last
+            last\used := \saved\used
+            while: chunk != 0
+                @c.KernelChunk: next chunk\next
+                c.free(chunk\bytes)
+                c.free(chunk)
+                chunk := next
+            arena\root := (cast: (@c.lmx) \saved\root)
+            arena\ready := \saved\ready
+            \roots\slot_names := \saved\slot_names
+            \roots\declarations := \saved\declarations
+            \roots\native := \saved\native
+            \roots\reserves := \saved\reserves
+            \roots\comments := \saved\comments
+            \roots\absents := \saved\absents
+            \roots\owner := \saved\owner
+            \roots\thread := \saved\thread
+            \roots\opened := \saved\opened
+            Gate\place\leave(canonical_roots\gate)
+            return: 0

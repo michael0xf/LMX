@@ -6,105 +6,153 @@ Message:
             @c.KernelArena: arena Arena\configuration\create(chunk_size)
             if: arena = 0
                 return: 0
-            if: Types\initialization\start(arena) != 0
+            if: Types\arena\start(arena) != 0
+                Arena\owner\release(arena)
+                return: 0
+            @c.lmx: owner arena_graph\plain(arena; arena\root)
+            if: owner = 0
                 Arena\owner\release(arena)
                 return: 0
             return: arena
-    ---
-    context:
-        @c.KernelArena: arena
-        return: @c.KernelArena
-        canonical:
-            return: field\read(20U)
-        supervisor:
-            return: field\read(21U)
-        field:
-            size_t: index
-            return: @c.KernelArena
-            read:
-                if: arena = 0 || arena.ready = 0 || arena.root = 0 || arena.root.length != 23U
-                    return: 0
-                if: index < 20U || index > 21U
-                    return: 0
-                @byte: record (cast: (@byte) Records\value\read(arena.root; index))
-                if: record = 0 || Records\address\type_of(record) != Types\owner\pointer(arena)
-                    return: 0
-                @@: place (cast: (@@) record)
-                return: (cast: (@c.KernelArena) \place)
-    ---
-    count:
-        @c.KernelArena: arena
-        return: @size_t
-        children:
-            if: arena = 0 || arena.ready = 0 || arena.root = 0 || arena.root.length != 23U
-                return: 0
-            @byte: record (cast: (@byte) Records\value\read(arena.root; 22U))
-            if: record = 0 || Records\address\type_of(record) != Types\owner\size(arena)
-                return: 0
-            return: (cast: (@size_t) record)
-    ---
     parent:
-        @c.KernelArena: supervisor
+        @c.KernelArena: canonical
         size_t: chunk_size
         return: @c.KernelArena
         open:
-            if: supervisor = 0 || supervisor.ready = 0
-                return: 0
-            @size_t: children count\children(supervisor)
-            if: children = 0 || \children = (cast: (size_t) -1)
-                return: 0
-            @c.KernelArena: canonical context\canonical(supervisor)
-            if: canonical = 0
-                return: 0
             @c.KernelArena: arena Arena\configuration\create(chunk_size)
             if: arena = 0
                 return: 0
-            @c.KernelHeader: root Records\header\create(arena; Types\owner\structure(canonical); Types\owner\root_slots(canonical); 0; 23U)
-            if: root = 0
+            if: Types\parent\start(arena; canonical) != 0
                 Arena\owner\release(arena)
                 return: 0
-            @@: from (cast: (@@) canonical.root.storage)
-            @@: into (cast: (@@) root.storage)
-            size_t: i 0U
-            while: i < 14U
-                into[i] := from[i]
-                i += 1U
-            @: empty 0
-            while: i < 20U
-                into[i] := Records\typed\write(arena; Types\owner\pointer(canonical); @empty)
-                if: into[i] = 0
-                    Arena\owner\release(arena)
-                    return: 0
-                i += 1U
-            ---
-            @: canonical_address canonical
-            @: supervisor_address supervisor
-            size_t: no_children 0U
-            into[20] := Records\typed\write(arena; Types\owner\pointer(canonical); @canonical_address)
-            into[21] := Records\typed\write(arena; Types\owner\pointer(canonical); @supervisor_address)
-            into[22] := Records\typed\write(arena; Types\owner\size(canonical); @no_children)
-            if: into[20] = 0 || into[21] = 0 || into[22] = 0
-                Arena\owner\release(arena)
-                return: 0
-            arena.root := root
-            arena.ready := 1
-            \children += 1U
             return: arena
-    ---
-    owner:
+    admission:
         @c.KernelArena: arena
+        @c.lmx: item
+        @c.KernelArena: view
         return: int
-        close:
-            if: arena = 0
+        graph:
+            if: arena = 0 || view = 0 || item = 0 || arena\ready = 0 || view\ready = 0
                 return: 0
-            @size_t: children count\children(arena)
-            if: children = 0 || \children != 0U
-                return: 1
-            @c.KernelArena: supervisor context\supervisor(arena)
-            if: supervisor != 0
-                @size_t: parent_children count\children(supervisor)
-                if: parent_children = 0 || \parent_children = 0U
-                    return: 1
-                \parent_children -= 1U
-            Arena\owner\release(arena)
+            if: Types\context\canonical(arena) != Types\context\canonical(view)
+                return: 0
+            @c.KernelArena: owner arena
+            if: Arena\value\owns(arena; (cast: (@byte) item)) = 0
+                owner := GraphTransfer\ownership\find(view; (cast: (@byte) item))
+            if: owner = 0
+                return: 0
+            @c.lmx: description Retention\descriptor\read(owner; (cast: (@byte) item))
+            if: description = 0
+                return: 0
+            @c.KernelTypeFields: fields (cast: (@c.KernelTypeFields) description\storage)
+            if: fields\family != Types\owner\structure(arena) && fields\family != Types\owner\characters(arena)
+                return: 0
+            if: owner != arena && Retention\record\contains(owner; (cast: (@byte) item)) = 0
+                return: 0
+            return: 1
+    arena_graph:
+        @c.KernelArena: arena
+        @c.lmx: graph
+        return: @c.lmx
+        plain:
+            if: arena = 0 || arena\ready = 0
+                return: 0
+            return: construction\create(arena; graph; arena; Types\owner\message(arena); c.sizeof(c.MessageFields) / c.sizeof(@))
+        thread:
+            if: arena = 0 || arena\ready = 0
+                return: 0
+            return: construction\create(arena; graph; arena; Types\owner\thread(arena); c.sizeof(c.ThreadFields) / c.sizeof(@))
+    source_graph:
+        @c.KernelArena: arena
+        @c.lmx: graph
+        @c.KernelArena: view
+        return: @c.lmx
+        plain:
+            if: arena = 0 || arena\ready = 0
+                return: 0
+            return: construction\create(arena; graph; view; Types\owner\message(arena); c.sizeof(c.MessageFields) / c.sizeof(@))
+        thread:
+            if: arena = 0 || arena\ready = 0
+                return: 0
+            return: construction\create(arena; graph; view; Types\owner\thread(arena); c.sizeof(c.ThreadFields) / c.sizeof(@))
+    construction:
+        @c.KernelArena: arena
+        @c.lmx: graph
+        @c.KernelArena: view
+        @c.lmx: description
+        size_t: count
+        return: @c.lmx
+        create:
+            if: admission\graph(arena; graph; view) = 0
+                return: 0
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            if: \roots\owner != 0
+                return: 0
+            @c.lmx: item Records\header\create(arena; description; arena\root; count)
+            if: item = 0
+                return: 0
+            @c.MessageFields: message (cast: (@c.MessageFields) item\storage)
+            message\running := RuntimeRecords\flag\make(arena; 1)
+            message\success := RuntimeRecords\flag\make(arena; 0)
+            message\handoff_ready := RuntimeRecords\flag\make(arena; 0)
+            message\graph := RuntimeRecords\pointer\make(arena; graph)
+            if: description = Types\owner\thread(arena)
+                @c.ThreadFields: thread (cast: (@c.ThreadFields) item\storage)
+                thread\mail := RuntimeRecords\pointer\make(arena; 0)
+                thread\slot := RuntimeRecords\pointer\make(arena; 0)
+                thread\turn := RuntimeRecords\unsigned_value\make(arena; 0U)
+                thread\state := RuntimeRecords\flag\make(arena; 0)
+                thread\body_status := RuntimeRecords\flag\make(arena; 0)
+                thread\prepared := RuntimeRecords\pointer\make(arena; 0)
+                thread\parent := RuntimeRecords\pointer\make(arena; 0)
+                thread\service := RuntimeRecords\pointer\make(arena; 0)
+                thread\children := RuntimeRecords\pointer\make(arena; 0)
+                thread\alive := RuntimeRecords\number\make(arena; 0U)
+                thread\stopped := RuntimeRecords\clock_value\make(arena; 0U)
+                thread\close_deadline := RuntimeRecords\number\make(arena; 0U)
+                thread\orphaned := RuntimeRecords\flag\make(arena; 0)
+                thread\orphan_started := RuntimeRecords\clock_value\make(arena; 0U)
+                thread\orphan_limit := RuntimeRecords\clock_value\make(arena; 0U)
+                thread\result := RuntimeRecords\pointer\make(arena; 0)
+                thread\manager := RuntimeRecords\pointer\make(arena; 0)
+                thread\api := RuntimeRecords\pointer\make(arena; 0)
+                thread\mail_api := RuntimeRecords\pointer\make(arena; 0)
+            if: RuntimeRecords\fields\complete(item) = 0
+                return: 0
+            \roots\owner := item
+            if: description = Types\owner\thread(arena)
+                \roots\thread := item
+            return: item
+    value:
+        @c.lmx: item
+        return: int
+        is_message:
+            if: item = 0 || item\storage = 0
+                return: 0
+            @c.lmx: description Records\address\type_of((cast: (@byte) item))
+            if: description = 0 || description\parent = 0
+                return: 0
+            @c.lmx: root description\parent
+            if: root\length != c.sizeof(c.KernelRootFields) / c.sizeof(@) || root\storage = 0
+                return: 0
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) root\storage)
+            if: Records\address\type_of((cast: (@byte) description)) != roots\meta
+                return: 0
+            if: description = roots\message
+                return: item\length = c.sizeof(c.MessageFields) / c.sizeof(@)
+            if: description = roots\thread_type
+                return: item\length = c.sizeof(c.ThreadFields) / c.sizeof(@)
             return: 0
+        is_thread:
+            if: is_message() = 0
+                return: 0
+            @c.lmx: description Records\address\type_of((cast: (@byte) item))
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) description\parent\storage)
+            return: description = roots\thread_type
+    reference:
+        @c.lmx: item
+        return: @c.MessageFields
+        fields:
+            if: value\is_message(item) = 0
+                return: 0
+            return: (cast: (@c.MessageFields) item\storage)

@@ -1,0 +1,3 @@
+tls:
+    @: lmx_thread_current 0
+sys\c\tls:

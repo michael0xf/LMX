@@ -65,3 +65,13 @@ ordinary Structure actual under the ordinary admission of the current positional
 there are no found/not-found branches for the inner name. The expectation 7/7/1
 follows. Today: the named route evaluates the initializer (k13), the positional route
 refuses the form admission (k4), and the bracketing strips the reference-ness (k7).
+
+## The distinguishing probe (run)
+
+use((@Q)) -- the explicit reference inside the brackets -- PASSES: rc 0, value\x = 0
+(Q\s written x), entered 0. The bracketed group\s loss of reference-ness is
+confirmed by contrast: (Q) delivers the VALUE (3), (@Q) delivers the REFERENCE (the
+rule\s answer). The refusing line of k7/k4 = the pointer admission\s reference
+requirement and the form admission\s model paths respectively -- both named as the
+remaining one-read items with the probes that distinguish their branches now in
+ra-probe/d113b/ (d117.d117ref.log).

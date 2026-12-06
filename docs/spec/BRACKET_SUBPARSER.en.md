@@ -23,7 +23,10 @@ argument consumption follow parsing. A demanded `lmx` result that refers to data
 
 ## 2. Production recognition and context validation
 
-| Enclosing form | Square production | Examples |
+<a id="one-parse-then-context"></a>
+**One parse, the context after it.** The common parse of §1 holds for square forms as for every form; the author repeated it on 6 December 2026 ([verbatim](../../LMX_blog/2026-12-06-square-brackets-one-parse.md)). A square form is parsed once and without context, and is checked against its context only after the complete parse. Nothing is typed by its position, such as "this is an index, make it int": the parser cannot know where an index comes from. The content of `[...]` is read the same way at every position. Its production is recognized from that content: the compact `[op` trigger, colon fields, element and row separators. The table states what each receiving role admits; that check runs on the parsed graph.
+
+| Receiving role | Production admitted by the check after the parse | Examples |
 | --- | --- | --- |
 | TYPE | Unspecified axis extent or full expression; a rank or extent-vector argument stays outside the pair | `[]int`, `[rows() + 1][cols()]int`, `[](sizes())int` |
 | VALUE / DATA / initializer | Element stream with ordinary group and field boundaries | `[]`, `[arr2]`, `[1 2; 3 4]` |
@@ -33,8 +36,8 @@ argument consumption follow parsing. A demanded `lmx` result that refers to data
 
 The compact `[op …]` production takes recognition precedence. The subparser uses common tokens, the full designator and the configuration structure. The initial sign alone does not identify the production. A spaced `[ op]` uses the same entry and retains ordinary group grammar. Production recognition precedence and operator priority in the surrounding Expression are separate.
 
-The common P0 checks whether the recognized production is admissible at its position. `A [*1:0] B` and `[rows() * cols()]int: a` are syntactically admissible; `[*1:0]int: a` fails on the matrix form in TYPE in P0 itself, for both file and buffer input. In `[(length(A [*1:0] B))]int: a` the operation is admitted inside the argument and the outer TYPE receives an extent expression. The receiving syntax and structural role select the production without
-executing arguments. They do not select a target method by trying alternative
+After the complete parse, the check of each square node against its receiving role admits its production or refuses it with the source location, for file and buffer input alike. `A [*1:0] B` and `[rows() * cols()]int: a` are admitted. In `[*1:0]int: a` the compact operation is parsed like any other square form, and the check refuses it in TYPE. In `[(length(A [*1:0] B))]int: a` the operation is admitted inside the argument and the outer TYPE receives an extent expression. An index or an occurrence number, as in `a[i()]` or `struct\[myIndex()]field`, is a standard Expression: after its parse, its value is converted to `size_t` by the ordinary conversion, and the parser assigns it no type. The check executes no argument
+and does not select a target method by trying alternative
 argument readings. The consumer validates demanded values; a computed `lmx`
 resumes the common expansion after it is obtained.
 
@@ -46,7 +49,7 @@ The integration contract has two entries of one parser. Their concrete native bi
 
 | Entry | Receives | Returns |
 | --- | --- | --- |
-| Square subparser | Source, `openPosition`, enclosing role, connections to adjacent nodes and the actual common parser | Ordinary square-form graph, `nextPosition` after its closer and source span |
+| Square subparser | Source, `openPosition`, connections to adjacent nodes and the actual common parser; not the enclosing role, which the caller records on the returned node for the check after the parse | Ordinary square-form graph, `nextPosition` after its closer and source span |
 | Common region parser | The same source, start position, receiving context and structural boundary policy | Ordinary region graph when present, exact `nextPosition` and recognized current-level boundary; absence of a region is retained separately from a present empty graph |
 
 `openPosition` points to the `[` owned by this invocation. A successful square-subparser entry returns `nextPosition` **immediately after its matching `]`**. It never consumes a following operator, TYPE base, adjacent suffix or caller delimiter. The caller resumes from that exact position. A missing closer is an error with its source location, not successful EOF completion.

@@ -262,17 +262,17 @@ Reparent:
                 if: description = 0
                     return: status\invalid
                 @c.KernelTypeFields: type (cast: (@c.KernelTypeFields) description\storage)
-                if: type\family = Types\family\pointer(home)
+                if: type\family = Types\owner\pointer(home)
                     @@: target (cast: (@@) value)
                     if: edge\follow(context; subject; todo; (cast: (@byte) \target); target) != 0
                         return: status\invalid
-                if: type\family = Types\family\structure(home) || type\family = Types\family\array(home)
+                if: type\family = Types\owner\structure(home) || type\family = Types\owner\characters(home)
                     @c.lmx: item (cast: (@c.lmx) value)
                     if: edge\follow(context; subject; todo; (cast: (@byte) item\parent); (cast: (@@) @item\parent)) != 0
                         return: status\invalid
                     size_t: width c.sizeof(@)
                     @c.lmx: element Types\owner\pointer(home)
-                    if: type\family = Types\family\array(home)
+                    if: type\family = Types\owner\characters(home)
                         element := Arrays\element\dense(home; description)
                         if: element = 0
                             return: status\invalid
@@ -282,7 +282,7 @@ Reparent:
                     if: item\length != 0U && Retention\bytes\inside(home; (cast: (@byte) item\storage); item\length * width) = 0
                         return: status\invalid
                     @c.KernelTypeFields: element_fields (cast: (@c.KernelTypeFields) element\storage)
-                    if: type\family = Types\family\structure(home) || element_fields\family = Types\family\pointer(home)
+                    if: type\family = Types\owner\structure(home) || element_fields\family = Types\owner\pointer(home)
                         @@: slots (cast: (@@) item\storage)
                         size_t: position 0U
                         while: position < item\length

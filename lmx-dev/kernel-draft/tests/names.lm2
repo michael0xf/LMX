@@ -43,7 +43,7 @@ NamesCheck:
         if: Names\binding\bind(arena; @foreign; "foreign"; 7U) = 0
             return: 11
         @c.KernelArena: child_arena Arena\configuration\create(64U)
-        if: child_arena = 0 || Types\parent\start(child_arena; arena) != 0
+        if: child_arena = 0 || Types\arena_canonical\start(child_arena; arena) != 0
             return: 14
         @c.KernelRootFields: original (cast: (@c.KernelRootFields) arena\root\storage)
         @c.KernelRootFields: child_state (cast: (@c.KernelRootFields) child_arena\root\storage)
@@ -66,7 +66,7 @@ NamesCheck:
         if: Names\slot\lookup(arena; @child_slots[0]) != 0 || Names\slot\lookup(child_arena; @slots[0]) != 0
             return: 19
         @c.KernelArena: another Arena\configuration\create(32U)
-        if: another = 0 || Types\parent\start(another; arena) != 0 || Names\text\intern(another; "alpha"; 5U) != first
+        if: another = 0 || Types\arena_canonical\start(another; arena) != 0 || Names\text\intern(another; "alpha"; 5U) != first
             return: 23
         @c.lmx: other_data Graph\shape\create(another; 0; 1U)
         if: other_data = 0 || Records\value\read(other_data; 0U) = child_slots[0]

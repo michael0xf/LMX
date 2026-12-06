@@ -93,16 +93,16 @@ Records:
             @c.KernelTypeFields: fields (cast: (@c.KernelTypeFields) description\storage)
             size_t: element_size c.sizeof(@)
             size_t: element_alignment c.offsetof(c.KernelPointerAlignment; value)
-            if: fields\family = Types\family\array(arena)
+            if: fields\family = Types\owner\characters(arena)
                 @c.lmx: target (cast: (@c.lmx) \fields\target)
                 if: Records\description\valid(arena; target) = 0
                     return: 0
                 element_size := Types\description\bytes(target)
                 element_alignment := Types\description\alignment(target)
             else:
-                if: fields\family != Types\family\structure(arena) && fields\family != Types\family\description(arena)
+                if: fields\family != Types\owner\structure(arena) && fields\family != Types\owner\meta(arena)
                     return: 0
-                if: fields\family = Types\family\description(arena) && count != c.sizeof(c.KernelTypeFields) / c.sizeof(@)
+                if: fields\family = Types\owner\meta(arena) && count != c.sizeof(c.KernelTypeFields) / c.sizeof(@)
                     return: 0
             @byte: backing 0
             if: count != 0U
@@ -140,7 +140,7 @@ Records:
             if: Records\description\valid(arena; description) = 0
                 return: 0
             @c.KernelTypeFields: type_fields (cast: (@c.KernelTypeFields) description\storage)
-            if: type_fields\family != Types\family\absent(arena)
+            if: type_fields\family != Types\owner\absent_size(arena)
                 return: 0
             @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
             @c.lmx: row (cast: (@c.lmx) \roots\absents)

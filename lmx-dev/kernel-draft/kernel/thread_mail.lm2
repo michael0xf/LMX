@@ -112,7 +112,7 @@ ThreadMail:
                 if: graph != 0 && graph\length > payload\position
                     @c.lmx: description Records\address\type_of((cast: (@byte) graph))
                     @c.KernelTypeFields: type (cast: (@c.KernelTypeFields) description\storage)
-                    if: type\family = Types\family\structure(arena)
+                    if: type\family = Types\owner\structure(arena)
                         @c.lmx: value (cast: (@c.lmx) Records\value\read(graph; payload\position))
                         if: value != 0
                             int: answer decision\no

@@ -65,6 +65,20 @@ reserve, continuation tokens и состояния механизмов пред
 данными. Семейство TYPE определяется адресом первичного описания. Для полей служебных
 записей используются имена из `layout.lm2`; native view не становится владельцем семантики.
 
+Проверка семейства — сравнение с одним первичным описанием: `fields\family = Types\owner\characters(arena)`
+читается «это Array». Второго имени для того же данного нет; отдельная группа `family` имела бы те же DATA,
+что `Types\owner` ([группы единых аргументов](../../docs/spec/L2_L3_CODING_INSTRUCTION.md#uniform-argument-groups)),
+и повторяла бы его методы.
+
+| TYPE | Семейство — первичное описание | Метод |
+| --- | --- | --- |
+| Array | `characters` | `Types\owner\characters` |
+| uninit | `absent_size` | `Types\owner\absent_size` |
+| указатель | `pointer` | `Types\owner\pointer` |
+| Structure, `message`, `thread` | `structure` | `Types\owner\structure` |
+| описание TYPE | `meta` | `Types\owner\meta` |
+| `size`, `character`, `integer`, `unsigned_integer`, `long_integer`, `real` | само это первичное описание | `Types\owner\size`, `character`, `integer`, `unsigned_integer`, `long_integer`, `real` |
+
 Message имеет `running`, `success`, `handoff_ready`, `graph`. Первые три — независимые
 атомики с relaxed-доступом. Thread сохраняет Message-префикс; надзор образуют `parent`
 и единственный Array `children`. Heartbeat одинаков для всякой пары родитель/ребёнок,

@@ -9,7 +9,7 @@ GraphTablesCheck:
         @c.KernelArena: arena Arena\configuration\create(128U)
         if: arena = 0
             return: 1
-        if: Types\parent\start(arena; canonical) != 0
+        if: Types\arena_canonical\start(arena; canonical) != 0
             return: 21
         @c.lmx: data Graph\shape\create(arena; 0; 4U)
         if: data = 0 || data\length != 4U || data\parent != 0

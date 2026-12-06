@@ -137,16 +137,16 @@ Retention:
                 @c.lmx: description (cast: (@c.lmx) \fields\description)
                 if: description != 0
                     @c.KernelTypeFields: type (cast: (@c.KernelTypeFields) description\storage)
-                    if: type\family = Types\family\pointer(owner)
+                    if: type\family = Types\owner\pointer(owner)
                         @@: target (cast: (@@) value)
                         if: pointer\admit(scratch; owner; records; pointers; (cast: (@byte) \target)) != 0
                             return: 0
-                    if: type\family = Types\family\structure(owner) || type\family = Types\family\array(owner)
+                    if: type\family = Types\owner\structure(owner) || type\family = Types\owner\characters(owner)
                         @c.lmx: item (cast: (@c.lmx) value)
                         if: enqueue\record(scratch; owner; records; (cast: (@byte) item\parent)) != 0
                             return: 0
                         @c.lmx: element Types\owner\pointer(owner)
-                        if: type\family = Types\family\array(owner)
+                        if: type\family = Types\owner\characters(owner)
                             element := (cast: (@c.lmx) \type\target)
                             if: Arrays\element\dense(owner; description) = 0
                                 return: 0
@@ -162,11 +162,11 @@ Retention:
                         @c.KernelTypeFields: element_fields (cast: (@c.KernelTypeFields) element\storage)
                         size_t: position 0U
                         while: position < item\length
-                            if: type\family = Types\family\structure(owner)
+                            if: type\family = Types\owner\structure(owner)
                                 if: enqueue\record(scratch; owner; records; (cast: (@byte) slots[position])) != 0
                                     return: 0
                             else:
-                                if: element_fields\family = Types\family\pointer(owner)
+                                if: element_fields\family = Types\owner\pointer(owner)
                                     if: pointer\admit(scratch; owner; records; pointers; (cast: (@byte) slots[position])) != 0
                                         return: 0
                             position += 1U
@@ -275,7 +275,7 @@ Retention:
             if: description = 0
                 return: 1
             @c.KernelTypeFields: type (cast: (@c.KernelTypeFields) description\storage)
-            if: type\family != Types\family\structure(arena) && type\family != Types\family\array(arena)
+            if: type\family != Types\owner\structure(arena) && type\family != Types\owner\characters(arena)
                 return: 1
             @c.KernelArena: scratch Message\canonical_chunk_size\open(Types\context\canonical(arena); arena\chunk_size)
             if: scratch = 0

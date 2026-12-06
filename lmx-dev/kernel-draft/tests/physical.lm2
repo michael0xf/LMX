@@ -154,7 +154,7 @@ PhysicalCheck:
             if: Arena\value\owns(arena; (cast: (@byte) 1U)) != 0
                 return: 70
             @c.KernelArena: tiny Arena\configuration\create(2U * c.sizeof(@))
-            if: tiny = 0 || Types\parent\start(tiny; arena) != 0
+            if: tiny = 0 || Types\arena_canonical\start(tiny; arena) != 0
                 return: 58
             @byte: padding Arena\request\allocate(tiny; c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value))
             @byte: boundary Records\typed\write(tiny; absent_int; 0)

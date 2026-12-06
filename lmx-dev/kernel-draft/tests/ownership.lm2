@@ -162,7 +162,7 @@ OwnershipCheck:
             if: Retention\sealing\check(source; immutable) != 0
                 return: 203
             @@: original (cast: (@@) immutable\storage)
-            if: Arena\span\eternal(source; (cast: (@byte) original[0]); 1U) = 0 || Arena\span\eternal(source; (cast: (@byte) immutable\storage) + 1U; 1U) = 0
+            if: Arena\value\owns(source; (cast: (@byte) original[0])) = 0 || Arena\address\owns(source; (cast: (@byte) immutable\storage) + 1U) = 0
                 return: 204
             @c.lmx: collector Graph\shape\create(source; 0; 3U)
             @@: collected (cast: (@@) collector\storage)
@@ -231,7 +231,7 @@ OwnershipCheck:
             if: materialized = immutable || materialized = 0 || grand_slots[0] != materialized || Arena\value\owns(child_arena; (cast: (@byte) materialized)) = 0
                 return: 309
             @@: materialized_slots (cast: (@@) materialized\storage)
-            if: child_slots[1] != materialized_slots[0] || materialized_slots[1] != materialized || Arena\span\eternal(child_arena; (cast: (@byte) materialized); 1U) = 0
+            if: child_slots[1] != materialized_slots[0] || materialized_slots[1] != materialized || Arena\value\owns(child_arena; (cast: (@byte) materialized)) = 0
                 return: 310
             if: Thread\references\parent(child) != old_parent || Thread\references\parent(grandchild) != child || actor\graph(child_arena) != child_graph
                 return: 311

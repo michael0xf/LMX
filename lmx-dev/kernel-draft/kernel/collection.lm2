@@ -119,11 +119,9 @@ Collection:
         keep:
             @c.CollectionFields: fields (cast: (@c.CollectionFields) state\storage)
             @c.KernelArena: arena (cast: (@c.KernelArena) \fields\arena)
-            if: Arena\span\eternal(arena; address; count) != 0
-                return: 0
             @c.KernelChunk: chunk span\find(arena; address; count)
             if: chunk = 0
-                return: 1
+                return: 0
             return: append\unique((cast: (@c.KernelArena) \fields\scratch); (cast: (@c.lmx) \fields\chunks); chunk)
     membership:
         @c.lmx: state
@@ -131,13 +129,11 @@ Collection:
         return: int
         live:
             @c.CollectionFields: fields (cast: (@c.CollectionFields) state\storage)
-            if: Arena\span\eternal((cast: (@c.KernelArena) \fields\arena); (cast: (@byte) address); 1U) != 0
-                return: 1
             @c.KernelChunk: chunk span\find((cast: (@c.KernelArena) \fields\arena); (cast: (@byte) address); 1U)
             if: chunk = 0 && (cast: (uintptr_t) address) >= c.sizeof(@)
                 chunk := span\find((cast: (@c.KernelArena) \fields\arena); (cast: (@byte) address) - c.sizeof(@); c.sizeof(@))
             if: chunk = 0
-                return: 0
+                return: 1
             return: set\contains((cast: (@c.lmx) \fields\chunks); chunk)
     description:
         @c.KernelArena: arena
@@ -185,10 +181,8 @@ Collection:
             if: value = 0 || (cast: (uintptr_t) value) < c.sizeof(@)
                 return: 1
             @byte: prefix value - c.sizeof(@)
-            if: Arena\span\eternal(arena; prefix; c.sizeof(@)) != 0
-                return: 0
             if: span\find(arena; prefix; c.sizeof(@)) = 0
-                return: 1
+                return: 0
             @c.lmx: type 0
             c.memcpy(@type; prefix; c.sizeof(@))
             if: description\known(arena; type) = 0

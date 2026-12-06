@@ -284,7 +284,7 @@ Retention:
                 if: description != 0
                     @c.KernelTypeFields: type (cast: (@c.KernelTypeFields) description\storage)
                     absent := (cast: (int) (type\family = Types\owner\absent_size(arena)))
-                if: absent = 0 && Arena\span\eternal(arena; (cast: (@byte) \fields\value); 1U) = 0
+                if: absent = 0 && Collection\span\find(arena; (cast: (@byte) \fields\value); 1U) != 0
                     return: 1
                 index += 1U
             return: 0

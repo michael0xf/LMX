@@ -115,7 +115,7 @@ MemoryCheck:
             @c.lmx: retained_branch Graph\shape\create(arena; 0; 0U)
             if: Retention\run\close(arena) != 0 || admitted = 0 || retained_branch = 0 || Retention\sealing\check(arena; retained_branch) != 0
                 return: 19
-            if: Checkpoint\point\revert(arena; admitted) != 0 || Arena\span\eternal(arena; (cast: (@byte) retained_branch); 1U) = 0
+            if: Checkpoint\point\revert(arena; admitted) != 0 || Arena\value\owns(arena; (cast: (@byte) retained_branch)) = 0
                 return: 20
             c.puts("memory checkpoint: allocation rollback and canonical interning PASS")
             return: 0
@@ -135,8 +135,13 @@ MemoryCheck:
             top[0] := immutable
             middle[0] := declaration
             inner[0] := leaf
-            if: Retention\sealing\check(arena; independent) != 0 || Arena\span\eternal(arena; (cast: (@byte) declaration); 1U) = 0 || Arena\span\eternal(arena; leaf; 1U) = 0
+            if: Retention\sealing\check(arena; independent) != 0 || Arena\value\owns(arena; (cast: (@byte) declaration)) = 0 || Arena\value\owns(arena; leaf) = 0
                 return: 61
+            @c.lmx: stray Graph\shape\create(arena; 0; 0U)
+            inner[0] := stray
+            if: stray = 0 || Retention\sealing\check(arena; independent) = 0
+                return: 68
+            inner[0] := leaf
             if: MemoryCheck\arena\fill(arena) != 0U
                 return: 62
             @c.lmx: junk Graph\shape\create(arena; 0; 0U)
@@ -155,7 +160,7 @@ MemoryCheck:
             inner[0] := junk
             if: Collection\owner\collect(arena; 0) != 0
                 return: 63
-            if: Arena\value\owns(arena; (cast: (@byte) junk)) != 0 || Arena\value\owns(arena; (cast: (@byte) holder)) = 0 || Arena\span\eternal(arena; (cast: (@byte) independent); 1U) = 0 || Arena\span\eternal(arena; (cast: (@byte) declaration); 1U) = 0 || middle[0] != declaration
+            if: Arena\value\owns(arena; (cast: (@byte) junk)) != 0 || Arena\value\owns(arena; (cast: (@byte) holder)) = 0 || Arena\value\owns(arena; (cast: (@byte) independent)) = 0 || Arena\value\owns(arena; (cast: (@byte) declaration)) = 0 || middle[0] != declaration
                 return: 64
             @c.lmx: word Names\slot\lookup(arena; @top[0])
             if: word = 0 || word\length != 9U || c.memcmp(word\storage; "immutable"; 9U) != 0 || Names\structure\find(arena; immutable) != @top[0]

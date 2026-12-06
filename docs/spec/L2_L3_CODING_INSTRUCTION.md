@@ -137,8 +137,10 @@ refs:
 - `append` is a public method: every one of its inputs is a place of its own parent `arena_refs_item`, so a call
   from anywhere can supply them.
 - `grow` is an internal method. Its parent `room` declares only `need` and the result. `arena` and `refs` are the
-  places of the enclosing active frame. A call from outside that frame cannot supply them, and such a call is not
-  written: an internal method is called only from the methods of the group that encloses it.
+  places of the enclosing active frame: the frame fills every lexically bound declaration, so the helper reads
+  the values its caller works with ([filling a place](../../html/LMX_semantics.en.md#binding-autofill)). A call
+  from outside that frame cannot supply them as actuals; they would then be filled from their own declarations.
+  An internal method is therefore called only from the methods of the group that encloses it.
 - The rule repeats at every depth: the helper of a helper is a subgroup of the subgroup.
 - The examples of this section and of the next one show the shape of the code. They are not the text of a
   kernel component.
@@ -153,6 +155,21 @@ A group has one frame of DATA places while it is active. Every invocation of a m
 
 - The inputs are the places of the group. A call with an explicit actual stores the actual into the shared place,
   and the place keeps it after the return: a return restores nothing.
+- The frame fills every lexically bound declaration, and the value in the graph does not change. The author's
+  example of 6 December 2026:
+
+```lm2
+program:
+    int: i 5
+    f2:
+        print: i
+    f:
+        i += 1
+        f2()
+```
+
+  `program\f(6)` is correct and prints 7. The actual fills the place `i`, `i += 1` changes that place of the
+  frame, and `f2()`, called without an actual, reads the same place. The graph still holds `int: i 5`.
 - State that belongs to one invocation is a local of the body.
 - A method that calls itself, or another method of its own active groups, with different actuals, and needs its
   input after that call, first keeps the input in a local:

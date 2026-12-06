@@ -46,9 +46,6 @@ def mask(text: str, name: str) -> str:
     check(quote is None, f"{name}: unfinished literal in limited lexical check")
     return "".join(result)
 
-def terminal(s: str) -> bool:
-    return bool(re.match(r"^(?:return|throw|break|continue)(?:\s|:|$)", s))
-
 definitions: dict[str, tuple[str, set[str]]] = {}
 masked = {}
 hashes = {}
@@ -60,8 +57,6 @@ for path in sources:
     masked[path] = code
     check("\t" not in text, f"{name}: tab indentation")
     lines = text.splitlines()
-    previous = None
-    previous_text = ""
     for number, line in enumerate(lines, 1):
         stripped = line.strip()
         if not stripped:
@@ -69,17 +64,14 @@ for path in sources:
                               if s.strip() and not s.lstrip().startswith("#")), "")
             check(not next_code.startswith(" "),
                   f"{name}:{number}: blank line closes a continuing nested block")
-            previous = None
             continue
         if stripped.startswith("#"):
             continue
         indent = len(line) - len(line.lstrip())
         check(indent % 4 == 0, f"{name}:{number}: non-four-space indentation")
-        if previous is not None and previous > indent + 4:
-            check(stripped.startswith(("---", "end:"))
-                  or terminal(stripped) or terminal(previous_text),
-                  f"{name}:{number}: multi-level dedent needs an explicit cutter")
-        previous, previous_text = indent, stripped
+        # A dedent to any established level, over any number of levels, needs no cutter in DATA and CODE
+        # (work_plan.md#parser-semantic-closure-20261206). `end` and `return` stay ordinary nodes here; a Mix
+        # `end` occurrence is completed by the Mix consumer, not by this indentation check.
     stack = []
     for c in code:
         if c in "([{":

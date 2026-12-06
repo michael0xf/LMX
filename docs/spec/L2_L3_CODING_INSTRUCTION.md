@@ -593,8 +593,9 @@ Own frame values/descriptions are independent of their source under the accepted
 activation contract. References retain their referenced targets. Unused computed
 inputs do not run. Once an own input is demanded and initialized, later reads of
 that activation place reuse its current value; removing dirty publication does
-not mean reevaluating its initializer on every read. Reaching a repeated CODE
-declaration still runs its RHS and updates the same place. Separate calls and
+not mean reevaluating its initializer on every read. Reaching the same CODE
+declaration again, in a loop or a later call, still runs its RHS and updates the
+same place; a second distinct declaration of that name at the level is an error. Separate calls and
 separate dynamic expression evaluations retain their own ordinary state.
 
 For the [no-RHS inline case](../../html/LMX_semantics.en.md#inline-declaration-control), the new inner place is `uninit:int`:

@@ -132,7 +132,7 @@ Reparent:
                 if: destination = 0 || destination\root = 0
                     return: 0
                 @c.KernelRootFields: roots (cast: (@c.KernelRootFields) destination\root\storage)
-                if: Arena\span\eternal(destination; value; 1U) != 0 || value = \roots\owner
+                if: Arena\address\owns(destination; value) != 0 || Arena\value\owns(destination; value) != 0 || value = \roots\owner
                     return: destination
                 proposed := Thread\references\parent(proposed)
             return: 0

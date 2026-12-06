@@ -125,23 +125,17 @@ Arena:
         owns:
             if: arena = 0 || address = 0
                 return: 0
-            if: Arena\span\eternal(arena; address; count) != 0
+            if: chain\holds(c.__atomic_load_n(@arena\first; c.__ATOMIC_ACQUIRE); address; count) != 0
                 return: 1
+            return: chain\holds(c.__atomic_load_n(@arena\eternal_first; c.__ATOMIC_ACQUIRE); address; count)
+    chain:
+        @c.KernelChunk: head
+        @byte: address
+        size_t: count
+        return: int
+        holds:
             uintptr_t: candidate (cast: (uintptr_t) address)
-            @c.KernelChunk: chunk c.__atomic_load_n(@arena\first; c.__ATOMIC_ACQUIRE)
-            while: chunk != 0
-                uintptr_t: beginning (cast: (uintptr_t) chunk\bytes)
-                if: candidate >= beginning
-                    size_t: offset (cast: (size_t) (candidate - beginning))
-                    if: offset <= chunk\capacity && count <= chunk\capacity - offset
-                        return: 1
-                chunk := c.__atomic_load_n(@chunk\next; c.__ATOMIC_ACQUIRE)
-            return: 0
-        eternal:
-            if: arena = 0 || address = 0
-                return: 0
-            uintptr_t: candidate (cast: (uintptr_t) address)
-            @c.KernelChunk: chunk c.__atomic_load_n(@arena\eternal_first; c.__ATOMIC_ACQUIRE)
+            @c.KernelChunk: chunk head
             while: chunk != 0
                 uintptr_t: beginning (cast: (uintptr_t) chunk\bytes)
                 if: candidate >= beginning

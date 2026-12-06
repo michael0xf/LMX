@@ -51,8 +51,6 @@ Message:
             @c.KernelTypeFields: fields (cast: (@c.KernelTypeFields) description\storage)
             if: fields\family != Types\owner\structure(arena) && fields\family != Types\owner\characters(arena)
                 return: 0
-            if: owner != arena && Arena\span\eternal(owner; (cast: (@byte) item); 1U) = 0
-                return: 0
             return: 1
     arena_graph:
         @c.KernelArena: arena

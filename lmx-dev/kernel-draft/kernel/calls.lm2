@@ -41,7 +41,7 @@ Calls:
                 return: 1
             if: body_value = 0
                 @c.KernelArena: owner GraphTransfer\ownership\find(arena; (cast: (@byte) graph))
-                if: owner != 0 && Arena\span\eternal(owner; (cast: (@byte) graph); 1U) != 0
+                if: owner != 0 && owner != arena
                     if: Tables\native_code\read(owner; graph; @body_value) != 0
                         return: 1
             if: body_value = 0

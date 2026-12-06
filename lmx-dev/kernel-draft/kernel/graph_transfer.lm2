@@ -18,7 +18,7 @@ GraphTransfer:
                 if: current = 0 || current\root = 0
                     return: 0
                 @c.KernelRootFields: ancestor (cast: (@c.KernelRootFields) current\root\storage)
-                if: Arena\span\eternal(current; address; 1U) != 0 || address = \ancestor\owner
+                if: Arena\address\owns(current; address) != 0 || Arena\value\owns(current; address) != 0 || address = \ancestor\owner
                     return: current
                 @c.lmx: following Thread\references\parent(parent)
                 if: following = parent
@@ -27,6 +27,43 @@ GraphTransfer:
             @c.KernelArena: canonical Types\context\canonical(arena)
             if: Arena\address\owns(canonical; address) != 0 || Arena\value\owns(canonical; address) != 0
                 return: canonical
+            return: 0
+    eternal:
+        @c.KernelArena: scratch
+        @c.KernelArena: view
+        @c.lmx: eternal_roots
+        return: @c.lmx
+        expand:
+            @c.lmx: sets RuntimeRecords\array\create(scratch; scratch\root; 0U)
+            if: sets = 0 || eternal_roots = 0
+                return: sets
+            @@: roots (cast: (@@) eternal_roots\storage)
+            size_t: index 0U
+            while: index < eternal_roots\length
+                @c.lmx: root (cast: (@c.lmx) roots[index])
+                @c.KernelArena: owner ownership\find(view; (cast: (@byte) root))
+                if: owner = 0
+                    return: 0
+                @c.lmx: records Retention\closure\collect(scratch; owner; root)
+                if: records = 0 || Arrays\size\resize(scratch; sets; sets\length + 1U) != 0
+                    return: 0
+                @@: into (cast: (@@) sets\storage)
+                into[sets\length - 1U] := records
+                index += 1U
+            return: sets
+    known:
+        @c.lmx: sets
+        @byte: value
+        return: int
+        eternal:
+            if: sets = 0
+                return: 0
+            @@: rows (cast: (@@) sets\storage)
+            size_t: index 0U
+            while: index < sets\length
+                if: Retention\records\contains((cast: (@c.lmx) rows[index]); value) != 0
+                    return: 1
+                index += 1U
             return: 0
     value:
         @c.KernelArena: owner
@@ -38,12 +75,15 @@ GraphTransfer:
         @c.KernelArena: scratch
         @c.KernelArena: source
         @c.KernelArena: destination
-        @c.lmx: profile
+        @c.lmx: eternal_roots
         return: @c.lmx
         create:
             if: scratch = 0 || source = 0 || destination = 0 || source = destination
                 return: 0
             if: Types\context\canonical(source) != Types\context\canonical(destination)
+                return: 0
+            @c.lmx: sets eternal\expand(scratch; source; eternal_roots)
+            if: sets = 0
                 return: 0
             @c.lmx: item RuntimeRecords\shape\create(scratch; scratch\root; c.sizeof(c.TransferFields) / c.sizeof(@))
             @c.lmx: pairs RuntimeRecords\array\create(scratch; item; 0U)
@@ -54,7 +94,8 @@ GraphTransfer:
             fields\destination := RuntimeRecords\pointer\make(scratch; destination)
             fields\scratch := RuntimeRecords\pointer\make(scratch; scratch)
             fields\pairs := RuntimeRecords\pointer\make(scratch; pairs)
-            fields\profile := RuntimeRecords\pointer\make(scratch; profile)
+            fields\eternal_roots := RuntimeRecords\pointer\make(scratch; eternal_roots)
+            fields\eternal_records := RuntimeRecords\pointer\make(scratch; sets)
             fields\error := RuntimeRecords\flag\make(scratch; 0)
             fields\external := RuntimeRecords\flag\make(scratch; 0)
             fields\materialize := RuntimeRecords\flag\make(scratch; 0)
@@ -135,7 +176,7 @@ GraphTransfer:
                     \fields\error := 1
                     return: 0
                 return: source
-            if: \fields\external = 0 && \fields\materialize = 0 && Arena\span\eternal(owner; source; 1U) != 0
+            if: \fields\external = 0 && \fields\materialize = 0 && ((owner != source_arena && owner != canonical) || known\eternal((cast: (@c.lmx) \fields\eternal_records); source) != 0)
                 if: entry\append(session; source; source; description; Types\description\bytes(description)) != 0
                     \fields\error := 1
                     return: 0
@@ -268,20 +309,6 @@ GraphTransfer:
             if: GraphTransfer\value\description(owner; target) != 0
                 return: record\copy(context; target)
             return: target
-    selection:
-        @c.lmx: profile
-        @byte: value
-        return: int
-        contains:
-            if: profile = 0
-                return: 0
-            @@: values (cast: (@@) profile\storage)
-            size_t: index 0U
-            while: index < profile\length
-                if: values[index] = value
-                    return: 1
-                index += 1U
-            return: 0
     repair:
         @c.lmx: context
         return: int
@@ -338,7 +365,7 @@ GraphTransfer:
             if: Retention\canonical\type((cast: (@c.KernelArena) \fields\source); old) != 0
                 return: 0
             if: owner != 0
-                if: \fields\external != 0 || \fields\materialize != 0 || Arena\span\eternal(owner; old; 1U) = 0
+                if: \fields\external != 0 || \fields\materialize != 0 || (owner = (cast: (@c.KernelArena) \fields\source) && known\eternal((cast: (@c.lmx) \fields\eternal_records); old) = 0)
                     return: 1
             else:
                 return: 3
@@ -347,7 +374,7 @@ GraphTransfer:
         @c.KernelArena: source
         @c.KernelArena: destination
         @c.lmx: graph
-        @c.lmx: profile
+        @c.lmx: eternal_roots
         return: @c.lmx
         copy:
             if: source = 0 || destination = 0 || graph = 0 || source\ready = 0 || destination\ready = 0
@@ -358,7 +385,7 @@ GraphTransfer:
             @c.lmx: scratch_root Graph\shape\create(scratch; 0; 0U)
             @c.lmx: owner Message\arena_graph\plain(scratch; scratch_root)
             @c.lmx: checkpoint Checkpoint\pair\mark(scratch; destination)
-            @c.lmx: context session\create(scratch; source; destination; profile)
+            @c.lmx: context session\create(scratch; source; destination; eternal_roots)
             @c.lmx: result 0
             if: owner != 0 && checkpoint != 0 && context != 0
                 result := (cast: (@c.lmx) record\copy(context; (cast: (@byte) graph)))

@@ -100,7 +100,8 @@ layout:
         @@: destination
         @@: scratch
         @@: pairs
-        @@: profile
+        @@: eternal_roots
+        @@: eternal_records
         @int: error
         @int: external
         @int: materialize

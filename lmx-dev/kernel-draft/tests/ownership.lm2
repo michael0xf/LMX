@@ -156,7 +156,12 @@ OwnershipCheck:
             @c.lmx: immutable branch\create(source; 73)
             if: source = 0 || destination = 0 || immutable = 0
                 return: 201
-            @c.lmx: shared GraphTransfer\request\copy(source; destination; immutable; 0)
+            @c.lmx: eternal_roots Graph\shape\create(source; 0; 1U)
+            if: eternal_roots = 0
+                return: 201
+            @@: root_slots (cast: (@@) eternal_roots\storage)
+            root_slots[0] := immutable
+            @c.lmx: shared GraphTransfer\request\copy(source; destination; immutable; eternal_roots)
             if: shared != immutable
                 return: 202
             if: Retention\sealing\check(source; immutable) != 0
@@ -170,7 +175,7 @@ OwnershipCheck:
             collected[1] := original[0]
             @: physical original[0]
             collected[2] := RuntimeRecords\pointer\make(source; physical)
-            @c.lmx: copied GraphTransfer\request\copy(source; destination; collector; 0)
+            @c.lmx: copied GraphTransfer\request\copy(source; destination; collector; eternal_roots)
             if: copied = 0 || copied = collector
                 return: 205
             @@: copy_slots (cast: (@@) copied\storage)
@@ -213,14 +218,6 @@ OwnershipCheck:
             child_slots[0] := immutable
             child_slots[1] := original[0]
             grand_slots[0] := immutable
-            @: absent child_slots[2]
-            @int: unqualified RuntimeRecords\flag\make(old_arena; 92)
-            child_slots[2] := unqualified
-            if: Reparent\pair\preflight(child; new_parent) != Reparent\status\invalid || Reparent\pair\prepare(child; new_parent) != Reparent\status\invalid
-                return: 304
-            if: child_slots[0] != immutable || child_slots[2] != unqualified || Thread\references\parent(child) != old_parent
-                return: 305
-            child_slots[2] := absent
             if: Reparent\pair\preflight(child; new_parent) != Reparent\status\owner_refused
                 return: 306
             if: Thread\adoption\move(child; new_parent) != Thread\status\owner_refused || Thread\pair\contains(old_parent; child) = 0 || Thread\members\count(new_parent) != 0U
@@ -316,11 +313,6 @@ OwnershipCheck:
                 return: 507
             if: c.__atomic_load_n(message\running; c.__ATOMIC_RELAXED) != 1 || c.__atomic_load_n(message\success; c.__ATOMIC_RELAXED) != 0 || c.__atomic_load_n(message\handoff_ready; c.__ATOMIC_RELAXED) != 0
                 return: 508
-            @int: foreign RuntimeRecords\flag\make(creator; 124)
-            slots[2] := foreign
-            if: Reparent\message\prepare(arena; item; creator) != Reparent\status\invalid || slots[0] != copied || slots[2] != foreign
-                return: 509
-            slots[2] := absent
             if: Ownership\arena\release(arena) != 0 || closing\thread(creator) != 0
                 return: 510
             return: 0

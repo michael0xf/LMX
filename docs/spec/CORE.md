@@ -228,7 +228,8 @@ The first build is accepted when all of the following hold.
 6. **The call semantics of the kernel's own code is checked on generation 1 and on generation 2.** A translator
    that makes a fresh DATA for every call can still reproduce itself, so the equality of generations does not
    show this. Short programs whose result differs between the shared DATA frame and any other model are run:
-   a place without a value in the source that is filled in the active frame and read by a call without an
+   an actual that fills a lexically bound place which a sibling called without an actual then reads, while the
+   value in the graph does not change; a place without a value in the source that is filled in the active frame and read by a call without an
    actual; a change of the shared DATA that a return does not restore; another independent call as a new
    activation; recursion with the input kept in a local; a reference that keeps the actual parent of the body;
    the place of a frame against the place of the graph; an actual evaluated once

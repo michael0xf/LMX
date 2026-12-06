@@ -13,6 +13,8 @@ def render(data, lang):
     if 'preface' in data:out += [data['preface'][lang], '']
     out += [f'- [{s["number"]}. {s[lang]["title"]}](#{s["id"]})' for s in data['sections']]
     out += ['']
+    if 'intro' in data:
+        out += [f'<a id="{data["intro"]["id"]}"></a>', f'## {data["intro"][lang]["title"]}', '', data['intro'][lang]['text'], '']
     for section in data['sections']:
         out += [f'<a id="{section["id"]}"></a>', '', f'## {section["number"]}. {section[lang]["title"]}', '', section[lang]['text'], '']
         for example in section.get('examples', []):

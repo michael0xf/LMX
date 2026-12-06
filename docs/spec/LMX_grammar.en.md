@@ -726,6 +726,7 @@ match: value
 ````
 
 <a id="close"></a>
+
 ## 17. Return and optional end
 
 A written `end: head` is an ordinary Frame at its source level. Its optional completion role belongs to the semantic handler of the consuming context. That handler matches the complete written head and source position of the corresponding Structure. For `dataset: harvest`, the head is dataset; for `[]: matrix`, it is []. Exact-identifier spelling is retained.

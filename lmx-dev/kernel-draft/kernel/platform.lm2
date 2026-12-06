@@ -36,16 +36,3 @@ Platform:
                 c.memcpy(@interval; @remaining; c.sizeof(c.timespec))
                 code := c.nanosleep(@interval; @remaining)
             return: 0
-    deadline:
-        @c.timespec: absolute
-        uint: ms
-        return: int
-        prepare:
-            if: absolute = 0 || c.clock_gettime(c.CLOCK_MONOTONIC; absolute) != 0
-                return: 1
-            absolute\tv_sec := (cast: (c.time_t) ((cast: (uint64_t) absolute\tv_sec) + (cast: (uint64_t) ms) / 1000U))
-            absolute\tv_nsec := (cast: (long) ((cast: (uint64_t) absolute\tv_nsec) + ((cast: (uint64_t) ms) % 1000U) * 1000000U))
-            if: absolute\tv_nsec >= 1000000000
-                absolute\tv_sec := (cast: (c.time_t) ((cast: (uint64_t) absolute\tv_sec) + 1U))
-                absolute\tv_nsec -= 1000000000
-            return: 0

@@ -1,5 +1,4 @@
 include: "<pthread.h>"
-include: "<time.h>"
 include: "<stdio.h>"
 
 ProcessDeadline:
@@ -20,8 +19,6 @@ ProcessDeadline:
                 return: 0
             @c.ProcessDeadlineFields: fields (cast: (@c.ProcessDeadlineFields) item\storage)
             fields\thread := RuntimeRecords\pointer\make(arena; 0)
-            fields\mutex := RuntimeRecords\pointer\make(arena; 0)
-            fields\condition := RuntimeRecords\pointer\make(arena; 0)
             fields\callback := RuntimeRecords\pointer\make(arena; 0)
             fields\wait_ms := RuntimeRecords\unsigned_value\make(arena; (cast: (uint) wait))
             fields\signaled := RuntimeRecords\flag\make(arena; 0)
@@ -29,64 +26,20 @@ ProcessDeadline:
             if: RuntimeRecords\fields\complete(item) = 0
                 return: 0
             @c.pthread_t: handle c.malloc(c.sizeof(c.pthread_t))
-            @c.pthread_mutex_t: mutex c.malloc(c.sizeof(c.pthread_mutex_t))
-            @c.pthread_cond_t: condition c.malloc(c.sizeof(c.pthread_cond_t))
-            if: handle = 0 || mutex = 0 || condition = 0
-                c.free(handle)
-                c.free(mutex)
-                c.free(condition)
-                return: 0
-            if: c.pthread_mutex_init(mutex; c.NULL) != 0
-                c.free(handle)
-                c.free(mutex)
-                c.free(condition)
-                return: 0
-            c.pthread_condattr_t: attributes sys\c\zero(c.pthread_condattr_t)
-            if: c.pthread_condattr_init(@attributes) != 0
-                c.pthread_mutex_destroy(mutex)
-                c.free(handle)
-                c.free(mutex)
-                c.free(condition)
-                return: 0
-            if: c.pthread_condattr_setclock(@attributes; c.CLOCK_MONOTONIC) != 0
-                c.pthread_condattr_destroy(@attributes)
-                c.pthread_mutex_destroy(mutex)
-                c.free(handle)
-                c.free(mutex)
-                c.free(condition)
-                return: 0
-            int: code c.pthread_cond_init(condition; @attributes)
-            c.pthread_condattr_destroy(@attributes)
-            if: code != 0
-                c.pthread_mutex_destroy(mutex)
-                c.free(handle)
-                c.free(mutex)
-                c.free(condition)
+            if: handle = 0
                 return: 0
             @Entry: entry @execution\watch
             @c.LmxCallback: callback sys\c\callback(entry; item)
             if: callback = 0
-                c.pthread_cond_destroy(condition)
-                c.pthread_mutex_destroy(mutex)
                 c.free(handle)
-                c.free(mutex)
-                c.free(condition)
                 return: 0
             \fields\thread := handle
-            \fields\mutex := mutex
-            \fields\condition := condition
             \fields\callback := callback
             if: c.pthread_create(handle; c.NULL; c.lmx_callback_posix; callback) != 0
                 \fields\thread := 0
-                \fields\mutex := 0
-                \fields\condition := 0
                 \fields\callback := 0
                 c.lmx_callback_release(callback)
-                c.pthread_cond_destroy(condition)
-                c.pthread_mutex_destroy(mutex)
                 c.free(handle)
-                c.free(mutex)
-                c.free(condition)
                 return: 0
             \fields\armed := 1
             return: item
@@ -102,26 +55,15 @@ ProcessDeadline:
             if: \fields\armed = 0
                 return: 0
             @c.pthread_t: handle (cast: (@c.pthread_t) \fields\thread)
-            @c.pthread_mutex_t: mutex (cast: (@c.pthread_mutex_t) \fields\mutex)
-            @c.pthread_cond_t: condition (cast: (@c.pthread_cond_t) \fields\condition)
             @c.LmxCallback: callback (cast: (@c.LmxCallback) \fields\callback)
-            if: handle = 0 || mutex = 0 || condition = 0 || callback = 0
+            if: handle = 0 || callback = 0
                 return: 1
-            c.pthread_mutex_lock(mutex)
-            \fields\signaled := 1
-            c.pthread_cond_signal(condition)
-            c.pthread_mutex_unlock(mutex)
+            c.__atomic_store_n(fields\signaled; 1; c.__ATOMIC_RELEASE)
             if: c.pthread_join(\handle; c.NULL) != 0
                 return: 1
             c.lmx_callback_release(callback)
-            c.pthread_cond_destroy(condition)
-            c.pthread_mutex_destroy(mutex)
             c.free(handle)
-            c.free(mutex)
-            c.free(condition)
             \fields\thread := 0
-            \fields\mutex := 0
-            \fields\condition := 0
             \fields\callback := 0
             \fields\wait_ms := 0U
             \fields\armed := 0
@@ -141,22 +83,17 @@ ProcessDeadline:
             if: item = 0 || item\storage = 0 || item\length != c.sizeof(c.ProcessDeadlineFields) / c.sizeof(@)
                 return: 1
             @c.ProcessDeadlineFields: fields (cast: (@c.ProcessDeadlineFields) item\storage)
-            @c.pthread_mutex_t: mutex (cast: (@c.pthread_mutex_t) \fields\mutex)
-            @c.pthread_cond_t: condition (cast: (@c.pthread_cond_t) \fields\condition)
-            if: mutex = 0 || condition = 0
-                return: 1
-            c.timespec: absolute sys\c\zero(c.timespec)
-            if: \fields\wait_ms != 0U && Platform\deadline\prepare(@absolute; \fields\wait_ms) != 0
-                return: fatal\expire()
-            c.pthread_mutex_lock(mutex)
-            while: \fields\signaled = 0
-                if: \fields\wait_ms = 0U
+            size_t: limit Clock\word\now() + \fields\wait_ms
+            while: c.__atomic_load_n(fields\signaled; c.__ATOMIC_ACQUIRE) = 0
+                size_t: remaining 0U
+                if: \fields\wait_ms != 0U
+                    remaining := Clock\waiting\milliseconds(limit; Clock\word\now())
+                if: remaining = 0U
                     break
-                int: code c.pthread_cond_timedwait(condition; mutex; @absolute)
-                if: code != 0
+                if: remaining > 10U
+                    remaining := 10U
+                if: Platform\pause\milliseconds((cast: (uint) remaining)) != 0
                     break
-            int: signaled \fields\signaled
-            c.pthread_mutex_unlock(mutex)
-            if: signaled != 0
+            if: c.__atomic_load_n(fields\signaled; c.__ATOMIC_ACQUIRE) != 0
                 return: 0
             return: fatal\expire()

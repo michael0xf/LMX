@@ -242,15 +242,12 @@ layout:
         @@: entry
         @@: argument
         @@: thread
-        @@: mutex
         @@: callback
         @int: finished
         @int: started
         @int: status
     ProcessDeadlineFields:
         @@: thread
-        @@: mutex
-        @@: condition
         @@: callback
         @uint: wait_ms
         @int: signaled

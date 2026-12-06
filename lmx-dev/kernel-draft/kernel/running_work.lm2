@@ -13,13 +13,9 @@ RunningWork:
             if: item = 0 || item\storage = 0 || item\length != c.sizeof(c.RunningWorkFields) / c.sizeof(@)
                 return: 0
             @c.RunningWorkFields: fields (cast: (@c.RunningWorkFields) item\storage)
-            @c.pthread_mutex_t: mutex (cast: (@c.pthread_mutex_t) \fields\mutex)
-            if: mutex = 0
+            if: \fields\thread = 0
                 return: 0
-            c.pthread_mutex_lock(mutex)
-            int: finished \fields\finished
-            c.pthread_mutex_unlock(mutex)
-            return: finished = 0
+            return: (cast: (int) (c.__atomic_load_n(fields\finished; c.__ATOMIC_ACQUIRE) = 0))
         launch:
             if: item = 0 || item\storage = 0 || item\length != c.sizeof(c.RunningWorkFields) / c.sizeof(@)
                 return: 1
@@ -28,7 +24,7 @@ RunningWork:
                 return: 1
             @c.pthread_t: handle (cast: (@c.pthread_t) \fields\thread)
             @c.LmxCallback: callback (cast: (@c.LmxCallback) \fields\callback)
-            if: handle = 0 || callback = 0 || \fields\mutex = 0
+            if: handle = 0 || callback = 0
                 return: 1
             \fields\started := 1
             if: c.pthread_create(handle; c.NULL; c.lmx_callback_posix; callback) != 0
@@ -43,21 +39,17 @@ RunningWork:
                 return: 1
             @c.RunningWorkFields: fields (cast: (@c.RunningWorkFields) item\storage)
             @c.pthread_t: handle (cast: (@c.pthread_t) \fields\thread)
-            @c.pthread_mutex_t: mutex (cast: (@c.pthread_mutex_t) \fields\mutex)
             @c.LmxCallback: callback (cast: (@c.LmxCallback) \fields\callback)
-            if: handle = 0 && mutex = 0 && callback = 0
+            if: handle = 0 && callback = 0
                 return: 0
-            if: handle = 0 || mutex = 0 || callback = 0
+            if: handle = 0 || callback = 0
                 return: 1
             if: \fields\started != 0
                 if: c.pthread_join(\handle; c.NULL) != 0
                     return: 1
             c.lmx_callback_release(callback)
-            c.pthread_mutex_destroy(mutex)
             c.free(handle)
-            c.free(mutex)
             \fields\thread := 0
-            \fields\mutex := 0
             \fields\callback := 0
             \fields\started := 0
             return: 0
@@ -65,7 +57,7 @@ RunningWork:
             if: item = 0 || item\storage = 0 || item\length != c.sizeof(c.RunningWorkFields) / c.sizeof(@)
                 return: 1
             @c.RunningWorkFields: fields (cast: (@c.RunningWorkFields) item\storage)
-            if: running() != 0 || \fields\finished = 0
+            if: running() != 0 || c.__atomic_load_n(fields\finished; c.__ATOMIC_ACQUIRE) = 0
                 return: 1
             return: \fields\status
     creation:
@@ -88,7 +80,6 @@ RunningWork:
             fields\entry := RuntimeRecords\pointer\make(arena; entry)
             fields\argument := RuntimeRecords\pointer\make(arena; argument)
             fields\thread := RuntimeRecords\pointer\make(arena; 0)
-            fields\mutex := RuntimeRecords\pointer\make(arena; 0)
             fields\callback := RuntimeRecords\pointer\make(arena; 0)
             fields\finished := RuntimeRecords\flag\make(arena; 0)
             fields\started := RuntimeRecords\flag\make(arena; 0)
@@ -96,24 +87,14 @@ RunningWork:
             if: RuntimeRecords\fields\complete(item) = 0
                 return: 0
             @c.pthread_t: handle c.malloc(c.sizeof(c.pthread_t))
-            @c.pthread_mutex_t: mutex c.malloc(c.sizeof(c.pthread_mutex_t))
-            if: handle = 0 || mutex = 0
-                c.free(handle)
-                c.free(mutex)
-                return: 0
-            if: c.pthread_mutex_init(mutex; c.NULL) != 0
-                c.free(handle)
-                c.free(mutex)
+            if: handle = 0
                 return: 0
             @Bridge: bridge @execution\begin
             @c.LmxCallback: callback sys\c\callback(bridge; item)
             if: callback = 0
-                c.pthread_mutex_destroy(mutex)
                 c.free(handle)
-                c.free(mutex)
                 return: 0
             \fields\thread := handle
-            \fields\mutex := mutex
             \fields\callback := callback
             return: item
     work:
@@ -134,9 +115,6 @@ RunningWork:
             int: outcome 1
             if: entry != 0
                 outcome := entry(\fields\argument)
-            @c.pthread_mutex_t: mutex (cast: (@c.pthread_mutex_t) \fields\mutex)
-            c.pthread_mutex_lock(mutex)
-            \fields\status := outcome
-            \fields\finished := 1
-            c.pthread_mutex_unlock(mutex)
+            c.__atomic_store_n(fields\status; outcome; c.__ATOMIC_RELAXED)
+            c.__atomic_store_n(fields\finished; 1; c.__ATOMIC_RELEASE)
             return: outcome

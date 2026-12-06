@@ -56,3 +56,17 @@ program:
 Норма: [заполнение собственного места](../html/LMX_semantics.en.md#binding-autofill),
 [кадры DATA](../html/LMX_semantics.en.md#retained-data-frame). Пример стал ступенью p16
 [пробы](../lmx-dev/redesign/fable/bootstrap-probe/REPORT.md).
+
+## Путь через `c.*` и `py.*`
+
+Черновик ядра читает поле C-записи через точку после имени места: `item.length`. На вопрос, утвердить ли эту
+форму или вернуть `p\field`, автор ответил (6 декабря 2026, дословно):
+
+> Нет, путь через c.* и py.* точно такой как в этих языках, парсер сейчас правильно выделяет это в атом
+
+Парсер прежней линии оставляет `c.item->length`, `c.item.length` и `py.a.b` одним атомом, а на `item.length`
+отвечает отказом `unexpected dot before a designator`
+([проверка](../lmx-dev/redesign/fable/dot-path-probe/RESULT.md)). Норма:
+[компактные головы с точками](../html/LMX_grammar.en.md#foreign),
+[граница C](../html/LMX_semantics.en.md#c-boundary). Поле машинной записи, на которую указывает место LMX,
+выбирается путём `p\field` ([L2 §18](../docs/spec/L2_spec_en.md#lowlevel-address)).

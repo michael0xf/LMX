@@ -184,7 +184,7 @@ Offset:
     `build2/lmx_dev/native/lmx-dev.exe permit --seconds N --reason "ПРИЧИНА"`; для другой зарегистрированной связки —
     `--closure NAME`. Открытие требует свободного lock.
   - После проверки окно закрывается: `build2/lmx_dev/native/lmx-dev.exe close-window`.
-  - Ведущий проекта сейчас — Opus ([роли](#roles-20261206)). [Команды окна](tools/lmx_dev/native/README.md#общие-permit-и-lock)
+  - [Команды окна](tools/lmx_dev/native/README.md#общие-permit-и-lock)
 - Окном основного конвейера управляет `lmx-dev.exe`. Сервис записывает, проверяет и закрывает permit. Прикладные сборки через
   `lmx-dev sandbox-build` используют отдельную блокировку и доступны
   при закрытом окне ядра. [Как работает допуск](tools/lmx_dev/USAGE.md#проверки-и-сборки)

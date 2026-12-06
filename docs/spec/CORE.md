@@ -213,7 +213,9 @@ The first build is accepted when all of the following hold.
 
 1. **The form gate is zero.** No file of `src/` contains a form or a carrier of
    [the gate list](L2_L3_CODING_INSTRUCTION.md#form-gate).
-2. **Generations 2 and 3 are equal byte for byte**, on Linux and on Windows, in two different build directories.
+2. **Generations 2 and 3 are equal byte for byte** on WSL Ubuntu, in two different build directories. The first
+   self-build is checked there directly, and every later full self-build runs only there; Windows makes only the
+   shortest check builds ([rule](../../AGENT_RULES.md#full-builds-on-wsl)).
 3. **The five conditions of the final check hold by facts:** one parse, one clean graph, the flat node with the
    reserve in an arena table, a running program that is the graph and native methods only, the graph pointer in
    a local of R0.

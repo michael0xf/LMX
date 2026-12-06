@@ -28,7 +28,7 @@ def code_snapshot(root: Path, directory: str) -> dict:
 
 def revision(root: Path) -> str | None:
     result = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"],
-                            capture_output=True, text=True, timeout=10)
+                            stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=10)
     return result.stdout.strip() if result.returncode == 0 else None
 
 

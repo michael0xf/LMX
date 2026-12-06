@@ -59,10 +59,11 @@ class DocsAudit:
         if files:
             return sorted({self.path(name).relative_to(self.root).as_posix() for name in files})
         result = subprocess.run(["git", "-C", str(self.root), "ls-files", "--cached", "--others",
-                                 "--exclude-standard", "-z"], capture_output=True, timeout=30,
-                                env=self.environment())
+                                 "--exclude-standard", "-z"], stdin=subprocess.DEVNULL,
+                                capture_output=True, timeout=30, env=self.environment())
         top = subprocess.run(["git", "-C", str(self.root), "rev-parse", "--show-toplevel"],
-                             capture_output=True, text=True, timeout=10, env=self.environment())
+                             stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=10,
+                             env=self.environment())
         own_git = top.returncode == 0 and Path(top.stdout.strip()).resolve() == self.root
         if result.returncode == 0 and own_git:
             candidates = [os.fsdecode(part) for part in result.stdout.split(b"\0") if part]
@@ -96,7 +97,8 @@ class DocsAudit:
             path = self.root / name
             content[name] = sha(path.read_bytes()) if path.is_file() else None
         changes = subprocess.run(["git", "-C", str(self.root), "diff", "--no-ext-diff", "--binary", "HEAD", "--"],
-                                 capture_output=True, timeout=30, env=self.environment())
+                                 stdin=subprocess.DEVNULL, capture_output=True, timeout=30,
+                                 env=self.environment())
         content["gitWorkingChanges"] = sha(changes.stdout) if changes.returncode == 0 else None
         return sha(json.dumps(content, sort_keys=True, separators=(",", ":")).encode())
 

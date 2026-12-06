@@ -33,7 +33,7 @@ class GraphTools:
     def _revision(self,value='HEAD'):
         if not isinstance(value,str) or value.startswith('-') or '\0' in value:raise ValueError('Invalid git revision')
         environment=dict(os.environ,GIT_NO_LAZY_FETCH='1',GIT_OPTIONAL_LOCKS='0')
-        result=subprocess.run(['git','rev-parse','--verify',value+'^{commit}'],cwd=self.root,capture_output=True,text=True,env=environment)
+        result=subprocess.run(['git','rev-parse','--verify',value+'^{commit}'],cwd=self.root,stdin=subprocess.DEVNULL,capture_output=True,text=True,env=environment)
         if result.returncode:raise ValueError('Unknown git revision: '+value)
         return result.stdout.strip()
 

@@ -91,7 +91,7 @@ Deliver:
             @c.lmx: graph Graph\shape\create(arena; 0; envelope_fields\count)
             if: graph = 0
                 return: 0
-            @c.lmx: address_type Types\target\pointer(arena; Types\owner\thread(arena))
+            @c.lmx: address_type Types\owner\thread_pointer(arena)
             @byte: address Records\typed\write(arena; address_type; @destination)
             if: address = 0
                 return: 0

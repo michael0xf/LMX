@@ -50,7 +50,7 @@ ExecutorMail:
             @c.lmx: graph RuntimeRecords\shape\create(arena; 0; c.sizeof(c.ExecutorEnvelopeFields) / c.sizeof(@))
             if: graph = 0
                 return: 0
-            @c.lmx: pointer_type Types\target\pointer(arena; Types\owner\message(arena))
+            @c.lmx: pointer_type Types\owner\message_pointer(arena)
             @c.ExecutorEnvelopeFields: fields (cast: (@c.ExecutorEnvelopeFields) graph\storage)
             fields\sender := (cast: (@@) Records\typed\write(arena; pointer_type; @sender))
             fields\payload := payload

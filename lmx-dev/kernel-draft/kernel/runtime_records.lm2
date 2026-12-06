@@ -21,15 +21,7 @@ RuntimeRecords:
         create:
             if: arena = 0 || arena\ready = 0
                 return: 0
-            @c.lmx: axes Graph\shape\create(arena; arena\root; 1U)
-            if: axes = 0
-                return: 0
-            @byte: unknown Records\absent\intern(arena; Types\owner\absent_size(arena))
-            if: unknown = 0
-                return: 0
-            @@: axis_slots (cast: (@@) axes\storage)
-            axis_slots[0] := unknown
-            @c.lmx: description Types\array\intern(arena; Types\owner\pointer(arena); axes)
+            @c.lmx: description Types\owner\pointer_array(arena)
             if: description = 0
                 return: 0
             @c.lmx: item Arrays\value\create(arena; description; parent; count; 0)

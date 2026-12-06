@@ -26,6 +26,10 @@ layout:
         @c.lmx: absent_size
         @c.lmx: message
         @c.lmx: thread_type
+        @c.lmx: thread_pointer
+        @c.lmx: message_pointer
+        @c.lmx: absent_pointer
+        @c.lmx: pointer_array
         @@: type_rows
         @@: names
         @@: slot_names

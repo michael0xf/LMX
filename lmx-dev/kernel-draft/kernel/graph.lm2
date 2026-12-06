@@ -12,7 +12,7 @@ Graph:
             @c.lmx: result Records\header\create(arena; Types\owner\structure(arena); parent; count)
             if: result = 0 || count = 0U
                 return: result
-            @c.lmx: absent_type Types\target\absent(arena; Types\owner\pointer(arena))
+            @c.lmx: absent_type Types\owner\absent_pointer(arena)
             if: absent_type = 0
                 return: 0
             @byte: absent Records\absent\intern(arena; absent_type)

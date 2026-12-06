@@ -51,6 +51,19 @@ Types:
                 return: 1
             arena\root := root
             arena\ready := 1
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) root\storage)
+            roots\thread_pointer := Types\target\pointer(arena; thread_type)
+            roots\message_pointer := Types\target\pointer(arena; message)
+            roots\absent_pointer := Types\target\absent(arena; pointer)
+            @c.lmx: axes Graph\shape\create(arena; root; 1U)
+            @byte: unknown Records\absent\intern(arena; absent_size)
+            if: roots\thread_pointer = 0 || roots\message_pointer = 0 || roots\absent_pointer = 0 || axes = 0 || unknown = 0
+                return: 1
+            @@: axis_slots (cast: (@@) axes\storage)
+            axis_slots[0] := unknown
+            roots\pointer_array := Types\array\intern(arena; pointer; axes)
+            if: roots\pointer_array = 0
+                return: 1
             return: 0
     seed:
         @c.KernelArena: arena
@@ -344,6 +357,18 @@ Types:
         thread:
             @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
             return: roots\thread_type
+        thread_pointer:
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            return: roots\thread_pointer
+        message_pointer:
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            return: roots\message_pointer
+        absent_pointer:
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            return: roots\absent_pointer
+        pointer_array:
+            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
+            return: roots\pointer_array
     description:
         @c.lmx: item
         return: size_t

@@ -200,8 +200,12 @@ The bootstrap translator is the only code of the new line that stands outside `s
 that `src/` uses for the first build, and it is never an input of generations 2 and 3. "Throwaway" names how long
 generation 1 is used; it allows no other semantics in it. The tools of the former line cannot produce
 generation 1: its interpreter executes no C door, and its translators emit no machine code for the methods of a
-group ([probe of 6 December 2026](../../lmx-dev/redesign/fable/bootstrap-probe/REPORT.md)). The language of the
-bootstrap translator waits for the author's word ([project](../../design/redesign.md#bootstrap)).
+group ([probe of 6 December 2026](../../lmx-dev/redesign/fable/bootstrap-probe/REPORT.md)). The author has ordered
+the temporary translator in Python ([scope](../../work_plan.md#python-bootstrap-order-20261206)). It emits C
+without executing LMX; its source and necessary translator checks stay in
+[`lmx-dev/bootstrap/`](../../lmx-dev/bootstrap/README.md). This exception changes neither the language of `src/`
+nor the product: no former runtime or Python bootstrap is linked into generation 1 or used to build generations
+2 and 3. A passing bootstrap probe is not generation 1 or acceptance of a self-build.
 
 The seed is the C snapshot of generation 2. Before anything is removed, the seed is restored on a clean clone
 that has neither `build2/` nor the bootstrap translator nor a product of the former line, and the self-build of

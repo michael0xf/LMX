@@ -1,0 +1,6 @@
+probe:
+    Seen:
+        int: value 0
+    run:
+        [][]int: matrix [10 20 30 40]
+        Seen\value := matrix[1][0]

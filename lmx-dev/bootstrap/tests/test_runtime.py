@@ -1,0 +1,356 @@
+"""Observe the generated C99 record and Array contracts directly."""
+
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from runtime import PRELUDE
+from graph import GraphEmitter, _items
+from syntax import lex
+
+
+DRIVER = r'''
+#define REQUIRE(condition) do { if (!(condition)) { fprintf(stderr, "invariant at %d\n", __LINE__); return 1; } } while (0)
+
+static TypeRef observed_type(const void *payload) {
+    TypeRef type;
+    memcpy(&type, (const unsigned char *)payload - sizeof(TypeRef), sizeof type);
+    return type;
+}
+
+static int record_has_size(const void *payload, size_t size) {
+    return payload && observed_type(payload) && *(size_t *)observed_type(payload)->storage[1] == size;
+}
+
+static int inspect_type_index(const Lmx *node) {
+    const Lmx *description, *dimensions, *left, *right;
+    size_t i, left_height, right_height;
+    if (!node) return 0;
+    REQUIRE(record_has_size(node, sizeof(Lmx)));
+    REQUIRE(record_has_size(node->storage, 4 * sizeof(void *)));
+    description = (const Lmx *)node->storage[0];
+    REQUIRE(record_has_size(description, sizeof(Lmx)));
+    REQUIRE(record_has_size(description->storage, 6 * sizeof(void *)));
+    REQUIRE(record_has_size(description->storage[0], strlen((char *)description->storage[0]) + 1));
+    REQUIRE(record_has_size(description->storage[1], sizeof(size_t)));
+    REQUIRE(record_has_size(description->storage[2], sizeof(size_t)));
+    REQUIRE(record_has_size(description->storage[3], sizeof(TypeRef)));
+    REQUIRE(record_has_size(description->storage[4], sizeof(size_t)));
+    dimensions = (const Lmx *)description->storage[5];
+    REQUIRE(record_has_size(dimensions, sizeof(Lmx)));
+    if (dimensions->length) REQUIRE(record_has_size(dimensions->storage, dimensions->length * sizeof(void *)));
+    for (i = 0; i < dimensions->length; ++i) REQUIRE(record_has_size(dimensions->storage[i], sizeof(size_t)));
+    REQUIRE(record_has_size(node->storage[1], sizeof(void *)));
+    REQUIRE(record_has_size(node->storage[2], sizeof(void *)));
+    REQUIRE(record_has_size(node->storage[3], sizeof(size_t)));
+    left = *(Lmx **)node->storage[1];
+    right = *(Lmx **)node->storage[2];
+    left_height = left ? *(size_t *)left->storage[3] : 0;
+    right_height = right ? *(size_t *)right->storage[3] : 0;
+    REQUIRE(left_height <= right_height + 1 && right_height <= left_height + 1);
+    REQUIRE(*(size_t *)node->storage[3] == 1 + (left_height > right_height ? left_height : right_height));
+    REQUIRE(inspect_type_index(left) == 0);
+    REQUIRE(inspect_type_index(right) == 0);
+    return 0;
+}
+
+int main(int argc, char **argv) {
+    LmContext e;
+    TypeRef integer, type, again, absence;
+    void *empty;
+    size_t i, before;
+    if (argc != 2) return 2;
+    lm_context_init(&e);
+    integer = lm_type(&e, "int", sizeof(int), LM_ALIGN(int));
+    if (!strcmp(argv[1], "records")) {
+        char name[80];
+        char *stable;
+        absence = lm_absent_type(&e, integer);
+        before = e.message.last->used;
+        empty = lm_record(&e, absence, 0, 1, NULL);
+        REQUIRE(observed_type(empty) == absence);
+        REQUIRE(*(size_t *)absence->storage[1] == 0);
+        REQUIRE(e.message.last->used - before == sizeof(TypeRef));
+        stable = lm_intern(&e, "stable canonical spelling");
+        for (i = 1; i <= 4096; ++i) {
+            void *bytes = lm_backing(&e, i, LM_ALIGN(char), NULL);
+            REQUIRE(record_has_size(bytes, i));
+            REQUIRE(*(size_t *)observed_type(bytes)->storage[2] == LM_ALIGN(char));
+            memset(bytes, 17, i);
+            snprintf(name, sizeof name, "source_name_%zu", i);
+            REQUIRE(lm_intern(&e, name) == lm_intern(&e, name));
+        }
+        REQUIRE(stable == lm_intern(&e, "stable canonical spelling"));
+        REQUIRE(!strcmp(stable, "stable canonical spelling"));
+        REQUIRE(record_has_size(e.strings->storage, e.strings->length * sizeof(void *)));
+        e.root = lm_structure(&e, e.structure_type, NULL, 4096);
+        for (i = 0; i < e.root->length; ++i) {
+            e.root->storage[i] = lm_record(&e, e.name_type, 0, 1, NULL);
+            REQUIRE(observed_type(e.root->storage[i]) == e.name_type);
+            snprintf(name, sizeof name, "field_%zu", i);
+            lm_name(&e, &e.root->storage[i], name);
+        }
+        REQUIRE(e.names->length == e.root->length);
+        REQUIRE(record_has_size(e.reserves->storage, e.reserves->length * sizeof(void *)));
+        REQUIRE(inspect_type_index(*(Lmx **)e.type_index->storage[0]) == 0);
+    } else if (!strcmp(argv[1], "arrays")) {
+        size_t shape[] = { SIZE_MAX, 3 }, reverse[] = { 3, 2 }, fixed[] = { 2, 3 };
+        int values[] = { 1, 2, 3, 4, 5, 6 };
+        Lmx *first, *second;
+        type = lm_array_type(&e, integer, 2, shape);
+        first = lm_array(&e, type, NULL, 0, sizeof(int), LM_ALIGN(int), NULL, 1);
+        second = lm_array(&e, type, NULL, 6, sizeof(int), LM_ALIGN(int), values, 1);
+        REQUIRE(first->length == 0 && second->length == 6);
+        REQUIRE(observed_type(first) == observed_type(second));
+        REQUIRE(record_has_size(first->storage, 3 * sizeof(int)));
+        REQUIRE(record_has_size(second->storage, 6 * sizeof(int)));
+        REQUIRE(*lm_reserve_slot(&e, first, 0) == 3);
+        REQUIRE(lm_array_dimension(&e, first, 0) == 0);
+        REQUIRE(lm_array_dimension(&e, second, 0) == 2);
+        REQUIRE(lm_array_dimension(&e, second, 1) == 3);
+        REQUIRE(((int *)second->storage)[5] == 6);
+        again = lm_array_type(&e, integer, 2, shape);
+        REQUIRE(again == type);
+        REQUIRE(lm_array_type(&e, integer, 2, fixed) != lm_array_type(&e, integer, 2, reverse));
+        REQUIRE(*(TypeRef *)type->storage[3] == integer);
+        REQUIRE(*(size_t *)((Lmx *)type->storage[5])->storage[0] == SIZE_MAX);
+        REQUIRE(inspect_type_index(*(Lmx **)e.type_index->storage[0]) == 0);
+    } else if (!strcmp(argv[1], "ambiguous") || !strcmp(argv[1], "zero_axis")) {
+        size_t shape[] = { SIZE_MAX, SIZE_MAX };
+        Lmx *array;
+        if (!strcmp(argv[1], "zero_axis")) shape[0] = 0;
+        type = lm_array_type(&e, integer, 2, shape);
+        array = lm_array(&e, type, NULL, 0, sizeof(int), LM_ALIGN(int), NULL, 1);
+        (void)lm_array_dimension(&e, array, 1);
+        return 3;
+    } else return 2;
+    lm_context_destroy(&e);
+    return 0;
+}
+'''
+
+
+@unittest.skipUnless(shutil.which('cc'), 'C99 host compiler unavailable')
+class RuntimeRecords(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.directory = tempfile.TemporaryDirectory(prefix='lmx-runtime-contract-')
+        cls.executable = Path(cls.directory.name) / 'contract'
+        compiled = subprocess.run(
+            ['cc', '-std=c99', '-Wall', '-Wextra', '-Wno-unused-function', '-x', 'c', '-',
+             '-o', str(cls.executable)], input=PRELUDE + DRIVER, text=True,
+            capture_output=True, timeout=30)
+        if compiled.returncode:
+            cls.directory.cleanup()
+            raise AssertionError(compiled.stderr)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.directory.cleanup()
+
+    def run_case(self, name, expected=0):
+        completed = subprocess.run([str(self.executable), name], capture_output=True, text=True, timeout=30)
+        self.assertEqual(completed.returncode, expected, completed.stderr)
+        return completed
+
+    def test_all_record_and_backing_types_describe_their_exact_size(self):
+        self.run_case('records')
+
+    def test_array_shape_uses_type_and_length_without_instance_shape(self):
+        self.run_case('arrays')
+
+    def test_multiple_unknown_axes_are_not_invented(self):
+        self.assertIn('cannot be inferred', self.run_case('ambiguous', 70).stderr)
+
+    def test_zero_product_does_not_establish_an_unknown_axis(self):
+        self.assertIn('cannot be inferred', self.run_case('zero_axis', 70).stderr)
+
+
+class SourceHeads(unittest.TestCase):
+    def test_pointer_receiver_keeps_a_prefix_only_or_foreign_head(self):
+        for source in ('@: stream c.tmpfile()', '@c.FILE: stream c.tmpfile()'):
+            with self.subTest(source=source):
+                fields = _items(lex(source))
+                self.assertEqual(len(fields), 1)
+                self.assertEqual(fields[0].kind, 'Frame')
+                head, body = fields[0].children
+                self.assertEqual(head.children[0].value.text, '@')
+                self.assertEqual(body.children[0].value.text, 'stream')
+                self.assertEqual(body.children[1].kind, 'Frame')
+
+
+@unittest.skipUnless(shutil.which('cc'), 'C99 host compiler unavailable')
+class SourceComments(unittest.TestCase):
+    def test_comments_survive_in_the_same_arena_and_anchor_real_occurrences(self):
+        from compiler import Backend
+        from model import analyze
+
+        source = '''# header
+
+Data: # group
+    int: x 7 # inline
+    @char: label "# is literal" # label
+    Inner: # nested
+        int: y 9
+    end: Inner # closed
+    # before
+    method:
+        return: 0 # code
+# tail'''
+        program = analyze([('comments.lm2', source)])
+        backend = Backend(program)
+        generated = backend.requirement_graph() + '\n' + GraphEmitter(program, backend).emit()
+        driver = r'''
+int main(void) {
+    const char *expected[] = { "# header", "# group", "# inline", "# label", "# nested",
+                               "# closed", "# before", "# code", "# tail" };
+    const size_t indices[] = { 0, 0, 0, 1, 2, 2, 3, 0, 0 };
+    const size_t placements[] = { 0, 1, 1, 1, 1, 2, 0, 1, 2 };
+    unsigned seen = 0;
+    LmContext e;
+    Lmx *data, *method;
+    size_t i;
+    lm_context_init(&e);
+    lm_build_graph(&e);
+    REQUIRE(e.root->length == 1);
+    data = (Lmx *)e.root->storage[0];
+    REQUIRE(data->length == 4);
+    REQUIRE(*(int *)data->storage[0] == 7);
+    REQUIRE(((Lmx *)data->storage[2])->length == 1);
+    method = (Lmx *)data->storage[3];
+    REQUIRE(method->length == 1);
+    REQUIRE(e.comments->length == 9);
+    for (i = 0; i < e.comments->length; ++i) {
+        Lmx *row = (Lmx *)e.comments->storage[i];
+        size_t ordinal = *(size_t *)row->storage[8];
+        Lmx *text = (Lmx *)row->storage[7];
+        Lmx *owner = *(Lmx **)row->storage[0];
+        Lmx *expected_owner;
+        REQUIRE(row->parent == e.comments && row->length == 9);
+        REQUIRE(record_has_size(row, sizeof(Lmx)));
+        REQUIRE(ordinal < 9 && !(seen & (1u << ordinal)));
+        seen |= 1u << ordinal;
+        expected_owner = ordinal < 2 ? e.root : ordinal >= 7 ? method : data;
+        REQUIRE(owner == expected_owner);
+        REQUIRE(*(size_t *)row->storage[1] == indices[ordinal]);
+        REQUIRE(*(size_t *)row->storage[2] == placements[ordinal]);
+        REQUIRE(!strcmp((char *)row->storage[3], "comments.lm2"));
+        REQUIRE(*(size_t *)row->storage[5] > 0 && *(size_t *)row->storage[6] > 0);
+        REQUIRE(text->parent == row && text->length == strlen(expected[ordinal]));
+        REQUIRE(!memcmp(text->storage, expected[ordinal], text->length));
+        REQUIRE(record_has_size(text->storage, text->length));
+        REQUIRE(!strcmp((char *)observed_type(text)->storage[0], "Array"));
+    }
+    REQUIRE(seen == 511);
+    lm_context_destroy(&e);
+    return 0;
+}
+'''
+        helpers = DRIVER[:DRIVER.index('int main(')]
+        with tempfile.TemporaryDirectory(prefix='lmx-comments-') as directory:
+            executable = Path(directory) / 'comments'
+            compiled = subprocess.run(
+                ['cc', '-std=c99', '-Wall', '-Wextra', '-Wno-unused-function', '-x', 'c', '-',
+                 '-o', str(executable)], input=PRELUDE + generated + helpers + driver,
+                text=True, capture_output=True, timeout=30)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            completed = subprocess.run([str(executable)], text=True, capture_output=True, timeout=30)
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+
+
+@unittest.skipUnless(shutil.which('cc'), 'C99 host compiler unavailable')
+class RuntimeRequirements(unittest.TestCase):
+    def test_canonical_type_requirements_keep_distinct_source_scopes(self):
+        from compiler import Backend
+        from model import Type, analyze
+
+        program = analyze([('canonical.lm2', '''P:
+    A:
+        int: x 1
+        @int: p 0
+    B:
+        @int: p 0
+        int: x 9
+    CallA:
+        int: a 1
+        double: b 2
+        return: int
+    CallB:
+        int: renamed 9
+        double: other 8
+        return: int
+    SA :: @CallA
+    SB :: @CallB
+    @A: first 0
+    @B: second 0
+    @SA: callbackA 0
+    @SB: callbackB 0
+    return: int
+    run:
+        return: 0
+''')])
+        backend = Backend(program)
+        package = program.roots[0]
+        children = package.children
+        pointer_a, pointer_b = (package.fields[name].type for name in ('first', 'second'))
+        signature_a, signature_b = (package.fields[name].type.target
+                                    for name in ('callbackA', 'callbackB'))
+        integer = backend.type_ref(Type('scalar', 'int'))
+        real = backend.type_ref(Type('scalar', 'double'))
+        integer_pointer = backend.type_ref(Type('pointer', target=Type('scalar', 'int')))
+        checks = f'''
+    {{
+        Lmx *package = {backend.scope_ref(package)};
+        Lmx *source_a = {backend.scope_ref(children['A'])};
+        Lmx *source_b = {backend.scope_ref(children['B'])};
+        Lmx *source_call_a = {backend.scope_ref(children['CallA'])};
+        Lmx *source_call_b = {backend.scope_ref(children['CallB'])};
+        TypeRef record_a = {backend.type_ref(pointer_a.target)};
+        TypeRef record_b = {backend.type_ref(pointer_b.target)};
+        TypeRef pointer_a = {backend.type_ref(pointer_a)};
+        TypeRef pointer_b = {backend.type_ref(pointer_b)};
+        TypeRef signature_a = {backend.type_ref(signature_a)};
+        TypeRef signature_b = {backend.type_ref(signature_b)};
+        const Lmx *record_requirement = *(TypeRef *)record_a->storage[3];
+        const Lmx *signature_requirement = *(TypeRef *)signature_a->storage[3];
+        assert(record_a == record_b && pointer_a == pointer_b);
+        assert(signature_a == signature_b);
+        assert(*(TypeRef *)pointer_a->storage[3] == record_a);
+        assert(source_a != source_b && source_call_a != source_call_b);
+        assert(source_a->parent == package && source_b->parent == package);
+        assert(source_call_a->parent == package && source_call_b->parent == package);
+        assert(*(int *)source_a->storage[0] == 1 && *(int *)source_b->storage[1] == 9);
+        assert(*(int *)source_call_a->storage[0] == 1 && *(int *)source_call_b->storage[0] == 9);
+        assert(*(double *)source_call_a->storage[1] == 2 && *(double *)source_call_b->storage[1] == 8);
+        assert(record_requirement != source_a && record_requirement != source_b);
+        assert(signature_requirement != source_call_a && signature_requirement != source_call_b);
+        assert(record_requirement->parent == e->requirements);
+        assert(signature_requirement->parent == e->requirements);
+        assert(record_requirement->length == 2 && signature_requirement->length == 3);
+        assert(record_requirement->storage[0] == {integer_pointer});
+        assert(record_requirement->storage[1] == {integer});
+        assert(signature_requirement->storage[0] == {integer});
+        assert(signature_requirement->storage[1] == {real});
+        assert(signature_requirement->storage[2] == {integer});
+    }}
+'''
+        generated = '#include <assert.h>\n' + backend.compile(children['run'], [])
+        self.assertEqual(generated.count('    lm_context_destroy(e);'), 1)
+        generated = generated.replace('    lm_context_destroy(e);', checks + '\n    lm_context_destroy(e);')
+        with tempfile.TemporaryDirectory(prefix='lmx-canonical-types-') as directory:
+            executable = Path(directory) / 'canonical'
+            compiled = subprocess.run(
+                ['cc', '-std=c99', '-Wall', '-Wextra', '-Wno-unused-function', '-x', 'c', '-',
+                 '-o', str(executable)], input=generated, text=True, capture_output=True, timeout=30)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            completed = subprocess.run([str(executable)], text=True, capture_output=True, timeout=30)
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+
+
+if __name__ == '__main__':
+    unittest.main()

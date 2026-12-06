@@ -1,0 +1,12 @@
+probe:
+    int: x 5
+    Seen:
+        int: before 0
+        int: after 0
+        int: graph 0
+    run:
+        int: y x
+        int: x 7
+        Seen\before := y
+        Seen\after := x
+        Seen\graph := probe\x

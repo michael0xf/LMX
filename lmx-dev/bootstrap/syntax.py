@@ -1,0 +1,594 @@
+"""Source-preserving syntax for the temporary LMX bootstrap translator.
+
+This module constructs syntax; it never executes source or resolves a name.  The
+bootstrap's supported semantic subset is checked by its consumer.  In particular,
+an unsupported valid LMX form is not silently reinterpreted as Python or C.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+import re
+from typing import Any, Iterable
+
+
+@dataclass(frozen=True)
+class Token:
+    kind: str
+    text: str
+    line: int
+    column: int
+    source: str = "<input>"
+
+
+@dataclass(frozen=True)
+class SourceComment:
+    """A retained line comment, with a UTF-8 byte offset in its document."""
+
+    text: str
+    source: str
+    line: int
+    column: int
+    offset: int
+
+
+@dataclass
+class Statement:
+    tokens: list[Token]
+    children: list["Statement"]
+    source: str
+    line: int
+    column: int
+    raw: str = ""
+    trailers: list[Token] = field(default_factory=list)
+    leading_comments: list[str] = field(default_factory=list)
+
+
+@dataclass
+class Expr:
+    kind: str
+    value: Any = None
+    args: list["Expr"] = field(default_factory=list)
+    token: Token | None = None
+
+
+class BootstrapError(Exception):
+    def __init__(self, message: str, token: Token | None = None,
+                 source: str | None = None, line: int = 1, column: int = 1):
+        self.message = message
+        self.source = source or (token.source if token else "<input>")
+        self.line = token.line if token else line
+        self.column = token.column if token else column
+        super().__init__(f"{self.source}:{self.line}:{self.column}: {message}")
+
+
+_NUMBER = re.compile(
+    r"(?:0[xX](?:[0-9a-fA-F]+(?:\.[0-9a-fA-F]*)?|\.[0-9a-fA-F]+)"
+    r"[pP][+-]?[0-9]+[fFlL]?"
+    r"|0[xX][0-9a-fA-F]+(?:[uU](?:ll|LL|[lL])?|(?:ll|LL|[lL])[uU]?)?"
+    r"|(?:(?:[0-9]+\.[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?"
+    r"|[0-9]+[eE][+-]?[0-9]+)[fFlL]?"
+    r"|[0-9]+(?:[uU](?:ll|LL|[lL])?|(?:ll|LL|[lL])[uU]?)?)"
+)
+_OPERATORS = tuple(sorted((
+    ">>=", "<<=", ":=", "::", ".:", "->", "++", "--", "**",
+    "<=", ">=", "!=", "==", "&&", "||", "<<", ">>", "+=", "-=",
+    "*=", "/=", "%=", "&=", "|=", "^=",
+    "(", ")", "[", "]", "{", "}", ":", ";", ",", "\\", ".", "@",
+    "+", "-", "*", "/", "%", "=", "<", ">", "!", "~", "&", "|", "^", "?",
+), key=len, reverse=True))
+_OPEN = {"(": ")", "[": "]", "{": "}"}
+_CLOSE = {v: k for k, v in _OPEN.items()}
+
+
+def lex(text: str, source: str = "<input>", *,
+        comments: list[SourceComment] | None = None) -> list[Token]:
+    """Return exact-spelling tokens, optionally retaining comments separately.
+
+    Both token and comment consumers use this scanner's shielding rules.  The
+    annotation consumer never searches for ``#`` in already-decoded literals.
+    """
+    result: list[Token] = []
+    pos, line, column, byte_offset = 0, 1, 1, 0
+
+    def advance(piece: str) -> None:
+        nonlocal pos, line, column, byte_offset
+        pos += len(piece)
+        byte_offset += len(piece.encode('utf-8'))
+        physical_lines = re.split(r"\r\n|\r|\n", piece)
+        if len(physical_lines) > 1:
+            line += len(physical_lines) - 1
+            column = len(physical_lines[-1]) + 1
+        else:
+            column += len(piece)
+
+    while pos < len(text):
+        ch = text[pos]
+        if ch.isspace():
+            advance("\r\n" if text.startswith("\r\n", pos) else ch)
+            continue
+        if ch == "#":
+            ending = re.search(r"[\r\n]", text[pos:])
+            end = len(text) if ending is None else pos + ending.start()
+            if comments is not None:
+                comments.append(SourceComment(text[pos:end], source, line, column, byte_offset))
+            advance(text[pos:end])
+            continue
+        start, start_line, start_column = pos, line, column
+        location = Token("op", ch, line, column, source)
+        if column == 1 and ch == '*' and re.match(r'\*{3,80}[ \t]*(?:\r\n|\r|\n|$)', text[pos:]):
+            raise BootstrapError("raw file comments are outside the bootstrap subset", location)
+        if ch == '%' and text[pos - column + 1:pos].strip(' \t') == '':
+            raise BootstrapError("disabled source with % is outside the bootstrap subset", location)
+        if ch == "\0":
+            raise BootstrapError("NUL outside a text literal", location)
+        if ch == "`":
+            end = pos + 1
+            while end < len(text):
+                if text[end] == "\0":
+                    raise BootstrapError("NUL in an exact identifier", location)
+                if text[end] == "`":
+                    if end + 1 < len(text) and text[end + 1] == "`":
+                        end += 2
+                        continue
+                    end += 1
+                    break
+                end += 1
+            else:
+                raise BootstrapError("unterminated exact identifier", location)
+            # Two backticks name the empty exact identifier, not a raw quote.
+            piece = text[start:end]
+            result.append(Token("name", piece, start_line, start_column, source))
+            advance(piece)
+            continue
+        wide = ch == "L" and pos + 1 < len(text) and text[pos + 1] in "\"'"
+        if ch in "\"'" or wide:
+            quote_pos = pos + int(wide)
+            quote = text[quote_pos]
+            if text.startswith(quote * 3, quote_pos):
+                raise BootstrapError("raw quoted text is outside the bootstrap subset", location)
+            end = quote_pos + 1
+            while end < len(text):
+                current = text[end]
+                if current == quote:
+                    end += 1
+                    break
+                if current in "\r\n":
+                    raise BootstrapError("unescaped physical newline in an ordinary literal", location)
+                if current == "\\":
+                    end += 1
+                    if end >= len(text):
+                        raise BootstrapError("unterminated escape in a literal", location)
+                    if text[end] == "\r" and end + 1 < len(text) and text[end + 1] == "\n":
+                        end += 1
+                end += 1
+            else:
+                raise BootstrapError("unterminated ordinary literal", location)
+            if end < len(text) and (text[end].isalnum() or text[end] in "_`\"'"):
+                raise BootstrapError("an ordinary literal needs a field boundary", location)
+            piece = text[start:end]
+            result.append(Token("string" if quote == '"' else "char", piece,
+                                start_line, start_column, source))
+            advance(piece)
+            continue
+        if ch.isdigit() or (ch == "." and pos + 1 < len(text) and text[pos + 1].isdigit()):
+            match = _NUMBER.match(text, pos)
+            if match is None:
+                raise BootstrapError("invalid C99 numeric literal", location)
+            piece = match.group()
+            # 1.(2) starts an operation modifier, not the floating literal 1.
+            if piece.endswith(".") and text.startswith("(", pos + len(piece)):
+                piece = piece[:-1]
+            end = pos + len(piece)
+            if end < len(text) and (text[end].isalnum() or text[end] == "_"):
+                raise BootstrapError("invalid C99 numeric literal or missing field boundary", location)
+            if re.fullmatch(r"0[0-9]+(?:[uUlL]*)", piece) and any(c in "89" for c in piece):
+                raise BootstrapError("invalid octal integer literal", location)
+            result.append(Token("number", piece, line, column, source))
+            advance(piece)
+            continue
+        if ch.isalpha() or ch == "_":
+            end = pos + 1
+            while end < len(text) and (text[end].isalnum() or text[end] == "_"):
+                end += 1
+            piece = text[pos:end]
+            result.append(Token("name", piece, line, column, source))
+            advance(piece)
+            continue
+        op = next((op for op in _OPERATORS if text.startswith(op, pos)), None)
+        if op is None:
+            raise BootstrapError(f"unsupported source character {ch!r}", location)
+        result.append(Token("op", op, line, column, source))
+        advance(op)
+    return result
+
+
+def source_comments(text: str, source: str = "<input>") -> list[SourceComment]:
+    """Collect all comments, including those without a following statement."""
+    comments: list[SourceComment] = []
+    lex(text, source, comments=comments)
+    return comments
+
+
+def _balanced(tokens: Iterable[Token], *, incomplete: bool = False) -> list[Token]:
+    opened: list[Token] = []
+    for token in tokens:
+        if token.text in _OPEN:
+            opened.append(token)
+        elif token.text in _CLOSE:
+            if not opened or opened[-1].text != _CLOSE[token.text]:
+                raise BootstrapError(f"unmatched closing {token.text!r}", token)
+            opened.pop()
+    if opened and not incomplete:
+        raise BootstrapError(f"missing {_OPEN[opened[-1].text]!r}", opened[-1])
+    return opened
+
+
+def split_top_level(tokens: list[Token], separators: set[str] | frozenset[str] = frozenset({";"})) -> list[list[Token]]:
+    """Split only at the current region; empty positions are retained."""
+    _balanced(tokens)
+    pieces: list[list[Token]] = [[]]
+    depth = 0
+    for token in tokens:
+        if depth == 0 and token.text in separators:
+            pieces.append([])
+            continue
+        pieces[-1].append(token)
+        if token.text in _OPEN:
+            depth += 1
+        elif token.text in _CLOSE:
+            depth -= 1
+    return pieces
+
+
+def _statement_head(statement: Statement) -> list[str] | None:
+    depth = 0
+    for index, token in enumerate(statement.tokens):
+        if depth == 0 and token.text == ":":
+            return [t.text for t in statement.tokens[:index]]
+        if token.text in _OPEN:
+            depth += 1
+        elif token.text in _CLOSE:
+            depth -= 1
+    return None
+
+
+def parse_source(text: str, source: str = "<input>") -> list[Statement]:
+    """Read physical levels and retain ordinary statements and their trailers.
+
+    Blank physical lines reset the document level even when later text retains
+    its old indentation. Comments alone do not close a block. Non-marker dedents
+    may decrease only one established level, as required by the source grammar.
+    """
+    tokens = lex(text, source)
+    lines = text.splitlines(keepends=True)
+    by_line: dict[int, list[Token]] = {}
+    for token in tokens:
+        by_line.setdefault(token.line, []).append(token)
+    roots: list[Statement] = []
+    levels: list[int] = []
+    lists: list[list[Statement]] = [roots]
+    last_at: dict[int, Statement] = {}
+    previous_level = 0
+    previous: Statement | None = None
+    comments: list[str] = []
+    pending: list[Token] = []
+    first_line = 0
+    first_indent = 0
+    continuation_indent: int | None = None
+    protected_until = 0
+
+    def indent_of(raw: str, number: int) -> int:
+        prefix = raw[:len(raw) - len(raw.lstrip(" \t"))]
+        if " " in prefix and "\t" in prefix:
+            raise BootstrapError("mixed spaces and tabs in indentation are outside the bootstrap subset",
+                                 source=source, line=number, column=1)
+        return len(prefix.expandtabs(8))
+
+    def level_of(indent: int, token: Token, marker: bool) -> int:
+        nonlocal levels, lists
+        if not levels:
+            levels = [indent]
+            lists = [roots]
+            return 0
+        if indent in levels:
+            level = levels.index(indent)
+            if not marker and previous is not None and previous_level - level > 1:
+                raise BootstrapError("dedent across multiple levels needs --- or end: head", token)
+            return level
+        if indent > levels[-1]:
+            if marker:
+                raise BootstrapError("an anonymous fence section is outside the bootstrap subset", token)
+            if previous is None:
+                raise BootstrapError("a deeper line has no open parent", token)
+            if _statement_head(previous) is None:
+                raise BootstrapError("a vertical anonymous field after a scalar is outside the bootstrap subset", token)
+            levels.append(indent)
+            lists.append(previous.children)
+            return len(levels) - 1
+        raise BootstrapError("dedent does not match an established indentation level", token)
+
+    for number, raw in enumerate(lines, 1):
+        physical = raw.rstrip("\r\n")
+        current = by_line.get(number, [])
+        inside_literal = number <= protected_until
+        if not physical.strip(" \t") and not inside_literal:
+            if pending:
+                opened = _balanced(pending, incomplete=True)
+                if opened:
+                    raise BootstrapError("blank physical line closes a block with a missing bracket", opened[-1])
+            levels, lists, last_at = [], [roots], {}
+            previous, previous_level = None, 0
+            comments = []
+            continue
+        if not current and not pending:
+            if physical.lstrip().startswith("#"):
+                comments.append(physical)
+            continue
+        if not current and inside_literal and number < protected_until:
+            continue
+        if not current and pending and not inside_literal:
+            continue
+        if not pending:
+            first_line = number
+            first_indent = indent_of(physical, number)
+            continuation_indent = None
+            if re.match(r"\s*\.(?:\s|\.)", physical):
+                raise BootstrapError("dotted level notation is outside the bootstrap subset", current[0])
+        elif not inside_literal:
+            now_indent = indent_of(physical, number)
+            if now_indent <= first_indent and current[0].text not in _CLOSE:
+                raise BootstrapError("a continued bounded line must be deeper than its opening line", current[0])
+            if current[0].text not in _CLOSE:
+                if continuation_indent is None:
+                    continuation_indent = now_indent
+                elif now_indent != continuation_indent:
+                    raise BootstrapError("nested vertical fields inside a bounded region are outside the bootstrap subset",
+                                         current[0])
+        pending.extend(current)
+        protected_until = max([protected_until] + [t.line + len(re.findall(r"\r\n|\r|\n", t.text))
+                                                   for t in current])
+        opened = _balanced(pending, incomplete=True)
+        if opened or number < protected_until:
+            continue
+        statement = Statement(pending, [], source, first_line, pending[0].column,
+                              "".join(lines[first_line - 1:number]), leading_comments=comments)
+        pending, comments = [], []
+        spelling = [t.text for t in statement.tokens]
+        stripped = statement.raw.strip().split("#", 1)[0].rstrip()
+        is_fence = re.fullmatch(r"-{3,80}", stripped) is not None
+        is_end = len(spelling) >= 3 and spelling[:2] == ["end", ":"]
+        level = level_of(first_indent, statement.tokens[0], is_fence or is_end)
+        if is_fence:
+            for depth in sorted(last_at, reverse=True):
+                if depth >= level:
+                    last_at[depth].trailers.extend(statement.tokens)
+                    break
+            levels, lists = levels[:level + 1], lists[:level + 1]
+            last_at = {k: v for k, v in last_at.items() if k < level}
+            previous, previous_level = None, level
+            continue
+        if is_end:
+            target = spelling[2:]
+            candidates = [(depth, node) for depth, node in last_at.items()
+                          if depth == level and _statement_head(node) == target]
+            if not candidates:
+                raise BootstrapError("end: head does not name an open Frame at this level", statement.tokens[0])
+            _, node = candidates[0]
+            node.trailers.extend(statement.tokens)
+            levels, lists = levels[:level + 1], lists[:level + 1]
+            last_at = {k: v for k, v in last_at.items() if k < level}
+            previous, previous_level = None, level
+            continue
+        levels, lists = levels[:level + 1], lists[:level + 1]
+        # A terminal at the opening head's level belongs to that Frame, not its
+        # parent's DATA. A return deeper in a body is an ordinary body field.
+        preceding = last_at.get(level)
+        terminal = spelling[:2] in (["return", ":"], ["until", ":"])
+        if terminal and preceding is not None and _statement_head(preceding) is not None:
+            head_length = len(_statement_head(preceding) or [])
+            if len(preceding.tokens) == head_length + 1:
+                preceding.children.append(statement)
+                preceding.trailers.extend(statement.tokens)
+                last_at = {k: v for k, v in last_at.items() if k < level}
+                previous, previous_level = None, level
+                continue
+        lists[level].append(statement)
+        last_at = {k: v for k, v in last_at.items() if k <= level}
+        last_at[level] = statement
+        previous, previous_level = statement, level
+    if pending:
+        _balanced(pending)
+        raise BootstrapError("unfinished source statement", pending[0])
+    return roots
+
+
+# C priorities, with '=' denoting LMX equality and ':=' assignment.
+_BINARY = {
+    ":=": (10, 10), "+=": (10, 10), "-=": (10, 10), "*=": (10, 10),
+    "/=": (10, 10), "%=": (10, 10), "<<=": (10, 10), ">>=": (10, 10),
+    "&=": (10, 10), "|=": (10, 10), "^=": (10, 10),
+    "||": (30, 31), "&&": (40, 41), "|": (50, 51), "^": (60, 61),
+    "&": (70, 71), "=": (80, 81), "==": (80, 81), "!=": (80, 81),
+    "<": (90, 91), "<=": (90, 91), ">": (90, 91), ">=": (90, 91),
+    "<<": (100, 101), ">>": (100, 101), "+": (110, 111), "-": (110, 111),
+    "*": (120, 121), "/": (120, 121), "%": (120, 121),
+}
+
+
+class _ExpressionParser:
+    def __init__(self, tokens: list[Token]):
+        self.tokens = tokens
+        self.pos = 0
+
+    def peek(self) -> Token | None:
+        return self.tokens[self.pos] if self.pos < len(self.tokens) else None
+
+    def take(self) -> Token:
+        token = self.peek()
+        if token is None:
+            origin = self.tokens[-1] if self.tokens else None
+            raise BootstrapError("expected an expression", origin)
+        self.pos += 1
+        return token
+
+    def region(self, opener: Token) -> list[Token]:
+        start = self.pos
+        opened = [opener]
+        while self.pos < len(self.tokens):
+            token = self.take()
+            if token.text in _OPEN:
+                opened.append(token)
+            elif token.text in _CLOSE:
+                if opened[-1].text != _CLOSE[token.text]:
+                    raise BootstrapError(f"unmatched closing {token.text!r}", token)
+                opened.pop()
+                if not opened:
+                    return self.tokens[start:self.pos - 1]
+        raise BootstrapError(f"missing {_OPEN[opener.text]!r}", opener)
+
+    def expression(self, minimum: int = 0) -> Expr:
+        token = self.take()
+        if token.kind in {"number", "string", "char"}:
+            left = Expr(token.kind, token.text, token=token)
+        elif token.kind == "name":
+            left = Expr("name", token.text, token=token)
+        elif token.text in {"+", "-", "!", "~", "@", "\\", "++", "--"}:
+            left = Expr("unary", token.text, [self.expression(130)], token)
+        elif token.text in {"(", "["}:
+            inner = self.region(token)
+            left = Expr("group" if token.text == "(" else "array", None,
+                        _region_fields(inner), token)
+        else:
+            raise BootstrapError(f"unsupported expression start {token.text!r}", token)
+        while (following := self.peek()) is not None:
+            op = following.text
+            if op in {"(", "[", "\\", ".", "++", "--"}:
+                if op in {"(", "["} and left.kind in {"group", "array", "call", "index"}:
+                    previous = self.tokens[self.pos - 1]
+                    attached = (previous.line == following.line and
+                                previous.column + len(previous.text) == following.column)
+                    if not attached:
+                        # Two adjacent written anonymous fields are not a call
+                        # or an index merely because their delimiters match.
+                        break
+                if 150 < minimum:
+                    break
+                self.take()
+                if op == "(":
+                    left = Expr("call", None, [left, *_actuals(self.region(following))], following)
+                elif op == "[":
+                    inner = self.region(following)
+                    if not inner:
+                        raise BootstrapError("an index needs an expression", following)
+                    left = Expr("index", None, [left, parse_expression(inner)], following)
+                elif op in {"\\", "."}:
+                    name = self.take()
+                    if name.kind != "name":
+                        raise BootstrapError("a path step needs a name", name)
+                    left = Expr("path", name.text, [left], following)
+                else:
+                    left = Expr("postfix", op, [left], following)
+                continue
+            if op == ":" and left.kind == "name":
+                if minimum > 0:
+                    break
+                self.take()
+                if left.value == "cast":
+                    opening = self.take()
+                    if opening.text != "(":
+                        raise BootstrapError("cast: expects a parenthesized TYPE", opening)
+                    type_tokens = self.region(opening)
+                    if not type_tokens:
+                        raise BootstrapError("cast: needs a TYPE", opening)
+                    left = Expr("cast", type_tokens, [self.expression(0)], left.token)
+                else:
+                    rest = self.tokens[self.pos:]
+                    self.pos = len(self.tokens)
+                    left = Expr("frame", left.value, _sequence(rest), left.token)
+                continue
+            if op == "?":
+                if 20 < minimum:
+                    break
+                self.take()
+                yes = self.expression(21)
+                colon = self.take()
+                if colon.text != ":":
+                    raise BootstrapError("conditional expression needs ':'", colon)
+                no = self.expression(20)
+                left = Expr("conditional", None, [left, yes, no], following)
+                continue
+            if op not in _BINARY:
+                break
+            lbp, rbp = _BINARY[op]
+            if lbp < minimum:
+                break
+            self.take()
+            left = Expr("binary", op, [left, self.expression(rbp)], following)
+        return left
+
+
+def _sequence(tokens: list[Token]) -> list[Expr]:
+    parser = _ExpressionParser(tokens)
+    fields: list[Expr] = []
+    expect_field = True
+    while parser.peek() is not None:
+        if parser.peek().text == ",":
+            comma = parser.take()
+            if expect_field:
+                raise BootstrapError("skipped field positions are outside the bootstrap subset", comma)
+            expect_field = True
+            continue
+        fields.append(parser.expression())
+        expect_field = False
+    return fields
+
+
+def _region_fields(tokens: list[Token]) -> list[Expr]:
+    segments = split_top_level(tokens)
+    if len(segments) == 1:
+        return _sequence(tokens)
+    if not segments[-1]:
+        segments.pop()
+    if any(not segment for segment in segments):
+        raise BootstrapError("skipped segment positions are outside the bootstrap subset",
+                             tokens[0] if tokens else None)
+    return [Expr("group", "segment", _sequence(segment), segment[0]) for segment in segments]
+
+
+def _actuals(tokens: list[Token]) -> list[Expr]:
+    if not tokens:
+        return []
+    segments = split_top_level(tokens)
+    if not segments[-1]:
+        segments.pop()
+    if any(not segment for segment in segments):
+        raise BootstrapError("skipped actual positions are outside the bootstrap subset", tokens[0])
+    actuals: list[Expr] = []
+    for segment in segments:
+        if len(segment) >= 2 and segment[0].kind == "name" and segment[1].text == ":=":
+            # A comma does not close a short named-actual form.
+            if len(split_top_level(segment[2:], {","})) > 1:
+                raise BootstrapError("comma does not close a named actual; use ';' between actuals", segment[1])
+            value = parse_expression(segment[2:])
+            actuals.append(Expr("named", segment[0].text, [value], segment[0]))
+        else:
+            fields = _sequence(segment)
+            if len(segments) > 1 and len(fields) != 1:
+                raise BootstrapError("a multi-field semicolon actual segment is outside the bootstrap subset", segment[0])
+            if any(item.kind == "binary" and item.value == ":=" for item in fields):
+                raise BootstrapError("a named actual needs its own ';'-terminated field", segment[0])
+            actuals.extend(fields)
+    return actuals
+
+
+def parse_expression(tokens: list[Token]) -> Expr:
+    """Parse one expression completely, preserving explicit group boundaries."""
+    if not tokens:
+        raise BootstrapError("expected an expression")
+    _balanced(tokens)
+    parser = _ExpressionParser(tokens)
+    expression = parser.expression()
+    if parser.peek() is not None:
+        raise BootstrapError(f"unexpected token {parser.peek().text!r} after expression", parser.peek())
+    return expression

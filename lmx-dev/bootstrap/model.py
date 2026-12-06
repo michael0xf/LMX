@@ -1,0 +1,548 @@
+"""Names and declared types for the temporary LMX-to-C bootstrap.
+
+Analysis preserves source statements and their order.  It does not evaluate an
+initializer, call an LMX method, or expand a source receiver into another graph.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+import re
+from typing import Any
+
+from syntax import BootstrapError, Expr, Statement, Token, parse_expression, parse_source
+
+
+@dataclass(frozen=True)
+class Type:
+    kind: str
+    name: str = ""
+    target: Type | Scope | None = None
+    extent: tuple[int | None, ...] = ()
+
+
+@dataclass(eq=False)
+class Scope:
+    name: str
+    parent: Scope | None
+    node: Statement
+    path: tuple[str, ...]
+    children: dict[str, Scope] = field(default_factory=dict)
+    fields: dict[str, Field] = field(default_factory=dict)
+    result: Type | None = None
+    is_method: bool = False
+    index: int = 0
+    statements: list[Statement] = field(default_factory=list)
+    signatures: dict[str, Signature] = field(default_factory=dict)
+    program: Program | None = field(default=None, repr=False)
+
+
+@dataclass(eq=False)
+class Field:
+    name: str
+    type: Type
+    init: Expr | None
+    scope: Scope
+    node: Statement
+    index: int
+
+
+@dataclass(eq=False)
+class Signature:
+    name: str
+    data: Scope
+    scope: Scope
+    node: Statement | None = None
+
+
+@dataclass
+class Program:
+    files: list[str] = field(default_factory=list)
+    roots: list[Scope] = field(default_factory=list)
+    scopes: list[Scope] = field(default_factory=list)
+    methods: list[Scope] = field(default_factory=list)
+    includes: list[str] = field(default_factory=list)
+    signatures: dict[str, Signature] = field(default_factory=dict)
+    by_node: dict[int, Scope] = field(default_factory=dict)
+    fields_by_node: dict[int, Field] = field(default_factory=dict)
+    source_statements: dict[str, list[Statement]] = field(default_factory=dict)
+    source_texts: dict[str, str] = field(default_factory=dict)
+
+
+SCALARS = frozenset({
+    "bool", "char", "schar", "uchar", "byte", "sbyte", "short", "ushort",
+    "int", "uint", "long", "ulong", "longlong", "ulonglong", "float", "double",
+    "ldouble", "size_t", "ssize_t", "ptrdiff_t", "intptr_t", "uintptr_t", "wchar_t",
+    "int8_t", "uint8_t", "int16_t", "uint16_t", "int32_t", "uint32_t", "int64_t", "uint64_t",
+})
+UNSUPPORTED_RECEIVERS = frozenset({
+    "fn", "sub", "fncall", "test", "satisfies", "copy", "merge", "import", "throw", "catch",
+    "dynamic", "required", "private", "print", "for", "switch", "try", "finally", "prefix", "infix",
+    "predef", "const", "immutable",
+})
+CONTROL = frozenset({"if", "else", "while", "return", "break", "continue"})
+
+
+def _name(token: Token) -> str:
+    if token.kind != "name":
+        raise BootstrapError("expected an identifier", token)
+    # Exact identifiers keep their spelling, including the enclosing backticks.
+    return token.text
+
+
+def _declared_name(token: Token) -> str:
+    name = _name(token)
+    if name in ("node", "length"):
+        raise BootstrapError(f"{name} is a language name and cannot be rebound", token)
+    return name
+
+
+def _token(scope: Scope) -> Token:
+    return scope.node.tokens[0]
+
+
+def _top_index(tokens: list[Token], spelling: str) -> int | None:
+    depth = 0
+    for i, token in enumerate(tokens):
+        if token.text in ("(", "[", "{"):
+            depth += 1
+        elif token.text in (")", "]", "}"):
+            depth -= 1
+        elif depth == 0 and token.text == spelling:
+            return i
+    return None
+
+
+def _path_parts(tokens: list[Token]) -> list[str]:
+    if tokens and tokens[0].text == "@":
+        tokens = tokens[1:]
+    if not tokens:
+        raise BootstrapError("expected a declared path")
+    names: list[str] = []
+    for i, token in enumerate(tokens):
+        if i % 2 == 0:
+            names.append(_name(token))
+        elif token.text != "\\":
+            raise BootstrapError("expected a Structure path", token)
+    if len(tokens) % 2 == 0:
+        raise BootstrapError("unfinished Structure path", tokens[-1])
+    return names
+
+
+def _member(scope: Scope, name: str) -> Scope | Field | Signature | None:
+    return scope.fields.get(name) or scope.children.get(name) or scope.signatures.get(name)
+
+
+def _record_scope(type_: Type) -> Scope | None:
+    while type_.kind in ("pointer", "array") and isinstance(type_.target, Type):
+        type_ = type_.target
+    return type_.target if type_.kind == "record" and isinstance(type_.target, Scope) else None
+
+
+def resolve(scope: Scope, pathstr: str, program: Program | None = None,
+            token: Token | None = None) -> Scope | Field | Signature:
+    """Resolve a name and explicit path without evaluating a source expression.
+
+    With an occurrence token, the first segment obeys lexical visibility.
+    DATA is complete before its CODE executes, including later siblings; CODE
+    locals still appear only from their reached declaration. A direct DATA
+    occurrence retains its written source position. A future local does not
+    hide an already visible outer declaration.
+    Subsequent explicit graph-path segments can select later source records.
+    Structural inventory passes may omit the token to inspect complete DATA.
+    Closed input packages in other files have no fabricated filename order.
+    """
+    program = program or scope.program
+    parts = _split_path(pathstr)
+    if not parts or any(not p for p in parts):
+        raise BootstrapError(f"invalid declared path {pathstr!r}", _token(scope))
+    current: Scope | Field | Signature | None = None
+    ancestor: Scope | None = scope
+    while ancestor is not None:
+        current = _member(ancestor, parts[0])
+        if (current is not None and token is not None
+                and (not scope.is_method or ancestor.is_method)):
+            declaration_node = current.node
+            if (declaration_node is not None
+                    and declaration_node.source == token.source
+                    and (declaration_node.line, declaration_node.column) > (token.line, token.column)):
+                current = None
+        if current is None and ancestor.name == parts[0]:
+            current = ancestor
+        if current is not None:
+            break
+        ancestor = ancestor.parent
+    if current is None and program is not None:
+        current = next((root for root in program.roots if root.name == parts[0]), None)
+    if current is None:
+        raise BootstrapError(f"unknown name {parts[0]!r}", _token(scope))
+    for part in parts[1:]:
+        if isinstance(current, Field):
+            owner = _record_scope(current.type)
+        elif isinstance(current, Signature):
+            owner = current.data
+        else:
+            owner = current
+        if owner is None:
+            raise BootstrapError(f"{part!r} is not a field of {pathstr!r}", _token(scope))
+        current = _member(owner, part)
+        if current is None:
+            raise BootstrapError(f"unknown field {part!r} in {pathstr!r}", _token(scope))
+    return current
+
+
+def _split_path(pathstr: str) -> list[str]:
+    parts: list[str] = []
+    start, pos, quoted = 0, 0, False
+    while pos < len(pathstr):
+        char = pathstr[pos]
+        if char == "`":
+            if quoted and pos + 1 < len(pathstr) and pathstr[pos + 1] == "`":
+                pos += 2
+                continue
+            quoted = not quoted
+        elif char == "\\" and not quoted:
+            parts.append(pathstr[start:pos])
+            start = pos + 1
+        pos += 1
+    if quoted:
+        raise BootstrapError("unfinished exact identifier in a path")
+    parts.append(pathstr[start:])
+    return parts
+
+
+def _integer(token: Token) -> int:
+    text = re.sub(r"[uUlL]+$", "", token.text)
+    if token.kind != "number" or not re.fullmatch(r"(?:0[xX][0-9a-fA-F]+|[0-9]+)", text):
+        raise BootstrapError("bootstrap TYPE dimensions must be integer literals", token)
+    if text.lower().startswith("0x"):
+        return int(text, 16)
+    if len(text) > 1 and text.startswith("0"):
+        return int(text, 8)
+    return int(text)
+
+
+def parse_type(tokens: list[Token], scope: Scope, program: Program | None = None) -> Type:
+    """Read one prefix TYPE; dynamic extents are represented by None."""
+    program = program or scope.program
+    if not tokens:
+        raise BootstrapError("empty TYPE", _token(scope))
+
+    def matching(start: int, opening: str, closing: str) -> int:
+        depth = 0
+        for j in range(start, len(tokens)):
+            if tokens[j].text == opening:
+                depth += 1
+            elif tokens[j].text == closing:
+                depth -= 1
+                if depth == 0:
+                    return j
+        raise BootstrapError(f"unfinished TYPE {opening}", tokens[start])
+
+    def read(start: int) -> tuple[Type, int]:
+        if start >= len(tokens):
+            raise BootstrapError("missing target TYPE", tokens[-1])
+        token = tokens[start]
+        if token.text == "@":
+            pos, rank = start + 1, 1
+            if pos < len(tokens) and tokens[pos].text == "(":
+                end = matching(pos, "(", ")")
+                if end != pos + 2:
+                    raise BootstrapError("pointer depth needs one integer literal", tokens[pos])
+                rank = _integer(tokens[pos + 1])
+                if rank < 1:
+                    raise BootstrapError("pointer depth must be positive", tokens[pos + 1])
+                pos = end + 1
+            target, pos = (Type("void", "void"), pos) if pos == len(tokens) else read(pos)
+            for _ in range(rank):
+                target = Type("pointer", "@", target)
+            return target, pos
+        if token.text == "[":
+            pos = start
+            extents: list[int | None] = []
+            while pos < len(tokens) and tokens[pos].text == "[":
+                end = matching(pos, "[", "]")
+                if end == pos + 1:
+                    axis: list[int | None] = [None]
+                elif end == pos + 2:
+                    axis = [_integer(tokens[pos + 1])]
+                else:
+                    raise BootstrapError("Array axis needs one integer literal or []", tokens[pos])
+                pos = end + 1
+                if axis == [None] and pos < len(tokens) and tokens[pos].text == "(":
+                    end = matching(pos, "(", ")")
+                    contents = tokens[pos + 1:end]
+                    if len(contents) == 1:
+                        rank = _integer(contents[0])
+                        if rank < 1:
+                            raise BootstrapError("Array rank must be positive", contents[0])
+                        axis = [None] * rank
+                    elif len(contents) >= 2 and contents[0].text == "[" and contents[-1].text == "]":
+                        axis = [_integer(t) for t in contents[1:-1] if t.text not in (";", ",")]
+                        if not axis:
+                            raise BootstrapError("Array shape cannot be empty", contents[0])
+                    else:
+                        raise BootstrapError("unsupported Array TYPE shape", tokens[pos])
+                    pos = end + 1
+                extents.extend(axis)
+            target, pos = read(pos)
+            return Type("array", "[]", target, tuple(extents)), pos
+        if token.text == "(":
+            end = matching(start, "(", ")")
+            inner = parse_type(tokens[start + 1:end], scope, program)
+            return inner, end + 1
+        if token.kind != "name":
+            raise BootstrapError("expected a TYPE", token)
+        pos = start + 1
+        path_tokens = [token]
+        while pos + 1 < len(tokens) and tokens[pos].text in ("\\", ".") and tokens[pos + 1].kind == "name":
+            path_tokens.extend(tokens[pos:pos + 2])
+            pos += 2
+        name = "".join(t.text for t in path_tokens)
+        if len(path_tokens) == 1 and name == "void":
+            return Type("void", "void"), pos
+        if len(path_tokens) == 1 and name in SCALARS:
+            return Type("scalar", name), pos
+        if len(path_tokens) >= 3 and path_tokens[0].text == "c" and path_tokens[1].text == ".":
+            if len(path_tokens) != 3:
+                raise BootstrapError("a C TYPE must name one C identifier", token)
+            return Type("c", _name(path_tokens[2])), pos
+        if any(t.text == "." for t in path_tokens):
+            raise BootstrapError("declared TYPE paths use a backslash", token)
+        target = resolve(scope, "\\".join(_path_parts(path_tokens)), program)
+        if isinstance(target, Signature):
+            return Type("signature", target.name, target.data), pos
+        if isinstance(target, Scope):
+            return Type("record", "\\".join(target.path), target), pos
+        raise BootstrapError(f"{name!r} names a value, not a TYPE", token)
+
+    result, consumed = read(0)
+    if consumed != len(tokens):
+        raise BootstrapError("unexpected tokens after TYPE", tokens[consumed])
+    return result
+
+
+def method_parameters(method: Scope) -> list[Field]:
+    return list(method.parent.fields.values()) if method.parent is not None else []
+
+
+def _reject_receiver(stmt: Statement) -> None:
+    colon = _top_index(stmt.tokens, ":")
+    if colon == 1 and stmt.tokens[0].text in UNSUPPORTED_RECEIVERS:
+        raise BootstrapError(f"{stmt.tokens[0].text} is outside the bootstrap subset", stmt.tokens[0])
+
+
+def _structure_name(stmt: Statement) -> str | None:
+    if len(stmt.tokens) == 2 and stmt.tokens[0].kind == "name" and stmt.tokens[1].text == ":":
+        if stmt.tokens[0].text not in CONTROL:
+            return _name(stmt.tokens[0])
+    return None
+
+
+def _collect(stmt: Statement, parent: Scope | None, index: int, program: Program) -> Scope:
+    _reject_receiver(stmt)
+    name = _structure_name(stmt)
+    if name is None:
+        raise BootstrapError("expected a package or named Structure", stmt.tokens[0])
+    _declared_name(stmt.tokens[0])
+    path = (name,) if parent is None else parent.path + (name,)
+    scope = Scope(name, parent, stmt, path, index=index, statements=stmt.children, program=program)
+    program.scopes.append(scope)
+    program.by_node[id(stmt)] = scope
+    if parent is not None:
+        if name in parent.children:
+            raise BootstrapError(f"duplicate declaration {name!r}", stmt.tokens[0])
+        parent.children[name] = scope
+    for ordinal, child in enumerate(stmt.children):
+        _reject_receiver(child)
+        if _structure_name(child) is not None:
+            _collect(child, scope, ordinal, program)
+    return scope
+
+
+def declaration(stmt: Statement, scope: Scope, program: Program | None = None,
+                index: int = 0) -> Field | None:
+    """Return a typed declaration, or None for a non-declaration statement."""
+    colon = _top_index(stmt.tokens, ":")
+    if colon is None or colon == 0:
+        return None
+    if colon == 1 and stmt.tokens[0].text in CONTROL:
+        return None
+    if _structure_name(stmt) is not None:
+        return None
+    type_ = parse_type(stmt.tokens[:colon], scope, program)
+    tail = stmt.tokens[colon + 1:]
+    if not tail:
+        raise BootstrapError("a typed declaration needs a name", stmt.tokens[colon])
+    name = _declared_name(tail[0])
+    if stmt.children:
+        raise BootstrapError("a nested declaration body is outside the bootstrap subset", stmt.tokens[0])
+    init = parse_expression(tail[1:]) if len(tail) > 1 else None
+    return Field(name, type_, init, scope, stmt, index)
+
+
+def _expr_path(expr: Expr) -> str | None:
+    if expr.kind == "name":
+        return _name(expr.token) if expr.token is not None else str(expr.value)
+    if expr.kind == "path" and expr.args and expr.token is not None and expr.token.text == "\\":
+        base = _expr_path(expr.args[0])
+        return base + "\\" + str(expr.value) if base is not None else None
+    if expr.kind == "unary" and expr.value == "@" and expr.args:
+        return _expr_path(expr.args[0])
+    return None
+
+
+def _mark_calls(expr: Expr, scope: Scope) -> None:
+    if expr.kind == "call" and expr.args:
+        path = _expr_path(expr.args[0])
+        if path is not None:
+            try:
+                target = resolve(scope, path)
+            except BootstrapError:
+                if path in UNSUPPORTED_RECEIVERS:
+                    raise BootstrapError(f"{path} is outside the bootstrap subset", expr.token)
+            else:
+                if isinstance(target, Scope):
+                    target.is_method = True
+    for arg in expr.args:
+        _mark_calls(arg, scope)
+
+
+def _validate_block(statements: list[Statement], scope: Scope, program: Program,
+                    *, direct: bool) -> None:
+    declarations: set[str] = set()
+    for index, stmt in enumerate(statements):
+        _reject_receiver(stmt)
+        if id(stmt) in program.by_node or _top_index(stmt.tokens, "::") is not None:
+            continue
+        colon = _top_index(stmt.tokens, ":")
+        head = stmt.tokens[0].text if stmt.tokens else ""
+        if colon == 1 and head == "return":
+            if not scope.is_method:
+                continue
+            expr = parse_expression(stmt.tokens[2:]) if len(stmt.tokens) > 2 else None
+        elif colon == 1 and head in ("if", "while", "else"):
+            condition = stmt.tokens[2:]
+            if head == "else" and condition:
+                raise BootstrapError("else takes a block, not an argument", condition[0])
+            expr = parse_expression(condition) if condition else None
+            if head != "else" and expr is None:
+                raise BootstrapError(f"{head} needs a condition", stmt.tokens[0])
+        elif colon is not None:
+            item = program.fields_by_node.get(id(stmt)) or declaration(stmt, scope, program, index)
+            if item is None:
+                raise BootstrapError("unsupported statement receiver", stmt.tokens[0])
+            if item.name in declarations:
+                raise BootstrapError(f"duplicate declaration {item.name!r}", stmt.tokens[0])
+            declarations.add(item.name)
+            program.fields_by_node[id(stmt)] = item
+            expr = item.init
+        else:
+            expr = parse_expression(stmt.tokens)
+        if expr is not None:
+            _mark_calls(expr, scope)
+        if stmt.children:
+            _validate_block(stmt.children, scope, program, direct=False)
+
+
+def analyze(sources: list[tuple[str, str]]) -> Program:
+    program = Program()
+    roots_by_name: dict[str, Scope] = {}
+    for path, text in sources:
+        path = str(path)
+        if path in program.source_texts:
+            raise BootstrapError(f"duplicate source input {path!r}", source=path)
+        program.files.append(path)
+        program.source_texts[path] = text
+        statements = parse_source(text, path)
+        program.source_statements[path] = statements
+        roots: list[Scope] = []
+        for index, stmt in enumerate(statements):
+            if len(stmt.tokens) >= 2 and stmt.tokens[0].text == "include" and stmt.tokens[1].text == ":":
+                if roots or stmt.children or len(stmt.tokens) != 3 or stmt.tokens[2].kind != "string":
+                    raise BootstrapError("include needs one header literal above the package", stmt.tokens[0])
+                literal = stmt.tokens[2].text
+                if not literal.startswith('"') or "\\" in literal:
+                    raise BootstrapError("include needs a plain header literal", stmt.tokens[2])
+                header = literal[1:-1]
+                if not header or any(ch in header for ch in ('\n', '\r', '"', '\0')):
+                    raise BootstrapError("invalid header name", stmt.tokens[2])
+                if header not in program.includes:
+                    program.includes.append(header)
+                continue
+            root = _collect(stmt, None, index, program)
+            if root.name in roots_by_name:
+                raise BootstrapError(f"duplicate package {root.name!r}", stmt.tokens[0])
+            roots_by_name[root.name] = root
+            roots.append(root)
+            program.roots.append(root)
+        if len(roots) != 1:
+            raise BootstrapError("each bootstrap input needs one top-level package Structure", source=path)
+
+    # Signatures refer to already collected scopes, including a later package.
+    for scope in program.scopes:
+        for stmt in scope.statements:
+            sep = _top_index(stmt.tokens, "::")
+            if sep is None:
+                continue
+            if sep != 1 or stmt.children:
+                raise BootstrapError("a signature needs Name :: DATA", stmt.tokens[0])
+            name = _declared_name(stmt.tokens[0])
+            if _member(scope, name) is not None:
+                raise BootstrapError(f"duplicate declaration {name!r}", stmt.tokens[0])
+            target = resolve(scope, "\\".join(_path_parts(stmt.tokens[sep + 1:])), program)
+            if not isinstance(target, Scope):
+                raise BootstrapError("signature DATA must name a Structure", stmt.tokens[sep])
+            signature = Signature(name, target, scope, stmt)
+            scope.signatures[name] = signature
+            program.signatures["\\".join(scope.path + (name,))] = signature
+
+    for scope in program.scopes:
+        for index, stmt in enumerate(scope.statements):
+            if id(stmt) in program.by_node or _top_index(stmt.tokens, "::") is not None:
+                continue
+            colon = _top_index(stmt.tokens, ":")
+            head = stmt.tokens[0].text
+            if colon == 1 and head == "return":
+                try:
+                    result = parse_type(stmt.tokens[2:], scope, program)
+                except BootstrapError:
+                    scope.is_method = True
+                else:
+                    if scope.result is not None:
+                        raise BootstrapError("duplicate return declaration", stmt.tokens[0])
+                    scope.result = result
+                continue
+            if colon == 1 and head in CONTROL:
+                scope.is_method = True
+                continue
+            item = declaration(stmt, scope, program, index)
+            if item is None:
+                scope.is_method = True
+                continue
+            if _member(scope, item.name) is not None:
+                raise BootstrapError(f"duplicate declaration {item.name!r}", stmt.tokens[0])
+            scope.fields[item.name] = item
+            program.fields_by_node[id(stmt)] = item
+
+    for scope in program.scopes:
+        _validate_block(scope.statements, scope, program, direct=True)
+        for item in scope.fields.values():
+            if item.type.kind == "pointer" and isinstance(item.type.target, Type) and item.type.target.kind == "signature" and item.init is not None:
+                path = _expr_path(item.init)
+                if path is not None:
+                    target = resolve(scope, path)
+                    if isinstance(target, Scope):
+                        target.is_method = True
+
+    for scope in program.scopes:
+        if scope.is_method:
+            if scope.children or scope.signatures:
+                raise BootstrapError("a method body cannot declare nested methods or signatures in the bootstrap subset", _token(scope))
+            # A return inside CODE is executable, never this body's result contract.
+            scope.result = None
+            program.methods.append(scope)
+    for signature in program.signatures.values():
+        if signature.data.is_method:
+            raise BootstrapError("a signature must describe DATA, not a method body", _token(signature.data))
+    return program

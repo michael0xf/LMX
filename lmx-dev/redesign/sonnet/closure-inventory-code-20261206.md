@@ -348,7 +348,7 @@ mention a trailer together with return, end or a tail cutter. The decision lines
   14339 "A lone `return:` is the method trailer, not a body statement"; the T7 host return as the signature
   frame's trailer at 14029, 17313, 18172.
 - `l2_frontend_core.lm2:1526` (a trailer in a throwing callable), `4860`, `15650`, `15657`
-  (`lm_compiler_mad_trailer_return`); `10630`, `10674`, `10849` (walks of `trailerody`); `l2_frontend_coords.lm2:1788`.
+  (`lm_compiler_mad_trailer_return`); `10630`, `10674`, `10849` (walks of `trailer\body`); `l2_frontend_coords.lm2:1788`.
 
 ### 4.5 Parser tests of the author (`tests/parser/current/`)
 

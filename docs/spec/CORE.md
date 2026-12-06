@@ -33,11 +33,15 @@ runtime implementation are recorded separately in [REVIEW_NOTES.md](REVIEW_NOTES
 ## 0. The kernel is written from scratch (design of 2026-12-06)
 
 By the author's order of 6 December 2026 the kernel is written anew, in a new source tree, directly in the
-current semantics. The former kernel is not repaired and is not a model of structure. It is source material: its
-working algorithms are carried over section by section, and every carried section is rewritten by the rules of the
-[coding instruction](L2_L3_CODING_INSTRUCTION.md#from-c-scheme). The reasons, the bootstrap and the decisions that
-wait for the author are in the [redesign project](../../design/redesign.md). The order of work is the
-[work plan](../../work_plan.md).
+current semantics. The former kernel is not repaired in place. All of its code is carried over, section by
+section, with the changes that make the current semantics hold at once: no definitions of functions or
+procedures, no hidden part such as a second graph, one arena stream of `{type value}` records. Every carried
+section is rewritten by the rules of the [coding instruction](L2_L3_CODING_INSTRUCTION.md#from-c-scheme).
+
+This design changes no rule of the language. Every document of the project applies to the new line as it is,
+and so does the service `lmx-dev`: the rules are looked up through its MCP server and the checks go through it.
+The reasons, the bootstrap and the decisions that wait for the author are in the
+[redesign project](../../design/redesign.md). The order of work is the [work plan](../../work_plan.md).
 
 The first build of the new kernel is already valid. It may be incomplete, and it is completed and extended by the
 plan, but nothing in it has to be redone. This section fixes what "valid" means. Sections 1–10 are the contracts
@@ -68,8 +72,9 @@ conditions in its first build; they are checked by facts ([§0.7](#first-build))
 ### 0.2 What the new kernel never contains
 
 The [audit of former representations](kernel-implementation.en.md#audit) lists the carriers below. In the former
-kernel they were to be removed. In the new kernel they are never written. A section of former code that exists
-only to serve one of them is dropped, not carried over.
+kernel they were to be removed. In the new kernel they are never written. Only the carrier itself is not carried
+over: the code that worked through it is carried onto the mechanism that replaces it
+([replacements](L2_L3_CODING_INSTRUCTION.md#carrier-replacements)).
 
 - Numeric identifier codes and tables of name or port codes used as identity.
 - Operation codes and generated selectors that form a second program.
@@ -109,8 +114,9 @@ seed/                   the tracked C snapshot that starts a self-build on a cle
 - Every file of `src/` passes the form gate at every commit.
 - The former trees (`selfbuild/`, the overlay layers under `dev/`, `l1src/`, `l2src/`, `lm1/`) are read-only
   source material. They are removed when the first build is accepted.
-- The service `lmx-dev` (rule lookup and coordinated checks, `tools/lmx_dev`) and the directory `lmx-dev/` are
-  different things.
+- The service `lmx-dev` (`tools/lmx_dev`: the MCP server for rule lookup, the compiler window and coordinated
+  checks) serves the new line as it served the former one. The directory `lmx-dev/` is a different thing with
+  the same name.
 
 <a id="components"></a>
 ### 0.4 Components

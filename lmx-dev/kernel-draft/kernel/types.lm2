@@ -170,9 +170,8 @@ Types:
             @: own_address arena
             int: zero 0
             roots\canonical := (cast: (@@) Records\request\write(arena; pointer; c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value); @own_address))
-            roots\gate := (cast: (@int) Records\request\write(arena; integer; c.sizeof(int); c.offsetof(c.KernelIntAlignment; value); @zero))
             roots\opened := (cast: (@int) Records\request\write(arena; integer; c.sizeof(int); c.offsetof(c.KernelIntAlignment; value); @zero))
-            if: roots\canonical = 0 || roots\gate = 0 || roots\opened = 0
+            if: roots\canonical = 0 || roots\opened = 0
                 return: 0
             @c.lmx: axes (cast: (@c.lmx) Records\request\write(arena; structure; c.sizeof(c.lmx); c.offsetof(c.lmx_alignment; value); 0))
             @byte: axis_slots Arena\request\allocate(arena; c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value))
@@ -431,12 +430,8 @@ Types:
             @c.KernelArena: canonical context\canonical(arena)
             if: canonical = 0
                 return: 0
-            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) canonical\root\storage)
-            Gate\place\enter(roots\gate)
-            @c.lmx: result locked\intern(canonical)
-            Gate\place\leave(roots\gate)
-            return: result
-        locked:
+            return: rows\intern(canonical)
+        rows:
             @c.KernelArena: canonical
             return: @c.lmx
             intern:

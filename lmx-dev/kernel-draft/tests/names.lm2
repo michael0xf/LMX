@@ -47,7 +47,7 @@ NamesCheck:
             return: 14
         @c.KernelRootFields: original (cast: (@c.KernelRootFields) arena\root\storage)
         @c.KernelRootFields: child_state (cast: (@c.KernelRootFields) child_arena\root\storage)
-        if: Types\context\canonical(child_arena) != arena || original\gate != child_state\gate || original\type_rows != child_state\type_rows || original\names != child_state\names
+        if: Types\context\canonical(child_arena) != arena || original\type_rows != child_state\type_rows || original\names != child_state\names
             return: 26
         if: original\slot_names = child_state\slot_names || original\declarations = child_state\declarations || original\owner = child_state\owner || original\thread = child_state\thread
             return: 27
@@ -73,7 +73,7 @@ NamesCheck:
             return: 24
         Arena\owner\release(another)
         Arena\owner\release(child_arena)
-        if: first\length != 5U || c.memcmp(first\storage; "alpha"; 5U) != 0 || \original\gate != 0
+        if: first\length != 5U || c.memcmp(first\storage; "alpha"; 5U) != 0
             return: 21
         Arena\owner\release(arena)
         return: 0

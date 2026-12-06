@@ -29,7 +29,7 @@
 | Компоненты | Написанный механизм |
 | --- | --- |
 | `layout`, `arena`, `records` | Именованные физические views из LMX-фактов, стабильные чанки, один writer/restorer, TypeRef перед value, Header и настоящие slots. |
-| `types`, `gate` | Конечное начальное связывание 13 первичных описаний; family как адрес первичного описания; pointer/Array/uninit interning и защищённый общий canonical context. |
+| `types` | Конечное начальное связывание 13 первичных описаний; family как адрес первичного описания; pointer/Array/uninit interning общего canonical context без блокировок: затвора в ядре нет. |
 | `names`, `graph`, `tables`, `arrays` | Канонические имена, slot → name и Structure → declaration-slot, native/comment associations, плотные scalar/pointer Arrays, оси, reserve/resize и assignment. |
 | `message`, `thread`, `child`, `schedule`, `turn` | Четыре поля Message, полный префикс Thread, единственный children Array, prepared publication, ход, расписание, stop/deadline и общий parent handshake. |
 | `post`, `thread_mail`, `service`, `deliver` | Inbox/outbox/staged, target/donor pair, monitor/snapshot/cursor, selective receive, стабильный реестр и доставка через произвольный Thread. |

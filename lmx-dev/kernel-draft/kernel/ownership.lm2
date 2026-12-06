@@ -44,10 +44,6 @@ Ownership:
             int: admission preflight()
             if: admission != status\ok
                 return: admission
-            @c.KernelArena: canonical Types\context\canonical(destination)
-            @c.KernelRootFields: context (cast: (@c.KernelRootFields) canonical\root\storage)
-            @int: gate context\gate
-            Gate\place\enter(gate)
             @c.KernelRootFields: into (cast: (@c.KernelRootFields) destination\root\storage)
             @c.KernelRootFields: from (cast: (@c.KernelRootFields) source\root\storage)
             chains\append(into\slot_names; from\slot_names)
@@ -78,7 +74,6 @@ Ownership:
             source\last := 0
             source\root := 0
             source\ready := 0
-            Gate\place\leave(gate)
             return: status\ok
     chains:
         @@: destination

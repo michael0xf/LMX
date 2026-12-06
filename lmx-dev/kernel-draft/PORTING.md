@@ -70,7 +70,7 @@ source-перевод, одна сборка GCC с AddressSanitizer/UndefinedBe
 | Донор выбран по старому `selfbuild/` | Эффективный donor с полной цепочкой слоёв и точными blob/SHA каждого модуля | Включать новые участки по этой описи, сверяя их потребителей. |
 | Backing был отдельной записью `native-buffer` | Storage — сырые выровненные байты значения своей Structure/Array. TypeRef стоит перед основной записью. | `Collection` сохраняет storage вместе с основной записью; остальные виды dense elements требуют расширения walker. |
 | Под именем Message стояла модель владения ареной | Message имеет ровно четыре поля; Thread сохраняет этот префикс и собственные механизмы. Надзор задают `parent` и единственный `children`. | Функциональные проверки всей матрицы Thread ниже. |
-| Общий TYPE/name context не был защищён | Интернирование TYPE и строки проходит через общий Gate канонической арены; опубликованные описания неизменяемы. | Проверка нескольких потоков ОС, публикации чанков и lifetime канонического владельца. |
+| Общий TYPE/name context не был защищён | Затвора нет: интернирование TYPE и строки идёт без блокировки; опубликованные описания неизменяемы, а как создаётся новое общее описание после старта потоков, решает автор (Б1). | Проверка нескольких потоков ОС, публикации чанков и lifetime канонического владельца. |
 | Семейство TYPE было строковым кодом | `family` хранит адрес первичного описания; сравнение выполняется по адресу. | Полные требования и модели пока расширяют этот договор. |
 | Корень и таблицы выбирались числами | `KernelRootFields`, `KernelTypeFields` и записи таблиц имеют имена полей; native/comment — отдельные методы общего DATA. | Числа остаются индексами пользовательских последовательностей и размерами, а не кодами таблиц. |
 
@@ -94,7 +94,7 @@ source-перевод, одна сборка GCC с AddressSanitizer/UndefinedBe
 | `lmx_graph_lmx`, `lmx_graph_get`, `lmx_graph_put`, `lmx_arena_refs_open_profiled` | `Records\header\create`, `Records\slot\address`, `Graph\shape\create`, `Graph\slot\put` | Плоский заголовок `parent/length/storage`; настоящий слот хранит адрес значения. | Единственный source builder, все written Frames/комментарии, codec. |
 | `lmx_types_fixed_description`, `lmx_types_bootstrap_references` | `Types\arena\start`, `Types\seed\build` | Конечное связывание обычных описаний; публикация корня после подготовки. | Полный набор исходных C-дверей и примитивов. |
 | `lmx_types_ref_intern`, `lmx_types_pointer_of`, `lmx_types_array_of` | `Types\composition\intern`, `Types\target`, `Types\array` | Канонический адрес полного поддерживаемого требования, сохранение написанных осей. | Модели, signatures, qualification, `satisfies`, conversion table. |
-| `lmx_types_enter`, `lmx_types_leave` | `Gate\place\enter`, `Gate\place\leave` | Сериализация общего изменяемого TYPE/name context. | Масштабируемый индекс; lifetime строк над локальными моделями. |
+| `lmx_types_enter`, `lmx_types_leave` | нет: затвор снят | Прежняя сериализация общего TYPE/name context не переносится (никаких блокировок в аренах). | Масштабируемый индекс; lifetime строк над локальными моделями. |
 | `lmx_graph_intern_find`, `lmx_graph_intern_in` | `Names\text\intern` | Один адрес равного написания процесса; обычный Array<char>. | Полный словарь операторов и индекс. |
 | `lmx_graph_name_address`, `lmx_graph_name_of`, `lmx_source_name_publish` | `Names\binding\bind`, `Names\slot\lookup` | Ключ — адрес слота; публикация после подготовки; collector удаляет ключи из освобождаемого чанка. | Полный input/output boundary и более точная граница живого ключа внутри чанка. |
 | Норма Structure → declaration-slot | `Names\structure_slot\register`, `Names\structure\find` | Второй alias не заменяет собственное объявление структуры; collector сохраняет raw storage слота. | Подключение source builder. |
@@ -279,7 +279,7 @@ Source-to-copy map физического переноса также не за�
 Локальная классификация владельца и канонические TYPE имеют свои пути. Graph slot/copy,
 Array assign/resize/reserve и новые name/declaration записи проверяют уже допущенную
 неизменяемость, включая адреса внутри backing. Производный native CODE cache остаётся
-отдельной изменяемой таблицей; его body читается как снимок под Gate.
+отдельной изменяемой таблицей; его body читается как снимок, без затвора.
 Эти guards не являются общим source qualifier или физической защитой страниц памяти.
 
 `GraphTransfer\request\copy` строит глубокую копию поддержанного физического среза для

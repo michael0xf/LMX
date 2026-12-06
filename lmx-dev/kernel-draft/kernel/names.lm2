@@ -12,11 +12,7 @@ Names:
             @c.KernelArena: canonical Types\context\canonical(arena)
             if: canonical = 0
                 return: 0
-            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) canonical\root\storage)
-            Gate\place\enter(roots\gate)
-            @c.lmx: result canonical_text\intern(canonical)
-            Gate\place\leave(roots\gate)
-            return: result
+            return: canonical_text\intern(canonical)
         canonical_text:
             @c.KernelArena: arena
             return: @c.lmx
@@ -67,16 +63,6 @@ Names:
             if: arena = 0 || arena\root = 0 || slot = 0
                 return: 0
             @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
-            Gate\place\enter(roots\gate)
-            @c.lmx: result lookup_locked()
-            Gate\place\leave(roots\gate)
-            return: result
-        lookup_locked:
-            if: arena = 0 || slot = 0
-                return: 0
-            if: arena\root = 0
-                return: 0
-            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
             @@: head_place roots\slot_names
             @c.lmx: entry (cast: (@c.lmx) \head_place)
             while: entry != 0
@@ -111,19 +97,12 @@ Names:
             if: spelling = 0
                 return: 1
             @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
-            Gate\place\enter(roots\gate)
-            existing := Names\slot\lookup_locked(arena; slot)
-            if: existing != 0
-                Gate\place\leave(roots\gate)
-                return: (cast: (int) (existing != spelling))
             @@: head_place roots\slot_names
             @c.lmx: head (cast: (@c.lmx) \head_place)
             @c.lmx: added links\create(spelling; head)
             if: added = 0
-                Gate\place\leave(roots\gate)
                 return: 1
             \head_place := added
-            Gate\place\leave(roots\gate)
             return: 0
         ---
         links:
@@ -154,16 +133,6 @@ Names:
         return: @@
         find:
             if: arena = 0 || arena\root = 0 || structure = 0
-                return: 0
-            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
-            Gate\place\enter(roots\gate)
-            @@: result find_locked()
-            Gate\place\leave(roots\gate)
-            return: result
-        find_locked:
-            if: arena = 0 || structure = 0
-                return: 0
-            if: arena\root = 0
                 return: 0
             @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
             @@: head_place roots\declarations
@@ -199,19 +168,12 @@ Names:
             if: Retention\record\contains(arena; (cast: (@byte) structure)) != 0 || Retention\record\contains(arena; (cast: (@byte) slot)) != 0
                 return: 1
             @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
-            Gate\place\enter(roots\gate)
-            existing := Names\structure\find_locked(arena; structure)
-            if: existing != 0
-                Gate\place\leave(roots\gate)
-                return: (cast: (int) (existing != slot))
             @@: head_place roots\declarations
             @c.lmx: head (cast: (@c.lmx) \head_place)
             @c.lmx: added links\create(head)
             if: added = 0
-                Gate\place\leave(roots\gate)
                 return: 1
             \head_place := added
-            Gate\place\leave(roots\gate)
             return: 0
         ---
         links:

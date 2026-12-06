@@ -55,11 +55,6 @@ Checkpoint:
             @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
             if: c.__atomic_load_n(roots\retained; c.__ATOMIC_ACQUIRE) != \saved\retained || \roots\execution_roots != \saved\execution_roots
                 return: 1
-            @c.KernelArena: canonical Types\context\canonical(arena)
-            if: canonical = 0
-                return: 1
-            @c.KernelRootFields: canonical_roots (cast: (@c.KernelRootFields) canonical\root\storage)
-            Gate\place\enter(canonical_roots\gate)
             @c.KernelChunk: chunk last\next
             c.__atomic_store_n(@last\next; 0; c.__ATOMIC_RELEASE)
             arena\last := last
@@ -80,5 +75,4 @@ Checkpoint:
             \roots\owner := \saved\owner
             \roots\thread := \saved\thread
             \roots\opened := \saved\opened
-            Gate\place\leave(canonical_roots\gate)
             return: 0

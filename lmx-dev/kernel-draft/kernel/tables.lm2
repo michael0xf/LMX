@@ -11,12 +11,6 @@ Tables:
             if: arena = 0 || arena\root = 0 || key = 0
                 return: 1
             @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
-            Gate\place\enter(roots\gate)
-            int: result read_locked()
-            Gate\place\leave(roots\gate)
-            return: result
-        read_locked:
-            @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
             @c.lmx: row Tables\row\find(roots\native; key)
             if: row = 0
                 return: 0
@@ -37,18 +31,12 @@ Tables:
             if: arena = 0 || arena\root = 0
                 return: 0
             @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
-            Gate\place\enter(roots\gate)
-            @c.lmx: result list\lookup(roots\native)
-            Gate\place\leave(roots\gate)
-            return: result
+            return: list\lookup(roots\native)
         comment:
             if: arena = 0 || arena\root = 0
                 return: 0
             @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
-            Gate\place\enter(roots\gate)
-            @c.lmx: result list\lookup(roots\comments)
-            Gate\place\leave(roots\gate)
-            return: result
+            return: list\lookup(roots\comments)
         list:
             @@: head
             return: @c.lmx
@@ -67,18 +55,12 @@ Tables:
             if: arena = 0 || arena\root = 0
                 return: 1
             @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
-            Gate\place\enter(roots\gate)
-            int: result list\install(roots\native)
-            Gate\place\leave(roots\gate)
-            return: result
+            return: list\install(roots\native)
         comment:
             if: arena = 0 || arena\root = 0
                 return: 1
             @c.KernelRootFields: roots (cast: (@c.KernelRootFields) arena\root\storage)
-            Gate\place\enter(roots\gate)
-            int: result list\install(roots\comments)
-            Gate\place\leave(roots\gate)
-            return: result
+            return: list\install(roots\comments)
         list:
             @@: head
             return: int

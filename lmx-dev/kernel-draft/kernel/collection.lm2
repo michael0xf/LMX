@@ -148,7 +148,6 @@ Collection:
             @c.KernelRootFields: roots (cast: (@c.KernelRootFields) canonical\root\storage)
             if: item = roots\meta || item = roots\size || item = roots\pointer || item = roots\structure || item = roots\character || item = roots\integer || item = roots\unsigned_integer || item = roots\long_integer || item = roots\real || item = roots\characters || item = roots\absent_size || item = roots\message || item = roots\thread_type
                 return: 1
-            Gate\place\enter(roots\gate)
             @c.lmx: row (cast: (@c.lmx) \roots\type_rows)
             int: found 0
             while: row != 0 && found = 0
@@ -156,7 +155,6 @@ Collection:
                 if: link\value = item
                     found := 1
                 row := (cast: (@c.lmx) \link\next)
-            Gate\place\leave(roots\gate)
             return: found
     queue:
         @c.lmx: state
@@ -535,11 +533,6 @@ Collection:
                 if: weak\associations(state; roots\slot_names) != 0 || weak\declarations(state; roots\declarations) != 0 || weak\associations(state; roots\native) != 0 || weak\associations(state; roots\comments) != 0 || weak\reserves(state; roots\reserves) != 0
                     return: 1
                 growing := (cast: (int) (chunks\length != before || \context\cursor < queue\length))
-            @c.KernelArena: canonical Types\context\canonical(arena)
-            if: canonical = 0
-                return: 1
-            @c.KernelRootFields: canonical_roots (cast: (@c.KernelRootFields) canonical\root\storage)
-            Gate\place\enter(canonical_roots\gate)
             pruning\associations(state; roots\slot_names)
             pruning\associations(state; roots\declarations)
             pruning\associations(state; roots\native)
@@ -564,5 +557,4 @@ Collection:
             else:
                 c.__atomic_store_n(@previous\next; 0; c.__ATOMIC_RELEASE)
             arena\last := previous
-            Gate\place\leave(canonical_roots\gate)
             return: 0

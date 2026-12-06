@@ -39,7 +39,6 @@ layout:
         @@: canonical
         @@: owner
         @@: thread
-        @int: gate
         @int: opened
     KernelLinkFields:
         @c.lmx: value

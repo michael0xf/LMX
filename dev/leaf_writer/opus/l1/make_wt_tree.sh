@@ -48,7 +48,7 @@ for layer in "${layers[@]}"; do
   echo "layer $layer"
 done
 "$PYBIN" -I "$D/overlay_tree.py" "$SRC" "$SRC/dev/leaf_writer/opus/l1/tree1c" "$OUT" "${layers[@]:1}" || exit 4
-"$PYBIN" -I "$D/check_dedent.py" $(find "$OUT" -name "*.lm2") || exit 5
+"$PYBIN" -I "$D/check_dedent.py" --former-p0 $(find "$OUT" -name "*.lm2") || exit 5
 echo "OVERLAY OK $OUT"
 for f in src/l2src/lmx_graph.lm2 src/l2src/lmx_graph_run.lm2 src/l2src/lmx_walk_values.lm2 src/l2src/l2_graph_tool.lm2 \
          src/l2src/lmx_clock.lm2 src/l2src/lmx_manager_running.lm2 src/l2src/lmx_process_deadline.lm2 \

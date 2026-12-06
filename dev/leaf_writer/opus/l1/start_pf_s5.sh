@@ -89,7 +89,7 @@ if [[ ",${LW_SEED_ONLY:-}," == *,1,* || ",${LW_SEED_ONLY:-}," == *,BASE,* || ( -
 fi
 $PYBIN -I $D/overlay_tree.py $R $X/dev/leaf_writer/opus/l1/tree1c "$TREE" $X/dev/leaf_writer/sonnet/l1_3 $X/dev/leaf_writer/helper/l1_3 \
   $X/dev/leaf_writer/haiku/l1_3 $(for e in sonnet helper haiku; do [ -d $X/dev/pointer_forms/$e ] && echo $X/dev/pointer_forms/$e; done) $(for e in sonnet helper haiku; do [ -d $Y/dev/pointer_forms/$e/s5 ] && echo $Y/dev/pointer_forms/$e/s5; done) $EXTRA_ARGS >> $O/$L-overlay.out 2>&1 || { echo "OVERLAY FAILED" >> $O/$L-overlay.out; exit 4; }
-$PYBIN -I $D/check_dedent.py $(find "$TREE" -name "*.lm2") >> $O/$L-overlay.out 2>&1 \
+$PYBIN -I $D/check_dedent.py --former-p0 $(find "$TREE" -name "*.lm2") >> $O/$L-overlay.out 2>&1 \
   || { echo "DEDENT FAILED" >> $O/$L-overlay.out; exit 4; }
 for f in src/l2src/lmx_graph.lm2 src/l2src/lmx_graph_run.lm2 src/l2src/lmx_walk_values.lm2 src/l2src/l2_graph_tool.lm2; do
   echo "$f $(sha256sum "$TREE/$f" | cut -c1-16)" >> $O/$L-overlay.out

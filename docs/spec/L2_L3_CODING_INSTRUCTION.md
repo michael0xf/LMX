@@ -312,9 +312,11 @@ record governs the access ([L2 addresses](L2_spec_en.md#lowlevel-address)). A pa
 through a door: a head that begins with `c.` or `py.` is one atom, and its path is written exactly as in that
 language, as `c.a.b(1)` and `py.math.sqrt(9)` ([compact heads](../../html/LMX_grammar.en.md#foreign)). The
 author, 6 December 2026: «путь через c.* и py.* точно такой как в этих языках, парсер сейчас правильно
-выделяет это в атом». A dot after an LMX name is not a path: the parser of the language refuses
-`item.length` ([check](../../lmx-dev/redesign/fable/dot-path-probe/RESULT.md)). The Python bootstrap still
-reads that form as a field of a native record, and the draft uses it; both are to be brought to `p\field`.
+выделяет это в атом»; and on this reading: «все правильно, language.* зарезервировано для прямых ворот в
+другие языки». A head of the form `language.*` is a direct gate into another language and nothing else. A
+dot after an LMX name is not a path: the parser of the language refuses `item.length`
+([check](../../lmx-dev/redesign/fable/dot-path-probe/RESULT.md)). The Python bootstrap still reads that form
+as a field of a native record, and the draft uses it; both are to be brought to `p\field`.
 
 The same parser/checker boundary applies to the Python checks and the new kernel. The author's unfenced
 `if/else/return` example parses, translates and runs with the return in the enclosing block

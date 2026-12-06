@@ -1,0 +1,25 @@
+# Bootstrap probe, rung 15: the author's example of a signature that constrains a callable pointer
+# (html/LMX_semantics.en.md, section 7.4), placed in a package.
+# Rule: `SumSignature :: @SumData` names the signature of a description; `@SumSignature: sumPtr @SumContext\sum`
+# declares a callable pointer; a call executes the body the pointer points to, with the DATA of that body.
+# Entry: probe\run. Expected by the rule: Seen\named 5, Seen\positional 9; the run answers 0.
+probe:
+    SumContext:
+        int: a
+        int: b
+        return: int
+        sum:
+            return: a + b
+    ---
+    SumData:
+        int: a
+        int: b
+        return: int
+    SumSignature :: @SumData
+    @SumSignature: sumPtr @SumContext\sum
+    Seen:
+        int: named 0
+        int: positional 0
+    run:
+        Seen\named := sumPtr(a := 2; b := 3)
+        Seen\positional := sumPtr(4; 5)

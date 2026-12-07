@@ -12,7 +12,7 @@ import json
 import os
 import time
 
-from ctables import FOREIGN_MEMBERS
+from ctables import FOREIGN_MEMBERS, OPERATOR_TYPES
 from model import (Field, Program, Scope, Signature, Type, c_member_base, match_actuals, member_owner, method_parameters,
                    parse_type, resolve)
 from semantic import Meaning, UNKNOWN, analyse
@@ -570,7 +570,7 @@ class _Analysis:
             if expr.kind == "call":
                 name = _c_name(expr.args[0])
                 if name is not None:
-                    if name in {"sizeof", "offsetof"}:
+                    if "c." + name in OPERATOR_TYPES:
                         return True
                     return all(expression(actual.args[0] if actual.kind == "named" else actual)
                                for actual in expr.args[1:])
@@ -974,7 +974,7 @@ class _Analysis:
                 return Value(type=Type("pointer", target=Type("c", "LmxCallback")))
             c_name = _c_name(expr.args[0])
             if c_name is not None:
-                if c_name not in {"sizeof", "offsetof"}:
+                if "c." + c_name not in OPERATOR_TYPES:
                     for actual in expr.args[1:]:
                         self.expression(actual.args[0] if actual.kind == "named" else actual, context, state)
                 return Value()

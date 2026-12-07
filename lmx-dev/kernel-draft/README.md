@@ -138,8 +138,9 @@ Message, который создаёт `Message\chunk_size\open`, — владе
   `win:` (Win32) и `default:` (POSIX); корневой `os:` выбирает только заголовки ОС. `running_work`, `process_deadline` и
   `executor_mail` идут через неё. Остальное ядро не пишет `c.*`: память, строки и атомарный доступ — методы `Memory`
   (`memory.lm2`), тела которых — единственное место двери; те же методы нужны L3, где двери нет. Типы раскладки пишутся
-  по имени (`@lmx`, `@KernelArena`), операторы — `sizeof(T)` и `offsetof(T member)`; остальное `c.` вне тел методов —
-  25 имён среды выполнения затравки (`LmxCallback`, `lmx_thread_current`, `lmx_callback_*`), до ASTRA-01 и ASTRA-08.
+  по имени (`@lmx`, `@KernelArena`), операторы — `sizeof(T)`, `sys\alignof(T)` и `sys\offsetof(T member)`; остальное
+  `c.` вне тел обёрток — имена среды выполнения затравки (`LmxCallback`, `lmx_callback_*`), до ASTRA-01 и ASTRA-08;
+  `lmx_thread_current` читают и пишут только `Thread\ref_lmx\current` и `Thread\item\make_current`.
   Цель перевода — явный вход: `targetOs` и `data_model` в
   [bootstrap-check.json](bootstrap-check.json). Проверено на обеих целях
   ([VERIFICATION](VERIFICATION.md#part-b-native-runs)).

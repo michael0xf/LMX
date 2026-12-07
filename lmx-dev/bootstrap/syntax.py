@@ -504,19 +504,23 @@ class _ExpressionParser:
                 self.take()
                 if op == "(":
                     contents = self.region(following)
-                    if left.kind == "name" and left.value in ("sizeof", "offsetof"):
-                        # The operators of the language are written by their bare names; the C door stays their core, and
-                        # every later pass knows them under the internal names c.sizeof and c.offsetof.
-                        left = Expr("name", "c." + left.value, token=left.token)
-                    if left.kind == "name" and left.value == "c.sizeof":
-                        # sizeof has a TYPE-or-expression operand. Keep its
+                    # The operators of the language: sizeof by its bare name, the others in sys\. The C door stays their
+                    # core, and every later pass knows them under the internal names c.sizeof, c.alignof and c.offsetof.
+                    if left.kind == "name" and left.value == "sizeof":
+                        left = Expr("name", "c.sizeof", token=left.token)
+                    elif (left.kind == "path" and left.token.text == "\\" and left.value in ("alignof", "offsetof")
+                            and left.args[0].kind == "name" and left.args[0].value == "sys"):
+                        left = Expr("name", "c." + left.value, token=left.args[0].token)
+                    if left.kind == "name" and left.value in ("c.sizeof", "c.alignof"):
+                        # sizeof has a TYPE-or-expression operand and alignof a TYPE. Keep the
                         # written region until the common TYPE reader has the
                         # lexical namespace; raw @ and []T are not expressions.
                         segments = split_top_level(contents, {";", ","})
                         if len(segments) > 1 and not segments[-1]:
                             segments.pop()
                         if len(segments) != 1 or not segments[0]:
-                            raise BootstrapError("c.sizeof takes one TYPE or expression", following)
+                            raise BootstrapError("sys\\alignof takes one TYPE" if left.value == "c.alignof"
+                                                 else "c.sizeof takes one TYPE or expression", following)
                         contents = segments[0]
                         try:
                             parsed = [parse_expression(contents)]

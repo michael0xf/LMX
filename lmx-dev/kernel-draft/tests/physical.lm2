@@ -12,7 +12,7 @@ PhysicalCheck:
             @KernelArena: canonical Types\arena_to_ref_KernelArena\canonical(arena)
             if: arena\ready != 1 || arena\root = 0 || canonical != arena || arena\root\parent != 0 || arena\root\length != sizeof(KernelRootFields) / sizeof(@)
                 return: 10
-            if: Types\item\bytes(meta) != sizeof(lmx) || Types\item\alignment(meta) != offsetof(lmx_alignment value)
+            if: Types\item\bytes(meta) != sizeof(lmx) || Types\item\alignment(meta) != sys\alignof(lmx)
                 return: 11
             if: Types\item\bytes(size_type) != sizeof(size_t) || Types\item\bytes(pointer_type) != sizeof(@)
                 return: 12
@@ -22,9 +22,9 @@ PhysicalCheck:
             @lmx: long_type Types\arena_to_ref_lmx\long_integer(arena)
             if: unsigned_type = Types\arena_to_ref_lmx\integer(arena) || long_type = size_type || unsigned_type = long_type
                 return: 23
-            if: Types\item\bytes(unsigned_type) != sizeof(uint) || Types\item\alignment(unsigned_type) != offsetof(KernelUnsignedAlignment value)
+            if: Types\item\bytes(unsigned_type) != sizeof(uint) || Types\item\alignment(unsigned_type) != sys\alignof(uint)
                 return: 24
-            if: Types\item\bytes(long_type) != sizeof(ulong) || Types\item\alignment(long_type) != offsetof(KernelLongAlignment value)
+            if: Types\item\bytes(long_type) != sizeof(ulong) || Types\item\alignment(long_type) != sys\alignof(ulong)
                 return: 25
             if: Types\arena_item\absent(arena unsigned_type) = 0 || Types\arena_item\absent(arena long_type) = 0
                 return: 26
@@ -109,8 +109,8 @@ PhysicalCheck:
                 return: 43
             if: pointer + sizeof(@) != chunk\bytes + chunk\used
                 return: 44
-            size_t: pointer_alignment offsetof(KernelPointerAlignment value)
-            if: ((cast: (uintptr_t) integer) % offsetof(KernelIntAlignment value)) != 0U || ((cast: (uintptr_t) real) % offsetof(KernelDoubleAlignment value)) != 0U || ((cast: (uintptr_t) pointer) % pointer_alignment) != 0U
+            size_t: pointer_alignment sys\alignof(@)
+            if: ((cast: (uintptr_t) integer) % sys\alignof(int)) != 0U || ((cast: (uintptr_t) real) % sys\alignof(double)) != 0U || ((cast: (uintptr_t) pointer) % pointer_alignment) != 0U
                 return: 45
             if: ((cast: (uintptr_t) (integer - sizeof(@))) % pointer_alignment) != 0U || ((cast: (uintptr_t) (real - sizeof(@))) % pointer_alignment) != 0U
                 return: 46
@@ -156,7 +156,7 @@ PhysicalCheck:
             @KernelArena: tiny Arena\chunk_size\create(2U * sizeof(@))
             if: tiny = 0 || Types\arena_canonical\start(tiny arena) != 0
                 return: 58
-            @byte: padding Arena\arena_count_alignment\allocate(tiny sizeof(@) offsetof(KernelPointerAlignment value))
+            @byte: padding Arena\arena_count_alignment\allocate(tiny sizeof(@) sys\alignof(@))
             @byte: boundary Records\arena_description_source\write(tiny absent_int 0)
             @KernelChunk: ending tiny\last
             if: padding = 0 || boundary = 0 || boundary != ending\bytes + ending\capacity || ending\used != ending\capacity

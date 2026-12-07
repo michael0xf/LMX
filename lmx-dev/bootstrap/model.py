@@ -122,7 +122,7 @@ def _name(token: Token) -> str:
 
 def _declared_name(token: Token) -> str:
     name = _name(token)
-    if name in ("node", "length", "sizeof", "offsetof"):
+    if name in ("node", "length", "sizeof"):
         raise BootstrapError(f"{name} is a language name and cannot be rebound", token)
     return name
 

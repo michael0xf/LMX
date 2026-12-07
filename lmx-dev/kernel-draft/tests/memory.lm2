@@ -61,7 +61,7 @@ MemoryCheck:
         fill:
             size_t: available arena\last\capacity - arena\last\used
             if: available != 0U
-                if: Arena\arena_count_alignment\allocate(arena available 1U) = 0
+                if: Arena\arena_count_alignment\allocate(arena available sys\alignof(byte)) = 0
                     return: 1U
                 ---
             return: 0U
@@ -92,7 +92,7 @@ MemoryCheck:
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             @: native \roots\native
             @: execution_roots \roots\execution_roots
-            @byte: extra Arena\arena_count_alignment\allocate(arena 16384U 8U)
+            @byte: extra Arena\arena_count_alignment\allocate(arena 16384U sys\alignof(@))
             @lmx: value Graph\arena_parent_count\create(arena 0 0U)
             if: extra = 0 || value = 0 || Tables\arena_key_value\native(arena graph value) != 0
                 return: 11
@@ -228,7 +228,7 @@ MemoryCheck:
             @lmx: metadata_value Graph\arena_parent_count\create(arena 0 0U)
             if: metadata_value = 0 || Tables\arena_key_value\native(arena graph metadata_value) != 0
                 return: 35
-            @byte: garbage Arena\arena_count_alignment\allocate(arena 65536U 8U)
+            @byte: garbage Arena\arena_count_alignment\allocate(arena 65536U sys\alignof(@))
             if: garbage = 0
                 return: 36
             if: Retention\arena_to_int\open(arena) != 0
@@ -275,7 +275,7 @@ MemoryCheck:
                 return: 52
             @: interior (cast: (@byte) dense\storage) + 1U
             @byte: address Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @interior)
-            @byte: delayed Arena\arena_count_alignment\allocate(arena 65536U 8U)
+            @byte: delayed Arena\arena_count_alignment\allocate(arena 65536U sys\alignof(@))
             if: address = 0 || delayed = 0 || Graph\arena_owner_index_value\put(arena graph 3U address) != 0
                 return: 45
             before := MemoryCheck\arena\count(arena)

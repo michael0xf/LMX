@@ -17,7 +17,7 @@ from syntax import BootstrapError, Expr, Statement, Token, parse_expression
 from runtime import PRELUDE
 from numeric import NumericABI, literal_type, arithmetic_type, guard_c
 from semantic import Meaning, UNKNOWN, analyse, binary_result, element_type, is_shared
-from ctables import (C_ATOMIC, C_CONSTANTS, C_RETURNS, CHAR, DOUBLE, FOREIGN_MEMBERS, FOREIGN_TYPES, INT, SIZE, VOID)
+from ctables import (C_ATOMIC, C_CONSTANTS, C_RETURNS, CHAR, DOUBLE, FOREIGN_MEMBERS, FOREIGN_TYPES, INT, OPERATOR_TYPES, SIZE, VOID)
 from arrays import extent_count, initializer_elements, string_length, validate_count
 from requirements import Requirements, validate_construction
 
@@ -235,6 +235,9 @@ class Backend:
     def sizeof_type(self, typ: Type) -> str:
         return "sizeof(Lmx)" if typ.kind in ("record", "array") else f"sizeof({self.ctype(typ)})"
 
+    def alignof_type(self, typ: Type) -> str:
+        return "LM_ALIGN(Lmx)" if typ.kind in ("record", "array") else f"LM_ALIGN({self.ctype(typ)})"
+
     def type_ref(self, typ: Type) -> str:
         spelling = self.type_name(typ)
         if typ.kind == "void":
@@ -244,8 +247,8 @@ class Backend:
             extents = typ.extent or (None,)
             shape = ", ".join("SIZE_MAX" if n is None else str(n) for n in extents)
             return f"lm_array_type(e, {self.type_ref(typ.target)}, {len(extents)}, (const size_t[]){{{shape}}})"
-        size = "sizeof(Lmx)" if typ.kind in ("record", "array") else f"sizeof({native})"
-        alignment = "LM_ALIGN(Lmx)" if typ.kind in ("record", "array") else f"LM_ALIGN({native})"
+        size = self.sizeof_type(typ)
+        alignment = self.alignof_type(typ)
         if typ.kind == "pointer":
             target = typ.target if isinstance(typ.target, Type) else VOID
             return f"lm_type_target(e, \"pointer\", {size}, {alignment}, {self.type_ref(target)})"
@@ -947,8 +950,8 @@ class Body:
             if self.is_builtin(expr.args[0], "length"):
                 return SIZE
             if path and path.startswith("c."):
-                if path in ("c.sizeof", "c.offsetof"):
-                    return SIZE
+                if path in OPERATOR_TYPES:
+                    return OPERATOR_TYPES[path]
                 if path[2:] in C_ATOMIC:
                     return self.atomic_type(expr)
                 if path[2:] in C_RETURNS:
@@ -1326,11 +1329,11 @@ class Body:
                 self.b.uses_callbacks = True
             if name == "offsetof":
                 if len(expr.args) != 3:
-                    raise BootstrapError("c.offsetof takes a described C TYPE and a field name", expr.token)
+                    raise BootstrapError("sys\\offsetof takes a described C TYPE and a field name", expr.token)
                 record = expr.args[1]
                 member = expr.args[2]
                 if record.kind != "name" or member.kind != "name":
-                    raise BootstrapError("c.offsetof takes a described C TYPE and a field name", expr.token)
+                    raise BootstrapError("sys\\offsetof takes a described C TYPE and a field name", expr.token)
                 # The record is written by its bare name (a record of the layout registry is a type of the language)
                 # or, as before, behind the C door.
                 try:
@@ -1338,9 +1341,20 @@ class Body:
                 except BootstrapError:
                     typ = None
                 if typ is None or typ.kind != "c":
-                    raise BootstrapError("c.offsetof takes a described C TYPE and a field name", expr.token)
+                    raise BootstrapError("sys\\offsetof takes a described C TYPE and a field name", expr.token)
                 self.b.c_field(typ, str(member.value), member.token)
                 return Value(f"offsetof({typ.name}, {member.value})", SIZE)
+            if name == "alignof":
+                argument = expr.args[1] if len(expr.args) == 2 else None
+                if argument is None or argument.kind != "type_or_expression":
+                    raise BootstrapError("sys\\alignof takes one TYPE", expr.token)
+                try:
+                    typ = parse_type(argument.value, self.scope, self.b.program)
+                except BootstrapError:
+                    raise BootstrapError("sys\\alignof takes one TYPE", argument.token)
+                self.b.require_storage_type(typ, argument.token)
+                # the alignment the type descriptors carry
+                return Value(self.b.alignof_type(typ), SIZE)
             if name == "sizeof":
                 if len(expr.args) != 2:
                     raise BootstrapError("c.sizeof takes one TYPE or expression", expr.token)

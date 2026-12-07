@@ -229,21 +229,30 @@ class ExpressionTests(unittest.TestCase):
         self.assertEqual(operand.args[0].kind, 'call')
         self.assertEqual(operand.args[0].args[0].value, 'touch')
 
-    def test_sizeof_and_offsetof_are_operators_by_their_bare_names(self):
+    def test_sizeof_and_the_sys_operators(self):
         for text in ('@', '@byte', '@(5)byte', '[2][]@int', 'PostCursorFields', 'size_t', 'touch()'):
             with self.subTest(text=text):
                 bare, door = self.expr('sizeof(' + text + ')'), self.expr('c.sizeof(' + text + ')')
                 self.assertEqual(bare.args[0].value, 'c.sizeof')
                 self.assertEqual(bare.args[1].kind, 'type_or_expression')
                 self.assertEqual([t.text for t in bare.args[1].value], [t.text for t in door.args[1].value])
-        for text in ('offsetof(Header length)', 'offsetof(Header; length)', 'c.offsetof(c.Header; length)'):
+        for text in ('@', '@byte', 'lmx', 'size_t', '@(5)byte'):
+            with self.subTest(text=text):
+                call = self.expr('sys\\alignof(' + text + ')')
+                self.assertEqual(call.args[0].value, 'c.alignof')
+                self.assertEqual(call.args[1].kind, 'type_or_expression')
+        for text in ('sys\\offsetof(Header length)', 'sys\\offsetof(Header; length)', 'c.offsetof(c.Header; length)'):
             with self.subTest(text=text):
                 call = self.expr(text)
                 self.assertEqual(call.args[0].value, 'c.offsetof')
                 self.assertEqual([a.kind for a in call.args[1:]], ['name', 'name'])
                 self.assertEqual(call.args[2].value, 'length')
+        # Only sizeof is an operator by its bare name; offsetof and alignof are ordinary names outside sys.
+        self.assertEqual(self.expr('offsetof(Header length)').args[0].value, 'offsetof')
+        self.assertEqual(self.expr('alignof(int)').args[0].value, 'alignof')
         # Only the call form is an operator: a path step or a bare name keeps its written meaning.
         self.assertEqual(self.expr('box\\sizeof').kind, 'path')
+        self.assertEqual(self.expr('sys\\alignof').kind, 'path')
         self.assertEqual(self.expr('sizeof').kind, 'name')
         self.assertEqual(self.expr('sizeof').value, 'sizeof')
 

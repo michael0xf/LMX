@@ -188,27 +188,6 @@ layout:
         @@: postman
         @@: registry
         @@: api
-    lmx_alignment:
-        char: prefix
-        lmx: value
-    KernelPointerAlignment:
-        char: prefix
-        @: value
-    KernelSizeAlignment:
-        char: prefix
-        size_t: value
-    KernelDoubleAlignment:
-        char: prefix
-        double: value
-    KernelIntAlignment:
-        char: prefix
-        int: value
-    KernelUnsignedAlignment:
-        char: prefix
-        uint: value
-    KernelLongAlignment:
-        char: prefix
-        ulong: value
     CheckpointFields:
         @@: arena
         @@: last

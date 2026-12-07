@@ -19,8 +19,8 @@ Records:
                 ---
             size_t: pointer_size sizeof(@)
             size_t: record_alignment alignment
-            if: record_alignment < offsetof(KernelPointerAlignment value)
-                record_alignment := offsetof(KernelPointerAlignment value)
+            if: record_alignment < sys\alignof(@)
+                record_alignment := sys\alignof(@)
             size_t: before (record_alignment - (pointer_size % record_alignment)) % record_alignment
             size_t: prefix_span before + pointer_size
             if: bytes > (cast: (size_t) -1) - prefix_span
@@ -43,7 +43,7 @@ Records:
             if: arena = 0 || item = 0 || arena\root = 0
                 return: 0
             @KernelArena: canonical Types\arena_to_ref_KernelArena\canonical(arena)
-            if: (cast: (uintptr_t) item) % offsetof(lmx_alignment value) != 0U || Arena\arena_address\owns_value(canonical, (cast: (@byte) item)) = 0
+            if: (cast: (uintptr_t) item) % sys\alignof(lmx) != 0U || Arena\arena_address\owns_value(canonical, (cast: (@byte) item)) = 0
                 return: 0
             if: Arena\arena_address_count\owns(canonical, (cast: (@byte) item), sizeof(lmx)) = 0
                 return: 0
@@ -51,12 +51,12 @@ Records:
                 return: 0
             if: item\length != sizeof(KernelTypeFields) / sizeof(@) || item\storage = 0
                 return: 0
-            if: (cast: (uintptr_t) item\storage) % offsetof(KernelPointerAlignment value) != 0U || Arena\arena_address_count\owns(canonical, (cast: (@byte) item\storage), sizeof(KernelTypeFields)) = 0
+            if: (cast: (uintptr_t) item\storage) % sys\alignof(@) != 0U || Arena\arena_address_count\owns(canonical, (cast: (@byte) item\storage), sizeof(KernelTypeFields)) = 0
                 return: 0
             @KernelTypeFields: fields (cast: (@KernelTypeFields) item\storage)
             if: Arena\arena_address_count\owns(canonical, (cast: (@byte) fields\bytes), sizeof(size_t)) = 0 || Arena\arena_address_count\owns(canonical, (cast: (@byte) fields\alignment), sizeof(size_t)) = 0
                 return: 0
-            if: (cast: (uintptr_t) fields\bytes) % offsetof(KernelSizeAlignment value) != 0U || (cast: (uintptr_t) fields\alignment) % offsetof(KernelSizeAlignment value) != 0U
+            if: (cast: (uintptr_t) fields\bytes) % sys\alignof(size_t) != 0U || (cast: (uintptr_t) fields\alignment) % sys\alignof(size_t) != 0U
                 return: 0
             if: \fields\alignment = 0U || (\fields\alignment & (\fields\alignment - 1U)) != 0U
                 return: 0
@@ -87,11 +87,11 @@ Records:
         size_t: count
         return: @lmx
         create:
-            if: Types\item\bytes(description) != sizeof(lmx) || Types\item\alignment(description) != offsetof(lmx_alignment value)
+            if: Types\item\bytes(description) != sizeof(lmx) || Types\item\alignment(description) != sys\alignof(lmx)
                 return: 0
             @KernelTypeFields: fields (cast: (@KernelTypeFields) description\storage)
             size_t: element_size sizeof(@)
-            size_t: element_alignment offsetof(KernelPointerAlignment value)
+            size_t: element_alignment sys\alignof(@)
             if: fields\family = Types\arena_to_ref_lmx\characters(arena)
                 @lmx: target (cast: (@lmx) \fields\target)
                 element_size := Types\item\bytes(target)

@@ -287,8 +287,8 @@ class BootstrapTests(unittest.TestCase):
                     compiler_flags=["-fsanitize=undefined", "-fno-sanitize-recover=all"])
 
     def test_layout_records_are_language_types_by_bare_name(self):
-        # A record of the layout registry is a type of the language: `@Name`, `Name`, `sizeof(Name)` and
-        # `offsetof(Name member)` need no C door. The registry itself names its field types the same way.
+        # A record of the layout registry is a type of the language: `@Name`, `Name`, `sizeof(Name)`, `sys\alignof(Name)` and
+        # `sys\offsetof(Name member)` need no C door. The registry itself names its field types the same way.
         sanitizer = [] if sys.platform == "win32" else ["-fsanitize=undefined", "-fno-sanitize-recover=all"]
         self.native([FIXTURES / "c_layout_registry_bare.lm2", FIXTURES / "c_layout_bare_use.lm2"],
                     {"value": 11, "address": 1, "offsets": 1, "recursive": 1, "operand_forms": 1},
@@ -298,8 +298,10 @@ class BootstrapTests(unittest.TestCase):
         for name, body in {
             "type": "        @Absent: p 0\n",
             "sizeof": "        size_t: x sizeof(Absent)\n",
-            "offsetof": "        size_t: x offsetof(Absent length)\n",
-            "member": "        size_t: x offsetof(BootstrapHeader absent)\n",
+            "offsetof": "        size_t: x sys\\offsetof(Absent length)\n",
+            "member": "        size_t: x sys\\offsetof(BootstrapHeader absent)\n",
+            "alignof": "        size_t: x sys\\alignof(Absent)\n",
+            "alignof_value": "        size_t: n 1\n        size_t: x sys\\alignof(n)\n",
         }.items():
             with self.subTest(name=name):
                 probe = self.work / "probe.lm2"
@@ -311,17 +313,21 @@ class BootstrapTests(unittest.TestCase):
                 self.assertNotIn("Traceback", result.stderr)
                 self.assertFalse(output.exists())
 
-    def test_sizeof_and_offsetof_cannot_be_rebound(self):
-        for name in ("sizeof", "offsetof"):
+    def test_sizeof_cannot_be_rebound_and_the_sys_names_are_free(self):
+        for name in ("sizeof", "offsetof", "alignof"):
             with self.subTest(name=name):
                 probe = self.work / "probe.lm2"
-                probe.write_text(f"probe:\n    {name}:\n        return: int\n    run:\n        return\n", encoding="utf-8")
-                output = self.work / "refused.c"
+                probe.write_text(f"probe:\n    {name}:\n        return: int\n        zero:\n            return: 0\n    run:\n        return\n",
+                                 encoding="utf-8")
+                output = self.work / "probe.c"
                 output.unlink(missing_ok=True)
                 result = self.translate([probe], output)
-                self.assertNotEqual(result.returncode, 0)
-                self.assertIn("language name", result.stderr)
-                self.assertFalse(output.exists())
+                if name == "sizeof":
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("language name", result.stderr)
+                    self.assertFalse(output.exists())
+                else:
+                    self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_positional_actual_separators_give_one_call(self):
         template = ("probe:\n    Seen:\n        int: sum 0\n    triple:\n        int: a\n        int: b\n        int: c\n"

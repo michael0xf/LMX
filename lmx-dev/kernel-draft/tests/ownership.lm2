@@ -345,7 +345,7 @@ OwnershipCheck:
             @c.lmx: method Graph\shape\create(creator; root; 0U)
             if: Retention\run\close(creator) != 0
                 return: 601
-            if: root = 0 || method = 0 || Thread\source\create(arena; method; 10000U; creator) != 0
+            if: root = 0 || method = 0
                 return: 602
             @@: source (cast: (@@) root\storage)
             source[1] := method

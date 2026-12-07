@@ -12,7 +12,8 @@ import json
 import os
 import time
 
-from model import (Field, Program, Scope, Signature, Type, FOREIGN_MEMBERS, match_actuals, method_parameters, parse_type,
+from ctables import FOREIGN_MEMBERS
+from model import (Field, Program, Scope, Signature, Type, match_actuals, method_parameters, parse_type,
                    resolve)
 from semantic import element_type
 from syntax import BootstrapError, Expr, Statement, parse_expression

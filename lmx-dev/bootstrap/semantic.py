@@ -19,10 +19,10 @@ whether that refuses (the compiler) or goes on (flow, completion).
 
 from __future__ import annotations
 
+from ctables import INT
 from model import Type
 from numeric import NumericABI, arithmetic_type
 
-INT = Type("scalar", "int")
 PTRDIFF = Type("scalar", "ptrdiff_t")
 
 # LMX writes equality as `=`; the logical operators are lazy in the compiler but give an int like the comparisons

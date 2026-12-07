@@ -99,11 +99,6 @@ SCALARS = frozenset({
     "ldouble", "size_t", "ssize_t", "ptrdiff_t", "intptr_t", "uintptr_t", "wchar_t",
     "int8_t", "uint8_t", "int16_t", "uint16_t", "int32_t", "uint32_t", "int64_t", "uint64_t",
 })
-FOREIGN_TYPES = frozenset({"FILE", "pthread_t", "pthread_mutex_t", "pthread_mutexattr_t",
-                           "pthread_cond_t", "pthread_condattr_t", "time_t", "clockid_t", "timespec",
-                           "DWORD", "BOOL", "HANDLE", "ULONGLONG", "CRITICAL_SECTION",
-                           "CONDITION_VARIABLE", "LmxCallback", "LmxPosixCallback", "LmxWin32Callback"})
-FOREIGN_MEMBERS = {"timespec": {"tv_sec": Type("c", "time_t"), "tv_nsec": Type("scalar", "long")}}
 UNSUPPORTED_RECEIVERS = frozenset({
     "fn", "sub", "fncall", "test", "satisfies", "copy", "merge", "import", "throw", "catch",
     "dynamic", "required", "private", "print", "for", "switch", "try", "finally", "prefix", "infix",

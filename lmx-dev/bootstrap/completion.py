@@ -27,7 +27,8 @@ def end_frame(stmt: Statement) -> bool:
 
 
 def prepare_roles(program, entry: str | None) -> None:
-    from model import (CONTROL, FOREIGN_TYPES, Field, Scope, Type, _expr_path, _mark_calls, _record_scope,
+    from ctables import FOREIGN_TYPES
+    from model import (CONTROL, Field, Scope, Type, _expr_path, _mark_calls, _record_scope,
                        _reject_receiver, _split_path, _top_index, declaration, match_actuals, parse_type, resolve)
 
     if entry is not None:

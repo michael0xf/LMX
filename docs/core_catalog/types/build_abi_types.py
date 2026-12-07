@@ -48,7 +48,7 @@ def adapter_text(c_type, lmx_type, suffix, optional):
     title = "".join(part[:1].upper() + part[1:] for part in suffix.split("_"))
     lines = [
         "L2:",
-        "    include: " + quote('"abi_value_bridge.h"'),
+        "    include: " + quote("abi_value_bridge.h"),
         "    include: " + quote("<stdlib.h>"),
         "    BridgeAbi" + title + "Read:",
         "        @BridgeAbi\\Integer: source",

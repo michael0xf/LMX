@@ -1,4 +1,4 @@
-include: "\"abi_value_bridge.h\""
+include: "abi_value_bridge.h"
 include: "<stdlib.h>"
 BridgeAbiI32Read:
     @BridgeAbi\Integer: source

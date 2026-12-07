@@ -1,6 +1,6 @@
 # The retained service instance is ordinary DATA. Its lower field is resolved
 # through actual lexical parents; no hidden closure/reparenting is introduced.
-include: "\"sqlite_catalog.h\""
+include: "sqlite_catalog.h"
 
 SqlCatalogNative:
     # Allocated service state. NativeBind installs its actual lower before use.

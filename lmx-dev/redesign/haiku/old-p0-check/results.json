@@ -1,0 +1,1298 @@
+{
+  "summary": {
+    "revision": "aa6f4d7f66c53cf785c67f0891ef98e7af7e67d2",
+    "mode": "skip",
+    "closure": "graph-parts-p0a402",
+    "acceptedRevision": "59867c678bbf9104f06e70f35b3d71eed6d7e394",
+    "producer": "C:\\Nyasha_Planet\\LMX\\build2\\coder-grammar-20261127\\stage-p0a4-02\\coder-p0a402-graph02\\graph_trans-prod.exe",
+    "producerSha256": "d1da669cb08b35edc8e97f03ce56ad89bc0abc60ff3f8bce7d618417ea99d17c",
+    "pinned": true,
+    "files": 52,
+    "accepted": 13,
+    "blankClosed": 0,
+    "skippedUnclosed": 39,
+    "skippedClosedAccepted": 39,
+    "missedBlankLines": 0,
+    "singleLevelBlankLines": 0,
+    "otherRefusals": 0,
+    "unparsed": 0,
+    "checkedWhole": 52,
+    "generated": "2026-12-07T10:31:54+00:00"
+  },
+  "files": [
+    {
+      "file": "lmx-dev/kernel-draft/kernel/arena.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 131,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 3,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 161,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 161,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/arrays.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 273,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 1,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 311,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 311,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/calls.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 31,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 5,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 105,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 105,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/checkpoint.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 36,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 1,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 79,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 79,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/child.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 30,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 5,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 215,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 215,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/clock.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 6,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 7,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 59,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 59,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/collection.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 36,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 30,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 536,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 536,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/deliver.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 44,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 13,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 261,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 261,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/execution_roots.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 22,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 1,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 46,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 46,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/executor.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 17,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 15,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 301,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 301,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/executor_mail.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 21,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 18,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 296,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 296,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/graph.lm2",
+      "status": "accepted",
+      "exitCode": 0,
+      "refusal": null,
+      "closers": 0,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 73,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 73,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": null,
+      "bootstrapMessage": ""
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/graph_transfer.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 31,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 25,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 425,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 425,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/layout.lm2",
+      "status": "accepted",
+      "exitCode": 0,
+      "refusal": null,
+      "closers": 0,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 294,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 294,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": null,
+      "bootstrapMessage": ""
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/manager.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 27,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 8,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 179,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 179,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/manager_running.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 34,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 5,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 94,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 94,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/message.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 21,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 7,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 168,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 168,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/names.lm2",
+      "status": "accepted",
+      "exitCode": 0,
+      "refusal": null,
+      "closers": 0,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 199,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 199,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": null,
+      "bootstrapMessage": ""
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/orphan.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 22,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 13,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 209,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 209,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/ownership.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 42,
+        "column": 13,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 6,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 163,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 163,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/platform.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 10,
+        "column": 13,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 17,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 130,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 130,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/post.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 30,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 24,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 744,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 744,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/process_deadline.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 45,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 4,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 101,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 101,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/records.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 21,
+        "column": 13,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 12,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 195,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 195,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/reparent.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 20,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 20,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 476,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 476,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/retention.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 12,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 22,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 311,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 311,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/running_lane.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 23,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 2,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 62,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 62,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/running_work.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 42,
+        "column": 13,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 4,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 113,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 113,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/runtime_records.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 26,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 6,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 75,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 75,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/schedule.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 29,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 4,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 67,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 67,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/service.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 18,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 13,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 286,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 286,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/settle.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 14,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 12,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 162,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 162,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/tables.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 26,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 5,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 106,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 106,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/thread.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 25,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 26,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 511,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 511,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/thread_mail.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 31,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 10,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 158,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 158,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/thread_tls.lm2",
+      "status": "accepted",
+      "exitCode": 0,
+      "refusal": null,
+      "closers": 0,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 4,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 4,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": null,
+      "bootstrapMessage": ""
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/turn.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 12,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 7,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 72,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 72,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/types.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 68,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 14,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 529,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 529,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/acceptance.lm2",
+      "status": "accepted",
+      "exitCode": 0,
+      "refusal": null,
+      "closers": 0,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 40,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 40,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": null,
+      "bootstrapMessage": ""
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/arrays.lm2",
+      "status": "accepted",
+      "exitCode": 0,
+      "refusal": null,
+      "closers": 0,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 130,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 130,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": null,
+      "bootstrapMessage": ""
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/base.lm2",
+      "status": "accepted",
+      "exitCode": 0,
+      "refusal": null,
+      "closers": 0,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 31,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 31,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": null,
+      "bootstrapMessage": ""
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/executor.lm2",
+      "status": "accepted",
+      "exitCode": 0,
+      "refusal": null,
+      "closers": 0,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 118,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 118,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": null,
+      "bootstrapMessage": ""
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/executor_mail.lm2",
+      "status": "accepted",
+      "exitCode": 0,
+      "refusal": null,
+      "closers": 0,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 183,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 183,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": null,
+      "bootstrapMessage": ""
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/graph_tables.lm2",
+      "status": "accepted",
+      "exitCode": 0,
+      "refusal": null,
+      "closers": 0,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 67,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 67,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": null,
+      "bootstrapMessage": ""
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/mail.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 41,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 4,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 457,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 457,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/memory.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 50,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 3,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 298,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 298,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/names.lm2",
+      "status": "accepted",
+      "exitCode": 0,
+      "refusal": null,
+      "closers": 0,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 80,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 80,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": null,
+      "bootstrapMessage": ""
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/ownership.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 17,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 7,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 737,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 737,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/physical.lm2",
+      "status": "accepted",
+      "exitCode": 0,
+      "refusal": null,
+      "closers": 0,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 226,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 226,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": null,
+      "bootstrapMessage": ""
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/places.lm2",
+      "status": "accepted",
+      "exitCode": 0,
+      "refusal": null,
+      "closers": 0,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 70,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 70,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": null,
+      "bootstrapMessage": ""
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/running.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 12,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 3,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 173,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 173,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/thread.lm2",
+      "status": "skipped-unclosed",
+      "exitCode": 1,
+      "refusal": {
+        "code": 13,
+        "line": 24,
+        "column": 5,
+        "message": "source level decrease must be one step unless a tail cutter is used"
+      },
+      "closers": 4,
+      "blankLines": [],
+      "tail": {
+        "checkedWhole": true,
+        "canaryLine": 346,
+        "exitCode": 1,
+        "refusal": {
+          "code": 19,
+          "line": 346,
+          "message": "unescaped newline in string literal"
+        }
+      },
+      "bootstrapAccepts": true,
+      "bootstrapMessage": "",
+      "closedStatus": "accepted"
+    }
+  ]
+}

@@ -12,10 +12,11 @@ import json
 import os
 import time
 
-from ctables import FOREIGN_MEMBERS, OPERATOR_TYPES
-from model import (Field, Program, Scope, Signature, Type, c_member_base, match_actuals, member_owner, method_parameters,
+from compiler import ensure_typed
+from ctables import OPERATOR_TYPES
+from model import (Field, Program, Scope, Signature, Type, c_member_base, member_owner, method_parameters,
                    parse_type, resolve)
-from semantic import ASSIGNMENTS, LOGICAL, Callee, Result, UNKNOWN, analyse, door_callee
+from semantic import ASSIGNMENTS, LOGICAL
 from syntax import BootstrapError, Expr, Statement, bare, destination_root, is_destination
 
 
@@ -247,78 +248,9 @@ def _scalar_literal(expr: Expr | None) -> bool:
     )
 
 
-class FlowTyping:
-    """The environment of semantic.analyse for the flow analysis: the context's blocks and the program's fields.
-
-    The flow analysis does not refuse what it cannot type: an unknown name, member or node is an unknown TYPE and the
-    place stays opaque.
-    """
-
-    def __init__(self, analysis: "_Analysis", context: "Context"):
-        self.analysis = analysis
-        self.context = context
-        self.abi = analysis.program.abi
-
-    def name(self, expr: Expr) -> Result:
-        for block in reversed(self.context.blocks):
-            if expr.value in block:
-                return Result(block[expr.value].field.type, place=True)
-        scope = self.context.scope
-        if expr.value == "node":
-            return Result(scope=scope.parent if scope.is_method and scope.parent else scope)
-        try:
-            item = resolve(scope, str(expr.value), self.analysis.program, token=expr.token)
-        except BootstrapError:
-            return UNKNOWN
-        if isinstance(item, Field):
-            return Result(item.type, place=True)
-        return Result(scope=item) if isinstance(item, Scope) else UNKNOWN
-
-    def path(self, expr: Expr, base) -> Result:
-        left = base()
-        if left.scope is not None:
-            member = str(expr.value)
-            target = left.scope.children.get(member) or left.scope.fields.get(member)
-            if isinstance(target, Field):
-                return Result(target.type, place=True)
-            return Result(scope=target) if isinstance(target, Scope) else UNKNOWN
-        known = left.type
-        native = c_member_base(known)
-        if native is not None:
-            layout = self.analysis.program.c_layouts.get(native.name)
-            if layout:
-                member = next((item.type for item in layout.fields if item.name == expr.value), None)
-                return Result(member, place=True)
-            return Result(FOREIGN_MEMBERS.get(native.name, {}).get(str(expr.value)), place=True)
-        owner = member_owner(known)
-        if owner is not None and expr.value in owner.fields:
-            return Result(owner.fields[expr.value].type, place=True)
-        return UNKNOWN
-
-    def type_from(self, tokens) -> Type:
-        return parse_type(tokens, self.context.scope, self.analysis.program)
-
-    def callee(self, expr: Expr) -> Callee | None:
-        return door_callee(expr, self.analysis.program, self.shadows_length)
-
-    def shadows_length(self, expr: Expr) -> bool:
-        if any("length" in block for block in self.context.blocks):
-            return True
-        try:
-            resolve(self.context.scope, "length", self.analysis.program, token=expr.token)
-        except BootstrapError as error:
-            return error.message != "unknown name 'length'"
-        return True
-
-    def door(self, expr: Expr, name: str, env) -> Result:
-        return UNKNOWN
-
-    def admits(self, expected: Type, result: Result) -> None:
-        return None
-
-
 class _Analysis:
     def __init__(self, program: Program, diagnostics: bool = False):
+        ensure_typed(program)
         self.program = program
         self.serial = 0
         self.calls: list[tuple] = []
@@ -340,7 +272,6 @@ class _Analysis:
         self.memo_verify = self.memo_enabled and os.environ.get("LMX_BOOTSTRAP_FLOW_MEMO_VERIFY") == "1"
         self.callback_touches = 0
         self.backedges = 0
-        self.call_results: dict = {}   # (call node, scope) -> its analysis: the target and pairing are static
         self.memo_stats = {"regions": 0, "stored": 0, "hits": 0, "refused": 0, "invalid": 0,
                            "verified": 0, "mismatches": 0, "unrecorded": 0}
         self.memo_mismatch_log: list[dict] = []
@@ -592,24 +523,24 @@ class _Analysis:
                 inputs.add(item)
                 return True
             if expr.kind == "call":
-                name = _c_name(expr.args[0])
-                if name is not None:
-                    if "c." + name in OPERATOR_TYPES:
+                analysis = self.stored(expr)
+                if analysis is None or analysis.callee is None or analysis.actuals is None:
+                    return False
+                if analysis.callee.kind == "door":
+                    if _c_name(expr.args[0]) is None:   # the sys\c forms and length are not proved
+                        return False
+                    if "c." + analysis.callee.name in OPERATOR_TYPES:
                         return True
                     return all(expression(actual.args[0] if actual.kind == "named" else actual)
                                for actual in expr.args[1:])
-                path = _path(expr.args[0])
-                if path is None or path.split("\\", 1)[0] in local_names:
+                if analysis.callee.kind != "method":
                     return False
+                callee = analysis.callee.scope
                 try:
-                    callee = resolve(target, path, self.program, token=expr.args[0].token)
-                    if not isinstance(callee, Scope) or not callee.is_method:
-                        return False
                     nested_inputs = self.native_leaf_inputs(callee)
                     if nested_inputs is None:
                         return False
-                    mapping = self.actual_mapping(callee, match_actuals(
-                        [item.name for item in method_parameters(callee)], len(method_parameters(callee)), expr.args[1:]))
+                    mapping = self.actual_mapping(callee, analysis.actuals)
                 except BootstrapError:
                     return False
                 parameters = set(method_parameters(callee))
@@ -914,9 +845,15 @@ class _Analysis:
         state.cells[destination] = replace(cell, ready=True, pending=None,
                                            value=Value(target, destination.field.type), bindings=None)
 
-    def native_type(self, expr: Expr, context: Context) -> Type | None:
+    def stored(self, expr: Expr):
+        """The stored analysis, or None inside a form the analysis refuses without entering it: the compiler refuses."""
+        found = self.program.results.get(id(expr))
+        return found[1] if found is not None and found[0] is expr else None
+
+    def native_type(self, expr: Expr) -> Type | None:
         """Inspect described storage without inventing an LMX place for it."""
-        return analyse(FlowTyping(self, context), expr).type
+        analysis = self.stored(expr)
+        return None if analysis is None else analysis.type
 
     def expression(self, expr: Expr, context: Context, state: State) -> Value:
         expr = _unwrap(expr)
@@ -931,7 +868,7 @@ class _Analysis:
             if isinstance(where, Scope):
                 return Value(where, Type("record", target=where))
             if where is None:
-                return Value(type=self.native_type(expr, context))
+                return Value(type=self.native_type(expr))
             return Value()   # a signature is no value: the compiler refuses it
         if expr.kind == "unary":
             if expr.value == "@":
@@ -995,11 +932,8 @@ class _Analysis:
     def invocation(self, expr: Expr, context: Context, state: State) -> Value:
         """A call: the analysis says what it calls and how its actuals pair; the state says which method a reference
         holds. A call the compiler refuses has no effect here."""
-        found = self.call_results.get((id(expr), context.scope))
-        if found is None or found[0] is not expr:
-            found = self.call_results[(id(expr), context.scope)] = (expr, analyse(FlowTyping(self, context), expr))
-        analysis = found[1]
-        callee = analysis.callee
+        analysis = self.stored(expr)
+        callee = None if analysis is None else analysis.callee
         if callee is not None and callee.kind == "door":
             return self.door(expr, callee.name, replace(context, receivers={}), state)
         if callee is None or analysis.actuals is None:

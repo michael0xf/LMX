@@ -95,6 +95,9 @@ class Program:
     code_calls: dict[int, Expr] = field(default_factory=dict)
     # one node per written expression, keyed by its first and last token: every pass reads this node
     expressions: dict[tuple[int, int], Expr] = field(default_factory=dict, repr=False)
+    # one analysis per node (compiler.Backend.type_program): id -> (node, semantic.Result)
+    results: dict[int, tuple] = field(default_factory=dict, repr=False)
+    typed: bool = False
     resolutions: list[tuple[Token, str, Any]] = field(default_factory=list, repr=False)
     resolution_keys: set[tuple[str, int, int, str, int]] = field(default_factory=set, repr=False)
 
@@ -105,6 +108,13 @@ class Program:
         if node is None:
             node = self.expressions[key] = parse_expression(tokens)
         return node
+
+    def result(self, node: Expr):
+        """The stored analysis of a node, which every consumer reads."""
+        found = self.results.get(id(node))
+        if found is None or found[0] is not node:
+            raise BootstrapError("internal: this expression has no stored analysis", node.token)
+        return found[1]
 
     def statement_expression(self, stmt: Statement) -> Expr | None:
         """The node of a statement's written expression: the call written head: args, a declaration's initializer, the

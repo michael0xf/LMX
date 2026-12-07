@@ -2,8 +2,8 @@
 
 Decisions of 7 December 2026 (design/plan-first-item/GENERAL-FORM-BOOTSTRAP.md#pass-disagreements): `p\\field` selects a
 field of the record p points to, a deeper pointer needs an explicit prefix `\\` for each extra level (L2 section 18,
-semantics 11.4 and 12.1.6).  The compiler, the flow analysis and DATA completion read one rule (model.member_owner,
-model.c_member_base) through semantic.analyse.
+semantics 11.4 and 12.1.6).  The compiler's analysis, whose stored results the flow check reads, and DATA completion read one rule
+(model.member_owner, model.c_member_base) through semantic.analyse.
 """
 
 import json
@@ -15,8 +15,8 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from compiler import Backend, Typing
 from completion import CompletionTyping
-from flow import Context, FlowTyping, _Analysis
 from model import Type, analyze, c_member_base, member_owner, resolve
 from semantic import Result, analyse
 from syntax import lex, parse_expression
@@ -87,23 +87,24 @@ class OneLevelRule(unittest.TestCase):
         self.assertIsNone(c_member_base(None))
 
 
+def translator_environment(program):
+    method = resolve(program.roots[0], "probe\\runner\\run", program)
+    return Typing(Backend.for_typing(program, ABI), method, {})
+
+
 class EveryPassReadsTheRule(unittest.TestCase):
-    def test_flow_types_one_level_and_leaves_two_unknown(self):
+    def test_the_translator_types_one_level_and_refuses_two(self):
         program, box, record = program_and_record()
-        analysis = _Analysis(program)
-        method = resolve(program.roots[0], "probe\\runner\\run", program)
-        environment = FlowTyping(analysis, Context(method))
+        environment = translator_environment(program)
         expression = path_of("p\\x")
         one = environment.path(expression, lambda: Result(Type("pointer", "", record)))
         two = environment.path(expression, lambda: Result(Type("pointer", "", Type("pointer", "", record))))
         self.assertEqual(one.type, INT)
         self.assertIsNone(two.type)
 
-    def test_flow_places_a_c_member_through_one_pointer_only(self):
+    def test_the_translator_types_a_c_member_through_one_pointer_only(self):
         program, box, record = program_and_record()
-        analysis = _Analysis(program)
-        method = resolve(program.roots[0], "probe\\runner\\run", program)
-        environment = FlowTyping(analysis, Context(method))
+        environment = translator_environment(program)
         native = Type("c", "timespec")
         seconds = environment.path(path_of("t\\tv_sec"), lambda: Result(Type("pointer", "", native)))
         self.assertEqual(seconds.type, Type("c", "time_t"))

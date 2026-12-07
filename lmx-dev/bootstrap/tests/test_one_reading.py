@@ -61,5 +61,29 @@ class OneReading(unittest.TestCase):
         self.assertEqual({count for count in parses.values()}, {1})
 
 
+class OneResult(unittest.TestCase):
+    def test_the_flow_check_and_the_emission_only_read_the_stored_results(self):
+        program = model.analyze([("t.lm2", PROGRAM)], abi=ABI, entry="probe\\run", target_os="linux")
+        entry = model.resolve(program.roots[0], "probe\\run", program)
+        compiler.ensure_typed(program)
+        stored = dict(program.results)
+        flow.validate_entry(program, entry)
+        compiler.Backend(program, ABI).compile(entry, [])
+        self.assertEqual(program.results.keys(), stored.keys())
+        self.assertTrue(all(program.results[key] is value for key, value in stored.items()))
+
+    def test_unreached_code_is_analysed_and_its_refusal_stays_stored(self):
+        # rule 9: a block with CODE is a method, reached or not; only an emitted node raises its refusal
+        source = PROGRAM + "    Spare:\n        run:\n            int: k 0\n            @int: q @k\n            q := q + q\n"
+        program = model.analyze([("t.lm2", source)], abi=ABI, entry="probe\\run", target_os="linux")
+        entry = model.resolve(program.roots[0], "probe\\run", program)
+        flow.validate_entry(program, entry)
+        compiler.Backend(program, ABI).compile(entry, [])
+        spare = model.resolve(program.roots[0], "probe\\Spare\\run", program)
+        self.assertIn(spare, program.code_only)
+        refusal = program.result(program.statement_expression(spare.statements[-1])).refusal
+        self.assertEqual(refusal.message, "pointer arithmetic requires an integer offset or a pointer difference")
+
+
 if __name__ == "__main__":
     unittest.main()

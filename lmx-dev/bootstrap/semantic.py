@@ -1,4 +1,8 @@
-"""Typing and admission of expression nodes: one analysis for every pass of the bootstrap.
+"""Typing and admission of expression nodes: one analysis, whose result of each node the passes read.
+
+The compiler's environment (compiler.Typing) analyses the whole program once and stores the results at the nodes
+(Program.results); the flow check and the emission read them.  DATA completion runs before the DATA is complete, and TYPE
+sizes are constants: they analyse in environments of their own.
 
 `analyse(env, node)` gives every node one Result: its TYPE before any contextual conversion, whether it identifies a
 place, the graph Structure it denotes, its static value, and its admission: the first refusal of its operands in
@@ -7,7 +11,7 @@ a PLACE side that identifies a destination, a CONDITION side whose VALUE is conv
 analysed whatever its evaluation.  Contextual conversions follow the analysis (`converted`).  Nothing is emitted and no
 program code runs; a static expression has the value of the target's arithmetic.
 
-The environment of one pass:
+The environment of one analysis:
     name(node)             -> Result        a written name, by the pass's scopes and locals
     path(node, base)       -> Result        a member path; base() analyses the written left side on demand
     callee(node)           -> Callee | None a door of the translator written as the callee, if it is one
@@ -15,7 +19,7 @@ The environment of one pass:
     type_from(tokens)      -> Type | None   the common TYPE reader applied to a cast's written tokens
     admits(expected, r)    -> str | None    why the value of Result r cannot be supplied to TYPE `expected`
     abi                    -> NumericABI    the explicit target
-    results                -> dict          this environment's results by node: each node is analysed once
+    results                -> dict | None   where the results are kept by node: each node is analysed once
 An unknown TYPE (None) is not judged: a pass that cannot type a node gets no refusal from it.
 """
 
@@ -377,8 +381,18 @@ def _group(env, node):
     return analyse(env, node.args[0])
 
 
+def analyse_elements(env, node: Expr) -> None:
+    """The elements of an Array initializer, through its rows, which are Array literals or groups of several fields."""
+    if node.kind == "array" or node.kind == "group" and len(node.args) != 1:
+        for item in node.args:
+            analyse_elements(env, item)
+    else:
+        analyse(env, node)
+
+
 def _array(env, node):
     # an Array literal has no TYPE of its own; the Array TYPE of its place admits its elements (converted)
+    analyse_elements(env, node)
     return Result()
 
 
@@ -524,7 +538,7 @@ class Receiving:
         self.base = getattr(env, "base", env)
         self.places = {field.name: field for field in places}
         self.roots: set[int] = set()   # the nodes destinations are written through
-        self.results: dict = {}
+        self.results = getattr(self.base, "results", None)
         self.abi = self.base.abi
 
     def name(self, node):
@@ -614,7 +628,7 @@ _KINDS: dict[str, Callable] = {
 
 
 def analyse(env, node: Expr) -> Result:
-    """The one analysis of a node in the environment of one pass."""
+    """The one analysis of a node in an environment."""
     results = getattr(env, "results", None)
     if results is not None:
         found = results.get(id(node))

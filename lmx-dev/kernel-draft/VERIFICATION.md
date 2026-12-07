@@ -5,6 +5,24 @@
 39 модулей ядра и 14 файлов проверок, включая общий dispatcher. Все исходники находятся
 в `lmx-dev/kernel-draft/`; `src/` и seed этим прогоном не изменяются.
 
+<a id="part-b-native-runs"></a>
+## Прогоны после правок части Б
+
+Полные native-прогоны на WSL Ubuntu, клон `/opt/apps/LMX`, после `git pull --ff-only`:
+`python3 -B lmx-dev/bootstrap/check_kernel_draft.py --config build2/lmx_dev/acceptance-source-config.json --timeout 900`. Сборка — GCC 11 с AddressSanitizer и UndefinedBehaviorSanitizer. Раздел
+[«Текущий source/native результат»](#current-result) описывает прогон на базе `74a9cd6c8`.
+
+| Коммит | Что вошло | Результат | Время, с | Предупреждения C |
+| --- | --- | --- | ---: | --- |
+| `fa9353eca` | Б1 (затвор убран), Б3, четыре дескриптора, Б4 шаг 1 | PASS 14/14 | 1136 | 819 |
+| `df225b536` | блокировки вне почты убраны, Б4 шаги 2–3, переделка (a) и (b) | FAIL 12/14: `memory` — UBSAN, чтение типа через адрес, который не является записью (`Collection\record\scan`); `ownership` — код 602, утверждение об отказе чужой обычной записи | 1110 | — |
+| `2343638fa` | исправление сборщика: одна проверка членства до любого чтения; тест `fa3c4932b` | PASS 14/14 | 1119 | 815: 814 `-Wtype-limits` от цепочки выбора типа литерала (решение E [затравки](../../design/plan-first-item/GENERAL-FORM-BOOTSTRAP.md)), 1 `-Wint-to-pointer-cast` в намеренной отрицательной проверке `PhysicalCheck` |
+
+Отчёты в клоне WSL: `build2/kernel-draft/verification-20261206-234420-e5408d704333/` (FAIL) и
+`build2/kernel-draft/verification-20261207-004708-864059e0cef9/` (PASS). Во втором прогоне входы до и после
+совпали, `stale=false`.
+
+<a id="current-result"></a>
 ## Текущий source/native результат
 
 **Source PASS:** полное замыкание `DraftAcceptance\run` переведено действующей службой

@@ -15,7 +15,7 @@ import time
 from ctables import FOREIGN_MEMBERS
 from model import (Field, Program, Scope, Signature, Type, match_actuals, method_parameters, parse_type,
                    resolve)
-from semantic import element_type
+from semantic import Meaning, UNKNOWN, analyse
 from syntax import BootstrapError, Expr, Statement, parse_expression
 
 
@@ -113,6 +113,48 @@ def _record(type_: Type | None) -> Scope | None:
     while type_ is not None and type_.kind == "pointer" and isinstance(type_.target, Type):
         type_ = type_.target
     return type_.target if type_ is not None and type_.kind == "record" and isinstance(type_.target, Scope) else None
+
+
+class FlowTyping:
+    """The environment of semantic.analyse for the flow analysis: the context's blocks and the program's fields.
+
+    The flow analysis does not refuse what it cannot type: an unknown name, member or node is an unknown TYPE and the
+    place stays opaque.
+    """
+
+    def __init__(self, analysis: "_Analysis", context: "Context"):
+        self.analysis = analysis
+        self.context = context
+
+    def name(self, expr: Expr) -> Meaning:
+        for block in reversed(self.context.blocks):
+            if expr.value in block:
+                return Meaning(block[expr.value].field.type)
+        try:
+            item = resolve(self.context.scope, str(expr.value), self.analysis.program, token=expr.token)
+        except BootstrapError:
+            return UNKNOWN
+        return Meaning(item.type) if isinstance(item, Field) else UNKNOWN
+
+    def path(self, expr: Expr, base) -> Meaning:
+        known = base().type
+        while known is not None and known.kind == "pointer" and isinstance(known.target, Type):
+            known = known.target
+        if known is not None and known.kind == "c":
+            layout = self.analysis.program.c_layouts.get(known.name)
+            if layout:
+                return Meaning(next((item.type for item in layout.fields if item.name == expr.value), None))
+            return Meaning(FOREIGN_MEMBERS.get(known.name, {}).get(str(expr.value)))
+        owner = _record(known)
+        if owner is not None and expr.value in owner.fields:
+            return Meaning(owner.fields[expr.value].type)
+        return UNKNOWN
+
+    def type_from(self, tokens) -> Type:
+        return parse_type(tokens, self.context.scope, self.analysis.program)
+
+    def other(self, expr: Expr) -> Meaning:
+        return UNKNOWN
 
 
 class _Analysis:
@@ -544,33 +586,7 @@ class _Analysis:
 
     def native_type(self, expr: Expr, context: Context) -> Type | None:
         """Inspect described storage without inventing an LMX place for it."""
-        expr = _unwrap(expr)
-        if expr.kind == "name":
-            for block in reversed(context.blocks):
-                if expr.value in block:
-                    return block[expr.value].field.type
-            try:
-                item = resolve(context.scope, str(expr.value), self.program, token=expr.token)
-            except BootstrapError:
-                return None
-            return item.type if isinstance(item, Field) else None
-        if expr.kind == "cast":
-            return parse_type(expr.value, context.scope, self.program)
-        if expr.kind == "path":
-            base = self.native_type(expr.args[0], context)
-            while base is not None and base.kind == "pointer" and isinstance(base.target, Type):
-                base = base.target
-            if base is not None and base.kind == "c":
-                layout = self.program.c_layouts.get(base.name)
-                if layout:
-                    return next((item.type for item in layout.fields if item.name == expr.value), None)
-                return FOREIGN_MEMBERS.get(base.name, {}).get(str(expr.value))
-            owner = _record(base)
-            if owner is not None and expr.value in owner.fields:
-                return owner.fields[expr.value].type
-        if expr.kind == "index":
-            return element_type(self.native_type(expr.args[0], context))
-        return None
+        return analyse(FlowTyping(self, context), expr).type
 
     def expression(self, expr: Expr, context: Context, state: State) -> Value:
         expr = _unwrap(expr)

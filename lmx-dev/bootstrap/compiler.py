@@ -16,7 +16,7 @@ from model import (Type, Scope, Field, Signature, Program, analyze, declaration,
 from syntax import BootstrapError, Expr, Statement, Token, parse_expression
 from runtime import PRELUDE
 from numeric import NumericABI, literal_type, arithmetic_type, guard_c
-from semantic import binary_result, element_type
+from semantic import Meaning, SHARED_KINDS, UNKNOWN, analyse, binary_result, element_type
 from ctables import (C_ATOMIC, C_CONSTANTS, C_RETURNS, CHAR, DOUBLE, FOREIGN_MEMBERS, FOREIGN_TYPES, INT, SIZE, VOID)
 from arrays import extent_count, initializer_elements, string_length, validate_count
 from requirements import Requirements, validate_construction
@@ -761,6 +761,66 @@ class Backend:
         return f"call_{self.name(method)}({', '.join(arguments)})"
 
 
+class CompilerTyping:
+    """The environment of semantic.analyse for the compiler: this body's locals and the Backend's lookups.
+
+    The compiler refuses what it cannot type: an unknown C constant, a missing C layout or field raises here, and
+    type_of raises for a node whose meaning stays unknown.
+    """
+
+    def __init__(self, body: "Body"):
+        self.body = body
+
+    def name(self, expr: Expr) -> Meaning:
+        body = self.body
+        if expr.value.startswith("c."):
+            item = body.b.program.c_tls.get(expr.value[2:])
+            typ = item.type if item is not None else C_CONSTANTS.get(expr.value[2:])
+            if typ is None:
+                raise BootstrapError("C constant has no bootstrap ABI description", expr.token)
+            return Meaning(typ)
+        if expr.value in body.locals:
+            return Meaning(body.locals[expr.value].type)
+        if expr.value == "node":
+            owner = body.scope.parent if body.scope.is_method else body.scope
+            return Meaning(Type("record", owner.name, owner))
+        value = body.b.lookup(body.scope, expr.value, expr.token)
+        if isinstance(value, Field):
+            return Meaning(value.type)
+        if isinstance(value, Scope):
+            return Meaning(Type("record", value.name, value))
+        return UNKNOWN
+
+    def path(self, expr: Expr, base) -> Meaning:
+        body = self.body
+        path = expr_path(expr)
+        if path and path.startswith("c."):
+            if path[2:] in C_CONSTANTS:
+                return Meaning(C_CONSTANTS[path[2:]])
+            raise BootstrapError("C constant has no bootstrap ABI description", expr.token)
+        known = base().type
+        if known is None:
+            raise BootstrapError("cannot determine the expression TYPE without execution", expr.args[0].token)
+        if expr.token and expr.token.text == "\\":
+            field = body.b.c_field(known, str(expr.value), expr.token)
+            if field is not None:
+                return Meaning(field.type)
+        model = record_scope(known)
+        if model is not None:
+            if expr.value in model.fields:
+                return Meaning(model.fields[expr.value].type)
+            if expr.value in model.children:
+                child = model.children[expr.value]
+                return Meaning(Type("record", child.name, child))
+        return UNKNOWN
+
+    def type_from(self, tokens) -> Type:
+        return parse_type(tokens, self.body.scope, self.body.b.program)
+
+    def other(self, expr: Expr) -> Meaning:
+        return Meaning(self.body.type_of(expr))
+
+
 class Body:
     def __init__(self, backend: Backend, scope: Scope):
         self.b = backend
@@ -842,27 +902,11 @@ class Body:
             return self.string_type(expr)
         if expr.kind == "char":
             return Type("scalar", "wchar_t") if expr.value.startswith("L") else INT
-        if expr.kind == "name":
-            if expr.value.startswith("c."):
-                item = self.b.program.c_tls.get(expr.value[2:])
-                typ = item.type if item is not None else C_CONSTANTS.get(expr.value[2:])
-                if typ is None:
-                    raise BootstrapError("C constant has no bootstrap ABI description", expr.token)
-                return typ
-            if expr.value in self.locals:
-                return self.locals[expr.value].type
-            if expr.value == "node":
-                owner = self.scope.parent if self.scope.is_method else self.scope
-                return Type("record", owner.name, owner)
-            value = self.b.lookup(self.scope, expr.value, expr.token)
-            if isinstance(value, Field):
-                return value.type
-            if isinstance(value, Scope):
-                return Type("record", value.name, value)
-        if expr.kind == "group" and len(expr.args) == 1:
-            return self.type_of(expr.args[0])
-        if expr.kind == "cast":
-            return parse_type(expr.value, self.scope, self.b.program)
+        if expr.kind in SHARED_KINDS:
+            # names, groups, casts, member paths and index chains: one analysis, this body's environment
+            meaning = analyse(CompilerTyping(self), expr)
+            if meaning.type is not None:
+                return meaning.type
         if expr.kind == "unary":
             if expr.value == "@" and expr.args[0].kind == "group":
                 raise BootstrapError("compact pointer declaration @(...) is outside the bootstrap subset", expr.token)
@@ -899,31 +943,6 @@ class Body:
             if right.kind == "pointer" and left.kind == "scalar":
                 return right
             return arithmetic_type("?:", left, right, self.b.abi)
-        if expr.kind == "path":
-            path = expr_path(expr)
-            if path and path.startswith("c."):
-                if path[2:] in C_CONSTANTS:
-                    return C_CONSTANTS[path[2:]]
-                raise BootstrapError("C constant has no bootstrap ABI description", expr.token)
-            base = self.type_of(expr.args[0])
-            if expr.token and expr.token.text == "\\":
-                field = self.b.c_field(base, str(expr.value), expr.token)
-                if field is not None:
-                    return field.type
-            model = record_scope(base)
-            if model is not None:
-                if expr.value in model.fields:
-                    return model.fields[expr.value].type
-                if expr.value in model.children:
-                    child = model.children[expr.value]
-                    return Type("record", child.name, child)
-        if expr.kind == "index":
-            base_expr = expr
-            while base_expr.kind == "index":
-                base_expr = base_expr.args[0]
-            element = element_type(self.type_of(base_expr))
-            if element is not None:
-                return element
         if expr.kind == "call":
             path = expr_path(expr.args[0])
             if path == "sys\\c\\zero":

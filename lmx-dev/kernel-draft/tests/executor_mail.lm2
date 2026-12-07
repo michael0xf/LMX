@@ -65,6 +65,22 @@ ExecutorMailCheck:
         @c.lmx: graph (cast: (@c.lmx) \r0\graph)
         if: graph\length != 0U || graph\parent != 0
             return: 2
+        # the settings go through R0's own service, where R0 registered itself at open (the stub is registered nowhere):
+        # with R0 unregistered the service does not find it, releases the letter's arena and the post is refused
+        @c.lmx: service (cast: (@c.lmx) \fields\service)
+        if: service = 0 || Service\key\find(service; thread) != thread || \r0\service != service
+            return: 28
+        @@char: lost_argv (cast: (@@char) c.calloc(1U; c.sizeof(@)))
+        if: lost_argv = 0
+            return: 29
+        lost_argv[0] := "lmx"
+        if: Service\target\unregister(service; thread) != Service\status\ok
+            c.free(lost_argv)
+            return: 30
+        int: lost ExecutorMail\settings\post(launch; 1; lost_argv)
+        c.free(lost_argv)
+        if: lost = 0 || ThreadMail\population\count(thread; Post\lane\inbox) != 0U || Service\registration\register(arena; service; thread; arena) != Service\status\ok
+            return: 31
         # an envelope and its settings take a payload of their own arena: the message is published and freed with it
         @c.lmx: foreign RuntimeRecords\shape\create(parent_arena; 0; 1U)
         if: foreign = 0 || ExecutorMail\envelope\create(arena; thread; foreign) != 0
@@ -103,7 +119,7 @@ ExecutorMailCheck:
         @c.lmx: other_graph (cast: (@c.lmx) \other_message\graph)
         @c.ExecutorEnvelopeFields: other_fields (cast: (@c.ExecutorEnvelopeFields) other_graph\storage)
         \other_fields\sender := parent
-        if: Executor\cycle\step(launch; 0; Clock\ticks\now()) != 0 || \r0\body_status != 0
+        if: Executor\cycle\step(launch; 0; 1U; Clock\ticks\now()) != 0 || \r0\body_status != 0
             return: 9
         if: ThreadMail\population\count(thread; Post\lane\inbox) != 0U || ThreadMail\population\count(parent; Post\lane\inbox) != 4U
             return: 10
@@ -145,6 +161,21 @@ ExecutorMailCheck:
         c.__atomic_store_n(r0\success; 0; c.__ATOMIC_RELAXED)
         if: ExecutorMail\host\take(launch; 0; 0; @code) != 0 || code != 1
             return: 21
+        # the verdict text of a stopped R0 is the former one (lmx_root.lm2 host_take, "R0 was stopped")
+        @c.FILE: verdict c.fopen("executor-mail-verdict.bin"; "w+b")
+        if: verdict = 0
+            return: 24
+        c.__atomic_store_n(r0\running; 0; c.__ATOMIC_RELAXED)
+        if: ExecutorMail\host\take(launch; 0; verdict; @code) != 0 || code != 1
+            return: 25
+        c.rewind(verdict)
+        @char: verdict_text (cast: (@char) c.calloc(256U; 1U))
+        if: verdict_text = 0
+            return: 26
+        if: c.fread(verdict_text; 1U; 256U; verdict) != c.strlen("lmx: R0 closed without an exit Message and with success = 0: R0 was stopped (an uncaught throw or a stop request)\n") || c.memcmp(verdict_text; "lmx: R0 closed without an exit Message and with success = 0: R0 was stopped (an uncaught throw or a stop request)\n"; c.strlen("lmx: R0 closed without an exit Message and with success = 0: R0 was stopped (an uncaught throw or a stop request)\n")) != 0
+            return: 27
+        c.free(verdict_text)
+        c.fclose(verdict)
         if: Collection\owner\collect(parent_arena; parent) != 0 || Executor\owner\close(launch) != 0
             return: 22
         c.puts("kernel executor mail: settings, typed exit, output bytes and receipt PASS")

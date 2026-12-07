@@ -76,7 +76,6 @@ layout:
         @@: canonical
         @@: parent_arena
         @@: parent
-        @@: parent_service
         @@: arena
         @@: thread
         @@: service
@@ -90,7 +89,6 @@ layout:
         @@: message
         @@: arena
         @@: thread
-        @@: registry
         @@: next
     OrphanFields:
         @@: owner

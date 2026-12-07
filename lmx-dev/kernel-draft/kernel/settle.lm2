@@ -20,8 +20,16 @@ Settle:
             @c.lmx: subject item
             @c.KernelArena: owner_arena arena
             size_t: inherited deadline
-            if: subject = 0 || owner_arena = 0 || Thread\storage\arena(subject) != owner_arena
+            if: subject = 0 || owner_arena = 0
                 return: status\invalid
+            size_t: checked 0U
+            while: checked < Thread\members\count(subject)
+                @c.lmx: first Thread\indexed\at(subject; checked)
+                @c.ThreadFields: first_fields Thread\value\fields(first)
+                @c.KernelArena: first_arena Thread\storage\arena(first)
+                if: first_fields = 0 || first_arena = 0
+                    return: status\invalid
+                checked += 1U
             int: live 1
             while: live != 0
                 live := 0
@@ -30,13 +38,8 @@ Settle:
                     @c.lmx: child Thread\indexed\at(subject; index)
                     @c.ThreadFields: child_fields Thread\value\fields(child)
                     @c.KernelArena: child_arena Thread\storage\arena(child)
-                    if: child_fields = 0 || child_arena = 0
-                        return: status\invalid
                     if: Thread\stop\request(child; Clock\ticks\now(); inherited) != 0
                         return: status\invalid
-                    \child_fields\orphaned := 0
-                    \child_fields\orphan_started := 0U
-                    \child_fields\orphan_limit := 0U
                     if: Thread\control\lane_ended(child) != 0
                         if: closing\one_level(child; child_arena; inherited) != 0
                             return: status\invalid
@@ -68,7 +71,9 @@ Settle:
             ulong: reading now
             @c.ThreadFields: fields Thread\value\fields(target)
             @c.KernelArena: child_arena Thread\storage\arena(target)
-            if: owner = 0 || into = 0 || fields = 0 || child_arena = 0 || Thread\references\parent(target) != owner || Thread\storage\arena(owner) != into
+            if: owner = 0 || into = 0 || fields = 0 || child_arena = 0 || Thread\references\parent(target) != owner
+                return: status\invalid
+            if: \fields\mail = 0
                 return: status\invalid
             @@: result (cast: (@@) \fields\result)
             if: result != 0 && Arena\span\owns(into; (cast: (@byte) result); c.sizeof(@)) = 0
@@ -86,30 +91,31 @@ Settle:
                     Thread\stop\children(target; reading; deadline)
                     return: status\deferred
             int: success c.__atomic_load_n(fields\success; c.__ATOMIC_RELAXED)
-            if: \fields\mail != 0
-                if: ThreadMail\owned\close(child_arena; target) != 0
-                    return: status\invalid
             @c.lmx: registry (cast: (@c.lmx) \fields\service)
-            if: registry != 0 && Service\target\unregister(registry; target) != 0
+            # checks of every step after the mail close, nothing changes: the registration to remove, the membership to remove,
+            # then the release of the arena or its handoff into the parent
+            if: registry != 0 && Service\key\find(registry; target) = 0
                 return: status\invalid
-            if: Thread\pair\remove(owner; target) != 0
-                if: registry != 0
-                    Service\registration\register(into; registry; target; child_arena)
+            if: Thread\pair\contains(owner; target) = 0
                 return: status\invalid
             if: success != 0
-                if: Ownership\arena\release(child_arena) != 0
-                    Thread\membership\add(into; owner; target)
-                    if: registry != 0
-                        Service\registration\register(into; registry; target; child_arena)
+                if: Ownership\arena\releasable(child_arena) != 0
                     return: status\invalid
+            else:
+                if: Child\handoff\attachable(into; child_arena; target) != 0
+                    return: status\invalid
+            # changes: the mail closes first (it refuses before it changes anything), the rest have no checks and no rollback
+            if: ThreadMail\owned\close(child_arena; target) != 0
+                return: status\invalid
+            if: registry != 0
+                Service\target\unregister(registry; target)
+            Thread\pair\remove(owner; target)
+            if: success != 0
+                Arena\owner\release(child_arena)
                 if: result != 0
                     \result := 0
             else:
-                if: Child\handoff\attach(into; child_arena; target) != 0
-                    Thread\membership\add(into; owner; target)
-                    if: registry != 0
-                        Service\registration\register(into; registry; target; child_arena)
-                    return: status\invalid
+                Child\handoff\hand(into; child_arena; target)
             return: status\ok
     cycle:
         @c.lmx: item
@@ -120,10 +126,9 @@ Settle:
             @c.lmx: owner item
             @c.KernelArena: owner_arena arena
             ulong: reading now
-            if: owner = 0 || owner_arena = 0
+            if: owner = 0
                 return: status\invalid
-            if: Thread\cycle\poll_children(owner; reading) != 0
-                return: status\invalid
+            Thread\cycle\poll_children(owner; reading)
             size_t: index 0U
             while: index < Thread\members\count(owner)
                 @c.lmx: child Thread\indexed\at(owner; index)

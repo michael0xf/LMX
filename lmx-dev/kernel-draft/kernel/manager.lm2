@@ -48,6 +48,7 @@ Manager:
             @c.ManagerFields: fields value\fields(item)
             if: fields = 0
                 return: status\invalid
+            \fields\owner := 0
             \fields\cursor := 0U
             return: status\ok
     binding:
@@ -93,7 +94,7 @@ Manager:
         return: @c.lmx
         take:
             @c.ManagerFields: fields value\fields(item)
-            if: fields = 0
+            if: fields = 0 || \fields\owner = 0
                 return: 0
             @c.lmx: owner (cast: (@c.lmx) \fields\owner)
             size_t: count Thread\members\count(owner)
@@ -104,6 +105,8 @@ Manager:
                 \fields\cursor := 0U
             @c.lmx: child Thread\indexed\at(owner; \fields\cursor)
             \fields\cursor += 1U
+            if: child = 0
+                return: 0
             return: Thread\references\schedule(child)
     members:
         @c.lmx: item
@@ -123,8 +126,6 @@ Manager:
             @c.ManagerFields: fields value\fields(manager)
             if: fields = 0
                 return: status\invalid
-            if: Thread\cycle\poll_children((cast: (@c.lmx) \fields\owner); reading) != 0
-                return: status\invalid
             @c.lmx: schedule reference\take(manager)
             if: schedule = 0
                 return: status\empty
@@ -132,6 +133,8 @@ Manager:
             if: slot = 0
                 return: status\invalid
             @c.lmx: child (cast: (@c.lmx) \slot\owner)
+            if: child = 0
+                return: status\invalid
             int: outcome Thread\execution\turn(child; 0; reading)
             Schedule\cycle\tick(schedule; reading)
             if: Thread\control\running(child) = 0

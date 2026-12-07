@@ -12,7 +12,7 @@ Service:
         @lmx: service
         return: @ServiceFields
         fields:
-            if: service = 0 || service\length != sizeof(ServiceFields) / sizeof(@) || service\storage = 0
+            if: service = 0 || length(service) != sizeof(ServiceFields) / sizeof(@) || service\storage = 0
                 return: 0
             return: (cast: (@ServiceFields) service\storage)
         ---
@@ -43,9 +43,9 @@ Service:
         reserve:
             @ServiceFields: fields service_to_ref_ServiceFields\fields(service)
             @lmx: entries (cast: (@lmx) \fields\entries)
-            if: need <= entries\length
+            if: need <= length(entries)
                 return: status\ok
-            size_t: capacity entries\length
+            size_t: capacity length(entries)
             if: capacity = 0U
                 capacity := 4U
             while: capacity < need
@@ -54,7 +54,7 @@ Service:
                 capacity := capacity * 2U
             if: capacity > (cast: (size_t) -1) / sizeof(@)
                 return: status\full
-            size_t: old_capacity entries\length
+            size_t: old_capacity length(entries)
             if: Arrays\arena_item_count\resize(arena entries capacity) != 0
                 return: status\full
             @@: slots (cast: (@@) entries\storage)
@@ -69,7 +69,7 @@ Service:
             if: fields = 0 || \fields\count != 0U
                 return: status\invalid
             @lmx: entries (cast: (@lmx) \fields\entries)
-            if: entries = 0 || entries\length != 0U || entries\storage != 0
+            if: entries = 0 || length(entries) != 0U || entries\storage != 0
                 return: status\invalid
             return: status\ok
         release:

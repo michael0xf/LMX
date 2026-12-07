@@ -20,7 +20,7 @@ ExecutorCheck:
         @lmx: upper_graph (cast: (@lmx) \stub\graph)
         if: item = parent || arena = parent_arena || arena = canonical || parent_arena = canonical
             Platform\code\exit(202)
-        if: graph\parent != 0 || upper_graph\parent != 0 || graph\length != 0U || upper_graph\length != 0U
+        if: graph\parent != 0 || upper_graph\parent != 0 || length(graph) != 0U || length(upper_graph) != 0U
             Platform\code\exit(203)
         if: Thread\item_to_ref_lmx\parent(item) != parent || Thread\item_to_ref_lmx\parent(parent) != 0 || Thread\parent_child\contains(parent item) = 0
             Platform\code\exit(204)
@@ -47,7 +47,7 @@ ExecutorCheck:
             Platform\code\exit(210)
         @ThreadFields: child_fields Thread\item_to_ref_ThreadFields\fields(child)
         @lmx: child_graph (cast: (@lmx) \child_fields\graph)
-        if: child_graph = graph || child_graph\parent != 0 || graph\length != 0U || child_graph\length != 0U
+        if: child_graph = graph || child_graph\parent != 0 || length(graph) != 0U || length(child_graph) != 0U
             Platform\code\exit(211)
         # a published child is listed in its parent's registry of its own children, made at this first publication; none is inherited
         @lmx: own Thread\item_to_ref_lmx\service(item)

@@ -41,7 +41,7 @@ Calls:
             if: arena = 0 || graph = 0 || result = 0
                 return: 1
             if: row = 0
-                if: graph\length = 0U
+                if: length(graph) = 0U
                     \result := 0
                     return: 0
                 return: 2
@@ -51,7 +51,7 @@ Calls:
             @Body: body (cast: (@Body) body_value)
             if: body = 0
                 return: 1
-            return: body(arena graph\parent result)
+            return: body(arena parent(graph) result)
         ---
     arena_graph_result:
         @KernelArena: arena

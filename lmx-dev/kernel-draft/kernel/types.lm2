@@ -51,37 +51,37 @@ Types:
                 @byte: root_storage Arena\arena_count_alignment\allocate(arena sizeof(KernelRootFields) sys\alignof(@))
                 if: root = 0 || root_storage = 0
                     return: 0
-                root\parent := 0
+                sys\changeParent(root 0)
                 root\length := sizeof(KernelRootFields) / sizeof(@)
                 root\storage := root_storage
                 Memory\destination_value_count\fill(root_storage 0 sizeof(KernelRootFields))
                 @KernelRootFields: roots (cast: (@KernelRootFields) root_storage)
                 roots\meta := meta
-                meta\parent := root
+                sys\changeParent(meta root)
                 roots\size := size
-                size\parent := root
+                sys\changeParent(size root)
                 roots\pointer := pointer
-                pointer\parent := root
+                sys\changeParent(pointer root)
                 roots\structure := structure
-                structure\parent := root
+                sys\changeParent(structure root)
                 roots\character := character
-                character\parent := root
+                sys\changeParent(character root)
                 roots\integer := integer
-                integer\parent := root
+                sys\changeParent(integer root)
                 roots\unsigned_integer := unsigned_integer
-                unsigned_integer\parent := root
+                sys\changeParent(unsigned_integer root)
                 roots\long_integer := long_integer
-                long_integer\parent := root
+                sys\changeParent(long_integer root)
                 roots\real := real
-                real\parent := root
+                sys\changeParent(real root)
                 roots\characters := characters
-                characters\parent := root
+                sys\changeParent(characters root)
                 roots\absent_size := absent_size
-                absent_size\parent := root
+                sys\changeParent(absent_size root)
                 roots\message := message
-                message\parent := root
+                sys\changeParent(message root)
                 roots\thread_type := thread_type
-                thread_type\parent := root
+                sys\changeParent(thread_type root)
                 @: empty 0
                 roots\type_rows := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
                 if: roots\type_rows = 0
@@ -127,7 +127,7 @@ Types:
                 @byte: absent Records\arena_description_bytes_alignment_source\write(arena absent_size 0U 1U 0)
                 if: axes = 0 || axis_slots = 0 || absent = 0
                     return: 0
-                axes\parent := characters
+                sys\changeParent(axes characters)
                 axes\length := 1U
                 axes\storage := axis_slots
                 @@: axis_values (cast: (@@) axis_slots)
@@ -139,7 +139,7 @@ Types:
                 @lmx: previous 0
                 while: index < length(primary)
                     @lmx: item primary[index]
-                    if: Records\value\type_of((cast: (@byte) item)) != meta || item\length != sizeof(KernelTypeFields) / sizeof(@)
+                    if: Records\value\type_of((cast: (@byte) item)) != meta || length(item) != sizeof(KernelTypeFields) / sizeof(@)
                         return: 0
                     @lmx: row (cast: (@lmx) Records\arena_description_bytes_alignment_source\write(arena structure sizeof(lmx) sys\alignof(lmx) 0))
                     @byte: storage Arena\arena_count_alignment\allocate(arena sizeof(KernelLinkFields) sys\alignof(@))
@@ -147,7 +147,7 @@ Types:
                     @byte: next_place Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @previous_address)
                     if: row = 0 || storage = 0 || next_place = 0
                         return: 0
-                    row\parent := root
+                    sys\changeParent(row root)
                     row\length := sizeof(KernelLinkFields) / sizeof(@)
                     row\storage := storage
                     @KernelLinkFields: values (cast: (@KernelLinkFields) storage)
@@ -170,7 +170,7 @@ Types:
                     @byte: storage Arena\arena_count_alignment\allocate(arena sizeof(KernelTypeFields) sys\alignof(@))
                     if: storage = 0
                         return: 1
-                    item\parent := 0
+                    sys\changeParent(item 0)
                     item\length := sizeof(KernelTypeFields) / sizeof(@)
                     item\storage := storage
                     @KernelTypeFields: fields (cast: (@KernelTypeFields) storage)
@@ -264,7 +264,7 @@ Types:
             @byte: storage Arena\arena_count_alignment\allocate(arena sizeof(KernelRootFields) sys\alignof(@))
             if: root = 0 || storage = 0
                 return: 1
-            root\parent := 0
+            sys\changeParent(root 0)
             root\length := sizeof(KernelRootFields) / sizeof(@)
             root\storage := storage
             Memory\destination_source_count\copy(storage canonical\root\storage sizeof(KernelRootFields))
@@ -309,7 +309,7 @@ Types:
         @KernelArena: arena
         return: @KernelArena
         canonical:
-            if: arena = 0 || arena\root = 0 || arena\root\length != sizeof(KernelRootFields) / sizeof(@)
+            if: arena = 0 || arena\root = 0 || length(arena\root) != sizeof(KernelRootFields) / sizeof(@)
                 return: 0
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             return: (cast: (@KernelArena) \roots\canonical)
@@ -412,12 +412,12 @@ Types:
             equal:
                 if: left = right
                     return: 1
-                if: left = 0 || right = 0 || left\length != right\length
+                if: left = 0 || right = 0 || length(left) != length(right)
                     return: 0
                 @@: a (cast: (@@) left\storage)
                 @@: b (cast: (@@) right\storage)
                 size_t: i 0U
-                while: i < left\length
+                while: i < length(left)
                     @lmx: at Records\value\type_of((cast: (@byte) a[i]))
                     @lmx: bt Records\value\type_of((cast: (@byte) b[i]))
                     if: at != bt
@@ -438,13 +438,13 @@ Types:
                     return: 0
                 @KernelArena: local_arena arena
                 @lmx: local_source source
-                @lmx: result Records\arena_description_parent_count\create(local_arena arena_to_ref_lmx\structure(local_arena) parent local_source\length)
+                @lmx: result Records\arena_description_parent_count\create(local_arena arena_to_ref_lmx\structure(local_arena) parent length(local_source))
                 if: result = 0
                     return: 0
                 @@: from (cast: (@@) local_source\storage)
                 @@: into (cast: (@@) result\storage)
                 size_t: i 0U
-                while: i < local_source\length
+                while: i < length(local_source)
                     @lmx: actual Records\value\type_of((cast: (@byte) from[i]))
                     if: actual != arena_to_ref_lmx\size(local_arena) && actual != arena_to_ref_lmx\absent_size(local_arena)
                         return: 0
@@ -471,7 +471,7 @@ Types:
                     return: 0
                 if: family = arena_to_ref_lmx\pointer(canonical) && (bytes != sizeof(@) || alignment != sys\alignof(@) || shape != 0)
                     return: 0
-                if: family = arena_to_ref_lmx\characters(canonical) && (target = 0 || shape = 0 || shape\length = 0U || bytes != sizeof(lmx) || alignment != sys\alignof(lmx))
+                if: family = arena_to_ref_lmx\characters(canonical) && (target = 0 || shape = 0 || length(shape) = 0U || bytes != sizeof(lmx) || alignment != sys\alignof(lmx))
                     return: 0
                 if: family = arena_to_ref_lmx\absent_size(canonical)
                     if: target = 0 || bytes != 0U || alignment != 1U || shape != 0

@@ -24,7 +24,7 @@ Names:
                 while: entry != 0
                     @KernelLinkFields: fields (cast: (@KernelLinkFields) entry\storage)
                     @lmx: existing fields\value
-                    if: existing\length = count && (count = 0U || Memory\left_right_count\compare(existing\storage bytes count) = 0)
+                    if: length(existing) = count && (count = 0U || Memory\left_right_count\compare(existing\storage bytes count) = 0)
                         return: existing
                     entry := (cast: (@lmx) \fields\next)
                 @lmx: spelling Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\characters(arena) arena\root count)
@@ -87,7 +87,7 @@ Names:
                 return: 1
             @lmx: existing Names\arena_slot\lookup(arena slot)
             if: existing != 0
-                if: existing\length = count && (count = 0U || Memory\left_right_count\compare(existing\storage bytes count) = 0)
+                if: length(existing) = count && (count = 0U || Memory\left_right_count\compare(existing\storage bytes count) = 0)
                     return: 0
                 return: 1
             ---

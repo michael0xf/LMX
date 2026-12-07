@@ -24,7 +24,7 @@ Orphan:
         @lmx: ledger
         return: @OrphanFields
         fields:
-            if: ledger = 0 || ledger\length != sizeof(OrphanFields) / sizeof(@) || ledger\storage = 0
+            if: ledger = 0 || length(ledger) != sizeof(OrphanFields) / sizeof(@) || ledger\storage = 0
                 return: 0
             return: (cast: (@OrphanFields) ledger\storage)
         ---

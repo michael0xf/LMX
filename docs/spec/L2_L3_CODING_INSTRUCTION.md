@@ -382,7 +382,9 @@ not a change to the language of the kernel. The translator emits C without execu
 source does not replace an existing output.
 
 The current slice supports dense scalar/pointer Arrays, written-axis coordinate access, ordinary Array
-copying, and `length(array)` in addition to flat indexing. It does not implement all Array operations.
+copying and flat indexing. `length(S)` and `parent(S)` read the header of any Structure reference, and
+`sys\changeParent(S P)` writes its parent; a visible declaration named `parent` or `length` shadows the query.
+It does not implement all Array operations.
 Record construction is limited to plain field models; whole-record receiving and models with methods or
 computed defaults need an explicit extension. The C door uses a described symbol set and genuine C headers;
 an unknown function does not acquire an assumed return type. Complete first-build `src/` is not yet present,

@@ -1,7 +1,8 @@
 """H17: a documented operator the bootstrap does not implement is refused by its path, like copy.
 
 The refusal is "<path> is outside the bootstrap subset"; the message must not blame an unknown name. One test per row
-of the H15 operator inventory (lmx-dev/redesign/haiku/operators-inventory/REPORT.md, rows 10, 11 and 13-32).
+of the H15 operator inventory (lmx-dev/redesign/haiku/operators-inventory/REPORT.md, rows 11 and 13-32) that the
+bootstrap still lacks; parent (row 10) and sys\\changeParent (row 23) are implemented.
 """
 
 import re
@@ -21,7 +22,6 @@ ABI = NumericABI.for_model("lp64")
 TEMPLATE = "probe:\n    run:\n        {form}\n"
 
 ROWS = (
-    ("parent", r"@: p parent(probe)"),
     ("moveField", r"moveField(@probe probe)"),
     ("sys\\priority", r'int: n sys\priority("+")'),
     ("sys\\name", r"[]char: name sys\name(probe)"),
@@ -33,7 +33,6 @@ ROWS = (
     ("sys\\reserve", r"sys\reserve(probe 4)"),
     ("sys\\resize", r"sys\resize(probe 4)"),
     ("sys\\indexof", r"size_t: i sys\indexof(probe probe)"),
-    ("sys\\changeParent", r"sys\changeParent(@probe @probe)"),
     ("sys\\assert", r"sys\assert(1)"),
     ("sys\\eval", r"sys\eval(probe)"),
     ("sys\\toLmx", r"[]char: text sys\toLmx(@probe)"),

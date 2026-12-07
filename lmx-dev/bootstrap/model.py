@@ -154,9 +154,9 @@ UNSUPPORTED_RECEIVERS = frozenset({
 # Documented operators this bootstrap does not implement (H17). A call to one is refused by its path, like copy, instead of
 # failing as an unknown name. Only call receivers in _mark_calls read this set; a statement head keeps UNSUPPORTED_RECEIVERS.
 UNSUPPORTED_OPERATORS = frozenset({
-    "parent", "moveField",
+    "moveField",
     "sys\\priority", "sys\\name", "sys\\typeof", "sys\\descriptor", "sys\\storage", "sys\\native",
-    "sys\\capacity", "sys\\reserve", "sys\\resize", "sys\\indexof", "sys\\changeParent", "sys\\assert",
+    "sys\\capacity", "sys\\reserve", "sys\\resize", "sys\\indexof", "sys\\assert",
     "sys\\eval", "sys\\toLmx", "sys\\fromLmx", "sys\\check", "sys\\checkL3", "sys\\translate",
     "sys\\compile", "sys\\endturn",
 })
@@ -172,7 +172,7 @@ def _name(token: Token) -> str:
 
 def _declared_name(token: Token) -> str:
     name = _name(token)
-    if name in ("node", "length", "sizeof"):
+    if name in ("node", "sizeof"):
         raise BootstrapError(f"{name} is a language name and cannot be rebound", token)
     return name
 

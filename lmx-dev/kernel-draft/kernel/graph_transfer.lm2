@@ -38,7 +38,7 @@ GraphTransfer:
                 return: 0
             @@: rows (cast: (@@) sets\storage)
             size_t: index 0U
-            while: index < sets\length
+            while: index < length(sets)
                 if: Retention\records_value\contains((cast: (@lmx) rows[index]) value) != 0
                     return: 1
                 index += 1U
@@ -68,16 +68,16 @@ GraphTransfer:
                     return: sets
                 @@: roots (cast: (@@) eternal_roots\storage)
                 size_t: index 0U
-                while: index < eternal_roots\length
+                while: index < length(eternal_roots)
                     @lmx: root (cast: (@lmx) roots[index])
                     @KernelArena: owner arena_address\find(view, (cast: (@byte) root))
                     if: owner = 0
                         return: 0
                     @lmx: records Retention\scratch_owner_branch\collect(scratch owner root)
-                    if: records = 0 || Arrays\arena_item_count\resize(scratch, sets, sets\length + 1U) != 0
+                    if: records = 0 || Arrays\arena_item_count\resize(scratch, sets, length(sets) + 1U) != 0
                         return: 0
                     @@: into (cast: (@@) sets\storage)
-                    into[sets\length - 1U] := records
+                    into[length(sets) - 1U] := records
                     index += 1U
                 return: sets
             ---
@@ -117,7 +117,7 @@ GraphTransfer:
             @@: rows (cast: (@@) pairs\storage)
             size_t: index 0U
             uintptr_t: address (cast: (uintptr_t) source)
-            while: index < pairs\length
+            while: index < length(pairs)
                 @lmx: row (cast: (@lmx) rows[index])
                 @TransferPairFields: pair (cast: (@TransferPairFields) row\storage)
                 uintptr_t: start (cast: (uintptr_t) \pair\source)
@@ -151,7 +151,7 @@ GraphTransfer:
                 pair\value := RuntimeRecords\arena_value_to_ref_ref\make(scratch value)
                 pair\description := RuntimeRecords\arena_value_to_ref_ref\make(scratch description)
                 pair\bytes := RuntimeRecords\arena_value_to_ref_size_t\make(scratch bytes)
-                size_t: index pairs\length
+                size_t: index length(pairs)
                 if: RuntimeRecords\item\complete(row) = 0 || Arrays\arena_item_count\resize(scratch, pairs, index + 1U) != 0
                     return: 1
                 @@: rows (cast: (@@) pairs\storage)
@@ -242,7 +242,7 @@ GraphTransfer:
                 int: sealed (cast: (int) (\fields\materialize != 0))
                 if: sealed != 0
                     Retention\arena_to_int\open(destination)
-                @lmx: copied Records\arena_description_parent_count\create(destination description old\parent old\length)
+                @lmx: copied Records\arena_description_parent_count\create(destination description parent(old) length(old))
                 if: sealed != 0
                     Retention\arena_to_int\close(destination)
                 if: copied = 0 || context_source_value_description_bytes\append(session, source, (cast: (@byte) copied), description, sizeof(lmx)) != 0
@@ -252,22 +252,22 @@ GraphTransfer:
                 if: family = Types\arena_to_ref_lmx\characters(source_arena)
                     @lmx: element (cast: (@lmx) \type_fields\target)
                     element_size := Types\item\bytes(element)
-                if: old\length != 0U
-                    if: old\storage = 0 || context_source_value_description_bytes\append(session, (cast: (@byte) old\storage), (cast: (@byte) copied\storage), 0, old\length * element_size) != 0
+                if: length(old) != 0U
+                    if: old\storage = 0 || context_source_value_description_bytes\append(session, (cast: (@byte) old\storage), (cast: (@byte) copied\storage), 0, length(old) * element_size) != 0
                         \fields\error := 1
                         return: 0
-                    Memory\destination_source_count\copy(copied\storage, old\storage, old\length * element_size)
-                if: old\parent != 0
+                    Memory\destination_source_count\copy(copied\storage, old\storage, length(old) * element_size)
+                if: parent(old) != 0
                     @byte: parent context_value\copy(session, (cast: (@byte) old\parent))
                     if: parent = 0
                         \fields\error := 1
                         return: 0
-                    copied\parent := (cast: (@lmx) parent)
+                    sys\changeParent(copied, (cast: (@lmx) parent))
                 if: family = Types\arena_to_ref_lmx\structure(source_arena)
                     @@: from (cast: (@@) old\storage)
                     @@: into (cast: (@@) copied\storage)
                     size_t: index 0U
-                    while: index < old\length
+                    while: index < length(old)
                         @byte: child context_value\copy(session, (cast: (@byte) from[index]))
                         if: child = 0
                             \fields\error := 1
@@ -275,7 +275,7 @@ GraphTransfer:
                         into[index] := child
                         @lmx: spelling Names\arena_slot\lookup(owner @from[index])
                         if: spelling != 0
-                            if: Names\arena_slot_bytes_count\bind(destination, @into[index], (cast: (@char) spelling\storage), spelling\length) != 0
+                            if: Names\arena_slot_bytes_count\bind(destination, @into[index], (cast: (@char) spelling\storage), length(spelling)) != 0
                                 \fields\error := 1
                                 return: 0
                             if: child != (cast: (@byte) from[index]) && Records\value\type_of(child) = Types\arena_to_ref_lmx\structure(destination)
@@ -299,7 +299,7 @@ GraphTransfer:
                         @@: from (cast: (@@) old\storage)
                         @@: into (cast: (@@) copied\storage)
                         size_t: index 0U
-                        while: index < old\length
+                        while: index < length(old)
                             into[index] := context_target\copy(session, (cast: (@byte) from[index]))
                             index += 1U
                         ---
@@ -361,7 +361,7 @@ GraphTransfer:
             @KernelArena: source (cast: (@KernelArena) \fields\source)
             @lmx: pairs (cast: (@lmx) \fields\pairs)
             size_t: index 0U
-            while: index < pairs\length
+            while: index < length(pairs)
                 @@: rows (cast: (@@) pairs\storage)
                 @lmx: row (cast: (@lmx) rows[index])
                 @TransferPairFields: pair (cast: (@TransferPairFields) row\storage)
@@ -378,7 +378,7 @@ GraphTransfer:
                         @lmx: after (cast: (@lmx) \pair\value)
                         @byte: parent context_source\find(context, (cast: (@byte) before\parent))
                         if: parent != 0
-                            after\parent := (cast: (@lmx) parent)
+                            sys\changeParent(after, (cast: (@lmx) parent))
                         if: family = Types\arena_to_ref_lmx\characters(source)
                             @lmx: element (cast: (@lmx) \type_fields\target)
                             @KernelTypeFields: element_fields (cast: (@KernelTypeFields) element\storage)
@@ -386,7 +386,7 @@ GraphTransfer:
                                 @@: from (cast: (@@) before\storage)
                                 @@: into (cast: (@@) after\storage)
                                 size_t: at 0U
-                                while: at < before\length
+                                while: at < length(before)
                                     if: context_source_destination\repair(context @from[at] @into[at]) != 0
                                         return: 1
                                     at += 1U

@@ -24,7 +24,7 @@ OwnershipCheck:
             \result := 42
             return: 0
         read:
-            if: arena = 0 || lexical = 0 || result = 0 || lexical\length = 0U
+            if: arena = 0 || lexical = 0 || result = 0 || length(lexical) = 0U
                 return: 1
             @@: slots (cast: (@@) lexical\storage)
             @int: first (cast: (@int) slots[0])
@@ -330,7 +330,7 @@ OwnershipCheck:
             if: copied_slots[1] != copied || slots[1] != copied_slots[0] || Reparent\arena_item_view\preflight(arena item arena) != 0
                 return: 506
             @MessageFields: message Message\item_to_ref_MessageFields\fields(item)
-            if: \message\graph != graph || Message\item_to_int\is_thread(item) != 0 || graph\parent != 0
+            if: \message\graph != graph || Message\item_to_int\is_thread(item) != 0 || parent(graph) != 0
                 return: 507
             if: Memory\flag\load(message\running) != 1 || Memory\flag\load(message\success) != 0 || Memory\flag\load(message\handoff_ready) != 0
                 return: 508
@@ -569,7 +569,7 @@ OwnershipCheck:
             @byte: kept (cast: (@byte) kids\storage)
             if: Child\parent_arena\publishable(parent parent_arena) = 0 || Child\parent_arena\publish(parent parent_arena) = 0 || Thread\item_to_size_t\count(parent) != 1U || Thread\item_to_ref_lmx\parent(first) != 0
                 return: 916
-            if: (cast: (@lmx) \fields\prepared) != head || head = 0 || (cast: (@byte) kids\storage) != kept || kids\length != 1U
+            if: (cast: (@lmx) \fields\prepared) != head || head = 0 || (cast: (@byte) kids\storage) != kept || length(kids) != 1U
                 return: 917
             @lmx: value Graph\arena_parent_count\create(second_arena 0 0U)
             @lmx: token ExecutionRoots\arena_value\retain(second_arena, (cast: (@byte) value))
@@ -652,7 +652,7 @@ OwnershipCheck:
             @lmx: kids Thread\item_to_ref_lmx\children(parent)
             @ServiceFields: registry_fields Service\service_to_ref_ServiceFields\fields(registry)
             size_t: registered \registry_fields\count
-            if: Child\parent_arena\provide(parent parent_arena) != 0 || kids\length != 0U || Thread\item_to_size_t\count(parent) != 0U || (cast: (@lmx) \fields\prepared) != head || \registry_fields\count != registered
+            if: Child\parent_arena\provide(parent parent_arena) != 0 || length(kids) != 0U || Thread\item_to_size_t\count(parent) != 0U || (cast: (@lmx) \fields\prepared) != head || \registry_fields\count != registered
                 return: 945
             @byte: room (cast: (@byte) kids\storage)
             @lmx: entries (cast: (@lmx) \registry_fields\entries)

@@ -18,7 +18,7 @@ NamesCheck:
             return: 3
         @lmx: first Names\arena_slot\lookup(arena @slots[0])
         @lmx: second Names\arena_slot\lookup(arena @slots[1])
-        if: first = 0 || second = 0 || first = second || first\length != 5U || second\length != 4U
+        if: first = 0 || second = 0 || first = second || length(first) != 5U || length(second) != 4U
             return: 4
         if: Memory\left_right_count\compare(first\storage "alpha" 5U) != 0 || Memory\left_right_count\compare(second\storage "beta" 4U) != 0
             return: 5
@@ -32,12 +32,12 @@ NamesCheck:
             return: 13
         int: number 77
         slots[0] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\integer(arena) @number)
-        if: Names\arena_slot\lookup(arena @slots[0]) != first || child\parent != data || slots[1] != child
+        if: Names\arena_slot\lookup(arena @slots[0]) != first || parent(child) != data || slots[1] != child
             return: 8
         if: Records\value\type_of((cast: (@byte) first)) != Types\arena_to_ref_lmx\characters(arena)
             return: 9
         @lmx: empty Names\arena_bytes_count\intern(arena 0 0U)
-        if: empty = 0 || empty\length != 0U || empty\storage != 0 || empty != Names\arena_bytes_count\intern(arena 0 0U)
+        if: empty = 0 || length(empty) != 0U || empty\storage != 0 || empty != Names\arena_bytes_count\intern(arena 0 0U)
             return: 10
         @: foreign 0
         if: Names\arena_slot_bytes_count\bind(arena @foreign "foreign" 7U) = 0
@@ -73,7 +73,7 @@ NamesCheck:
             return: 24
         Arena\arena\release(another)
         Arena\arena\release(child_arena)
-        if: first\length != 5U || Memory\left_right_count\compare(first\storage "alpha" 5U) != 0
+        if: length(first) != 5U || Memory\left_right_count\compare(first\storage "alpha" 5U) != 0
             return: 21
         Arena\arena\release(arena)
         return: 0

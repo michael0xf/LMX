@@ -494,7 +494,7 @@ class BootstrapTests(unittest.TestCase):
         self.assertFalse(output.exists())
 
     def test_language_names_cannot_be_rebound(self):
-        for name in ("length", "node"):
+        for name in ("node",):
             declarations = {
                 "field": f"    int: {name} 0\n",
                 "method": f"    {name}:\n        return\n",
@@ -509,6 +509,11 @@ class BootstrapTests(unittest.TestCase):
                     self.assertNotEqual(result.returncode, 0)
                     self.assertIn("cannot be rebound", result.stderr)
                     self.assertFalse(output.exists())
+
+    def test_header_queries_and_parent_change(self):
+        # length(S), parent(S) and sys\\changeParent(S P); a declaration named parent or length shadows the query
+        self.native([FIXTURES / "header_operators_layout.lm2", FIXTURES / "header_operators.lm2"],
+                    {"queried": 3, "changed": 1, "shadowed": 42, "values": 43})
 
     def test_ambiguous_entry_requires_package(self):
         inputs = []

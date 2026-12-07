@@ -49,7 +49,7 @@ Records:
                 return: 0
             if: Records\value\type_of((cast: (@byte) item)) != Types\arena_to_ref_lmx\meta(arena)
                 return: 0
-            if: item\length != sizeof(KernelTypeFields) / sizeof(@) || item\storage = 0
+            if: length(item) != sizeof(KernelTypeFields) / sizeof(@) || item\storage = 0
                 return: 0
             if: (cast: (uintptr_t) item\storage) % sys\alignof(@) != 0U || Arena\arena_address_count\owns(canonical, (cast: (@byte) item\storage), sizeof(KernelTypeFields)) = 0
                 return: 0
@@ -113,7 +113,7 @@ Records:
             @lmx: result (cast: (@lmx) arena_description_source\write(arena description 0))
             if: result = 0
                 return: 0
-            result\parent := parent
+            sys\changeParent(result parent)
             result\length := count
             result\storage := backing
             return: result

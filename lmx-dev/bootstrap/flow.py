@@ -13,6 +13,7 @@ import os
 import time
 
 from compiler import ensure_typed
+from ctables import SIZE, STRUCTURE_REFERENCE
 from model import (Field, Program, Scope, Signature, Type, c_member_base, member_owner, method_parameters,
                    parse_type, resolve)
 from semantic import ASSIGNMENTS, LOGICAL
@@ -964,11 +965,11 @@ class _Analysis:
             for target in candidates:
                 self.check_callback(target, argument, expr.args[2])
             return Value(type=Type("pointer", target=Type("c", "LmxCallback")))
-        if name == "length":
+        if name in ("length", "parent"):
             if len(expr.args) != 2 or expr.args[1].kind == "named":
                 return Value()
             self.expression(expr.args[1], context, state)
-            return Value(type=Type("scalar", "size_t"))
+            return Value(type=SIZE if name == "length" else STRUCTURE_REFERENCE)
         for actual in expr.args[1:]:
             self.expression(actual.args[0] if actual.kind == "named" else actual, context, state)
         return Value()

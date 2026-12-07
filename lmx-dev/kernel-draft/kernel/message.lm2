@@ -138,24 +138,24 @@ Message:
             if: item = 0 || item\storage = 0
                 return: 0
             @lmx: description Records\value\type_of((cast: (@byte) item))
-            if: description = 0 || description\parent = 0
+            if: description = 0 || parent(description) = 0
                 return: 0
-            @lmx: root description\parent
-            if: root\length != sizeof(KernelRootFields) / sizeof(@) || root\storage = 0
+            @lmx: root parent(description)
+            if: length(root) != sizeof(KernelRootFields) / sizeof(@) || root\storage = 0
                 return: 0
             @KernelRootFields: roots (cast: (@KernelRootFields) root\storage)
             if: Records\value\type_of((cast: (@byte) description)) != roots\meta
                 return: 0
             if: description = roots\message
-                return: item\length = sizeof(MessageFields) / sizeof(@)
+                return: length(item) = sizeof(MessageFields) / sizeof(@)
             if: description = roots\thread_type
-                return: item\length = sizeof(ThreadFields) / sizeof(@)
+                return: length(item) = sizeof(ThreadFields) / sizeof(@)
             return: 0
         is_thread:
             if: is_message() = 0
                 return: 0
             @lmx: description Records\value\type_of((cast: (@byte) item))
-            @KernelRootFields: roots (cast: (@KernelRootFields) description\parent\storage)
+            @KernelRootFields: roots (cast: (@KernelRootFields) parent(description)\storage)
             return: description = roots\thread_type
         ---
     item_to_ref_MessageFields:

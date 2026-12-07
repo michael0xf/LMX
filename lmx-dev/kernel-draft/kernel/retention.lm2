@@ -60,7 +60,7 @@ Retention:
             uintptr_t: address (cast: (uintptr_t) value)
             @@: slots (cast: (@@) records\storage)
             size_t: index 0U
-            while: index < records\length
+            while: index < length(records)
                 @lmx: row (cast: (@lmx) slots[index])
                 @RetentionVisitFields: fields (cast: (@RetentionVisitFields) row\storage)
                 uintptr_t: beginning (cast: (uintptr_t) \fields\value)
@@ -81,7 +81,7 @@ Retention:
                 return: 0
             @@: before (cast: (@@) records\storage)
             size_t: index 0U
-            while: index < records\length
+            while: index < length(records)
                 @lmx: row (cast: (@lmx) before[index])
                 @RetentionVisitFields: fields (cast: (@RetentionVisitFields) row\storage)
                 if: \fields\value = value && \fields\description = description
@@ -132,7 +132,7 @@ Retention:
                 @lmx: description owner_value\read(owner target)
                 if: description != 0
                     return: scratch_owner_records_value\record(scratch owner records target)
-                size_t: index pointers\length
+                size_t: index length(pointers)
                 if: Arrays\arena_item_count\resize(scratch, pointers, index + 1U) != 0
                     return: 1
                 @@: into (cast: (@@) pointers\storage)
@@ -147,7 +147,7 @@ Retention:
             if: records = 0 || pointers = 0 || scratch_owner_records_value\record(scratch, owner, records, (cast: (@byte) branch)) != 0
                 return: 0
             size_t: index 0U
-            while: index < records\length
+            while: index < length(records)
                 @@: rows (cast: (@@) records\storage)
                 @lmx: row (cast: (@lmx) rows[index])
                 @RetentionVisitFields: fields (cast: (@RetentionVisitFields) row\storage)
@@ -162,7 +162,7 @@ Retention:
                         ---
                     if: type\family = Types\arena_to_ref_lmx\structure(owner) || type\family = Types\arena_to_ref_lmx\characters(owner)
                         @lmx: item (cast: (@lmx) value)
-                        if: scratch_owner_records_value\record(scratch, owner, records, (cast: (@byte) item\parent)) != 0
+                        if: scratch_owner_records_value\record(scratch, owner, records, (cast: (@byte) parent(item))) != 0
                             return: 0
                         @lmx: element Types\arena_to_ref_lmx\pointer(owner)
                         if: type\family = Types\arena_to_ref_lmx\characters(owner)
@@ -171,18 +171,18 @@ Retention:
                                 return: 0
                             ---
                         size_t: width Types\item\bytes(element)
-                        if: item\length > (cast: (size_t) -1) / width
+                        if: length(item) > (cast: (size_t) -1) / width
                             return: 0
-                        if: item\length != 0U
-                            if: arena_address_count\inside(owner, (cast: (@byte) item\storage), item\length * width) = 0
+                        if: length(item) != 0U
+                            if: arena_address_count\inside(owner, (cast: (@byte) item\storage), length(item) * width) = 0
                                 return: 0
-                            if: scratch_records_value_description_count\append(scratch, records, (cast: (@byte) item\storage), 0, item\length * width) != 0
+                            if: scratch_records_value_description_count\append(scratch, records, (cast: (@byte) item\storage), 0, length(item) * width) != 0
                                 return: 0
                             ---
                         @@: slots (cast: (@@) item\storage)
                         @KernelTypeFields: element_fields (cast: (@KernelTypeFields) element\storage)
                         size_t: position 0U
-                        while: position < item\length
+                        while: position < length(item)
                             if: type\family = Types\arena_to_ref_lmx\structure(owner)
                                 if: scratch_owner_records_value\record(scratch, owner, records, (cast: (@byte) slots[position])) != 0
                                     return: 0
@@ -199,7 +199,7 @@ Retention:
                 index += 1U
             @@: pending (cast: (@@) pointers\storage)
             index := 0U
-            while: index < pointers\length
+            while: index < length(pointers)
                 if: Retention\records_value\contains(records, (cast: (@byte) pending[index])) = 0 && arena_value\type(owner, (cast: (@byte) pending[index])) = 0
                     return: 0
                 index += 1U
@@ -235,9 +235,9 @@ Retention:
                 @lmx: spelling Names\arena_slot\lookup(arena slot)
                 if: spelling = 0
                     return: 0
-                if: spelling\length = 11U && Memory\left_right_count\compare(spelling\storage "independent" 11U) = 0
+                if: length(spelling) = 11U && Memory\left_right_count\compare(spelling\storage "independent" 11U) = 0
                     return: 1
-                if: spelling\length = 9U && Memory\left_right_count\compare(spelling\storage "immutable" 9U) = 0
+                if: length(spelling) = 9U && Memory\left_right_count\compare(spelling\storage "immutable" 9U) = 0
                     return: 2
                 return: 0
             ---
@@ -249,11 +249,11 @@ Retention:
             int: found passed
             while: climb != 0
                 found := found | arena_subject\of(arena climb)
-                climb := climb\parent
+                climb := parent(climb)
                 if: fast != 0
-                    fast := fast\parent
+                    fast := parent(fast)
                 if: fast != 0
-                    fast := fast\parent
+                    fast := parent(fast)
                 if: climb != 0 && climb = fast
                     break
                 ---
@@ -283,7 +283,7 @@ Retention:
             memory:
                 @@: rows (cast: (@@) records\storage)
                 size_t: index 0U
-                while: index < records\length
+                while: index < length(records)
                     @lmx: row (cast: (@lmx) rows[index])
                     @RetentionVisitFields: fields (cast: (@RetentionVisitFields) row\storage)
                     @lmx: description (cast: (@lmx) \fields\description)

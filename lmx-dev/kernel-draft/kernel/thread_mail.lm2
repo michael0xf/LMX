@@ -124,7 +124,7 @@ ThreadMail:
                     return: Post\status\ok
                 @MessageFields: letter Message\item_to_ref_MessageFields\fields(target)
                 @lmx: graph (cast: (@lmx) \letter\graph)
-                if: graph != 0 && graph\length > payload\position
+                if: graph != 0 && length(graph) > payload\position
                     @lmx: description Records\value\type_of((cast: (@byte) graph))
                     @KernelTypeFields: type (cast: (@KernelTypeFields) description\storage)
                     if: type\family = Types\arena_to_ref_lmx\structure(arena)

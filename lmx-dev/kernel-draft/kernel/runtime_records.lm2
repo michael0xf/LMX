@@ -63,11 +63,11 @@ RuntimeRecords:
         @lmx: item
         return: int
         complete:
-            if: item = 0 || (item\length != 0U && item\storage = 0)
+            if: item = 0 || (length(item) != 0U && item\storage = 0)
                 return: 0
             @@: values (cast: (@@) item\storage)
             size_t: index 0U
-            while: index < item\length
+            while: index < length(item)
                 if: values[index] = 0
                     return: 0
                 index += 1U

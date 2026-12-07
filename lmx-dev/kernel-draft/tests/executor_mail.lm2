@@ -23,18 +23,18 @@ ExecutorMailCheck:
             @lmx: payload envelope\payload
             @ExecutorSettingsFields: settings (cast: (@ExecutorSettingsFields) payload\storage)
             @lmx: arguments settings\mainArgs
-            if: parent != Thread\item_to_ref_lmx\parent(thread) || parent_arena = 0 || arguments\length != 2U
+            if: parent != Thread\item_to_ref_lmx\parent(thread) || parent_arena = 0 || length(arguments) != 2U
                 return: 3
             if: Retention\owner_value\read(arena, (cast: (@byte) envelope\sender)) != Types\arena_item\pointer(arena Types\arena_to_ref_lmx\message(arena))
                 return: 4
             @lmx: program (cast: (@lmx) Records\owner_index_to_ref\read(arguments 0U))
             @lmx: option (cast: (@lmx) Records\owner_index_to_ref\read(arguments 1U))
-            if: program\length != 3U || Memory\left_right_count\compare(program\storage "lmx" 3U) != 0 || option\length != 15U || Memory\left_right_count\compare(option\storage "arg with spaces" 15U) != 0
+            if: length(program) != 3U || Memory\left_right_count\compare(program\storage "lmx" 3U) != 0 || length(option) != 15U || Memory\left_right_count\compare(option\storage "arg with spaces" 15U) != 0
                 return: 5
             @lmx: environment settings\environment
             @ExecutorEnvironmentFields: host (cast: (@ExecutorEnvironmentFields) environment\storage)
             @lmx: directory host\workingDirectory
-            if: directory\length = 0U || environment\parent != payload || directory\parent != environment
+            if: length(directory) = 0U || environment\parent != payload || directory\parent != environment
                 return: 6
             if: Arena\arena_address\owns_value(arena, (cast: (@byte) environment)) = 0 || Arena\arena_address\owns_address(arena, (cast: (@byte) directory\storage)) = 0 || Arena\arena_address\owns_value(parent_arena, (cast: (@byte) environment)) != 0
                 return: 7
@@ -63,7 +63,7 @@ ExecutorMailCheck:
         @lmx: parent (cast: (@lmx) \fields\parent)
         @ThreadFields: r0 Thread\item_to_ref_ThreadFields\fields(thread)
         @lmx: graph (cast: (@lmx) \r0\graph)
-        if: graph\length != 0U || graph\parent != 0
+        if: length(graph) != 0U || graph\parent != 0
             return: 2
         # the settings go through the stub's registry of its children, which lists R0 since its publication:
         # with R0 not listed the registry does not find it, releases the letter's arena and the post is refused
@@ -95,7 +95,7 @@ ExecutorMailCheck:
         argv[1] := "arg with spaces"
         int: posted ExecutorMail\item_argc_argv\post(launch 2 argv)
         Memory\address\free(argv)
-        if: posted != 0 || ThreadMail\item_queue_to_size_t\count(thread Post\lane\inbox) != 1U || \r0\graph != graph || graph\length != 0U
+        if: posted != 0 || ThreadMail\item_queue_to_size_t\count(thread Post\lane\inbox) != 1U || \r0\graph != graph || length(graph) != 0U
             return: 5
         @lmx: raw_sender ExecutorMail\item_code_output_output_count_error_error_count\send(launch 71 "wrong" 5U 0 0U)
         @MessageFields: raw_message Message\item_to_ref_MessageFields\fields(raw_sender)
@@ -126,7 +126,7 @@ ExecutorMailCheck:
         @ThreadFields: stub Thread\item_to_ref_ThreadFields\fields(parent)
         @lmx: box (cast: (@lmx) \stub\mail)
         @lmx: letters Post\arena_box_parent\inbox(parent_arena box parent)
-        if: letters = 0 || letters\length != 4U
+        if: letters = 0 || length(letters) != 4U
             return: 11
         @lmx: answer (cast: (@lmx) Records\owner_index_to_ref\read(letters 3U))
         @MessageFields: flags Message\item_to_ref_MessageFields\fields(answer)

@@ -21,7 +21,7 @@ Manager:
         @lmx: item
         return: @ManagerFields
         fields:
-            if: item = 0 || item\length != sizeof(ManagerFields) / sizeof(@) || item\storage = 0
+            if: item = 0 || length(item) != sizeof(ManagerFields) / sizeof(@) || item\storage = 0
                 return: 0
             return: (cast: (@ManagerFields) item\storage)
         ---

@@ -178,7 +178,7 @@ Thread:
                 return: status\invalid
             @ThreadFields: fields item_to_ref_ThreadFields\fields(item)
             @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)
-            if: fields = 0 || slot = 0 || mail\length != sizeof(PostFields) / sizeof(@)
+            if: fields = 0 || slot = 0 || length(mail) != sizeof(PostFields) / sizeof(@)
                 return: status\invalid
             if: Records\value\type_of((cast: (@byte) graph)) != Types\arena_to_ref_lmx\structure(arena)
                 return: status\invalid
@@ -219,7 +219,7 @@ Thread:
         return: @lmx
         at:
             @lmx: children item_to_ref_lmx\children(item)
-            if: children = 0 || index >= children\length
+            if: children = 0 || index >= length(children)
                 return: 0
             @@: values (cast: (@@) children\storage)
             return: (cast: (@lmx) values[index])
@@ -253,13 +253,13 @@ Thread:
                 return: status\invalid
             size_t: index 0U
             @@: values (cast: (@@) children\storage)
-            while: index < children\length
+            while: index < length(children)
                 if: values[index] = child
                     size_t: following index + 1U
-                    if: following < children\length
-                        Memory\destination_source_count\move(@values[index], @values[following], (children\length - following) * sizeof(@))
-                    children\length := children\length - 1U
-                    values[children\length] := 0
+                    if: following < length(children)
+                        Memory\destination_source_count\move(@values[index], @values[following], (length(children) - following) * sizeof(@))
+                    children\length := length(children) - 1U
+                    values[length(children)] := 0
                     \fields\parent := 0
                     @lmx: registry item_to_ref_lmx\service(parent)
                     if: registry != 0
@@ -280,7 +280,7 @@ Thread:
             @lmx: children item_to_ref_lmx\children(parent)
             if: fields = 0 || children = 0 || count = 0U
                 return: status\invalid
-            if: Arrays\arena_item_count\reserve(arena, children, children\length + count) != 0
+            if: Arrays\arena_item_count\reserve(arena, children, length(children) + count) != 0
                 return: status\invalid
             @lmx: registry (cast: (@lmx) \fields\service)
             if: registry = 0
@@ -307,7 +307,7 @@ Thread:
             @lmx: children item_to_ref_lmx\children(parent)
             if: arena = 0 || children = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) children)) = 0
                 return: status\invalid
-            if: children\length = (cast: (size_t) -1)
+            if: length(children) = (cast: (size_t) -1)
                 return: status\invalid
             @KernelArena: home item_to_ref_KernelArena\arena(child)
             if: home = 0
@@ -319,7 +319,7 @@ Thread:
         append:
             @ThreadFields: fields item_to_ref_ThreadFields\fields(child)
             @lmx: children item_to_ref_lmx\children(parent)
-            size_t: previous children\length
+            size_t: previous length(children)
             if: Thread\arena_parent_count\reserve(arena parent 1U) != status\ok
                 return: status\invalid
             # the one refusal left is the record of the registration running out of memory; no membership has changed yet
@@ -673,7 +673,7 @@ Thread:
             if: graph = 0
                 return: 0
             if: entry != 0
-                return: Calls\entry_lexical\invoke(entry graph\parent)
+                return: Calls\entry_lexical\invoke(entry parent(graph))
             @KernelArena: arena item_to_ref_KernelArena\arena(item)
             if: arena = 0
                 return: status\invalid

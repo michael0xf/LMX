@@ -389,6 +389,8 @@ Verifier findings (round 3): 42. Dispositions:
 
 ## capacity: sys\capacity(S): the capacity of a dynamic Array
 
+No `sys\capacity` form now (lead, 7 December): every site here is inside the implementation.
+
 Definition: a site reads or writes the capacity field directly where sys\capacity would read or set it.
 
 Input rows: 16. By-hand sites: 4 (impl 4, use 0).
@@ -409,6 +411,9 @@ Verifier findings (round 3): 4. Dispositions:
 | lmx-dev/kernel-draft/kernel/arrays.lm2:305 | `Arrays\arena_item_capacity_count\put` | `if: fields\key = 0 \|\| fields\capacity = 0 \|\| fields\next = 0` | impl | After the new row's fields are stored, refuses when key, capacity or next is a null reference; fields\capacity = 0 is a null-reference test on the @size_t field (layout.lm2:55), inside put. |
 
 ## reserve: sys\reserve(S, n): capacity made ready for n items
+
+No `sys\reserve` form now (lead, 7 December): these sites grow arena chunks and the mail ring, which are not Array
+operations, and the norm's form carries no arena.
 
 Definition: a site repeats the capacity and length arithmetic of a reservation inline, with a reallocation.
 
@@ -441,6 +446,9 @@ Verifier findings (round 3): 0. Dispositions:
 
 ## resize: sys\resize(S, n): the length changed to n, with storage
 
+No `sys\resize` form now (lead, 7 December): these sites grow the mail ring, which is not an Array operation, and
+the norm's form carries no arena.
+
 Definition: a site repeats the length and capacity arithmetic of a resize inline, with a reallocation.
 
 Input rows: 66. By-hand sites: 5 (impl 0, use 5).
@@ -459,6 +467,9 @@ Verifier findings (round 3): 1. Dispositions:
 | lmx-dev/kernel-draft/kernel/post.lm2:241 | `Post\box_to_int\grow` | `size_t: at (\fields\inbox_head + index) % old\length` | use | size_t: at (\fields\inbox_head + index) % old\length takes the source ring index modulo old\length while the slots are copied from the old storage into the grown storage (lines 242-247). |
 
 ## indexof: sys\indexof(S, item): the position of an item
+
+No `sys\indexof` form now (lead, 7 December): these searches walk row chains or expect that the item may be absent,
+which `sys\indexof` refuses.
 
 Definition: a search loop over items that stops at the item it looks for.
 

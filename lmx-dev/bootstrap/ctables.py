@@ -20,6 +20,8 @@ CHAR = Type("scalar", "char")
 DOUBLE = Type("scalar", "double")
 SIZE = Type("scalar", "size_t")
 VOID = Type("void", "void")
+# a reference to a Structure: lmx is the language's Structure type, whose header the layout registry describes
+STRUCTURE_REFERENCE = Type("pointer", "@", Type("c", "lmx"))
 C_RETURNS = {}
 for _names, _type in (
     ("malloc calloc realloc memcpy memmove memset memchr bsearch", Type("pointer")),

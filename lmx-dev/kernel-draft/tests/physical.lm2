@@ -10,7 +10,7 @@ PhysicalCheck:
             @lmx: size_type Types\arena_to_ref_lmx\size(arena)
             @lmx: pointer_type Types\arena_to_ref_lmx\pointer(arena)
             @KernelArena: canonical Types\arena_to_ref_KernelArena\canonical(arena)
-            if: arena\ready != 1 || arena\root = 0 || canonical != arena || arena\root\parent != 0 || arena\root\length != sizeof(KernelRootFields) / sizeof(@)
+            if: arena\ready != 1 || arena\root = 0 || canonical != arena || parent(arena\root) != 0 || length(arena\root) != sizeof(KernelRootFields) / sizeof(@)
                 return: 10
             if: Types\item\bytes(meta) != sizeof(lmx) || Types\item\alignment(meta) != sys\alignof(lmx)
                 return: 11
@@ -33,7 +33,7 @@ PhysicalCheck:
             size_t: i 0U
             while: i < 13U
                 @lmx: description primary[i]
-                if: description = 0 || description\length != sizeof(KernelTypeFields) / sizeof(@) || description\parent != arena\root
+                if: description = 0 || length(description) != sizeof(KernelTypeFields) / sizeof(@) || parent(description) != arena\root
                     return: 14
                 if: Records\value\type_of((cast: (@byte) description)) != meta || Records\arena_item\valid(arena description) = 0
                     return: 15
@@ -52,7 +52,7 @@ PhysicalCheck:
             @lmx: types_before (cast: (@lmx) \roots\type_rows)
             @lmx: a Records\arena_description_parent_count\create(arena roots\structure arena\root 7U)
             @lmx: b Records\arena_description_parent_count\create(arena roots\structure arena\root 51U)
-            if: a = 0 || b = 0 || a\length != 7U || b\length != 51U || \roots\type_rows != types_before
+            if: a = 0 || b = 0 || length(a) != 7U || length(b) != 51U || \roots\type_rows != types_before
                 return: 21
             if: a\storage = b\storage || Arena\arena_address\owns_address(arena, (cast: (@byte) a\storage)) = 0
                 return: 22

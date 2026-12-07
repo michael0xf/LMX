@@ -8,14 +8,14 @@ RunningWork:
         @lmx: item
         return: int
         running:
-            if: item = 0 || item\storage = 0 || item\length != sizeof(RunningWorkFields) / sizeof(@)
+            if: item = 0 || item\storage = 0 || length(item) != sizeof(RunningWorkFields) / sizeof(@)
                 return: 0
             @RunningWorkFields: fields (cast: (@RunningWorkFields) item\storage)
             if: \fields\thread = 0
                 return: 0
             return: (cast: (int) (Memory\flag\acquire(fields\finished) = 0))
         launch:
-            if: item = 0 || item\storage = 0 || item\length != sizeof(RunningWorkFields) / sizeof(@)
+            if: item = 0 || item\storage = 0 || length(item) != sizeof(RunningWorkFields) / sizeof(@)
                 return: 1
             @RunningWorkFields: fields (cast: (@RunningWorkFields) item\storage)
             @: handle (cast: (@) \fields\thread)
@@ -29,7 +29,7 @@ RunningWork:
         join:
             if: item = 0
                 return: 0
-            if: item\storage = 0 || item\length != sizeof(RunningWorkFields) / sizeof(@)
+            if: item\storage = 0 || length(item) != sizeof(RunningWorkFields) / sizeof(@)
                 return: 1
             @RunningWorkFields: fields (cast: (@RunningWorkFields) item\storage)
             @: handle (cast: (@) \fields\thread)
@@ -47,7 +47,7 @@ RunningWork:
             \fields\started := 0
             return: 0
         result:
-            if: item = 0 || item\storage = 0 || item\length != sizeof(RunningWorkFields) / sizeof(@)
+            if: item = 0 || item\storage = 0 || length(item) != sizeof(RunningWorkFields) / sizeof(@)
                 return: 1
             @RunningWorkFields: fields (cast: (@RunningWorkFields) item\storage)
             if: running() != 0 || Memory\flag\acquire(fields\finished) = 0
@@ -102,7 +102,7 @@ RunningWork:
         return: int
         begin:
             @lmx: item (cast: (@lmx) payload)
-            if: item = 0 || item\storage = 0 || item\length != sizeof(RunningWorkFields) / sizeof(@)
+            if: item = 0 || item\storage = 0 || length(item) != sizeof(RunningWorkFields) / sizeof(@)
                 return: 1
             @RunningWorkFields: fields (cast: (@RunningWorkFields) item\storage)
             @Call: entry (cast: (@Call) \fields\entry)

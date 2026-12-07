@@ -49,7 +49,7 @@ ProcessDeadline:
         disarm:
             if: item = 0
                 return: 0
-            if: item\storage = 0 || item\length != sizeof(ProcessDeadlineFields) / sizeof(@)
+            if: item\storage = 0 || length(item) != sizeof(ProcessDeadlineFields) / sizeof(@)
                 return: 1
             @ProcessDeadlineFields: fields (cast: (@ProcessDeadlineFields) item\storage)
             if: \fields\armed = 0
@@ -78,7 +78,7 @@ ProcessDeadline:
             ---
         watch:
             @lmx: item (cast: (@lmx) payload)
-            if: item = 0 || item\storage = 0 || item\length != sizeof(ProcessDeadlineFields) / sizeof(@)
+            if: item = 0 || item\storage = 0 || length(item) != sizeof(ProcessDeadlineFields) / sizeof(@)
                 return: 1
             @ProcessDeadlineFields: fields (cast: (@ProcessDeadlineFields) item\storage)
             size_t: limit Clock\size_t\now() + \fields\wait_ms

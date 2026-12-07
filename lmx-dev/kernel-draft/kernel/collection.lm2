@@ -65,7 +65,7 @@ Collection:
                         return: 1
                     @@: cells (cast: (@@) box\storage)
                     size_t: index 0U
-                    while: index < box\length
+                    while: index < length(box)
                         if: state_value_ref_byte_to_int\shallow(state, (cast: (@byte) cells[index])) != 0
                             return: 1
                         if: arena_set_value\add(scratch, (cast: (@KernelSet) \context\visited), cells[index]) != 0
@@ -74,7 +74,7 @@ Collection:
                     if: arena_set_value\add(scratch, (cast: (@KernelSet) \context\visited), box) != 0
                         return: 1
                     @PostFields: fields (cast: (@PostFields) box\storage)
-                    if: state_value_ref_to_int\push(state box\parent) != 0 || state_value_ref_to_int\push(state, \fields\outbox) != 0 || state_value_ref_to_int\push(state, \fields\outbox_tail) != 0 || state_value_ref_to_int\push(state, \fields\staged) != 0 || state_value_ref_to_int\push(state, \fields\staged_tail) != 0 || state_value_ref_to_int\push(state, \fields\free_nodes) != 0 || state_value_ref_to_int\push(state, \fields\api) != 0
+                    if: state_value_ref_to_int\push(state parent(box)) != 0 || state_value_ref_to_int\push(state, \fields\outbox) != 0 || state_value_ref_to_int\push(state, \fields\outbox_tail) != 0 || state_value_ref_to_int\push(state, \fields\staged) != 0 || state_value_ref_to_int\push(state, \fields\staged_tail) != 0 || state_value_ref_to_int\push(state, \fields\free_nodes) != 0 || state_value_ref_to_int\push(state, \fields\api) != 0
                         return: 1
                     return: 0
                 ---
@@ -83,13 +83,13 @@ Collection:
                 @KernelArena: arena (cast: (@KernelArena) \context\arena)
                 @KernelArena: scratch (cast: (@KernelArena) \context\scratch)
                 @lmx: root arena\root
-                if: state_value_ref_byte_to_int\shallow(state, (cast: (@byte) root)) != 0 || root\length != sizeof(KernelRootFields) / sizeof(@)
+                if: state_value_ref_byte_to_int\shallow(state, (cast: (@byte) root)) != 0 || length(root) != sizeof(KernelRootFields) / sizeof(@)
                     return: 1
                 if: state_address_count\keep(state, (cast: (@byte) root\storage), sizeof(KernelRootFields)) != 0
                     return: 1
                 @@: values (cast: (@@) root\storage)
                 size_t: index 0U
-                while: index < root\length
+                while: index < length(root)
                     @byte: value (cast: (@byte) values[index])
                     if: value != 0 && state_chunk\find(state, value - sizeof(@), sizeof(@)) != 0
                         if: state_value_ref_byte_to_int\shallow(state value) != 0
@@ -112,7 +112,7 @@ Collection:
                             return: 1
                         @@: letters (cast: (@@) snapshot\storage)
                         index := 0U
-                        while: index < snapshot\length
+                        while: index < length(snapshot)
                             if: state_value_ref_to_int\push(state letters[index]) != 0
                                 return: 1
                             index += 1U
@@ -503,7 +503,7 @@ Collection:
                 @KernelArena: arena (cast: (@KernelArena) \context\arena)
                 if: state_chunk\find(state, (cast: (@byte) item), sizeof(lmx)) = 0
                     return: 1
-                if: state_value_ref_to_int\push(state item\parent) != 0
+                if: state_value_ref_to_int\push(state parent(item)) != 0
                     return: 1
                 size_t: width sizeof(@)
                 int: pointers 1
@@ -519,23 +519,23 @@ Collection:
                     if: element\family = Types\arena_to_ref_lmx\structure(arena) || element\family = Types\arena_to_ref_lmx\meta(arena) || element\family = Types\arena_to_ref_lmx\characters(arena)
                         return: 1
                     ---
-                if: width = 0U || item\length > (cast: (size_t) -1) / width
+                if: width = 0U || length(item) > (cast: (size_t) -1) / width
                     return: 1
                 if: item\storage != 0
-                    size_t: extent item\length * width
+                    size_t: extent length(item) * width
                     if: extent = 0U
                         extent := 1U
                     if: state_address_count\keep(state, (cast: (@byte) item\storage), extent) != 0
                         return: 1
                     ---
                 else:
-                    if: item\length != 0U
+                    if: length(item) != 0U
                         return: 1
                     ---
                 if: pointers != 0
                     @@: values (cast: (@@) item\storage)
                     size_t: index 0U
-                    while: index < item\length
+                    while: index < length(item)
                         if: state_value_ref_to_int\push(state values[index]) != 0
                             return: 1
                         index += 1U
@@ -603,7 +603,7 @@ Collection:
             if: state_type\known(state type) = 0
                 return: 0
             @KernelTypeFields: shape (cast: (@KernelTypeFields) type\storage)
-            if: shape\family != Types\arena_to_ref_lmx\structure(arena) || item\length != width / sizeof(@)
+            if: shape\family != Types\arena_to_ref_lmx\structure(arena) || length(item) != width / sizeof(@)
                 return: 0
             return: state_chunk\find(state, (cast: (@byte) item\storage), width) != 0
         ---

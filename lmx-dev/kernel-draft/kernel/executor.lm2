@@ -11,7 +11,7 @@ Executor:
         @lmx: item
         return: @ExecutorFields
         fields:
-            if: item = 0 || item\length != sizeof(ExecutorFields) / sizeof(@) || item\storage = 0
+            if: item = 0 || length(item) != sizeof(ExecutorFields) / sizeof(@) || item\storage = 0
                 return: 0
             return: (cast: (@ExecutorFields) item\storage)
         ---

@@ -32,7 +32,7 @@ Schedule:
         @lmx: item
         return: @ScheduleFields
         fields:
-            if: item = 0 || item\storage = 0 || item\length != sizeof(ScheduleFields) / sizeof(@)
+            if: item = 0 || item\storage = 0 || length(item) != sizeof(ScheduleFields) / sizeof(@)
                 return: 0
             return: (cast: (@ScheduleFields) item\storage)
         ---

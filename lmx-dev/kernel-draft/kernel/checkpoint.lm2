@@ -39,7 +39,7 @@ Checkpoint:
         @lmx: point
         return: int
         revert:
-            if: arena = 0 || point = 0 || point\length != sizeof(CheckpointFields) / sizeof(@) || point\storage = 0
+            if: arena = 0 || point = 0 || length(point) != sizeof(CheckpointFields) / sizeof(@) || point\storage = 0
                 return: 1
             if: Types\arena_to_ref_KernelArena\canonical(arena) = arena
                 return: 1

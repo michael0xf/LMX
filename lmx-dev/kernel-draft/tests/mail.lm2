@@ -144,7 +144,7 @@ MailCheck:
             if: Post\box_to_size_t\inbox(box) != 4U
                 return: 19
             @lmx: snapshot Post\arena_box_parent\inbox(arena box arena\root)
-            if: snapshot = 0 || snapshot\length != 4U
+            if: snapshot = 0 || length(snapshot) != 4U
                 return: 20
             @@: copied (cast: (@@) snapshot\storage)
             index := 0U
@@ -343,13 +343,13 @@ MailCheck:
             @ServiceFields: full_fields Service\service_to_ref_ServiceFields\fields(full)
             @lmx: entries (cast: (@lmx) \full_fields\entries)
             @lmx: first (cast: (@lmx) peers[0])
-            if: Service\service_to_size_t\count(full) != 4U || entries\length != 4U
+            if: Service\service_to_size_t\count(full) != 4U || length(entries) != 4U
                 return: 112
-            if: Service\arena_service_target_target_arena\register(arena, full, first, (cast: (@KernelArena) owners[0])) != Service\status\duplicate || Service\service_to_size_t\count(full) != 4U || entries\length != 4U
+            if: Service\arena_service_target_target_arena\register(arena, full, first, (cast: (@KernelArena) owners[0])) != Service\status\duplicate || Service\service_to_size_t\count(full) != 4U || length(entries) != 4U
                 return: 113
-            if: Service\arena_service_target_target_arena\registrable(arena full thread arena) != Service\status\ok || Service\service_to_size_t\count(full) != 4U || entries\length != 4U
+            if: Service\arena_service_target_target_arena\registrable(arena full thread arena) != Service\status\ok || Service\service_to_size_t\count(full) != 4U || length(entries) != 4U
                 return: 114
-            if: Service\arena_service_target_target_arena\register(arena full thread arena) != Service\status\ok || Service\service_to_size_t\count(full) != 5U || entries\length != 8U
+            if: Service\arena_service_target_target_arena\register(arena full thread arena) != Service\status\ok || Service\service_to_size_t\count(full) != 5U || length(entries) != 8U
                 return: 115
             index := 0U
             while: index < 4U
@@ -386,14 +386,14 @@ MailCheck:
             @lmx: middle_box (cast: (@lmx) \middle_fields\mail)
             if: bound = 0 || \bound\postman != middle || \bound\registry != registry || \bound\api != @Deliver\API || Service\service_address_to_ref_lmx\find(registry middle) != middle
                 return: 84
-            if: middle_graph\parent != 0 || middle_graph\length != 0U || binding\parent != arena\root || Arena\arena_address\owns_value(arena, (cast: (@byte) binding)) = 0 || Arena\arena_address\owns_value(middle_arena, (cast: (@byte) binding)) != 0
+            if: parent(middle_graph) != 0 || length(middle_graph) != 0U || parent(binding) != arena\root || Arena\arena_address\owns_value(arena, (cast: (@byte) binding)) = 0 || Arena\arena_address\owns_value(middle_arena, (cast: (@byte) binding)) != 0
                 return: 84
             if: Deliver\arena_postman_registry\create(middle_arena middle registry) != 0
                 return: 84
             if: Deliver\postman_destination_to_int\step(middle middle) != Deliver\status\here || Deliver\postman_destination_to_int\step(middle destination) != Deliver\status\down || Deliver\postman_destination_to_int\step(middle thread) != Deliver\status\up
                 return: 85
             @lmx: published Thread\item_to_ref_lmx\children(middle)
-            size_t: published_count published\length
+            size_t: published_count length(published)
             published\length := 0U
             @lmx: unpublished Deliver\postman_destination_to_ref_lmx\child(middle destination)
             published\length := published_count

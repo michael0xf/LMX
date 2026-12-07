@@ -13,7 +13,7 @@ MemoryCheck:
         if: canonical_message = 0
             return: 5
         @lmx: canonical_graph (cast: (@lmx) \canonical_message\graph)
-        if: canonical_graph = 0 || canonical_graph = canonical\root || canonical_graph\length != 0U || canonical_graph\parent != 0 || Records\value\type_of((cast: (@byte) canonical_graph)) != Types\arena_to_ref_lmx\structure(canonical)
+        if: canonical_graph = 0 || canonical_graph = canonical\root || length(canonical_graph) != 0U || parent(canonical_graph) != 0 || Records\value\type_of((cast: (@byte) canonical_graph)) != Types\arena_to_ref_lmx\structure(canonical)
             return: 6
         @KernelArena: arena Message\canonical_chunk_size\open(canonical 1024U)
         @KernelArena: scratch Message\canonical_chunk_size\open(canonical 1024U)
@@ -214,7 +214,7 @@ MemoryCheck:
             if: Arena\arena_address\owns_value(arena, (cast: (@byte) junk)) != 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) holder)) = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) independent)) = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) declaration)) = 0 || middle[0] != declaration
                 return: 64
             @lmx: word Names\arena_slot\lookup(arena @top[0])
-            if: word = 0 || word\length != 9U || Memory\left_right_count\compare(word\storage "immutable" 9U) != 0 || Names\arena_structure\find(arena immutable) != @top[0]
+            if: word = 0 || length(word) != 9U || Memory\left_right_count\compare(word\storage "immutable" 9U) != 0 || Names\arena_structure\find(arena immutable) != @top[0]
                 return: 67
             inner[0] := leaf
             if: ExecutionRoots\arena_token\release(arena token) != 0
@@ -257,7 +257,7 @@ MemoryCheck:
             @lmx: declared Graph\arena_parent_count\create(arena graph 0U)
             if: value = 0 || dense = 0 || declared = 0
                 return: 30
-            Memory\destination_value_count\fill(dense\storage 0 dense\length)
+            Memory\destination_value_count\fill(dense\storage 0 length(dense))
             if: Graph\arena_owner_index_value\put(arena graph 0U value) != 0 || Graph\arena_owner_index_value\put(arena, graph, 1U, (cast: (@byte) dense)) != 0 || Graph\arena_owner_index_value\put(arena graph 2U value) != 0 || Graph\arena_owner_index_value\put(arena graph 3U value) != 0 || Graph\arena_owner_index_value\put(arena, graph, 4U, (cast: (@byte) declared)) != 0
                 return: 31
             @@: graph_slots (cast: (@@) graph\storage)
@@ -313,7 +313,7 @@ MemoryCheck:
                 return: 41
             if: Arena\arena_address\owns_value(arena, (cast: (@byte) metadata_value)) = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) retained)) = 0 || Records\owner_index_to_ref\read(retained 0U) != retained
                 return: 42
-            if: Records\owner_index_to_ref\read(graph 0U) != value || \(cast: (@int) value) != expected || dense\length != 32768U || Arena\arena_address\owns_address(arena, (cast: (@byte) dense\storage)) = 0
+            if: Records\owner_index_to_ref\read(graph 0U) != value || \(cast: (@int) value) != expected || length(dense) != 32768U || Arena\arena_address\owns_address(arena, (cast: (@byte) dense\storage)) = 0
                 return: 43
             if: Names\arena_slot\lookup(arena @graph_slots[1]) != dense_name || Names\arena_structure\find(arena declared) != @graph_slots[4] || Ownership\arena\valid_chain(arena) = 0
                 return: 44

@@ -18,7 +18,7 @@ from runtime import PRELUDE
 from numeric import NumericABI, guard_c
 from semantic import (ASSIGNMENTS, COMPARISONS, LOGICAL, Callee, Measure, Result, analyse, analyse_elements,
                       c_member, condition_refusal, converted, door_callee, refused, require_storage_type)
-from ctables import C_ATOMIC, C_CONSTANTS, C_RETURNS, CHAR, DOUBLE, FOREIGN_TYPES, INT, SIZE, VOID
+from ctables import C_ATOMIC, C_CONSTANTS, C_RETURNS, CHAR, DOUBLE, FOREIGN_TYPES, INT, SIZE, STRUCTURE_REFERENCE, VOID
 from arrays import extent_count, initializer_elements, string_length, validate_count
 from requirements import Requirements, validate_construction
 
@@ -48,6 +48,19 @@ def quote(value: str) -> str:
         else:
             out.append("\\%03o" % byte)
     return "".join(out) + '"'
+
+
+def structure_reference(typ: Type) -> bool:
+    """A value that refers to a Structure: an Array, record or method value, a pointer to one, or @lmx."""
+    if lmx_reference(typ):
+        return True
+    if typ.kind == "pointer" and isinstance(typ.target, Type):
+        typ = typ.target
+    return typ.kind in ("array", "record", "signature")
+
+
+def lmx_reference(typ: Type) -> bool:
+    return typ.kind == "pointer" and typ.target == STRUCTURE_REFERENCE.target
 
 
 def record_scope(typ: Type) -> Scope | None:
@@ -988,7 +1001,7 @@ class Typing:
         return Result(field.type, place=field.type.kind not in ("record", "array"))
 
     def callee(self, expr: Expr) -> Callee | None:
-        return door_callee(expr, self.b.program, lambda node: not self.is_builtin(node, "length"))
+        return door_callee(expr, self.b.program, lambda node: not self.is_builtin(node, node.value))
 
     def door(self, expr: Expr, name: str, env) -> Result:
         try:
@@ -1050,12 +1063,25 @@ class Typing:
             if message is not None:
                 raise BootstrapError(message, expr.args[2].token)
             return Type("pointer", "", Type("c", "LmxCallback"))
-        if name == "length":
-            self.positional(expr, 1, "bootstrap length takes one Array value")
+        if name in ("length", "parent"):
+            self.positional(expr, 1, f"{name} takes one Structure reference")
             typ = actual(expr.args[1]).type
-            if typ is not None and typ.kind != "array":
-                raise BootstrapError("bootstrap length takes an Array value", expr.token)
-            return SIZE
+            if typ is not None and not structure_reference(typ):
+                raise BootstrapError(f"{name} takes a Structure reference or an Array value", expr.token)
+            if name == "length":
+                return SIZE
+            if "lmx" not in self.b.program.c_layouts:
+                raise BootstrapError("parent gives a Structure reference @lmx, which needs the lmx layout", expr.token)
+            return STRUCTURE_REFERENCE
+        if name == "sys\\changeParent":
+            self.positional(expr, 2, "sys\\changeParent takes a Structure reference and its new parent or 0")
+            subject, parent = actual(expr.args[1]).type, actual(expr.args[2]).type
+            if subject is not None and not structure_reference(subject):
+                raise BootstrapError("sys\\changeParent changes the parent of a Structure reference", expr.args[1].token)
+            written = bare(expr.args[2])
+            if parent is not None and not structure_reference(parent) and (written.kind, written.value) != ("number", "0"):
+                raise BootstrapError("the new parent is a Structure reference or 0", expr.args[2].token)
+            return VOID
         if name in C_ATOMIC:
             returned = self.atomic_type(expr, env)
         elif name in C_RETURNS:
@@ -1478,6 +1504,15 @@ class Body:
         if name == "length":
             value = self.saved(self.expression(expr.args[1]))
             return Value(f"{value.code}->length", SIZE)
+        if name == "parent":
+            value = self.saved(self.expression(expr.args[1]))
+            code = f"{value.code}->parent"
+            return Value(code if lmx_reference(value.type) else f"((lmx *){code})", STRUCTURE_REFERENCE)
+        if name == "sys\\changeParent":
+            subject = self.saved(self.expression(expr.args[1]))
+            parent = self.saved(self.expression(expr.args[2]))
+            cast = "(lmx *)" if lmx_reference(subject.type) else "(Lmx *)"
+            return Value(f"((void)({subject.code}->parent = {cast}(uintptr_t)({parent.code})))", VOID)
         if name.startswith("lmx_callback_"):
             self.b.uses_callbacks = True
         arguments = []

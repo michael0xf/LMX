@@ -304,11 +304,11 @@ ThreadCheck:
                 return: 96
             \parent_fields\slot := parent_slot
             @@: values (cast: (@@) children\storage)
-            if: (cast: (@byte) children\storage) != kept || children\length != 1U || values[0] != second || values[1] != 0
+            if: (cast: (@byte) children\storage) != kept || length(children) != 1U || values[0] != second || values[1] != 0
                 return: 97
             if: Thread\parent_child\remove(parent first) != Thread\status\invalid || Thread\item_to_size_t\count(parent) != 1U || \second_fields\parent != parent
                 return: 98
-            if: Thread\parent_child\remove(parent second) != Thread\status\ok || children\length != 0U || (cast: (@byte) children\storage) != kept || values[0] != 0
+            if: Thread\parent_child\remove(parent second) != Thread\status\ok || length(children) != 0U || (cast: (@byte) children\storage) != kept || values[0] != 0
                 return: 99
             if: arena_item\close(first_arena first) != 0 || arena_item\close(second_arena second) != 0 || arena_item\close(parent_arena parent) != 0
                 return: 100

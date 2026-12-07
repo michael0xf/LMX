@@ -34,7 +34,7 @@ Graph:
         put:
             if: arena = 0 || arena\ready = 0 || owner = 0 || value = 0
                 return: 1
-            if: Arena\arena_address\held_value(arena, (cast: (@byte) owner)) = 0 || index >= owner\length
+            if: Arena\arena_address\held_value(arena, (cast: (@byte) owner)) = 0 || index >= length(owner)
                 return: 1
             if: Records\value\type_of((cast: (@byte) owner)) != Types\arena_to_ref_lmx\structure(arena)
                 return: 1
@@ -58,9 +58,9 @@ Graph:
             @lmx: structure_type Types\arena_to_ref_lmx\structure(arena)
             if: Records\value\type_of((cast: (@byte) source)) != structure_type || Records\value\type_of((cast: (@byte) destination)) != structure_type
                 return: 1
-            if: source_index > source\length || destination_index > destination\length
+            if: source_index > length(source) || destination_index > length(destination)
                 return: 1
-            if: count > source\length - source_index || count > destination\length - destination_index
+            if: count > length(source) - source_index || count > length(destination) - destination_index
                 return: 1
             if: count > (cast: (size_t) -1) / sizeof(@)
                 return: 1

@@ -10,7 +10,7 @@ DraftChecks:
             Arena\arena\release(arena)
             return: 2
         @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
-        if: arena\root\length != sizeof(KernelRootFields) / sizeof(@) || Types\arena_to_ref_KernelArena\canonical(arena) != arena
+        if: length(arena\root) != sizeof(KernelRootFields) / sizeof(@) || Types\arena_to_ref_KernelArena\canonical(arena) != arena
             return: 5
         if: \roots\owner != 0 || \roots\thread != 0 || \roots\opened != 0
             return: 6
@@ -23,7 +23,7 @@ DraftChecks:
             return: 3
         @lmx: a Names\arena_bytes_count\intern(arena "alpha" 5U)
         @lmx: b Names\arena_bytes_count\intern(arena "alpha" 5U)
-        if: a = 0 || a != b || a\length != 5U || a\parent != arena\root
+        if: a = 0 || a != b || length(a) != 5U || parent(a) != arena\root
             return: 4
         Platform\text\line("kernel base: PASS")
         Arena\arena\release(arena)

@@ -14,13 +14,13 @@ Arrays:
             if: fields\family != Types\arena_to_ref_lmx\characters(arena)
                 return: 1
             @lmx: shape (cast: (@lmx) \fields\axes)
-            if: shape = 0 || shape\length = 0U
+            if: shape = 0 || length(shape) = 0U
                 return: 1
             size_t: factor 1U
             size_t: missing 0U
             int: zero 0
             size_t: i 0U
-            while: i < shape\length
+            while: i < length(shape)
                 @byte: value (cast: (@byte) Records\owner_index_to_ref\read(shape i))
                 @lmx: actual Records\value\type_of(value)
                 if: actual = Types\arena_to_ref_lmx\absent_size(arena)
@@ -38,7 +38,7 @@ Arrays:
                 factor := 0U
             else:
                 i := 0U
-                while: i < shape\length
+                while: i < length(shape)
                     @byte: value (cast: (@byte) Records\owner_index_to_ref\read(shape i))
                     if: Records\value\type_of(value) = Types\arena_to_ref_lmx\size(arena)
                         @size_t: extent (cast: (@size_t) value)
@@ -104,7 +104,7 @@ Arrays:
             size_t: capacity count
             @KernelTypeFields: type_fields (cast: (@KernelTypeFields) description\storage)
             @lmx: shape (cast: (@lmx) \type_fields\axes)
-            if: unknown != 0U && unknown < shape\length && capacity < product
+            if: unknown != 0U && unknown < length(shape) && capacity < product
                 capacity := product
             if: item_size = 0U || capacity > (cast: (size_t) -1) / item_size
                 return: 0
@@ -126,19 +126,19 @@ Arrays:
         @lmx: source
         return: int
         assign:
-            if: arena = 0 || destination = 0 || source = 0 || destination\length != source\length || Arena\arena_address\held_value(arena, (cast: (@byte) destination)) = 0
+            if: arena = 0 || destination = 0 || source = 0 || length(destination) != length(source) || Arena\arena_address\held_value(arena, (cast: (@byte) destination)) = 0
                 return: 1
             @lmx: description Records\value\type_of((cast: (@byte) destination))
-            if: description != Records\value\type_of((cast: (@byte) source)) || arena_description_count\admits(arena description destination\length) = 0
+            if: description != Records\value\type_of((cast: (@byte) source)) || arena_description_count\admits(arena description length(destination)) = 0
                 return: 1
             @lmx: target arena_description\dense(arena description)
             if: target = 0
                 return: 1
             size_t: item_size Types\item\bytes(target)
-            if: item_size = 0U || destination\length > (cast: (size_t) -1) / item_size
+            if: item_size = 0U || length(destination) > (cast: (size_t) -1) / item_size
                 return: 1
-            if: destination\length != 0U
-                Memory\destination_source_count\move(destination\storage, source\storage, destination\length * item_size)
+            if: length(destination) != 0U
+                Memory\destination_source_count\move(destination\storage, source\storage, length(destination) * item_size)
             return: 0
     ---
     arena_item_result:
@@ -156,7 +156,7 @@ Arrays:
                 return: 1
             @size_t: place arena_item\find(arena item)
             if: place = 0
-                \result := item\length
+                \result := length(item)
             else:
                 \result := \place
             return: 0
@@ -177,7 +177,7 @@ Arrays:
                 return: 1
             @KernelTypeFields: type_fields (cast: (@KernelTypeFields) description\storage)
             @lmx: shape (cast: (@lmx) \type_fields\axes)
-            if: axis >= shape\length
+            if: axis >= length(shape)
                 return: 1
             @byte: value (cast: (@byte) Records\owner_index_to_ref\read(shape axis))
             if: Records\value\type_of(value) = Types\arena_to_ref_lmx\size(arena)
@@ -185,9 +185,9 @@ Arrays:
                 \result := \extent
                 return: 0
             ---
-            if: unknown != 1U || product = 0U || item\length % product != 0U
+            if: unknown != 1U || product = 0U || length(item) % product != 0U
                 return: 1
-            \result := item\length / product
+            \result := length(item) / product
             return: 0
     ---
     arena_item_count:
@@ -226,10 +226,10 @@ Arrays:
             @byte: backing Arena\arena_count_alignment\allocate(arena, new_capacity * item_size, Types\item\alignment(target))
             if: backing = 0
                 return: 1
-            if: item\length != 0U
-                Memory\destination_source_count\copy(backing, item\storage, item\length * item_size)
+            if: length(item) != 0U
+                Memory\destination_source_count\copy(backing, item\storage, length(item) * item_size)
             # the module path: inside this group the bare name reserve is this method, not the group of the capacity entries
-            if: Arrays\arena_item_capacity_count\put(arena item new_capacity item\length) != 0
+            if: Arrays\arena_item_capacity_count\put(arena item new_capacity length(item)) != 0
                 return: 1
             item\storage := backing
             return: 0

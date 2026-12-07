@@ -102,15 +102,15 @@ Deliver:
             if: fields = 0
                 return: 0
             @lmx: graph (cast: (@lmx) \fields\graph)
-            if: graph = 0 || graph\length < envelope_fields\count || graph\storage = 0
+            if: graph = 0 || length(graph) < envelope_fields\count || graph\storage = 0
                 return: 0
             @byte: value (cast: (@byte) Records\owner_index_to_ref\read(graph envelope_fields\address))
             if: value = 0
                 return: 0
             @lmx: description Records\value\type_of(value)
-            if: description = 0 || description\parent = 0
+            if: description = 0 || parent(description) = 0
                 return: 0
-            @KernelRootFields: roots (cast: (@KernelRootFields) description\parent\storage)
+            @KernelRootFields: roots (cast: (@KernelRootFields) parent(description)\storage)
             @KernelTypeFields: type (cast: (@KernelTypeFields) description\storage)
             if: type\family != roots\pointer || \type\target != roots\thread_type
                 return: 0
@@ -124,7 +124,7 @@ Deliver:
         @lmx: service
         return: @DeliverServiceFields
         fields:
-            if: service = 0 || service\length != sizeof(DeliverServiceFields) / sizeof(@) || service\storage = 0
+            if: service = 0 || length(service) != sizeof(DeliverServiceFields) / sizeof(@) || service\storage = 0
                 return: 0
             return: (cast: (@DeliverServiceFields) service\storage)
         ---

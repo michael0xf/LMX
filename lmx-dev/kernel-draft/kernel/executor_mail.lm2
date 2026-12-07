@@ -57,7 +57,7 @@ ExecutorMail:
             @ExecutorEnvelopeFields: fields (cast: (@ExecutorEnvelopeFields) graph\storage)
             fields\sender := (cast: (@@) Records\arena_description_source\write(arena pointer_type @sender))
             fields\payload := payload
-            payload\parent := graph
+            sys\changeParent(payload graph)
             if: fields\sender = 0
                 return: 0
             return: Message\arena_graph\plain(arena graph)
@@ -93,7 +93,7 @@ ExecutorMail:
                 @ExecutorSettingsFields: fields (cast: (@ExecutorSettingsFields) payload\storage)
                 fields\mainArgs := arguments
                 fields\environment := environment
-                environment\parent := payload
+                sys\changeParent(environment payload)
                 return: arena_sender_payload\create(arena sender payload)
             ---
         post:
@@ -189,9 +189,9 @@ ExecutorMail:
                     if: description = 0
                         return: 0
                     @KernelTypeFields: fields (cast: (@KernelTypeFields) description\storage)
-                    if: fields\family != Types\arena_to_ref_lmx\structure(arena) || item\length < count || item\length > (cast: (size_t) -1) / sizeof(@)
+                    if: fields\family != Types\arena_to_ref_lmx\structure(arena) || length(item) < count || length(item) > (cast: (size_t) -1) / sizeof(@)
                         return: 0
-                    return: Collection\arena_address_count\find(arena, (cast: (@byte) item\storage), item\length * sizeof(@)) != 0
+                    return: Collection\arena_address_count\find(arena, (cast: (@byte) item\storage), length(item) * sizeof(@)) != 0
                 ---
             arena_item:
                 @KernelArena: arena
@@ -204,9 +204,9 @@ ExecutorMail:
                     @KernelTypeFields: fields (cast: (@KernelTypeFields) description\storage)
                     if: fields\family != Types\arena_to_ref_lmx\characters(arena) || \fields\target != Types\arena_to_ref_lmx\character(arena)
                         return: 0
-                    if: item\length = 0U
+                    if: length(item) = 0U
                         return: 1
-                    return: Collection\arena_address_count\find(arena, (cast: (@byte) item\storage), item\length) != 0
+                    return: Collection\arena_address_count\find(arena, (cast: (@byte) item\storage), length(item)) != 0
                 ---
             exit:
                 size_t: count sizeof(ExecutorExitFields) / sizeof(@)
@@ -239,12 +239,12 @@ ExecutorMail:
                 @ExecutorExitFields: fields (cast: (@ExecutorExitFields) payload\storage)
                 @lmx: normal fields\standard_output
                 @lmx: errors fields\standard_error
-                if: out != 0 && normal\length != 0U
-                    if: Platform\stream_bytes_count\write(out normal\storage normal\length) != normal\length
+                if: out != 0 && length(normal) != 0U
+                    if: Platform\stream_bytes_count\write(out normal\storage length(normal)) != length(normal)
                         return: 1
                     ---
-                if: err != 0 && errors\length != 0U
-                    if: Platform\stream_bytes_count\write(err errors\storage errors\length) != errors\length
+                if: err != 0 && length(errors) != 0U
+                    if: Platform\stream_bytes_count\write(err errors\storage length(errors)) != length(errors)
                         return: 1
                     ---
                 return: 0

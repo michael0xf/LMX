@@ -23,7 +23,7 @@ Tables:
             # the body of the native entry a row of the table holds
             @KernelAssociationFields: association (cast: (@KernelAssociationFields) row\storage)
             @lmx: native (cast: (@lmx) association\value)
-            if: native = 0 || native\length != sizeof(NativeEntryFields) / sizeof(@) || native\storage = 0
+            if: native = 0 || length(native) != sizeof(NativeEntryFields) / sizeof(@) || native\storage = 0
                 return: 1
             @NativeEntryFields: fields (cast: (@NativeEntryFields) native\storage)
             if: fields\body = 0 || \fields\body = 0

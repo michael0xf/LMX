@@ -81,6 +81,9 @@ class Program:
     # H11c (rule 9): named blocks that hold CODE but are not reached from the entry. They are methods for the
     # analysis and are never emitted (program.methods excludes them).
     code_only: set[Scope] = field(default_factory=set, repr=False)
+    # H16: scopes whose reference is formed in analysed code or DATA (`@scope`, or a typed method value). Only these
+    # are targets of an indirect call through a typed method reference.
+    formed: set[Scope] = field(default_factory=set, repr=False)
     semantic_closers: set[int] = field(default_factory=set)
     data_forms: set[int] = field(default_factory=set)
     code_calls: dict[int, Expr] = field(default_factory=dict)
@@ -625,6 +628,21 @@ def _expr_path(expr: Expr) -> str | None:
     return None
 
 
+def _formed_references(expr: Expr, scope: Scope, program: Program) -> None:
+    """Record every Scope whose reference an expression forms with `@` (H16)."""
+    if expr.kind == "unary" and expr.value == "@" and expr.args:
+        path = _expr_path(expr.args[0])
+        if path is not None:
+            try:
+                target = resolve(scope, path)
+            except BootstrapError:
+                target = None
+            if isinstance(target, Scope):
+                program.formed.add(target)
+    for argument in expr.args:
+        _formed_references(argument, scope, program)
+
+
 def mark_method(caller: Scope, target: Scope, token) -> None:
     """Give a named block the method role. A CODE block the entry does not reach may name only methods (rule 9)."""
     program = caller.program
@@ -903,7 +921,10 @@ def analyze(sources: list[tuple[str, str]], *, entry: str | None = None, target_
                 if path is not None:
                     target = resolve(scope, path)
                     if isinstance(target, Scope):
+                        program.formed.add(target)
                         mark_method(scope, target, item.init.token)
+            if item.init is not None:
+                _formed_references(item.init, scope, program)
 
     for scope in program.scopes:
         if scope.is_method:

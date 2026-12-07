@@ -147,10 +147,20 @@ def prepare_roles(program, entry: str | None) -> None:
             except BootstrapError:
                 return
             if isinstance(target, Scope):
+                program.formed.add(target)
                 mark_method(scope, target, expr.token)
 
     def expression(expr, scope):
         _mark_calls(expr, scope)
+        if expr.kind == "unary" and expr.value == "@" and expr.args:
+            path = _expr_path(expr.args[0])
+            if path is not None:
+                try:
+                    target = resolve(scope, path)
+                except BootstrapError:
+                    target = None
+                if isinstance(target, Scope):
+                    program.formed.add(target)
         if expr.kind == "binary" and expr.value == ":=":
             reference(expr.args[1], scope, place_type(expr.args[0], scope))
         if expr.kind == "call":

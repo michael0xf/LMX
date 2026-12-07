@@ -1430,7 +1430,8 @@ class Body:
         self.line("{")
         self.indent += 1
         candidates = [method] if method is not None else [candidate for candidate in self.b.program.methods
-            if [field.type for field in method_parameters(candidate)] == [field.type for field in fields]
+            if candidate in self.b.program.formed
+            and [field.type for field in method_parameters(candidate)] == [field.type for field in fields]
             and self.b.method_result(candidate) == result_type]
         if method is not None:
             self.b.acquire(self, method.parent)

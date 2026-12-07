@@ -1022,7 +1022,8 @@ class _Analysis:
         result = signature.result or Type("void", "void")
         types = [field.type for field in signature.fields.values()]
         targets = [method for method in self.program.methods
-                   if [field.type for field in method_parameters(method)] == types
+                   if method in self.program.formed
+                   and [field.type for field in method_parameters(method)] == types
                    and (method.parent.result or Type("void", "void")) == result]
         if not targets:
             raise BootstrapError("typed method reference has no translated compatible target", token)

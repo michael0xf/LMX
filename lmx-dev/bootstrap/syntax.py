@@ -548,6 +548,18 @@ def expr_path(expr: Expr) -> str | None:
     return None
 
 
+def literal_value(expr: Expr | None) -> bool:
+    """A declaration value that is neither a call nor an expression, so the declaration is a {type value} record: a
+    number, character or string literal, or one minus before a numeric literal; a group of one is transparent (the
+    author, 29 November; semantics #primitive-declaration-is-the-element).  Any other value keeps its tree."""
+    if expr is None:
+        return False
+    node = bare(expr)
+    if node.kind == "unary" and node.value == "-":
+        return bare(node.args[0]).kind == "number"
+    return node.kind in ("number", "char", "string")
+
+
 def operator_name(callee: Expr) -> str | None:
     """sizeof by its bare name or behind the C door, sys\\alignof and sys\\offsetof: operators of the language, not calls
     (literal c.sizeof has the role of a C operator, L2 section on the C door)."""

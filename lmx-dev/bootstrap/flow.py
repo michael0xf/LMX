@@ -16,7 +16,7 @@ from compiler import ensure_typed
 from model import (Field, Program, Scope, Signature, Type, c_member_base, member_owner, method_parameters,
                    parse_type, resolve)
 from semantic import ASSIGNMENTS, LOGICAL
-from syntax import BootstrapError, Expr, Statement, bare, destination_root, is_destination
+from syntax import BootstrapError, Expr, Statement, bare, destination_root, is_destination, literal_value
 
 
 @dataclass(frozen=True)
@@ -235,16 +235,6 @@ def _c_name(expr: Expr) -> str | None:
     if expr.kind == "name" and str(expr.value).startswith("c."):
         return str(expr.value)[2:]
     return None
-
-
-def _scalar_literal(expr: Expr | None) -> bool:
-    if expr is None:
-        return False
-    expr = _unwrap(expr)
-    return expr.kind in {"number", "char", "string"} or (
-        expr.kind == "unary" and expr.value in {"+", "-", "!", "~"}
-        and _scalar_literal(expr.args[0])
-    )
 
 
 class _Analysis:
@@ -701,7 +691,7 @@ class _Analysis:
             target = (self.graph_place(item) if item.type.kind == "record"
                       and place.space in {"data", "fallback"} else place)
             cell = Cell(True, value=Value(target, item.type))
-        elif _scalar_literal(item.init):
+        elif literal_value(item.init):
             cell = Cell(True, value=Value(type=item.type))
         elif item.init is not None and not graph:
             cell = Cell(False, item.init, item.scope, Value(type=item.type))

@@ -13,7 +13,7 @@ import re
 
 from model import (Type, Scope, Field, Signature, Program, analyze, declaration,
                    member_owner, method_parameters, parse_type, pointer_signature, resolve)
-from syntax import BootstrapError, Expr, Statement, Token, bare, destination_root, expr_path
+from syntax import BootstrapError, Expr, Statement, Token, bare, destination_root, expr_path, literal_value
 from runtime import PRELUDE
 from numeric import NumericABI, guard_c
 from semantic import (ASSIGNMENTS, COMPARISONS, LOGICAL, Callee, Measure, Result, analyse, analyse_elements,
@@ -23,7 +23,6 @@ from arrays import extent_count, initializer_elements, string_length, validate_c
 from requirements import Requirements, validate_construction
 
 
-STATIC_BINARY = frozenset(("+", "-", "*", "/", "%", "<<", ">>", "&", "|", "^"))
 SCALAR_C = {
     "bool": "int", "byte": "unsigned char", "sbyte": "signed char",
     "schar": "signed char", "uchar": "unsigned char", "ushort": "unsigned short",
@@ -172,7 +171,8 @@ class Backend:
         for field in scope.fields.values():
             if field.type.kind == "record":
                 self.require_record_model(field.type.target, token)
-            elif field.init is not None and field.type.kind != "array" and self.literal_expr(field.init) is None and self.static_pointer_target(field) is None:
+            elif (field.init is not None and field.type.kind != "array" and not literal_value(field.init)
+                  and self.static_pointer_target(field) is None):
                 raise BootstrapError("computed record-model defaults are outside the bootstrap subset", field.node.tokens[0])
 
     def name(self, scope: Scope) -> str:
@@ -297,42 +297,19 @@ class Backend:
     def graph_place(self, field: Field) -> str:
         return f"(({self.ctype(field.type)} *){self.scope_ref(field.scope)}->storage[{field.index}])"
 
-    def literal_expr(self, expr: Expr | None, typ: Type | None = None) -> str | None:
-        if expr is None:
+    def literal_expr(self, expr: Expr | None) -> str | None:
+        """The C text of a literal value (syntax.literal_value); None for any call or other expression."""
+        if not literal_value(expr):
             return None
-        if expr.kind in ("number", "string", "char"):
-            return expr.value
-        if expr.kind in ("unary", "binary"):
-            return self.static_number(expr)
-        if expr.kind == "group" and len(expr.args) == 1:
-            return self.literal_expr(expr.args[0], typ)
-        return None
-
-    def static_number(self, expr: Expr) -> str | None:
-        """A number written as an expression of numeric literals: C text of the constant expression.
-
-        The translator does not evaluate it; the C compiler folds the same expression with the same C99 arithmetic,
-        so a number may stand wherever a literal may.
-        """
-        if expr.kind in ("number", "char"):
-            return self.literal_expr(expr)
-        if expr.kind == "group" and len(expr.args) == 1:
-            inner = self.static_number(expr.args[0])
-            return f"({inner})" if inner is not None else None
-        if expr.kind == "unary" and expr.value in ("+", "-", "~", "!"):
-            operand = self.static_number(expr.args[0])
-            return f"({expr.value}{operand})" if operand is not None else None
-        if expr.kind == "binary" and expr.value in STATIC_BINARY:
-            left, right = self.static_number(expr.args[0]), self.static_number(expr.args[1])
-            return f"({left} {expr.value} {right})" if left is not None and right is not None else None
-        return None
+        node = bare(expr)
+        return f"(-{bare(node.args[0]).value})" if node.kind == "unary" else node.value
 
     def terminal(self, field: Field) -> bool:
-        init = field.init
-        while init is not None and init.kind == "group" and len(init.args) == 1:
-            init = init.args[0]
+        """The field is a {type value} record of the graph: no value, a literal value or a static reference.  A string
+        literal of a pointer place is still computed (RECORD-OR-TREE.md, the open item)."""
+        init = None if field.init is None else bare(field.init)
         return field.type.kind in ("scalar", "pointer", "c") and (
-            init is None or (self.literal_expr(init) is not None and init.kind != "string")
+            init is None or literal_value(init) and init.kind != "string"
             or self.static_pointer_target(field) is not None
         )
 

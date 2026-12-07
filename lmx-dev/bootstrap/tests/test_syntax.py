@@ -208,6 +208,16 @@ class ExpressionTests(unittest.TestCase):
         self.assertEqual(deref.args[0].value, '\\')
         self.assertEqual(deref.args[1].kind, 'index')
 
+    def test_a_literal_value_is_no_call_and_no_expression(self):
+        for text in ('1', '-1', '- 217', '(7)', '((-5))', '-(3)', "'a'", '"x"', '1.5', '-2.5'):
+            with self.subTest(text=text):
+                self.assertTrue(syntax.literal_value(self.expr(text)))
+        for text in ('+1', '~0', '!0', '- -1', "-'a'", '2 + 3', '-x', 'x', 'f()', 'sizeof(int)', 'cast: (int) 1',
+                     '@x', '(1; 2)'):
+            with self.subTest(text=text):
+                self.assertFalse(syntax.literal_value(self.expr(text)))
+        self.assertFalse(syntax.literal_value(None))
+
     def test_cast_keeps_prefix_type_tokens(self):
         tree = self.expr('(cast: (@char) address)')
         cast = tree.args[0]

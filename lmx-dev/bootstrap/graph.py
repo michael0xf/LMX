@@ -280,7 +280,7 @@ class GraphEmitter:
                 native = self.backend.ctype(typ)
                 static_target = self.backend.static_pointer_target(field)
                 value = (self.backend.scope_ref(static_target) if static_target is not None
-                         else self.backend.literal_expr(field.init, typ))
+                         else self.backend.literal_expr(field.init))
                 if value is None:
                     raise BootstrapError('terminal graph field needs a literal', field.node.tokens[0])
                 var = self.temp('field')
@@ -311,7 +311,7 @@ class GraphEmitter:
             if field.init.kind not in ('array', 'group'):
                 return False
             for item in initializer_elements(typ, field.init, max_count=maximum):
-                value = self.backend.literal_expr(item, typ.target)
+                value = self.backend.literal_expr(item)
                 if value is None:
                     return False
                 values.append(value)

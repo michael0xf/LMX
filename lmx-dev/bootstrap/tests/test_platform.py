@@ -170,14 +170,16 @@ class PlatformDriver(unittest.TestCase):
         for translated in (lp64, llp64):
             self.assertNotIn("ULL <= (uintmax_t)", translated)
 
-    def test_a_static_numeric_expression_stands_where_a_literal_stands(self):
+    def test_an_expression_stands_where_a_literal_stands_and_keeps_its_tree(self):
         text = ("P:\n    size_t: wide 4 * 8\n    int: flag (1 << 3) | 2\n    [2 + 1]int: items [1 + 1; 2 * 2; -3]\n"
-                "    return: int\n    run:\n        return: 0\n")
+                "    return: int\n    run:\n        return: (cast: (int) wide) + flag + items[2]\n")
         process, _, translated = self.run_driver(text, "--data-model", "lp64")
         self.assertEqual(process.returncode, 0, process.stderr)
-        self.assertIn("(4 * 8)", translated)
-        self.assertIn("(1 << 3)", translated)
-        self.assertIn("{(1 + 1), (2 * 2), (-3)}", translated)
+        for folded in ("(4 * 8)", "(1 << 3)", "(1 + 1), (2 * 2)"):
+            self.assertNotIn(folded, translated)
+        program = analyze([("p.lm2", text)], abi=ABI, entry="P\\run", target_os="linux")
+        backend = Backend(program, ABI)
+        self.assertEqual([backend.terminal(program.roots[0].fields[name]) for name in ("wide", "flag")], [False, False])
 
     def test_a_literal_outside_the_target_model_is_refused(self):
         text = "P:\n    return: int\n    run:\n        longlong: big 99999999999999999999\n        return: 0\n"

@@ -209,5 +209,34 @@ class OneVerdict(unittest.TestCase):
         self.assertIsNone(refusal("p += 1"))
 
 
+class RecordOrTree(unittest.TestCase):
+    """The compiler and the flow check read one rule, syntax.literal_value: a literal value is a {type value} record,
+    any other value keeps its tree (the author, 29 November)."""
+
+    SOURCE = ("probe:\n    Keep:\n        int: minus -1\n        int: grouped (7)\n        int: sum 4 * 8\n"
+              "        int: plus +1\n    return: int\n    run:\n        {statement}\n")
+
+    def translated(self, statement):
+        program = analyze([("t.lm2", self.SOURCE.format(statement=statement))], abi=ABI, entry="probe\\run",
+                          target_os="linux")
+        entry = resolve(program.roots[0], "probe\\run", program)
+        validate_entry(program, entry)
+        backend = Backend(program, ABI)
+        backend.compile(entry, [])
+        return backend, resolve(program.roots[0], "probe\\Keep", program)
+
+    def test_literal_values_are_records_and_expressions_are_trees_for_both_passes(self):
+        backend, keep = self.translated("return: 0")
+        self.assertEqual({name: backend.terminal(field) for name, field in keep.fields.items()},
+                         {"minus": True, "grouped": True, "sum": False, "plus": False})
+        for name in ("minus", "grouped"):
+            with self.subTest(name):
+                self.translated(f"return: probe\\Keep\\{name}")
+        for name in ("sum", "plus"):
+            with self.subTest(name), self.assertRaises(BootstrapError) as raised:
+                self.translated(f"return: probe\\Keep\\{name}")
+            self.assertEqual(raised.exception.message, f"read of uninitialized place {name!r}")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -54,11 +54,6 @@ typedef struct LmMessage { LmChunk *first; LmChunk *last; } LmMessage;
 typedef struct LmActivation {
     const Lmx *owner;
 } LmActivation;
-typedef struct LmBinding {
-    const Lmx *owner;
-    LmActivation *frame;
-    struct LmBinding *previous;
-} LmBinding;
 #ifndef LM_CELLS
 #define LM_CELLS 1      /* a program writes the number of its DATA owners before this */
 #endif
@@ -79,7 +74,6 @@ typedef struct LmContext {
     size_t *string_count;
     size_t *type_count;
     LmActivation *cells[LM_CELLS];   /* the running DATA frame of each owner, or none */
-    LmBinding *bindings;
     TypeRef meta;
     TypeRef structure_type;
     TypeRef size_type;
@@ -613,7 +607,6 @@ static void lm_context_rewind(LmContext *context, const LmMark *mark) {
     context->comments->storage = NULL;
     context->comments->length = 0;
     memset(context->cells, 0, sizeof context->cells);
-    context->bindings = NULL;
 }
 
 static LmxCallback *lm_callback_create(LmContext *parent, const void *call, void *argument, LmCallbackInvoke invoke) {
@@ -674,11 +667,17 @@ static void lmx_callback_release(LmxCallback *packet) {
 }
 #endif
 
-static LmActivation *lm_bound(LmContext *context, const Lmx *owner) {
-    LmBinding *binding;
-    for (binding = context->bindings; binding; binding = binding->previous)
-        if (binding->owner == owner) return binding->frame;
-    return NULL;
+/* the frame a name is read or written in: none when its owner neither runs nor is bound */
+static LmActivation *lm_data(LmActivation *frame) {
+    if (!frame) lm_fail("inactive lexical DATA");
+    return frame;
+}
+
+/* the frame of `owner` among the caller's lexical ones, at its depth, else the owner's running frame */
+static LmActivation *lm_outer(LmContext *context, LmActivation *const *outer, unsigned depth, unsigned at,
+                              const Lmx *owner, unsigned cell) {
+    if (at < depth && outer[at] && outer[at]->owner == owner) return outer[at];
+    return context->cells[cell];
 }
 
 static Lmx *lm_array(LmContext *context, TypeRef type, Lmx *parent, size_t count,

@@ -74,6 +74,7 @@ class Value:
     place: str | None = None
     field: Field | None = None
     scope: Scope | None = None
+    ready: str | None = None   # the ready mark of a place in a DATA frame
 
 
 class Backend:
@@ -143,6 +144,22 @@ class Backend:
     def cell(self, scope: Scope) -> str:
         """The cell of the activation context that holds the running DATA frame of `scope`."""
         return f"e->cells[{self.cells[scope]}]"
+
+    def chain(self, scope: Scope | None) -> list[Scope]:
+        """The DATA owners of the lexical chain of `scope`, itself first: where its names live."""
+        owners = []
+        while scope is not None:
+            if scope in self.cells:
+                owners.append(scope)
+            scope = scope.parent
+        return owners
+
+    def chain_parameters(self, owners: list[Scope]) -> str:
+        return "".join(f", Frame_{self.name(owner)} *c{depth}" for depth, owner in enumerate(owners))
+
+    def defaulted(self, field: Field) -> bool:
+        """A field that a read may first have to fill: it has a default, or it is constructed."""
+        return field.init is not None or field.type.kind in ("array", "record")
 
     def entry_of(self, target: str) -> str:
         """The entry of the method at `target`: one hash access."""
@@ -478,16 +495,13 @@ class Backend:
                 lines.append(f"    {self.ctype(field.type)} {fname}; unsigned char ready_{fname};")
             lines.append(f"}} Frame_{name};")
         for scope in self.groups:
-            name = self.name(scope)
-            lines.append(f"static Frame_{name} *frame_{name}(LmContext *e) {{")
-            lines.append(f"    LmActivation *p = lm_bound(e, {self.scope_ref(scope)});")
-            lines.append(f"    if (!p) p = {self.cell(scope)};")
-            lines.append('    if (!p) lm_fail("inactive lexical DATA");')
-            lines.append(f"    return (Frame_{name} *)p;\n}}")
+            name, owners = self.name(scope), self.chain(scope)
             for field in scope.fields.values():
-                lines.append(f"static {self.ctype(field.type)} get_{name}_{self.field_name(field)}(LmContext *e);")
+                if self.defaulted(field):
+                    lines.append(f"static {self.ctype(field.type)} *fill_{name}_{self.field_name(field)}"
+                                 f"(LmContext *e{self.chain_parameters(owners)});")
             if scope in self.record_models:
-                lines.append(f"static Lmx *instance_{name}(LmContext *e, Lmx *parent);")
+                lines.append(f"static Lmx *instance_{name}(LmContext *e, Lmx *parent{self.chain_parameters(owners)});")
         for method in self.program.methods:
             result = self.ctype(self.method_result(method))
             lines.append(f"static {result} call_{self.name(method)}({self.parameters(method)});")
@@ -506,7 +520,7 @@ class Backend:
             lines.append("    unsigned cell;")
             for position, typ in enumerate(parameters):
                 lines.append(f"    void (*receive_{position})(LmContext *e, {self.ctype(typ)} value);")
-                lines.append(f"    {self.ctype(typ)} *(*place_{position})(LmContext *e);")
+                lines.append(f"    {self.ctype(typ)} *(*place_{position})(LmContext *e, LmActivation *const *outer, unsigned depth);")
             lines.append(f"}} LmShape_{index};")
         if self.shapes:
             lines.append(f"static LmEntry lm_entry_table[{self.entry_capacity}];")
@@ -542,26 +556,6 @@ class Backend:
         emitter.indent -= 1
         emitter.line("}")
         return f"{cell} = saved;"
-
-    def alias_readers(self):
-        output = []
-        for scope in self.groups:
-            name = self.name(scope)
-            for field in scope.fields.values():
-                if pointer_signature(field.type) is None:
-                    continue
-                fname = self.field_name(field)
-                emitter = Body(self, scope)
-                emitter.line(f"static Lmx *read_{name}_{fname}(LmContext *e) {{")
-                emitter.indent += 1
-                restore = self.acquire(emitter, scope)
-                emitter.line(f"Lmx *target = get_{name}_{fname}(e);")
-                emitter.line(restore)
-                emitter.line("return target;")
-                emitter.indent -= 1
-                emitter.line("}")
-                output.extend(emitter.lines)
-        return "\n".join(output)
 
     def entry_descriptors(self) -> str:
         """For each method a typed reference can hold: its wrapper, the opening of its DATA frame and the receiving of
@@ -603,10 +597,19 @@ class Backend:
                     emitter.receive(field, Value("value", field.type), field.node.tokens[0])
                 emitter.indent -= 1
                 emitter.line("}")
-                emitter.line(f"static {native} *lm_place_{name}_{fname}(LmContext *e) {{")
+                emitter.line(f"static {native} *lm_place_{name}_{fname}(LmContext *e, LmActivation *const *outer, unsigned depth) {{")
                 emitter.indent += 1
                 emitter.line(f"Frame_{name} *f = (Frame_{name} *){self.cell(owner)};")
-                emitter.obtain(field, "f")
+                if self.defaulted(field):
+                    # the default reads the caller's frames of the owners the two chains share
+                    for at, ancestor in enumerate(reversed(self.chain(owner)[1:])):
+                        spelled = self.name(ancestor)
+                        emitter.line(f"Frame_{spelled} *a{at} = (Frame_{spelled} *)lm_outer(e, outer, depth, {at}u, "
+                                     f"{self.scope_ref(ancestor)}, {self.cells[ancestor]}u);")
+                        emitter.frames[ancestor] = (f"a{at}", False)
+                    emitter.obtain(field, "f")
+                else:
+                    emitter.line("(void)outer; (void)depth;")
                 emitter.line(f"return &f->{fname};")
                 emitter.indent -= 1
                 emitter.line("}")
@@ -637,32 +640,30 @@ class Backend:
         lines.append("}")
         return "\n".join(lines)
 
-    def getters(self) -> str:
+    def fills(self) -> str:
+        """For each field with a default: the fill of a DATA frame (c0), given the frames of its owner's lexical chain."""
         output = []
         for scope in self.groups:
-            name = self.name(scope)
+            name, owners = self.name(scope), self.chain(scope)
             for field in scope.fields.values():
+                if not self.defaulted(field):
+                    continue
                 fname = self.field_name(field)
                 emitter = Body(self, scope)
-                emitter.line(f"static {self.ctype(field.type)} get_{name}_{fname}(LmContext *e) {{")
+                emitter.frames = {owner: (f"c{depth}", depth == 0) for depth, owner in enumerate(owners)}
+                emitter.line(f"static {self.ctype(field.type)} *fill_{name}_{fname}(LmContext *e{self.chain_parameters(owners)}) {{")
                 emitter.indent += 1
-                emitter.line(f"Frame_{name} *f = frame_{name}(e);")
-                if field.init is not None or field.type.kind in ("array", "record"):
-                    emitter.line(f"if (!f->ready_{fname}) {{")
-                    emitter.indent += 1
-                    if self.terminal(field) and field.init is not None:
-                        value = Value(f"*{self.graph_place(field)}", field.type)
-                    elif field.type.kind == "record" and field.init is None:
-                        value = Value(f"instance_{self.name(field.type.target)}(e, {self.scope_ref(scope)})", field.type)
-                    elif field.type.kind == "array":
-                        value = emitter.make_array(field.type, field.init, self.scope_ref(scope))
-                    else:
-                        value = emitter.expression(field.init, field.type)
-                    emitter.line(f"f->{fname} = {self.convert(field.type, value, field.node.tokens[0])};")
-                    emitter.line(f"f->ready_{fname} = 1;")
-                    emitter.indent -= 1
-                    emitter.line("}")
-                emitter.line(f"return f->{fname};")
+                if self.terminal(field) and field.init is not None:
+                    value = Value(f"*{self.graph_place(field)}", field.type)
+                elif field.type.kind == "record" and field.init is None:
+                    value = Value(emitter.instance_call(field.type.target, self.scope_ref(scope)), field.type)
+                elif field.type.kind == "array":
+                    value = emitter.make_array(field.type, field.init, self.scope_ref(scope))
+                else:
+                    value = emitter.expression(field.init, field.type)
+                emitter.line(f"c0->{fname} = {self.convert(field.type, value, field.node.tokens[0])};")
+                emitter.line(f"c0->ready_{fname} = 1;")
+                emitter.line(f"return &c0->{fname};")
                 emitter.indent -= 1
                 emitter.line("}")
                 output.extend(emitter.lines)
@@ -671,8 +672,9 @@ class Backend:
     def instances(self) -> str:
         output = []
         for scope in self.record_models:
-            emitter = Body(self, scope)
-            emitter.line(f"static Lmx *instance_{self.name(scope)}(LmContext *e, Lmx *parent) {{")
+            emitter, owners = Body(self, scope), self.chain(scope)
+            emitter.frames = {owner: (f"c{depth}", False) for depth, owner in enumerate(owners)}
+            emitter.line(f"static Lmx *instance_{self.name(scope)}(LmContext *e, Lmx *parent{self.chain_parameters(owners)}) {{")
             emitter.indent += 1
             typ = Type("record", scope.name, scope)
             emitter.line(f"Lmx *object = lm_structure(e, {self.type_ref(typ)}, parent, {len(scope.statements)});")
@@ -682,7 +684,7 @@ class Backend:
                     value = emitter.make_array(field.type, field.init, "object")
                     emitter.line(f"object->storage[{field.index}] = {value.code};")
                 elif field.type.kind == "record":
-                    emitter.line(f"object->storage[{field.index}] = instance_{self.name(field.type.target)}(e, object);")
+                    emitter.line(f"object->storage[{field.index}] = {emitter.instance_call(field.type.target, 'object')};")
                 elif field.init is None:
                     absent = self.static_type(f"lm_absent_type(e, {self.type_ref(field.type)})")
                     emitter.line(f"object->storage[{field.index}] = lm_record(e, {absent}, 0, 1, NULL);")
@@ -817,18 +819,17 @@ class Backend:
             result = self.method_result(method)
             emitter.line(f"static {self.ctype(result)} body_{self.name(method)}(LmContext *e) {{")
             emitter.indent += 1
-            emitter.begin_bindings()
+            emitter.begin_lexicals()
             emitter.statements(method.statements)
             if result.kind != "void":
                 message = "method finished without a result: " + "\\".join(method.path)
                 emitter.line(f"lm_fail({quote(message)});")
                 emitter.line(f"return ({self.ctype(result)})0;")
-            else:
-                emitter.line("e->bindings = saved_bindings;")
             emitter.indent -= 1
             emitter.line("}")
+            emitter.end_lexicals()
             bodies.extend(emitter.lines)
-        getters = self.getters()
+        fills = self.fills()
         instances = self.instances()
         wrappers = self.wrappers()
         generated = ["/* Generated by the temporary LMX bootstrap; C99. */",
@@ -843,7 +844,7 @@ class Backend:
         statics_at = len(generated)
         generated.append(self.requirement_graph())
         generated.append(GraphEmitter(self.program, self).emit())
-        generated.append(getters)
+        generated.append(fills)
         generated.append(instances)
         generated.append(wrappers)
         generated.append(self.entry_descriptors())
@@ -1100,7 +1101,9 @@ class Body:
         self.lines: list[str] = []
         self.indent = 0
         self.loop_depth = 0
-        self.binding_scope = False
+        self.frames: dict = {}               # owner -> (the C pointer of its frame, whether it is never null)
+        self.named: set = set()              # the owners whose pointers the code read
+        self.lexical_at = 0
         self.receivers: dict | None = None   # inside an actual: the receiving places by name
         self.rooted: dict = {}               # destination roots bound to a receiving place
 
@@ -1111,27 +1114,63 @@ class Body:
             raise result.refusal
         return result
 
-    def begin_bindings(self):
-        self.binding_scope = True
-        self.line("LmBinding *saved_bindings = e->bindings;")
-        self.line("e->bindings = NULL;")
-        ancestors = []
-        owner = self.scope.parent
-        while owner is not None:
-            ancestors.append(owner)
-            owner = owner.parent
-        for owner in reversed(ancestors):
+    def begin_lexicals(self):
+        """A body holds the frame of each lexical owner: the running one, else a reserve of its own that callees do not
+        see. end_lexicals sets up, at the body's start, the owners the code named."""
+        for owner in self.b.chain(self.scope.parent):
+            self.frames[owner] = (f"lexical_{self.b.name(owner)}", True)
+        self.lexical_at = len(self.lines)
+
+    def end_lexicals(self):
+        setup = Body(self.b, self.scope)
+        setup.indent = 1
+        for owner in reversed(self.b.chain(self.scope.parent)):
+            if owner not in self.named:
+                continue
             name = self.b.name(owner)
-            self.line(f"Frame_{name} fallback_{name};")
-            self.line(f"Frame_{name} *lexical_{name} = (Frame_{name} *){self.b.cell(owner)};")
-            self.line(f"if (!lexical_{name}) {{")
-            self.indent += 1
-            self.b.initialize_frame(self, owner, f"&fallback_{name}")
-            self.line(f"lexical_{name} = &fallback_{name};")
-            self.indent -= 1
-            self.line("}")
-            self.line(f"LmBinding binding_{name} = {{ {self.b.scope_ref(owner)}, &lexical_{name}->base, e->bindings }};")
-            self.line(f"e->bindings = &binding_{name};")
+            setup.line(f"Frame_{name} fallback_{name};")
+            setup.line(f"Frame_{name} *lexical_{name} = (Frame_{name} *){self.b.cell(owner)};")
+            setup.line(f"if (!lexical_{name}) {{")
+            setup.indent += 1
+            self.b.initialize_frame(setup, owner, f"&fallback_{name}")
+            setup.line(f"lexical_{name} = &fallback_{name};")
+            setup.indent -= 1
+            setup.line("}")
+        self.lines[self.lexical_at:self.lexical_at] = setup.lines
+
+    def frame(self, owner: Scope) -> str:
+        """The DATA frame of `owner` as this code sees it: its own pointer, else the owner's running frame, if any."""
+        held = self.frames.get(owner)
+        if held is None:
+            return f"((Frame_{self.b.name(owner)} *){self.b.cell(owner)})"
+        self.named.add(owner)
+        return held[0]
+
+    def data(self, owner: Scope) -> str:
+        """The frame in which a name of `owner` is read or written; code that has none fails."""
+        held = self.frames.get(owner)
+        if held is not None and held[1]:
+            self.named.add(owner)
+            return held[0]
+        return f"((Frame_{self.b.name(owner)} *)lm_data((LmActivation *){self.frame(owner)}))"
+
+    def fill_call(self, field: Field, frame: str) -> str:
+        """The fill of the default of `field` in `frame`, with the frames of its owner's chain that this code sees."""
+        arguments = ["e", frame, *(self.frame(owner) for owner in self.b.chain(field.scope)[1:])]
+        return f"fill_{self.b.name(field.scope)}_{self.b.field_name(field)}({', '.join(arguments)})"
+
+    def instance_call(self, model: Scope, parent: str) -> str:
+        arguments = ["e", parent, *(self.frame(owner) for owner in self.b.chain(model))]
+        return f"instance_{self.b.name(model)}({', '.join(arguments)})"
+
+    def outer_frames(self) -> str:
+        """The lexical frames of this code, outermost first, for the default that a callee's place fills."""
+        scope = self.scope.parent if self.scope.is_method else self.scope
+        owners = list(reversed(self.b.chain(scope)))
+        if not owners:
+            return "NULL, 0u"
+        frames = ", ".join(f"(LmActivation *){self.frame(owner)}" for owner in owners)
+        return f"(LmActivation *const[]){{{frames}}}, {len(owners)}u"
 
     def line(self, text: str):
         self.lines.append("    " * self.indent + text)
@@ -1151,10 +1190,12 @@ class Body:
         if graph:
             place = self.b.graph_place(field)
             return Value(f"*{place}", field.type, place, field)
-        group = self.b.name(field.scope)
-        fname = self.b.field_name(field)
-        return Value(f"get_{group}_{fname}(e)", field.type,
-                     f"&frame_{group}(e)->{fname}", field)
+        frame, fname = self.data(field.scope), self.b.field_name(field)
+        code = f"{frame}->{fname}"
+        if self.b.defaulted(field):
+            # a default not yet filled is filled where the field is read
+            code = f"(*({frame}->ready_{fname} ? &{frame}->{fname} : {self.fill_call(field, frame)}))"
+        return Value(code, field.type, f"&{frame}->{fname}", field, ready=f"{frame}->ready_{fname}")
 
     def resolve_value(self, expr: Expr) -> Value:
         if id(expr) in self.rooted:
@@ -1207,7 +1248,7 @@ class Body:
                 if value.type.kind in ("record", "array"):
                     return Value(value.code, Type("pointer", "", value.type))
                 # A lazy own initializer must establish the selected place first.
-                if value.field is not None and value.field.init is not None and value.place.startswith("&frame_"):
+                if value.ready is not None and value.field.init is not None:
                     self.line(f"(void)({value.code});")
                 return Value(value.place, Type("pointer", "", value.type))
             if expr.value == "\\":
@@ -1328,8 +1369,8 @@ class Body:
             self.line(f"lm_array_copy({left.code}, {code}, sizeof({self.b.ctype(left.type.target)}));")
         else:
             self.line(f"*({left.place}) = {code};")
-        if left.field is not None and left.place.startswith("&frame_"):
-            self.line(f"frame_{self.b.name(left.field.scope)}(e)->ready_{self.b.field_name(left.field)} = 1;")
+        if left.ready is not None:
+            self.line(f"{left.ready} = 1;")
 
     def string_type(self, expr: Expr) -> Type:
         element = Type("scalar", "wchar_t") if expr.value.startswith("L") else CHAR
@@ -1524,16 +1565,14 @@ class Body:
         if receiver.call is None:
             # no method can hold this reference, so nothing receives; the value is still computed
             return Value(self.temp(receiver.type, f"({self.b.ctype(receiver.type)})0"), receiver.type)
-        slot = self.temp(Type("pointer", "", receiver.type), f"{receiver.call}->place_{receiver.position}(e)")
+        slot = self.temp(Type("pointer", "", receiver.type),
+                         f"{receiver.call}->place_{receiver.position}(e, {self.outer_frames()})")
         return Value(f"*{slot}", receiver.type, slot)
 
     def obtain(self, field: Field, frame: str):
-        """A computed or constructed field obtains its initial value before it is read as a receiving place: the getter
-        of its frame, bound for the read."""
-        if field.init is not None or field.type.kind in ("array", "record"):
-            owner, name = self.b.name(field.scope), self.b.field_name(field)
-            self.line(f"{{ LmBinding receiving = {{ {self.b.scope_ref(field.scope)}, &{frame}->base, e->bindings }};")
-            self.line(f"  e->bindings = &receiving; (void)get_{owner}_{name}(e); e->bindings = receiving.previous; }}")
+        """A computed or constructed field obtains its initial value before it is read as a receiving place."""
+        if self.b.defaulted(field):
+            self.line(f"if (!{frame}->ready_{self.b.field_name(field)}) (void){self.fill_call(field, frame)};")
 
     def deliver(self, receiver: Receiver, value: Value, token: Token):
         """Write a value into a receiving place."""
@@ -1594,16 +1633,12 @@ class Body:
                 if written is None:
                     if result.kind != "void":
                         raise BootstrapError("a result is required by DATA", tokens[0])
-                    if self.binding_scope:
-                        self.line("e->bindings = saved_bindings;")
                     self.line("return;")
                 else:
                     if result.kind == "void":
                         raise BootstrapError("DATA declares no result", tokens[0])
                     value = self.expression(written, result)
                     returned = self.temp(result, self.b.convert(result, value, tokens[0]))
-                    if self.binding_scope:
-                        self.line("e->bindings = saved_bindings;")
                     self.line(f"return {returned};")
             elif head in ("if", "while"):
                 written = self.b.program.statement_expression(statement)
@@ -1662,7 +1697,7 @@ class Body:
                     if field.type.kind == "array":
                         value = self.make_array(field.type, field.init, "NULL")
                     elif field.type.kind == "record" and field.init is None:
-                        value = Value(f"instance_{self.b.name(field.type.target)}(e, NULL)", field.type)
+                        value = Value(self.instance_call(field.type.target, "NULL"), field.type)
                     elif field.init is not None:
                         value = self.expression(field.init, field.type)
                     else:

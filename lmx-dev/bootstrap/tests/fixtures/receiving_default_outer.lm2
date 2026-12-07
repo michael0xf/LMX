@@ -1,0 +1,33 @@
+# A default of a receiving place reads an outer name through the caller's reserve of a group that does not run: by a
+# direct call and by a typed reference.  holder is not running when caller\go is called, so go writes 20 into its own
+# reserve of holder; x of target defaults to base + 1 = 21 there, and `x += 1` supplies 22.
+probe:
+    area:
+        holder:
+            int: base 10
+            target:
+                int: x base + 1
+                return: int
+                read:
+                    return: x
+            ---
+            Shape:
+                int: x
+                return: int
+            S :: @Shape
+            @S: ref @target\read
+            caller:
+                return: int
+                direct:
+                    base := 20
+                    return: target\read(x += 1)
+                by_reference:
+                    base := 30
+                    return: ref(x += 1)
+    ---
+    Seen:
+        int: direct 0
+        int: by_reference 0
+    run:
+        Seen\direct := area\holder\caller\direct()
+        Seen\by_reference := area\holder\caller\by_reference()

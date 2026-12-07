@@ -70,6 +70,8 @@ FIXTURE_EXPECTATIONS = {
     "array_actual_first_call": {"received": 17, "changed": 42, "original": 17},
     "array_pointer_actual": {"changed": 42, "original": 42},
     "actual_immediate_receiving": {"value": 2},
+    "receiving_default_outer": {"direct": 22, "by_reference": 32},
+    "record_model_outer": {"local": 120, "field": 150},
     "inactive_lexical_owner": {"inactive": 1, "active": 7},
     "future_local_outer_binding": {"before": 5, "after": 7, "graph": 5},
     "data_forward_explicit_path": {"value": 7},

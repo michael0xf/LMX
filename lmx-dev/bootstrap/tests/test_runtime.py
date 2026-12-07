@@ -224,7 +224,6 @@ int main(int argc, char **argv) {
     Probe a, b;
     pthread_t one, two;
     LmActivation active;
-    LmBinding binding;
     Lmx *root;
     TypeRef keep;
     char spelling[64];
@@ -233,7 +232,6 @@ int main(int argc, char **argv) {
     lm_context_init(&owner);
     root = owner.root = lm_structure(&owner, owner.structure_type, NULL, 0);
     owner.cells[0] = &active;
-    owner.bindings = &binding;
     /* the start makes every TYPE and string, then seals the canonical tables */
     for (i = 0; i < 128; ++i) {
         snprintf(spelling, sizeof spelling, "concurrent-type-%zu", i);
@@ -247,7 +245,7 @@ int main(int argc, char **argv) {
     if (!strcmp(argv[1], "new_string")) { lm_intern(&a.context, "late-string"); return 3; }
     lm_context_fork(&b.context, &owner);
     REQUIRE(a.context.root == root && b.context.root == root && !root->parent);
-    REQUIRE(!a.context.cells[0] && !b.context.cells[0] && !a.context.bindings && !b.context.bindings);
+    REQUIRE(!a.context.cells[0] && !b.context.cells[0]);
     REQUIRE(a.context.reserves != b.context.reserves && a.context.reserves != owner.reserves);
     REQUIRE(a.context.message.first != b.context.message.first && a.context.message.first != owner.message.first);
     REQUIRE(a.context.types == b.context.types && a.context.types == owner.types);
@@ -261,7 +259,7 @@ int main(int argc, char **argv) {
     REQUIRE(a.local != b.local);
     lm_context_destroy(&a.context);
     lm_context_destroy(&b.context);
-    REQUIRE(owner.cells[0] == &active && owner.bindings == &binding);
+    REQUIRE(owner.cells[0] == &active);
     REQUIRE(keep == lm_type(&owner, "concurrent-type-127", 128, 1));
     REQUIRE(!strcmp((char *)keep->storage[0], "concurrent-type-127"));
     REQUIRE(inspect_type_index(*(Lmx **)owner.type_index->storage[0]) == 0);

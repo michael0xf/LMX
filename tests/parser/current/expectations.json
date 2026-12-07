@@ -3571,7 +3571,7 @@
   {
     "path": "tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_str_fence.lmx",
     "exit": 1,
-    "authority": "H27 (decision 2 of the lead on the H26 flags): refused at line 91, column 5. `end: main` at column 4 follows a line at column 8 (line 90), and no open block has column 4: the fence at line 34 closed main, so the open blocks are at columns 0 and 8 (G 2.4 l.360: a dedent returns to one of the established levels; the fence rule is G 2.6.1 l.441). The same shape as group_shallow_line_refused.lmx (case 32). The former P0 refused it at 17@91:5 (run 20261207-151326-bc73623821cf). The set defines no code for a vertical dedent to a column no open block has (code 13 covers a two-level drop without a tail cutter and a line outside a bounded form), so no code is assigned.",
+    "authority": "H26 flags, lead's item 2: refused at line 91, column 5. `end: main` at column 4 follows a line at column 8 (line 90), and no open block has column 4: the fence at line 34 closed main, so the open blocks are at columns 0 and 8 (G 2.4 l.360: a dedent returns to one of the established levels; the fence rule is G 2.6.1 l.441). The same shape as group_shallow_line_refused.lmx (case 32). The former P0 refused it at 17@91:5 (run 20261207-151326-bc73623821cf). The set defines no code for a vertical dedent to a column no open block has (code 13 covers a two-level drop without a tail cutter and a line outside a bounded form), so no code is assigned.",
     "diagnostic": "no code assigned@91:5"
   }
 ]

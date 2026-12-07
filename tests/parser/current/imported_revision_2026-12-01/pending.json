@@ -1317,7 +1317,7 @@
       "preserved_property": "The registry table retains every row, duplicate column/key and None cell; typed column requirements use complete prefix types."
     }
   ],
-  "grammar_expectations_note": "H26 (decisions 6-9 of the lead on the H25 review): expectations derived from the grammar text and the 6 December rule, never from a run. Exact stdout trees are not derived for these files; the former P0 second check needs the compiler window and has not been run. H27: the former P0 second check has run (check:syntax, 20 minutes window, 7 December); its results are recorded in the notes; the verdicts of cases 37, 67 and 85 are now accept, and case 78 is refuse at 91:5 with no code.",
+  "grammar_expectations_note": "H26 (decisions 6-9 of the lead on the H25 review): expectations derived from the grammar text and the 6 December rule, never from a run. Exact stdout trees are not derived for these files; the former P0 second check needs the compiler window and has not been run. H26 flags: the former P0 second check has run (check:syntax, 20 minutes window, 7 December); its results are recorded in the notes; the verdicts of cases 37, 67 and 85 are now accept, and case 78 is refuse at 91:5 with no code.",
   "grammar_expectations": [
     {
       "case": "01-old-worked__tests__trans_anonymous_structure_quoted_names.lmx",
@@ -1333,7 +1333,7 @@
         "G EBNF atom_or_value l.1142-1158 (symbolic_head); path_step l.1357-1362 (attached form only)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "H27 (decision 3 of the lead, reversing 'undecided'): accepted. The backslash followed by a space on line 14 is a complete symbolic token, an atom_or_value through symbolic_head; path_step is only the attached form and forbids no atom, so the line is three fields. Meaning belongs to stage 3 (the operator table). Former P0 passed (run 20261207-151305-fc3ea35359f3): no divergence. Verdict only; no exact tree."
+      "note": "H26 flags, lead's item 3, reversing 'undecided': accepted. The backslash followed by a space on line 14 is a complete symbolic token, an atom_or_value through symbolic_head; path_step is only the attached form and forbids no atom, so the line is three fields. Meaning belongs to stage 3 (the operator table). Former P0 passed (run 20261207-151305-fc3ea35359f3): no divergence. Verdict only; no exact tree."
     },
     {
       "case": "01-old-worked__tests__trans_array_reference_quoted_formal.lmx",
@@ -1718,7 +1718,7 @@
         "G EBNF atom_or_value l.1142-1158 (symbolic_head); path_step l.1357-1362 (attached form only)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "H27 (decision 3 of the lead, reversing 'undecided'): accepted. The spaced backslash on lines 32, 34 and 36 is a symbolic_head atom each (`\\ @ \\ p` is four fields). Meaning belongs to stage 3. Former P0 passed (run 20261207-151311-add80e3d9359): no divergence. Verdict only; no exact tree."
+      "note": "H26 flags, lead's item 3, reversing 'undecided': accepted. The spaced backslash on lines 32, 34 and 36 is a symbolic_head atom each (`\\ @ \\ p` is four fields). Meaning belongs to stage 3. Former P0 passed (run 20261207-151311-add80e3d9359): no divergence. Verdict only; no exact tree."
     },
     {
       "case": "02-lingvamyxa__tests__l1__expr_deref_read.lmx",
@@ -1910,7 +1910,7 @@
         "G 6.1 l.929-931 (path steps)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "H27 (decision 2 of the lead): refused at 91:5, no code assigned. Recorded in expectations.json (index 557) with diagnostic 'no code assigned@91:5'. Former P0 refused it at 17@91:5 (run 20261207-151326-bc73623821cf): the position agrees, the code differs, and the set has no code for this dedent. The earlier 'accept' (H26 decision 6) is withdrawn.",
+      "note": "H26 flags, lead's item 2: refused at 91:5, no code assigned. Recorded in expectations.json (index 557) with diagnostic 'no code assigned@91:5'. Former P0 refused it at 17@91:5 (run 20261207-151326-bc73623821cf): the position agrees, the code differs, and the set has no code for this dedent. The earlier 'accept' (H26 decision 6) is withdrawn.",
       "recorded_in": "tests/parser/current/expectations.json (index 557)"
     },
     {
@@ -2034,7 +2034,7 @@
         "G EBNF atom_or_value l.1142-1158 (symbolic_head); path_step l.1357-1362 (attached form only)"
       ],
       "former_p0_check": "not run: needs the compiler window",
-      "note": "H27 (decision 3 of the lead, reversing decision 7): accepted. `\\: 1` is a Frame with the symbolic head `\\` (Head ::= SymbolicHead, EBNF l.1467). The refusal, if any, belongs to stage 3: the operator table decides prefix `\\` and `@` (G 3.2 l.637-653: spaces around operator symbols may be omitted), and 'invalid deref target' is a semantic refusal. Former P0 passed (run 20261207-151319-f6ba53de93d3): no divergence. Verdict only; no exact tree."
+      "note": "H26 flags, lead's item 3, reversing decision 7: accepted. `\\: 1` is a Frame with the symbolic head `\\` (Head ::= SymbolicHead, EBNF l.1467). The refusal, if any, belongs to stage 3: the operator table decides prefix `\\` and `@` (G 3.2 l.637-653: spaces around operator symbols may be omitted), and 'invalid deref target' is a semantic refusal. Former P0 passed (run 20261207-151319-f6ba53de93d3): no divergence. Verdict only; no exact tree."
     },
     {
       "case": "02-lingvamyxa__tests__l1__quote_run.lmx",

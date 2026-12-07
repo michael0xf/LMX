@@ -157,10 +157,27 @@ def _member(scope: Scope, name: str) -> Scope | Field | Signature | None:
     return scope.fields.get(name) or scope.children.get(name) or scope.signatures.get(name)
 
 
-def _record_scope(type_: Type) -> Scope | None:
-    while type_.kind in ("pointer", "array") and isinstance(type_.target, Type):
+def member_owner(type_: Type | None) -> Scope | None:
+    """The Structure a member path `x\\name` selects from: the record of x, or the record x points to.
+
+    A path step through a pointer removes exactly one level; a deeper pointer needs an explicit prefix `\\` for each
+    extra level (L2 section 18, semantics 11.4 and 12.1.6).  Array levels do not count as pointer levels.
+    """
+    pointers = 0
+    while type_ is not None and type_.kind in ("pointer", "array") and isinstance(type_.target, Type):
+        if type_.kind == "pointer":
+            pointers += 1
+            if pointers > 1:
+                return None
         type_ = type_.target
-    return type_.target if type_.kind == "record" and isinstance(type_.target, Scope) else None
+    return type_.target if type_ is not None and type_.kind == "record" and isinstance(type_.target, Scope) else None
+
+
+def c_member_base(type_: Type | None) -> Type | None:
+    """The C TYPE a member path selects from: the C type of x, or the C type x points to (one level, as member_owner)."""
+    if type_ is not None and type_.kind == "pointer" and isinstance(type_.target, Type):
+        type_ = type_.target
+    return type_ if type_ is not None and type_.kind == "c" else None
 
 
 def resolve(scope: Scope, pathstr: str, program: Program | None = None,
@@ -202,7 +219,7 @@ def resolve(scope: Scope, pathstr: str, program: Program | None = None,
         raise BootstrapError(f"unknown name {parts[0]!r}", _token(scope))
     for part in parts[1:]:
         if isinstance(current, Field):
-            owner = _record_scope(current.type)
+            owner = member_owner(current.type)
         elif isinstance(current, Signature):
             owner = current.data
         else:

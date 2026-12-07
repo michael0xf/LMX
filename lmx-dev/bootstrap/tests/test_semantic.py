@@ -140,7 +140,7 @@ class Analyse(unittest.TestCase):
 
     def test_is_shared_names_exactly_the_kinds_analyse_decides(self):
         for text, shared in (("a", True), ("(a)", True), ("a[1]", True), (r"a\b", True), (r"\a", True),
-                             ("cast: (int) a", True), ("a + b", False), ("f(a)", False), ("@a", False), ("1", False)):
+                             ("cast: (int) a", True), ("a + b", False), ("f(a)", False), ("@a", True), ("1", False)):
             self.assertEqual(is_shared(tree(text)), shared, text)
 
     def test_every_other_kind_goes_to_the_environment(self):

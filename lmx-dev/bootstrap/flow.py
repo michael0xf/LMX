@@ -13,8 +13,8 @@ import os
 import time
 
 from ctables import FOREIGN_MEMBERS
-from model import (Field, Program, Scope, Signature, Type, match_actuals, method_parameters, parse_type,
-                   resolve)
+from model import (Field, Program, Scope, Signature, Type, c_member_base, match_actuals, member_owner, method_parameters,
+                   parse_type, resolve)
 from semantic import Meaning, UNKNOWN, analyse
 from syntax import BootstrapError, Expr, Statement, parse_expression
 
@@ -109,12 +109,6 @@ def _scalar_literal(expr: Expr | None) -> bool:
     )
 
 
-def _record(type_: Type | None) -> Scope | None:
-    while type_ is not None and type_.kind == "pointer" and isinstance(type_.target, Type):
-        type_ = type_.target
-    return type_.target if type_ is not None and type_.kind == "record" and isinstance(type_.target, Scope) else None
-
-
 class FlowTyping:
     """The environment of semantic.analyse for the flow analysis: the context's blocks and the program's fields.
 
@@ -138,14 +132,13 @@ class FlowTyping:
 
     def path(self, expr: Expr, base) -> Meaning:
         known = base().type
-        while known is not None and known.kind == "pointer" and isinstance(known.target, Type):
-            known = known.target
-        if known is not None and known.kind == "c":
-            layout = self.analysis.program.c_layouts.get(known.name)
+        native = c_member_base(known)
+        if native is not None:
+            layout = self.analysis.program.c_layouts.get(native.name)
             if layout:
                 return Meaning(next((item.type for item in layout.fields if item.name == expr.value), None))
-            return Meaning(FOREIGN_MEMBERS.get(known.name, {}).get(str(expr.value)))
-        owner = _record(known)
+            return Meaning(FOREIGN_MEMBERS.get(native.name, {}).get(str(expr.value)))
+        owner = member_owner(known)
         if owner is not None and expr.value in owner.fields:
             return Meaning(owner.fields[expr.value].type)
         return UNKNOWN
@@ -546,16 +539,15 @@ class _Analysis:
                 if member is None:
                     raise BootstrapError(f"unknown field {expr.value!r}", expr.token)
                 return self.graph_place(member) if isinstance(member, Field) else member
-            native = value.type
-            while native is not None and native.kind == "pointer" and isinstance(native.target, Type):
-                native = native.target
-            if native is not None and native.kind == "c":
+            native = c_member_base(value.type)
+            if native is not None:
                 # Reading the base above checks pointer initialization. The
                 # C layout checker owns native field names and storage.
                 return None
-            owner = _record(value.type)
+            owner = member_owner(value.type)
             if owner is None:
-                raise BootstrapError("a field path requires a known record requirement", expr.token)
+                raise BootstrapError("a field path requires a known record requirement; a path removes one pointer level, "
+                                     "write a prefix \\ for each extra level", expr.token)
             item = owner.fields.get(str(expr.value))
             if item is None:
                 raise BootstrapError(f"unknown record field {expr.value!r}", expr.token)

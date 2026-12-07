@@ -12,7 +12,7 @@ import json
 import re
 
 from model import (Type, Scope, Field, Signature, Program, analyze, declaration,
-                   match_actuals, method_parameters, parse_type, resolve)
+                   c_member_base, match_actuals, member_owner, method_parameters, parse_type, resolve)
 from syntax import BootstrapError, Expr, Statement, Token, parse_expression
 from runtime import PRELUDE
 from numeric import NumericABI, literal_type, arithmetic_type, guard_c
@@ -167,9 +167,8 @@ class Backend:
         return "\n".join(lines)
 
     def c_field(self, typ: Type, name: str, token: Token | None) -> Field | None:
-        if typ.kind == "pointer" and isinstance(typ.target, Type):
-            typ = typ.target
-        if typ.kind != "c":
+        typ = c_member_base(typ)
+        if typ is None:
             return None
         description = self.program.c_layouts.get(typ.name)
         if description is None:
@@ -805,7 +804,7 @@ class CompilerTyping:
             field = body.b.c_field(known, str(expr.value), expr.token)
             if field is not None:
                 return Meaning(field.type)
-        model = record_scope(known)
+        model = member_owner(known)
         if model is not None:
             if expr.value in model.fields:
                 return Meaning(model.fields[expr.value].type)
@@ -902,19 +901,15 @@ class Body:
             return self.string_type(expr)
         if expr.kind == "char":
             return Type("scalar", "wchar_t") if expr.value.startswith("L") else INT
+        if expr.kind == "unary" and expr.value == "@" and expr.args[0].kind == "group":
+            raise BootstrapError("compact pointer declaration @(...) is outside the bootstrap subset", expr.token)
         if is_shared(expr):
-            # names, groups, casts, member paths, index chains, dereferences: one analysis, this body's environment
+            # names, groups, casts, member paths, index chains, dereferences, addresses: one analysis, this body's environment
             meaning = analyse(CompilerTyping(self), expr)
             if meaning.type is not None:
                 return meaning.type
         if expr.kind == "unary":
-            if expr.value == "@" and expr.args[0].kind == "group":
-                raise BootstrapError("compact pointer declaration @(...) is outside the bootstrap subset", expr.token)
             inner = self.type_of(expr.args[0])
-            if expr.value == "@":
-                return Type("pointer", "", inner)
-            if expr.value == "\\" and inner.kind == "pointer" and isinstance(inner.target, Type):
-                return inner.target
             if expr.value in ("++", "--"):
                 return inner
             return arithmetic_type(expr.value, inner, None, self.b.abi)
@@ -1055,11 +1050,10 @@ class Body:
                 if isinstance(target, Field):
                     return self.field(target, graph=True)
                 raise BootstrapError("path does not select a runtime value", expr.token)
-            record = record_scope(base.type)
+            record = member_owner(base.type)
+            if record is None and record_scope(base.type) is not None:
+                raise BootstrapError("a field path removes one pointer level; write a prefix \\ for each extra level", expr.token)
             if record is not None:
-                while base.type.kind == "pointer" and isinstance(base.type.target, Type) and base.type.target.kind == "pointer":
-                    base = self.saved(base)
-                    base = Value(f"*({base.code})", base.type.target)
                 field = record.fields.get(expr.value)
                 if field is None:
                     raise BootstrapError(f"record has no field {expr.value!r}", expr.token)

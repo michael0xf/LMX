@@ -27,10 +27,59 @@ def end_frame(stmt: Statement) -> bool:
     return len(stmt.tokens) > 2 and [token.text for token in stmt.tokens[:2]] == ["end", ":"]
 
 
+def _meaning_of(target) -> Meaning:
+    from model import Field, Scope, Type
+    if isinstance(target, Field):
+        return Meaning(target.type)
+    if isinstance(target, Scope):
+        return Meaning(Type("record", target.name, target))
+    return UNKNOWN
+
+
+class CompletionTyping:
+    """The environment of semantic.analyse for DATA completion: declarations are read before the final field inventory
+    exists (`field_fact(owner, name)`), and anything that is not a declared place is unknown."""
+
+    def __init__(self, program, field_fact, scope):
+        self.program = program
+        self.field_fact = field_fact
+        self.scope = scope
+
+    def name(self, expr) -> Meaning:
+        owner, target = self.scope, None
+        while owner is not None:
+            item = self.field_fact(owner, str(expr.value))
+            if (item is not None and owner.is_method and expr.token is not None
+                    and (item.node.line, item.node.column) > (expr.token.line, expr.token.column)):
+                item = None
+            target = item or owner.children.get(str(expr.value))
+            if target is None and owner.name == expr.value:
+                target = owner
+            if target is not None:
+                break
+            owner = owner.parent
+        if target is None:
+            target = next((root for root in self.program.roots if root.name == expr.value), None)
+        return _meaning_of(target)
+
+    def path(self, expr, base) -> Meaning:
+        from model import member_owner
+        owner = member_owner(base().type)
+        if owner is None:
+            return UNKNOWN
+        return _meaning_of(self.field_fact(owner, str(expr.value)) or owner.children.get(str(expr.value)))
+
+    def type_from(self, tokens):
+        return None   # a cast is a value, not a declared place
+
+    def other(self, expr) -> Meaning:
+        return UNKNOWN
+
+
 def prepare_roles(program, entry: str | None) -> None:
     from ctables import FOREIGN_TYPES
-    from model import (CONTROL, Field, Scope, Type, _expr_path, _mark_calls, _record_scope,
-                       _reject_receiver, _top_index, declaration, match_actuals, parse_type, resolve)
+    from model import (CONTROL, Field, Scope, Type, _expr_path, _mark_calls,
+                       _reject_receiver, _top_index, declaration, match_actuals, member_owner, parse_type, resolve)
 
     if entry is not None:
         for root in program.roots:
@@ -74,55 +123,8 @@ def prepare_roles(program, entry: str | None) -> None:
                 return item
         return None
 
-    def meaning_of(target):
-        if isinstance(target, Field):
-            return Meaning(target.type)
-        if isinstance(target, Scope):
-            return Meaning(Type("record", target.name, target))
-        return UNKNOWN
-
-    class CompletionTyping:
-        """The environment of semantic.analyse for DATA completion: declarations are read before the final field
-        inventory exists (field_fact), and anything that is not a declared place is unknown."""
-
-        def __init__(self, scope):
-            self.scope = scope
-
-        def name(self, expr):
-            owner, target = self.scope, None
-            while owner is not None:
-                item = field_fact(owner, str(expr.value))
-                if (item is not None and owner.is_method and expr.token is not None
-                        and (item.node.line, item.node.column) > (expr.token.line, expr.token.column)):
-                    item = None
-                target = item or owner.children.get(str(expr.value))
-                if target is None and owner.name == expr.value:
-                    target = owner
-                if target is not None:
-                    break
-                owner = owner.parent
-            if target is None:
-                target = next((root for root in program.roots if root.name == expr.value), None)
-            return meaning_of(target)
-
-        def path(self, expr, base):
-            known = base().type
-            owner = _record_scope(known) if known is not None else None
-            if owner is None:
-                return UNKNOWN
-            return meaning_of(field_fact(owner, str(expr.value)) or owner.children.get(str(expr.value)))
-
-        def type_from(self, tokens):
-            return None   # a cast is a value, not a declared place
-
-        def other(self, expr):
-            if expr.kind == "unary" and expr.value == "@" and expr.args:
-                # kept from the former path reader: the place under an address-of gives the place's own TYPE
-                return analyse(self, expr.args[0])
-            return UNKNOWN
-
     def place_type(expr, scope):
-        return analyse(CompletionTyping(scope), expr).type
+        return analyse(CompletionTyping(program, field_fact, scope), expr).type
 
     def reference(expr, scope, expected):
         if (expected is None or expected.kind != "pointer" or not isinstance(expected.target, Type)

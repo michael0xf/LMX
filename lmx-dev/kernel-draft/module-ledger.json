@@ -1283,12 +1283,12 @@
         "lmx_arena_attach"
       ],
       "draft_apis": [
-        "Arena\\request\\allocate",
-        "Arena\\owner\\release",
-        "Ownership\\pair\\preflight",
-        "Ownership\\pair\\attach",
-        "Checkpoint\\pair\\mark",
-        "Checkpoint\\point\\revert"
+        "Arena\\arena_count_alignment\\allocate",
+        "Arena\\arena\\release",
+        "Ownership\\destination_source_to_int\\preflight",
+        "Ownership\\destination_source_to_int\\attach",
+        "Checkpoint\\scratch_arena\\mark",
+        "Checkpoint\\arena_point\\revert"
       ],
       "note": "Выдача, владение, attach и откат хвоста перенесены в единый поток. Checkpoint восстанавливает локальные головы, не отменяет старые мутации и каноническое интернирование; полные local model rows остаются открытыми.",
       "module": "lmx_arena.lm2",
@@ -1332,7 +1332,7 @@
         "lmx_arena_blocks_dispose_all"
       ],
       "draft_apis": [
-        "Arena\\owner\\release"
+        "Arena\\arena\\release"
       ],
       "note": "Сохранено отсоединение списка до освобождения. Остальные операции списка и disposer остаются открытыми.",
       "module": "lmx_arena_blocks.lm2",
@@ -1371,9 +1371,9 @@
         "lmx_arena_ref_store"
       ],
       "draft_apis": [
-        "Graph\\shape\\create",
-        "Records\\slot\\address",
-        "Graph\\slot\\put"
+        "Graph\\arena_parent_count\\create",
+        "Records\\owner_index_to_ref_ref\\address",
+        "Graph\\arena_owner_index_value\\put"
       ],
       "note": "Перенесены физические slots и конструкторное заполнение; старые type/pool/FN-role способы определения удалены.",
       "module": "lmx_arena_refs.lm2",
@@ -1415,10 +1415,10 @@
         "lmx_array_new_declared"
       ],
       "draft_apis": [
-        "Arrays\\value\\create",
-        "Arrays\\facts\\read",
-        "Arrays\\constraint\\admits",
-        "Arrays\\extent\\read"
+        "Arrays\\arena_description_parent_count_source\\create",
+        "Arrays\\arena_description_product_unknown\\read",
+        "Arrays\\arena_description_count\\admits",
+        "Arrays\\arena_item_axis_result\\read"
       ],
       "note": "Часть договора экземпляра Array и написанных осей; conversion/admission, все семейства элементов и полный источник объявлений остаются OPEN.",
       "module": "lmx_array_owned.lm2",
@@ -1493,8 +1493,8 @@
         "lmx_native_bind"
       ],
       "draft_apis": [
-        "Tables\\key\\native",
-        "Tables\\entry\\native"
+        "Tables\\arena_key\\native",
+        "Tables\\arena_key_value\\native"
       ],
       "note": "Именованная ассоциативная основа native/comment; native signatures, общий вызов sys/native и GC ключей остаются OPEN.",
       "module": "lmx_call.lm2",
@@ -1649,11 +1649,11 @@
         "lmx_child_handoff"
       ],
       "draft_apis": [
-        "Child\\source\\create",
-        "Child\\reservation\\reserve",
-        "Child\\publication\\publish",
-        "Child\\owner\\drop_prepared",
-        "Child\\handoff\\attach"
+        "Child\\source_arena_child_arena_graph_eternal_roots_limit\\create",
+        "Child\\parent_source_arena_child_arena_result_graph_eternal_roots_limit\\reserve",
+        "Child\\parent_arena\\publish",
+        "Child\\parent\\drop_prepared",
+        "Child\\parent_arena_child_arena_message\\attach"
       ],
       "note": "Подготовленные дети, публикация успешного хода, discard и отдельный handoff реализованы; итоговая приёмка механизма записывается отдельно.",
       "module": "lmx_child.lm2",
@@ -1697,15 +1697,15 @@
         "lmx_deadline_wait"
       ],
       "draft_apis": [
-        "Clock\\wide\\now",
-        "Clock\\ticks\\now",
-        "Clock\\elapsed\\between",
-        "Clock\\since\\read",
-        "Clock\\word\\now",
-        "Clock\\word\\half",
-        "Clock\\deadline\\passed",
-        "Clock\\waiting\\milliseconds",
-        "Clock\\stamp_age\\read"
+        "Clock\\uint64_t\\now",
+        "Clock\\ulong\\now",
+        "Clock\\start_now\\between",
+        "Clock\\start\\read",
+        "Clock\\size_t\\now",
+        "Clock\\size_t\\half",
+        "Clock\\deadline_now_to_int\\passed",
+        "Clock\\deadline_now_to_size_t\\milliseconds",
+        "Clock\\stamp_now\\read"
       ],
       "note": "Часы перенесены в `clock.lm2` с тем же поведением (`carried` целиком, 8 из 8 прежних функций). Компонент — `clock`, не `thread`; `transfer_state` остаётся OPEN до функциональной приёмки модуля целиком.",
       "module": "lmx_clock.lm2",
@@ -1751,9 +1751,9 @@
         "lmx_deliver_hop"
       ],
       "draft_apis": [
-        "Deliver\\path\\child",
-        "Deliver\\route\\step",
-        "Deliver\\hop\\send"
+        "Deliver\\postman_destination_to_ref_lmx\\child",
+        "Deliver\\postman_destination_to_int\\step",
+        "Deliver\\arena_postman_letter_destination_donor\\send"
       ],
       "header_producer": {
         "source": "dev/pointer_forms/sonnet/s5/tools/build.lm2",
@@ -1778,8 +1778,8 @@
         "lmx_gc_collect"
       ],
       "draft_apis": [
-        "Collection\\owner\\collect",
-        "Collection\\roots\\mark"
+        "Collection\\arena_thread\\collect",
+        "Collection\\state_thread\\mark"
       ],
       "note": "Root set включает Message/Thread, graph, отдельный Post contract со shallow field cells и snapshot inbox под монитором, execution tokens. Independent immutable непрозрачен для GC: сохраняются готовые Retention proof spans без повторного обхода ветви. Ошибка маркировки запрещает sweep. Общая квалификация и remaining value families OPEN.",
       "module": "lmx_gc.lm2",
@@ -1822,14 +1822,14 @@
         "lmx_gc_sweep"
       ],
       "draft_apis": [
-        "Collection\\record\\scan",
-        "Collection\\structure\\scan",
-        "Collection\\weak\\associations",
-        "Collection\\weak\\declarations",
-        "Collection\\weak\\reserves",
+        "Collection\\state_value_ref_byte_to_int\\scan",
+        "Collection\\state_item_family\\scan",
+        "Collection\\state_head_to_int\\associations",
+        "Collection\\state_head_to_int\\declarations",
+        "Collection\\state_head_to_int\\reserves",
         "Collection\\state\\finish",
-        "ExecutionRoots\\record\\retain",
-        "ExecutionRoots\\token\\release"
+        "ExecutionRoots\\arena_value\\retain",
+        "ExecutionRoots\\arena_token\\release"
       ],
       "note": "Стабильные адреса; ordinary typed scratch worklists; raw backing следует владельцу. Слабые таблицы достигают неподвижной точки по живым чанкам. Неподдержанный interior pointer или dense composite возвращает partial без pruning/sweep.",
       "module": "lmx_gc_graph.lm2",
@@ -1886,12 +1886,12 @@
         "lmx_graph_name_of"
       ],
       "draft_apis": [
-        "Records\\header\\create",
-        "Records\\value\\read",
-        "Graph\\slot\\put",
-        "Names\\text\\intern",
-        "Names\\binding\\bind",
-        "Names\\slot\\lookup"
+        "Records\\arena_description_parent_count\\create",
+        "Records\\owner_index_to_ref\\read",
+        "Graph\\arena_owner_index_value\\put",
+        "Names\\arena_bytes_count\\intern",
+        "Names\\arena_slot_bytes_count\\bind",
+        "Names\\arena_slot\\lookup"
       ],
       "note": "Конструкторы и именование. Source builder, namespace, receiving, execution и codec не объявлены перенесёнными.",
       "module": "lmx_graph.lm2",
@@ -1949,12 +1949,12 @@
         "lmx_graph_copy_owned"
       ],
       "draft_apis": [
-        "GraphTransfer\\mapping\\find",
-        "GraphTransfer\\entry\\append",
-        "GraphTransfer\\record\\copy",
-        "GraphTransfer\\targets\\copy",
-        "GraphTransfer\\repair\\pointers",
-        "GraphTransfer\\request\\copy",
+        "GraphTransfer\\context_source\\find",
+        "GraphTransfer\\context_source_value_description_bytes\\append",
+        "GraphTransfer\\context_value\\copy",
+        "GraphTransfer\\context_target\\copy",
+        "GraphTransfer\\context\\pointers",
+        "GraphTransfer\\source_destination_graph_eternal_roots\\copy",
         "Retention\\qualified\\keep"
       ],
       "note": "Единый map поддержанного physical copy, циклы/sharing и retained profile. Physical proof строится после semantic qualifier admission; полный qualifier и full merge не заявлены реализованными.",
@@ -2153,8 +2153,8 @@
         "lmx_list_grow"
       ],
       "draft_apis": [
-        "Arrays\\size\\resize",
-        "Arrays\\reserve\\put"
+        "Arrays\\arena_item_count\\resize",
+        "Arrays\\arena_item_capacity_count\\put"
       ],
       "note": "Подготовка нового storage до публикации; единый Array и резерв по адресу вместо List kind. Полный набор последовательностных операций остаётся OPEN.",
       "module": "lmx_list_owned.lm2",
@@ -2197,14 +2197,14 @@
         "lmx_manager_round"
       ],
       "draft_apis": [
-        "Manager\\control\\init",
-        "Manager\\binding\\bind",
-        "Manager\\pair\\add",
-        "Manager\\pair\\remove",
-        "Manager\\reference\\take",
-        "Manager\\members\\count",
-        "Manager\\cycle\\step",
-        "Manager\\round\\run"
+        "Manager\\item_to_int\\init",
+        "Manager\\item_owner\\bind",
+        "Manager\\item_schedule\\add",
+        "Manager\\item_schedule\\remove",
+        "Manager\\item_to_ref_lmx\\take",
+        "Manager\\item_to_size_t\\count",
+        "Manager\\item_now\\step",
+        "Manager\\item_ticks_now\\run"
       ],
       "note": "Политика обхода реализована над единственным children Array; native callback не заменяет алгоритм LMX.",
       "module": "lmx_manager.lm2",
@@ -2255,14 +2255,14 @@
         "lmx_manager_running_close"
       ],
       "draft_apis": [
-        "RunningManager\\control\\init",
-        "RunningManager\\pair\\add",
-        "RunningManager\\reference\\take",
-        "RunningManager\\pair\\remove",
-        "RunningManager\\members\\count",
-        "RunningManager\\cycle\\step",
-        "RunningManager\\round\\run",
-        "RunningManager\\control\\close"
+        "RunningManager\\item_to_int\\init",
+        "RunningManager\\item_schedule\\add",
+        "RunningManager\\item_to_ref_lmx\\take",
+        "RunningManager\\item_schedule\\remove",
+        "RunningManager\\item_to_size_t\\count",
+        "RunningManager\\item_now\\step",
+        "RunningManager\\item_ticks_now\\run",
+        "RunningManager\\item_to_int\\close"
       ],
       "note": "Реализация запуска и завершения lane связана с настоящим OS Thread; окончательные native результаты хранятся в VERIFICATION.",
       "module": "lmx_manager_running.lm2",
@@ -2311,10 +2311,10 @@
         "lmx_mgr_work_entry"
       ],
       "draft_apis": [
-        "RunningLane\\owned\\start",
-        "RunningLane\\execution\\begin",
-        "RunningLane\\value\\join",
-        "RunningWork\\execution\\begin"
+        "RunningLane\\arena_schedule\\start",
+        "RunningLane\\payload\\begin",
+        "RunningLane\\schedule\\join",
+        "RunningWork\\payload\\begin"
       ],
       "note": "Typed callback, TLS context, завершение, join и освобождение физического lane; native проверка обязательна.",
       "module": "lmx_manager_running_lane.lm2",
@@ -2394,13 +2394,13 @@
         "lmx_orphan_release"
       ],
       "draft_apis": [
-        "Orphan\\creation\\create",
-        "Orphan\\counters\\count",
-        "Orphan\\counters\\reclaimed",
-        "Orphan\\adoption\\adopt",
-        "Orphan\\reclamation\\reclaim",
-        "Orphan\\cycle\\maintain",
-        "Orphan\\owner\\release"
+        "Orphan\\arena_owner\\create",
+        "Orphan\\ledger_to_size_t\\count",
+        "Orphan\\ledger_to_size_t\\reclaimed",
+        "Orphan\\ledger_child_registry_now_limit\\adopt",
+        "Orphan\\ledger_child\\reclaim",
+        "Orphan\\ledger_now\\maintain",
+        "Orphan\\ledger_to_int\\release"
       ],
       "note": "Обычный ledger удерживает адреса и завершает осиротевших исполнителей; его lifetime обеспечен явным root token RootHandle.",
       "module": "lmx_orphan.lm2",
@@ -2442,12 +2442,12 @@
         "lmx_platform_deadline_start"
       ],
       "draft_apis": [
-        "Platform\\clock\\read",
-        "ProcessDeadline\\bound\\arm",
-        "ProcessDeadline\\value\\disarm",
-        "ProcessDeadline\\execution\\watch"
+        "Platform\\uint64_t\\read",
+        "ProcessDeadline\\arena_deadline\\arm",
+        "ProcessDeadline\\item\\disarm",
+        "ProcessDeadline\\payload\\watch"
       ],
-      "note": "Ветви `os:` прежнего модуля собраны в `platform.lm2` (win и default, цель перевода задана явно, часть Б2); `lmx_platform_clock_read` -> `Platform\\clock\\read`; срок процесса (`deadline_arm/disarm/body`) -> `ProcessDeadline\\...` на потоке `Platform\\launch/joining` и атомарном флаге. Mutex, условие, событие и абсолютное время не переносятся (часть Б1: замок есть только у почты); `deadline_abs` и `deadline_start` отброшены по тому же правилу. Карта прежних ветвей: PORTING.md, раздел «Платформа: ветви os».",
+      "note": "Ветви `os:` прежнего модуля собраны в `platform.lm2` (win и default, цель перевода задана явно, часть Б2); `lmx_platform_clock_read` -> `Platform\\uint64_t\\read`; срок процесса (`deadline_arm/disarm/body`) -> `ProcessDeadline\\...` на потоке `Platform\\carrier_callback/joining` и атомарном флаге. Mutex, условие, событие и абсолютное время не переносятся (часть Б1: замок есть только у почты); `deadline_abs` и `deadline_start` отброшены по тому же правилу. Карта прежних ветвей: PORTING.md, раздел «Платформа: ветви os».",
       "module": "lmx_platform.lm2",
       "tree_path": "src/l2src/lmx_platform.lm2",
       "source_sha256": "c7cf94735b73eb1adb162b3f8feb72edf792de5095ff6f6c5c89cc9b7d7ddd4e",
@@ -2488,8 +2488,8 @@
         "lmx_pool_record_payload"
       ],
       "draft_apis": [
-        "Arena\\request\\allocate",
-        "Records\\request\\write"
+        "Arena\\arena_count_alignment\\allocate",
+        "Records\\arena_description_bytes_alignment_source\\write"
       ],
       "note": "Подготовка чанка и запись TypeRef. Типизированный pool как носитель отсутствует; остальные обязанности требуют разбора.",
       "module": "lmx_pool.lm2",
@@ -2542,15 +2542,15 @@
         "lmx_post_close"
       ],
       "draft_apis": [
-        "Post\\transfer\\accept",
-        "Post\\receive\\take",
-        "Post\\snapshot\\inbox",
-        "Post\\box\\publish",
-        "Post\\box\\discard",
-        "Post\\cursor\\open",
-        "Post\\cursor_value\\next",
-        "Post\\cursor_owned\\take",
-        "Post\\owned\\close"
+        "Post\\arena_box_target_donor\\accept",
+        "Post\\arena_box_to_ref_lmx\\take_receive",
+        "Post\\arena_box_parent\\inbox",
+        "Post\\box_to_int\\publish",
+        "Post\\box_to_int\\discard",
+        "Post\\arena_box_to_ref_lmx\\open",
+        "Post\\cursor_to_ref_lmx\\next",
+        "Post\\arena_cursor\\take",
+        "Post\\arena_box_to_int\\close"
       ],
       "note": "Inbox хранит target/donor пару; отказ attach её сохраняет. Staged publication, discard, snapshot и cursor перенесены. MailCheck проверяет настоящие kernel API.",
       "module": "lmx_post.lm2",
@@ -2589,9 +2589,9 @@
         "lmx_process_deadline_body"
       ],
       "draft_apis": [
-        "ProcessDeadline\\bound\\arm",
-        "ProcessDeadline\\value\\disarm",
-        "ProcessDeadline\\execution\\watch"
+        "ProcessDeadline\\arena_deadline\\arm",
+        "ProcessDeadline\\item\\disarm",
+        "ProcessDeadline\\payload\\watch"
       ],
       "note": "Monotonic native wait с отдельной disarm/join; политика deadline написана на LMX. Повторный запрос не перезапускает исходный отсчёт.",
       "module": "lmx_process_deadline.lm2",
@@ -2633,7 +2633,7 @@
         "lmx_range_home"
       ],
       "draft_apis": [
-        "Arena\\address\\owns"
+        "Arena\\arena_address\\owns_address"
       ],
       "note": "Только принадлежность интервалу владельца; новый линейный проход чанков. Старый индекс, import и qualification OPEN; type-by-range запрещён.",
       "module": "lmx_range.lm2",
@@ -2677,13 +2677,13 @@
         "lmx_reparent_preflight"
       ],
       "draft_apis": [
-        "Reparent\\graph\\scan",
-        "Reparent\\pair\\prepare",
-        "Reparent\\pair\\preflight",
-        "Reparent\\external\\prepare",
-        "Reparent\\external\\preflight",
-        "Reparent\\message\\preflight",
-        "Reparent\\message\\prepare"
+        "Reparent\\context_subject\\scan",
+        "Reparent\\child_proposed\\prepare",
+        "Reparent\\child_proposed\\preflight",
+        "Reparent\\child\\prepare",
+        "Reparent\\child\\preflight",
+        "Reparent\\arena_item_view\\preflight",
+        "Reparent\\arena_item_view\\prepare"
       ],
       "note": "Сначала проверка видимости moved Thread с потомками, затем staged copy/edit без изменения parent/membership. Explicit external mode материализует допущенные immutable ссылки; plain Message получает явный current Thread view. Неизвестные mutable/Thread/native адреса на внешней границе отвергаются. Полный semantic qualifier и wire encoding остаются OPEN.",
       "module": "lmx_reparent.lm2",
@@ -2735,16 +2735,16 @@
         "lmx_root_launch_result"
       ],
       "draft_apis": [
-        "Executor\\configuration\\open",
-        "Executor\\cycle\\step",
-        "Executor\\owner\\close",
-        "Executor\\launch\\run",
-        "ExecutorMail\\settings\\post",
-        "ExecutorMail\\reply\\send",
-        "ExecutorMail\\model\\exit",
-        "ExecutorMail\\admission\\exit",
-        "ExecutorMail\\output\\write",
-        "ExecutorMail\\host\\take"
+        "Executor\\chunk_size_turn_limit_close_limit\\open",
+        "Executor\\item_entry_ticks_now\\step",
+        "Executor\\item_to_int\\close",
+        "Executor\\item_entry\\run",
+        "ExecutorMail\\item_argc_argv\\post",
+        "ExecutorMail\\item_code_output_output_count_error_error_count\\send",
+        "ExecutorMail\\arena\\exit",
+        "ExecutorMail\\arena_model_graph_sender\\exit",
+        "ExecutorMail\\payload_out_err\\write",
+        "ExecutorMail\\item_out_err_code\\take"
       ],
       "note": "R0 строится как обычный Thread под structural stub. RootHandle — ordinary runtime data с execution root. argc/argv/cwd передаются обычным письмом; конечный typed exit consumer проверяет sender и code/stdout/stderr, не исполняет граф. Общий implements, source program consumer и wire interface остаются отдельными обязанностями.",
       "module": "lmx_root.lm2",
@@ -2784,10 +2784,10 @@
         "lmx_schedule_state"
       ],
       "draft_apis": [
-        "Schedule\\creation\\create",
-        "Schedule\\cycle\\wait",
-        "Schedule\\cycle\\tick",
-        "Schedule\\current\\read"
+        "Schedule\\arena_owner_limit\\create",
+        "Schedule\\item_now\\wait",
+        "Schedule\\item_now\\tick",
+        "Schedule\\item_to_int\\read"
       ],
       "note": "Обычный slot с лимитом, часами и состоянием; живёт в арене владельца.",
       "module": "lmx_schedule.lm2",
@@ -2860,11 +2860,11 @@
         "lmx_service_release"
       ],
       "draft_apis": [
-        "Service\\registration\\register",
-        "Service\\key\\find",
-        "Service\\delivery\\post",
-        "Service\\target\\unregister",
-        "Service\\value\\release"
+        "Service\\arena_service_target_target_arena\\register",
+        "Service\\service_address_to_ref_lmx\\find",
+        "Service\\service_address_letter_letter_arena\\post",
+        "Service\\service_target\\unregister",
+        "Service\\service_to_int\\release"
       ],
       "note": "Реестр с устойчивыми адресами строк при росте/перестановке; Thread.service остаётся обратной ссылкой реестра.",
       "module": "lmx_service.lm2",
@@ -2904,10 +2904,10 @@
         "lmx_settle_children"
       ],
       "draft_apis": [
-        "Settle\\value\\ready",
-        "Settle\\closing\\one_level",
-        "Settle\\pair\\one",
-        "Settle\\cycle\\children"
+        "Settle\\item\\ready",
+        "Settle\\item_arena_deadline\\one_level",
+        "Settle\\parent_parent_arena_child_now\\one",
+        "Settle\\item_arena_now\\children"
       ],
       "note": "Первая stop-метка и deadline сохраняются. После mail close/lane join/membership removal неуспешная арена присоединяется владельцу; прежний Thread остаётся terminal Message snapshot с тем же TYPE/graph/flags/addresses, slot.arena=0 и state=done. Многоуровневый join не сохраняет освобождённые KernelArena handles. Приёмка новых self-stop/cascade cases ожидает общего native-прогона.",
       "module": "lmx_settle.lm2",
@@ -2946,8 +2946,8 @@
         "lmx_source_name_publish"
       ],
       "draft_apis": [
-        "Names\\binding\\bind",
-        "Names\\slot\\lookup"
+        "Names\\arena_slot_bytes_count\\bind",
+        "Names\\arena_slot\\lookup"
       ],
       "note": "Подготовка до публикации применена к slot→canonical-string. Occurrence/port codes и постоянные place tables не перенесены.",
       "module": "lmx_source_names.lm2",
@@ -2998,19 +2998,19 @@
         "lmx_msg_poll_abort"
       ],
       "draft_apis": [
-        "Thread\\creation\\create",
-        "Thread\\context\\current",
-        "Thread\\membership\\add",
-        "Thread\\pair\\remove",
-        "Thread\\adoption\\move",
-        "Thread\\control\\enter",
-        "Thread\\control\\leave",
-        "Thread\\invocation\\dispatch",
-        "Thread\\execution\\turn",
-        "Thread\\stop\\request",
-        "Thread\\bound\\publish",
-        "Thread\\poll\\escape",
-        "Thread\\poll\\abort"
+        "Thread\\arena_graph_limit\\create",
+        "Thread\\ref_lmx\\current",
+        "Thread\\arena_parent_child\\add",
+        "Thread\\parent_child\\remove",
+        "Thread\\child_parent\\move",
+        "Thread\\item_to_int\\enter",
+        "Thread\\item_to_int\\leave",
+        "Thread\\item_entry\\dispatch",
+        "Thread\\item_entry_now\\turn",
+        "Thread\\item_now_deadline\\request",
+        "Thread\\item_deadline\\publish",
+        "Thread\\int\\escape",
+        "Thread\\int\\abort"
       ],
       "note": "Реальный Message prefix и единственный children Array; отдельные mail API и body API, handshake parent.alive, stop/deadline. Наличие реализации не закрывает полную old consumer surface.",
       "module": "lmx_thread.lm2",
@@ -3051,8 +3051,8 @@
         "lmx_turn_end_status"
       ],
       "draft_apis": [
-        "Turn\\outcome\\successful",
-        "Turn\\boundary\\finish"
+        "Turn\\item\\successful",
+        "Turn\\item_now_body_status\\finish"
       ],
       "note": "Успех тела определяет публикацию staged/prepared; отрицательный исход сбрасывает подготовленное. Проверки взаимодействия выполняются с настоящим Thread.",
       "module": "lmx_turn.lm2",
@@ -3096,12 +3096,12 @@
         "lmx_types_record_reference"
       ],
       "draft_apis": [
-        "Types\\arena\\start",
-        "Types\\seed\\build",
-        "Types\\composition\\intern",
-        "Types\\target\\pointer",
-        "Types\\array\\intern",
-        "Records\\address\\type_of",
+        "Types\\arena_to_int\\start",
+        "Types\\arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type\\build",
+        "Types\\arena_family_bytes_alignment_target_shape_requirements\\intern",
+        "Types\\arena_item\\pointer",
+        "Types\\arena_element_axes\\intern",
+        "Records\\value\\type_of",
         "Gate\\place\\enter",
         "Gate\\place\\leave"
       ],
@@ -3426,11 +3426,11 @@
       "transfer_state": "PARTIAL",
       "contract": "Any Thread can be a postal service. HERE targets self; DOWN follows destination.parent to a published direct child in the unique children Array; otherwise UP uses parent. Hop uses the receiving mailbox arena. Thread.service is the stable registry back-reference, not an owned-service field.",
       "draft_apis": [
-        "Deliver\\path\\child",
-        "Deliver\\route\\step",
-        "Deliver\\hop\\send",
-        "Deliver\\service_call\\turn",
-        "Deliver\\program\\create"
+        "Deliver\\postman_destination_to_ref_lmx\\child",
+        "Deliver\\postman_destination_to_int\\step",
+        "Deliver\\arena_postman_letter_destination_donor\\send",
+        "Deliver\\service_to_int\\turn",
+        "Deliver\\arena_limit\\create"
       ]
     }
   ],

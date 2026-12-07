@@ -29,7 +29,7 @@
 | Компоненты | Написанный механизм |
 | --- | --- |
 | `layout`, `arena`, `records` | Именованные физические views из LMX-фактов, стабильные чанки, один writer/restorer, TypeRef перед value, Header и настоящие slots. |
-| `types` | Конечное начальное связывание 13 первичных описаний; family как адрес первичного описания; pointer/Array/uninit interning общего canonical context без блокировок: затвора в ядре нет. Тип — адрес общего описания; его создаёт только транслятор/интерпретатор (в черновике это `Types\composition\intern` и тесты, которые играют транслятор). Четыре типа, известные ядру заранее, создаёт начальное связывание вместе с первичными: `@Thread`, `@Message`, `uninit:@` и Array указателей с одной неуказанной осью (`Types\owner\thread_pointer`, `message_pointer`, `absent_pointer`, `pointer_array`). |
+| `types` | Конечное начальное связывание 13 первичных описаний; family как адрес первичного описания; pointer/Array/uninit interning общего canonical context без блокировок: затвора в ядре нет. Тип — адрес общего описания; его создаёт только транслятор/интерпретатор (в черновике это `Types\arena_family_bytes_alignment_target_shape_requirements\intern` и тесты, которые играют транслятор). Четыре типа, известные ядру заранее, создаёт начальное связывание вместе с первичными: `@Thread`, `@Message`, `uninit:@` и Array указателей с одной неуказанной осью (`Types\arena_to_ref_lmx\thread_pointer`, `message_pointer`, `absent_pointer`, `pointer_array`). |
 | `names`, `graph`, `tables`, `arrays` | Канонические имена, slot → name и Structure → declaration-slot, native/comment associations, плотные scalar/pointer Arrays, оси, reserve/resize и assignment. |
 | `message`, `thread`, `child`, `schedule`, `turn` | Четыре поля Message, полный префикс Thread, единственный children Array, prepared publication, ход, расписание, stop/deadline и общий parent handshake. |
 | `post`, `thread_mail`, `service`, `deliver` | Inbox/outbox/staged, target/donor pair, monitor/snapshot/cursor, selective receive, стабильный реестр и доставка через произвольный Thread. |
@@ -46,7 +46,7 @@
 имена, result и начальные данные. Вложенный helper добавляет свой DATA и получает внешний
 кадр лексически. Значение, нужное после повторного входа, сохраняется в CODE local.
 
-`Deliver\program\create(arena; limit)` создаёт обычный Thread с собственным пустым графом
+`Deliver\arena_limit\create(arena; limit)` создаёт обычный Thread с собственным пустым графом
 и `parent=0`. Его body получает текущий Thread и выполняет физический шаг доставки.
 Клиентская связка `{postman, registry, API}` создаётся отдельно в арене вызывающего;
 registry принадлежит той же арене. Эта связка служит отправке и поиску и не помещается
@@ -65,19 +65,19 @@ reserve, continuation tokens и состояния механизмов пред
 данными. Семейство TYPE определяется адресом первичного описания. Для полей служебных
 записей используются имена из `layout.lm2`; native view не становится владельцем семантики.
 
-Проверка семейства — сравнение с одним первичным описанием: `fields\family = Types\owner\characters(arena)`
+Проверка семейства — сравнение с одним первичным описанием: `fields\family = Types\arena_to_ref_lmx\characters(arena)`
 читается «это Array». Второго имени для того же данного нет; отдельная группа `family` имела бы те же DATA,
-что `Types\owner` ([группы единых аргументов](../../docs/spec/L2_L3_CODING_INSTRUCTION.md#uniform-argument-groups)),
+что `Types\arena_to_ref_lmx` ([группы единых аргументов](../../docs/spec/L2_L3_CODING_INSTRUCTION.md#uniform-argument-groups)),
 и повторяла бы его методы.
 
 | TYPE | Семейство — первичное описание | Метод |
 | --- | --- | --- |
-| Array | `characters` | `Types\owner\characters` |
-| uninit | `absent_size` | `Types\owner\absent_size` |
-| указатель | `pointer` | `Types\owner\pointer` |
-| Structure, `message`, `thread` | `structure` | `Types\owner\structure` |
-| описание TYPE | `meta` | `Types\owner\meta` |
-| `size`, `character`, `integer`, `unsigned_integer`, `long_integer`, `real` | само это первичное описание | `Types\owner\size`, `character`, `integer`, `unsigned_integer`, `long_integer`, `real` |
+| Array | `characters` | `Types\arena_to_ref_lmx\characters` |
+| uninit | `absent_size` | `Types\arena_to_ref_lmx\absent_size` |
+| указатель | `pointer` | `Types\arena_to_ref_lmx\pointer` |
+| Structure, `message`, `thread` | `structure` | `Types\arena_to_ref_lmx\structure` |
+| описание TYPE | `meta` | `Types\arena_to_ref_lmx\meta` |
+| `size`, `character`, `integer`, `unsigned_integer`, `long_integer`, `real` | само это первичное описание | `Types\arena_to_ref_lmx\size`, `character`, `integer`, `unsigned_integer`, `long_integer`, `real` |
 
 Message имеет `running`, `success`, `handoff_ready`, `graph`. Первые три — независимые
 атомики с relaxed-доступом. Thread сохраняет Message-префикс; надзор образуют `parent`
@@ -105,9 +105,9 @@ pointer или dense composite возвращает partial до pruning/sweep. 
 
 ## Message канонической арены
 
-Message, который создаёт `Message\process\open`, — владелец контекста типов и имён, а не Message программы. Его граф —
+Message, который создаёт `Message\chunk_size\open`, — владелец контекста типов и имён, а не Message программы. Его граф —
 отдельная пустая Structure `lmx` длины 0 в той же арене с обычным заголовком (`parent` 0, `length` 0, `storage`),
-созданная `Graph\shape\create(arena; 0; 0U)`. Служебный корень арены (`arena\root`: таблицы, первичные описания)
+созданная `Graph\arena_parent_count\create(arena; 0; 0U)`. Служебный корень арены (`arena\root`: таблицы, первичные описания)
 остаётся полем арены и не служит графом ни одного Message: граф Message — корень языка
 ([CORE §7](../../docs/spec/CORE.md)). `MemoryCheck\run` (случай `memory`) утверждает, что граф такого Message — Structure
 длины 0, а не `arena\root`.
@@ -130,7 +130,7 @@ Message, который создаёт `Message\process\open`, — владел�
   строится в прогоне арены: пока прогон открыт, память берётся из вечной цепочки. Сборщик судит
   только значения своей обходимой цепочки. Присоединение арены переносит обе цепочки. Корни
   пройденных вечных объявлений обходчик передаёт временным списком `eternal_roots` в
-  `GraphTransfer\request\copy` и `Child\source\create`: значение исходной арены из такой ветви
+  `GraphTransfer\source_destination_graph_eternal_roots\copy` и `Child\source_arena_child_arena_graph_eternal_roots_limit\create`: значение исходной арены из такой ветви
   разделяется по ссылке, а не копируется. При смене родителя ядро само копирует достигнутые
   значения, чей владелец выпадает из новой цепочки предков, в прогон промежуточной арены. Запись в
   `immutable` отвергают интерпретатор и L3; защитных проверок ядро не делает.

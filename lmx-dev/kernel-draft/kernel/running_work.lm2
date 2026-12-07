@@ -19,7 +19,7 @@ RunningWork:
                 return: 1
             @RunningWorkFields: fields (cast: (@RunningWorkFields) item\storage)
             @: handle (cast: (@) \fields\thread)
-            @c.LmxCallback: callback (cast: (@c.LmxCallback) \fields\callback)
+            @: callback (cast: (@) \fields\callback)
             \fields\started := 1
             if: Platform\carrier_callback\start(handle callback) != 0
                 \fields\started := 0
@@ -33,14 +33,14 @@ RunningWork:
                 return: 1
             @RunningWorkFields: fields (cast: (@RunningWorkFields) item\storage)
             @: handle (cast: (@) \fields\thread)
-            @c.LmxCallback: callback (cast: (@c.LmxCallback) \fields\callback)
+            @: callback (cast: (@) \fields\callback)
             if: handle = 0 && callback = 0
                 return: 0
             if: \fields\started != 0
                 if: Platform\carrier\join(handle) != 0
                     return: 1
                 ---
-            c.lmx_callback_release(callback)
+            Platform\callback_release\release(callback)
             Memory\address\free(handle)
             \fields\thread := 0
             \fields\callback := 0
@@ -82,7 +82,7 @@ RunningWork:
             if: handle = 0
                 return: 0
             @Bridge: bridge @payload\begin
-            @c.LmxCallback: callback sys\c\callback(bridge item)
+            @: callback sys\c\callback(bridge item)
             if: callback = 0
                 Memory\address\free(handle)
                 return: 0

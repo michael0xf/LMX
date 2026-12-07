@@ -74,6 +74,13 @@ Platform:
         write:
             return: c.fputs(text stream)
         ---
+    callback_release:
+        @: callback
+        return: int
+        release:
+            c.lmx_callback_release(callback)
+            return: 0
+        ---
     os:
         win:
             size_t:

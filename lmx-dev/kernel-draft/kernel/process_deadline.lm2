@@ -28,7 +28,7 @@ ProcessDeadline:
             if: handle = 0
                 return: 0
             @Entry: entry @payload\watch
-            @c.LmxCallback: callback sys\c\callback(entry item)
+            @: callback sys\c\callback(entry item)
             if: callback = 0
                 Memory\address\free(handle)
                 return: 0
@@ -37,7 +37,7 @@ ProcessDeadline:
             if: Platform\carrier_callback\start(handle callback) != 0
                 \fields\thread := 0
                 \fields\callback := 0
-                c.lmx_callback_release(callback)
+                Platform\callback_release\release(callback)
                 Memory\address\free(handle)
                 return: 0
             \fields\armed := 1
@@ -55,11 +55,11 @@ ProcessDeadline:
             if: \fields\armed = 0
                 return: 0
             @: handle (cast: (@) \fields\thread)
-            @c.LmxCallback: callback (cast: (@c.LmxCallback) \fields\callback)
+            @: callback (cast: (@) \fields\callback)
             Memory\flag_value\release(fields\signaled 1)
             if: Platform\carrier\join(handle) != 0
                 return: 1
-            c.lmx_callback_release(callback)
+            Platform\callback_release\release(callback)
             Memory\address\free(handle)
             \fields\thread := 0
             \fields\callback := 0

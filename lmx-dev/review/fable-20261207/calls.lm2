@@ -1,0 +1,34 @@
+Probe:
+    int: base 5
+    worker:
+        int: x
+        return: int
+        twice:
+            return: x + x
+        work:
+            int: local twice(x)
+            return: local + base
+    counter:
+        int: n
+        return: int
+        down:
+            if: n = 0
+                return: 0
+            return: 1 + down(n - 1)
+        sum:
+            int: total 0
+            int: i 0
+            while: i < n
+                total += worker\work(i)
+                i += 1
+            return: total
+    Work :: @worker
+    caller:
+        return: int
+        run:
+            @Work: target @worker\work
+            int: a worker\work(41)
+            int: b target(42)
+            int: c counter\down(3)
+            int: d counter\sum(4)
+            return: a + b + c + d

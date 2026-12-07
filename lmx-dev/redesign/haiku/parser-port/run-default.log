@@ -1,16 +1,9 @@
 ignore-const: False
-definitions: 311 fn: 249 sub: 62
-groups: 259 merged (>1 method): 36
-groups by rule 2: 251 by rule 5: 8
-groups renamed by rule 4: 64 of them with a type step (input types added): 23 by rule 8: 0
-rule 9 check: definitions without CODE in the body: 0 []
-input names that are language words: ['code']
-open groups: 8 open definitions: 15
-OPEN G001 document_to_int ['lm_p0_document_init_owners', 'lm_p0_parse_stream', 'lm_p0_parse_read', 'lm_p0_parse_continue', 'lm_p0_lower_types'] | same name as another group of the parent after rule 4 (the groups diff
-OPEN G002 document_to_int ['lm_p0_document_owners_belong_to_actor'] | same name as another group of the parent after rule 4 (the groups diff
-OPEN G036 p0_node_to_ref_LmP0Structure ['lm_p0_node_structure'] | same name as another group of the parent after rule 4 (the groups diff
-OPEN G129 p0_node_to_int ['lm_p0_active_node', 'lm_p0_node_keeps_source_child_level'] | same name as another group of the parent after rule 4 (the groups diff
-OPEN G143 p0_node_to_int ['lm_p0_field_expects_next', 'lm_p0_lower_types_live', 'lm_p0_lower_types_part'] | same name as another group of the parent after rule 4 (the groups diff
-OPEN G168 p0_node_to_ref_LmP0Structure ['lm_p0_node_child_structure'] | same name as another group of the parent after rule 4 (the groups diff
-OPEN G230 document_to_ref_LmP0Node ['lm_p0_document_root'] | same name as another group of the parent after rule 4 (the groups diff
-OPEN G231 document_to_ref_LmP0Node ['lm_p0_document_mutable_root'] | same name as another group of the parent after rule 4 (the groups diff
+definitions: 367 fn: 295 sub: 72 without CODE: 0
+root Parser  definitions 311 groups 259 merged  36 by2 251 by5   8 4a  54 4b  26 4q  17 8 1 open groups 1
+root Scan    definitions  16 groups   7 merged   3 by2   7 by5   0 4a   2 4b   0 4q   0 8 0 open groups 0
+root Text    definitions  15 groups   8 merged   2 by2   8 by5   0 4a   1 4b   0 4q   0 8 0 open groups 0
+root Arena   definitions   9 groups   7 merged   2 by2   7 by5   0 4a   1 4b   0 4q   0 8 0 open groups 0
+root Memory  definitions  16 groups  15 merged   1 by2  14 by5   1 4a   2 4b   2 4q   1 8 0 open groups 0
+groups: 296 definitions: 367 open definitions: 1
+OPEN G125 Parser dump_indent_ref_LmP0Dump_size_t ['dump_indent'] | rule 8 reading: no sibling group to compare, so all input types were added (confirm)

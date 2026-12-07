@@ -180,8 +180,9 @@ def check_reader_modules():
 def check_examples_index(base):
     """Keep both example indexes complete, including their documentation copies."""
     directory = ROOT / "docs/spec/examples"
+    lmx_suffixes = {".lmx", ".lm3", ".lm2", ".lm1"}
     expected = {path.relative_to(ROOT) for path in directory.rglob("*")
-                if path.is_file() and path.suffix.lower() in {".lmx", ".lm3", ".lm2", ".lm1"}}
+                if path.is_file() and path.suffix.lower() in lmx_suffixes}
     if not expected:
         raise ValueError("The source-example corpus is missing: docs/spec/examples/")
     # This runnable Python example accompanies the two LMX listings in its README.
@@ -189,7 +190,10 @@ def check_examples_index(base):
                     for name in ("README.md", "run.py"))
     if missing := {path for path in expected if not (ROOT / path).is_file()}:
         raise ValueError(f"Source-example files are missing: {', '.join(map(str, sorted(missing)))}")
-    # Absolute blob links: source uses GitHub; sync rewrites html/ to GitLab or Bitbucket.
+    # Non-LMX companions (especially .py) are not Pages-routed the same way as .lm3;
+    # require relative index links so mirror host rewriting cannot hide them.
+    require_relative = {path for path in expected if path.suffix.lower() not in lmx_suffixes}
+    # Absolute blob links: source may use GitHub; sync rewrites html/ to GitLab or Bitbucket.
     blob_prefixes = (
         ("https://github.com/michael0xf/LMX/blob/main/", "/michael0xf/LMX/blob/main/"),
         ("https://gitlab.com/michael0xf/lmx/-/blob/main/", "/michael0xf/lmx/-/blob/main/"),
@@ -201,6 +205,7 @@ def check_examples_index(base):
         targets = list(markdown_targets(page.read_text(encoding="utf-8")))
         linked = {local_document(href, page_rel, base, reader=True) for href in targets}
         linked.discard(None)
+        relative_hits = set()
         for href in targets:
             for prefix, strip in blob_prefixes:
                 if href.startswith(prefix):
@@ -216,9 +221,16 @@ def check_examples_index(base):
                     rel = candidate.relative_to(ROOT)
                     if rel in expected:
                         linked.add(rel)
+                        relative_hits.add(rel)
         if missing := expected - linked:
             details = "\n".join(f"  {name}" for name in sorted(missing))
             raise ValueError(f"{page.relative_to(ROOT)} omits source examples:\n{details}")
+        if missing_rel := require_relative - relative_hits:
+            details = "\n".join(f"  {name}" for name in sorted(missing_rel))
+            raise ValueError(
+                f"{page.relative_to(ROOT)} must list non-LMX companions with relative links "
+                f"(not host blob URLs alone):\n{details}"
+            )
     return check_jekyll_links(base, pages)
 
 
@@ -733,11 +745,16 @@ def main():
         if not source.is_file():
             raise FileNotFoundError(source)
     if output:
-        # Site tree only: html/, linked documents, bindings, and reader modules.
+        # Site tree only: docs/, html/, linked files under those roots, bindings,
+        # and the explicit reader modules (lmx-dev/js-parser). Transitive links
+        # into tests/ or other project trees stay out of Pages.
+        site_roots = {"docs", "html"}
         seeds = [*docs, *(p.relative_to(ROOT) for p in (ROOT / "html").rglob("*.md"))]
         filters = jekyll_filters()
         published = set()
         for name in linked_documents(seeds, base, filters):
+            if name.parts[0] not in site_roots:
+                continue
             published.add(name)
             dest = target / name
             dest.parent.mkdir(parents=True, exist_ok=True)

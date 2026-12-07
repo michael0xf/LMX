@@ -7,12 +7,11 @@ the type of an unrelated operand or to an assumed universal integer.
 
 from __future__ import annotations
 
-import ctypes
 from dataclasses import dataclass
 import re
 
 from model import Type
-from syntax import BootstrapError
+from syntax import BootstrapError, Number, read_number
 
 
 @dataclass(frozen=True)
@@ -29,15 +28,8 @@ class NumericABI:
     wchar_signed: bool = True
 
     @classmethod
-    def for_model(cls, name: str = "auto") -> "NumericABI":
-        if name == "auto":
-            observed = (ctypes.sizeof(ctypes.c_int) * 8,
-                        ctypes.sizeof(ctypes.c_long) * 8,
-                        ctypes.sizeof(ctypes.c_void_p) * 8)
-            models = {(32, 64, 64): "lp64", (32, 32, 64): "llp64", (32, 32, 32): "ilp32"}
-            if observed not in models:
-                raise BootstrapError("host data model is not one of lp64, llp64, ilp32")
-            name = models[observed]
+    def for_model(cls, name: str) -> "NumericABI":
+        """The ABI of an explicitly named target data model; the translator host never decides it."""
         if name == "lp64":
             return cls(name, 32, 64, 64)
         if name == "llp64":
@@ -165,29 +157,12 @@ def arithmetic_type(op: str, left: Type, right: Type | None,
     return result
 
 
-_DECIMAL_FLOAT = re.compile(r"(?:(?:[0-9]+\.[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?|[0-9]+[eE][+-]?[0-9]+)([fFlL]?)\Z")
-_HEX_FLOAT = re.compile(r"0[xX](?:[0-9a-fA-F]+(?:\.[0-9a-fA-F]*)?|\.[0-9a-fA-F]+)[pP][+-]?[0-9]+([fFlL]?)\Z")
-_INTEGER = re.compile(r"(0[xX][0-9a-fA-F]+|[0-9]+)([uUlL]*)\Z")
-
-
-def literal_type(spelling: str, abi: NumericABI) -> Type:
+def literal_type(spelling: "str | Number", abi: NumericABI) -> Type:
     """Choose the first C99 candidate type that represents a numeric literal."""
-    floating = _HEX_FLOAT.fullmatch(spelling) or _DECIMAL_FLOAT.fullmatch(spelling)
-    if floating:
-        suffix = floating.group(1).lower()
-        return _scalar({"f": "float", "l": "ldouble", "": "double"}[suffix])
-    match = _INTEGER.fullmatch(spelling)
-    if match is None:
-        raise BootstrapError(f"invalid C99 numeric literal {spelling!r}")
-    digits, suffix = match.groups()
-    suffix = suffix.lower()
-    if suffix not in ("", "u", "l", "ul", "lu", "ll", "ull", "llu"):
-        raise BootstrapError(f"invalid C99 integer suffix in {spelling!r}")
-    hexadecimal = digits.lower().startswith("0x")
-    octal = not hexadecimal and len(digits) > 1 and digits.startswith("0")
-    if octal and any(c in "89" for c in digits):
-        raise BootstrapError(f"invalid C99 octal literal {spelling!r}")
-    value = int(digits, 16 if hexadecimal else 8 if octal else 10)
+    number = spelling if isinstance(spelling, Number) else read_number(spelling)
+    if number.floating:
+        return _scalar({"f": "float", "l": "ldouble", "": "double"}[number.float_suffix])
+    value, suffix, hexadecimal, octal = number.value, number.suffix, number.hexadecimal, number.octal
     nondecimal = hexadecimal or octal
     if suffix == "":
         candidates = ["int", "uint", "long", "ulong", "longlong", "ulonglong"] if nondecimal else ["int", "long", "longlong"]
@@ -195,7 +170,7 @@ def literal_type(spelling: str, abi: NumericABI) -> Type:
         candidates = ["uint", "ulong", "ulonglong"]
     elif suffix == "l":
         candidates = ["long", "ulong", "longlong", "ulonglong"] if nondecimal else ["long", "longlong"]
-    elif suffix in ("ul", "lu"):
+    elif suffix == "ul":
         candidates = ["ulong", "ulonglong"]
     elif suffix == "ll":
         candidates = ["longlong", "ulonglong"] if nondecimal else ["longlong"]
@@ -206,7 +181,7 @@ def literal_type(spelling: str, abi: NumericABI) -> Type:
         maximum = (1 << (width - int(signed))) - 1
         if value <= maximum:
             return _scalar(name)
-    raise BootstrapError(f"integer literal {spelling!r} is outside the selected C99 data model")
+    raise BootstrapError(f"integer literal {number.spelling!r} is outside the selected C99 data model")
 
 
 def guard_c(abi: NumericABI) -> str:

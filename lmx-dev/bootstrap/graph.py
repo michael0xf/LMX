@@ -14,6 +14,7 @@ import re
 
 from model import Field, Program, Scope, Type
 from arrays import extent_count, initializer_elements, string_length, validate_count
+from numeric import literal_type
 from syntax import (BootstrapError, Expr, SourceComment, Statement, Token,
                     source_comments, split_top_level)
 
@@ -22,6 +23,11 @@ def _quote(text: str) -> str:
     return '"' + ''.join(
         '\\' + chr(byte) if byte in (34, 92) else chr(byte) if 32 <= byte < 127
         else '\\%03o' % byte for byte in text.encode('utf-8')) + '"'
+
+
+_NATIVE_NAME = {'int': 'int', 'uint': 'unsigned int', 'long': 'long', 'ulong': 'unsigned long',
+                'longlong': 'long long', 'ulonglong': 'unsigned long long',
+                'float': 'float', 'double': 'double', 'ldouble': 'long double'}
 
 
 @dataclass
@@ -249,37 +255,19 @@ class GraphEmitter:
         if token.kind == 'char':
             self.numeric_record(text, 'wchar_t' if text.startswith('L') else 'int', 'typeCharacter', target)
             return
-        is_hex = text.lower().startswith('0x')
-        floating = ('.' in text or 'p' in text.lower() if is_hex else '.' in text or 'e' in text.lower())
-        if floating:
-            native = 'float' if text[-1:] in 'fF' else 'long double' if text[-1:] in 'lL' else 'double'
-            self.numeric_record(text, native, 'typeHexFloat' if is_hex else 'typeDecimalFloat', target)
+        number = token.number
+        # The literal was read once by the lexer; its type is chosen once, while translating, from the data model of the
+        # target (numeric.literal_type). No comparison chain is left in the generated C.
+        try:
+            chosen = literal_type(number, self.backend.abi)
+        except BootstrapError as error:
+            raise BootstrapError(error.message, token) from None
+        native = _NATIVE_NAME[chosen.name]
+        if number.floating:
+            self.numeric_record(text, native, 'typeHexFloat' if number.hexadecimal else 'typeDecimalFloat', target)
             return
-        suffix_match = re.search(r'[uUlL]+$', text)
-        suffix = suffix_match.group().lower() if suffix_match else ''
-        digits = text[:-len(suffix)] if suffix else text
-        value = int(digits, 16 if is_hex else 8 if len(digits) > 1 and digits.startswith('0') else 10)
-        if value > (1 << 64) - 1:
-            raise BootstrapError('integer literal exceeds the bootstrap C99 integer profile', token)
-        unsigned = 'u' in suffix
-        long_count = suffix.count('l')
-        decimal = not is_hex and not (len(digits) > 1 and digits.startswith('0'))
-        choices = [('int', 'INT_MAX'), ('unsigned int', 'UINT_MAX'), ('long', 'LONG_MAX'),
-                   ('unsigned long', 'ULONG_MAX'), ('long long', 'LLONG_MAX'), ('unsigned long long', 'ULLONG_MAX')]
-        if long_count == 1:
-            choices = choices[2:]
-        elif long_count == 2:
-            choices = choices[4:]
-        if unsigned:
-            choices = [(typ, maximum) for typ, maximum in choices if typ.startswith('unsigned')]
-        elif decimal:
-            choices = [(typ, maximum) for typ, maximum in choices if not typ.startswith('unsigned')]
-        family = 'typeHex' if is_hex else 'typeOctal' if not decimal else 'typeDecimal'
-        for index, (native, maximum) in enumerate(choices):
-            self.line(f'{"if" if index == 0 else "else if"} ({value}ULL <= (uintmax_t){maximum}) {{')
-            self.numeric_record(text, native, family, target)
-            self.line('}')
-        self.line('else lm_fail("integer literal does not fit the target C profile");')
+        family = 'typeHex' if number.hexadecimal else 'typeOctal' if number.octal else 'typeDecimal'
+        self.numeric_record(text, native, family, target)
 
     def numeric_record(self, spelling: str, native: str, family: str, target: str) -> None:
         var = self.temp('value')

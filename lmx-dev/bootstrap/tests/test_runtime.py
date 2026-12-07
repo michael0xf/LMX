@@ -14,7 +14,10 @@ OUTPUT.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from runtime import PRELUDE
 from graph import GraphEmitter, _items
+from numeric import NumericABI
 from syntax import lex
+
+ABI = NumericABI.for_model("llp64" if sys.platform == "win32" else "lp64")  # the model these checks compile for
 
 
 DRIVER = r'''
@@ -282,7 +285,7 @@ Data: # group
         return: 0 # code
 # tail'''
         program = analyze([('comments.lm2', source)])
-        backend = Backend(program)
+        backend = Backend(program, ABI)
         generated = backend.requirement_graph() + '\n' + GraphEmitter(program, backend).emit()
         driver = r'''
 int main(void) {
@@ -375,7 +378,7 @@ class RuntimeRequirements(unittest.TestCase):
     run:
         return: 0
 ''')], entry='P\\run')
-        backend = Backend(program)
+        backend = Backend(program, ABI)
         package = program.roots[0]
         children = package.children
         pointer_a, pointer_b = (package.fields[name].type for name in ('first', 'second'))

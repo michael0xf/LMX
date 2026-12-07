@@ -12,7 +12,7 @@ import json
 import re
 
 from model import (Type, Scope, Field, Signature, Program, FOREIGN_TYPES, FOREIGN_MEMBERS, analyze, declaration,
-                   method_parameters, parse_type, resolve)
+                   match_actuals, method_parameters, parse_type, resolve)
 from syntax import BootstrapError, Expr, Statement, Token, parse_expression
 from runtime import PRELUDE
 from numeric import NumericABI, literal_type, arithmetic_type, guard_c
@@ -25,10 +25,11 @@ CHAR = Type("scalar", "char")
 DOUBLE = Type("scalar", "double")
 SIZE = Type("scalar", "size_t")
 VOID = Type("void", "void")
+STATIC_BINARY = frozenset(("+", "-", "*", "/", "%", "<<", ">>", "&", "|", "^"))
 C_RETURNS = {}
 for _names, _type in (
     ("malloc calloc realloc memcpy memmove memset memchr bsearch", Type("pointer")),
-    ("strdup strchr strrchr strstr strpbrk strtok strcpy strncpy strcat strncat strerror getenv fgets gets getcwd", Type("pointer", "", CHAR)),
+    ("strdup strchr strrchr strstr strpbrk strtok strcpy strncpy strcat strncat strerror getenv fgets gets getcwd _getcwd", Type("pointer", "", CHAR)),
     ("strlen strspn strcspn fread fwrite strxfrm", SIZE),
     ("free exit _Exit abort rewind clearerr perror setbuf qsort srand", VOID),
     ("fopen freopen tmpfile", Type("pointer", "", Type("c", "FILE"))),
@@ -154,9 +155,9 @@ class ForeignMember:
 
 
 class Backend:
-    def __init__(self, program: Program, abi: NumericABI | None = None):
+    def __init__(self, program: Program, abi: NumericABI):
         self.program = program
-        self.abi = abi or NumericABI.for_model("auto")
+        self.abi = abi
         owners = set()
         for method in program.methods:
             owner = method.parent
@@ -360,11 +361,29 @@ class Backend:
             if expr.kind == "number" and expr.value.lower().startswith("0b"):
                 return str(int(expr.value[2:].rstrip("uUlL"), 2))
             return expr.value
-        if expr.kind == "unary" and expr.value in ("+", "-"):
-            value = self.literal_expr(expr.args[0], typ)
-            return f"({expr.value}{value})" if value is not None else None
+        if expr.kind in ("unary", "binary"):
+            return self.static_number(expr)
         if expr.kind == "group" and len(expr.args) == 1:
             return self.literal_expr(expr.args[0], typ)
+        return None
+
+    def static_number(self, expr: Expr) -> str | None:
+        """A number written as an expression of numeric literals: C text of the constant expression.
+
+        The translator does not evaluate it; the C compiler folds the same expression with the same C99 arithmetic,
+        so a number may stand wherever a literal may.
+        """
+        if expr.kind in ("number", "char"):
+            return self.literal_expr(expr)
+        if expr.kind == "group" and len(expr.args) == 1:
+            inner = self.static_number(expr.args[0])
+            return f"({inner})" if inner is not None else None
+        if expr.kind == "unary" and expr.value in ("+", "-", "~", "!"):
+            operand = self.static_number(expr.args[0])
+            return f"({expr.value}{operand})" if operand is not None else None
+        if expr.kind == "binary" and expr.value in STATIC_BINARY:
+            left, right = self.static_number(expr.args[0]), self.static_number(expr.args[1])
+            return f"({left} {expr.value} {right})" if left is not None and right is not None else None
         return None
 
     def terminal(self, field: Field) -> bool:
@@ -1241,6 +1260,13 @@ class Body:
         code = f"lm_array(e, {self.b.type_ref(typ)}, {parent}, {value.code}->length, sizeof({native}), LM_ALIGN({native}), {value.code}->storage, {dynamic})"
         return Value(self.temp(typ, code), typ)
 
+    def index_value(self, expr: Expr, message: str) -> Value:
+        """One index: the common expression analysis first, then the ordinary conversion to size_t."""
+        value = self.expression(expr)
+        if value.type.kind != "scalar" or value.type.name in ("float", "double", "ldouble"):
+            raise BootstrapError(message, expr.token)
+        return Value(self.temp(SIZE, self.b.convert(SIZE, value, expr.token)), SIZE)
+
     def index(self, expr: Expr) -> Value:
         coordinates = []
         root = expr
@@ -1252,9 +1278,7 @@ class Body:
         array_type = root_type.target if root_type.kind == "pointer" and isinstance(root_type.target, Type) and root_type.target.kind == "array" else root_type
         if array_type.kind == "array":
             base = self.saved(self.expression(root))
-            indices = [self.saved(self.expression(item)) for item in coordinates]
-            if any(item.type.kind != "scalar" or item.type.name in ("float", "double", "ldouble") for item in indices):
-                raise BootstrapError("Array indices must be integers", expr.token)
+            indices = [self.index_value(item, "Array indices must be integers") for item in coordinates]
             rank = len(array_type.extent)
             if len(indices) == 1:
                 flat = indices[0].code
@@ -1272,11 +1296,9 @@ class Body:
             pointer = f"&(({self.b.ctype(typ)} *){base.code}->storage)[{flat}]"
         else:
             base = self.saved(self.expression(expr.args[0]))
-            index = self.saved(self.expression(expr.args[1]))
+            index = self.index_value(expr.args[1], "pointer index must be an integer")
             if base.type.kind != "pointer" or not isinstance(base.type.target, Type) or base.type.target.kind == "void":
                 raise BootstrapError("index requires an Array or typed pointer", expr.token)
-            if index.type.kind != "scalar" or index.type.name in ("float", "double", "ldouble"):
-                raise BootstrapError("pointer index must be an integer", expr.token)
             typ = base.type.target
             pointer = f"&({base.code})[{index.code}]"
         return Value(f"*({pointer})", typ, pointer)
@@ -1290,10 +1312,16 @@ class Body:
             return True
         return False
 
+    def positional(self, expr: Expr, count: int | None, message: str) -> list[Expr]:
+        """The written actuals of a form that takes only positional ones: the group is read once, the form is checked after."""
+        actuals = expr.args[1:]
+        if any(actual.kind == "named" for actual in actuals) or count is not None and len(actuals) != count:
+            raise BootstrapError(message, expr.token)
+        return actuals
+
     def atomic_type(self, expr: Expr) -> Type:
         name = expr_path(expr.args[0])[2:]
-        if len(expr.args) - 1 != C_ATOMIC[name] or any(arg.kind == "named" for arg in expr.args[1:]):
-            raise BootstrapError(f"c.{name} takes {C_ATOMIC[name]} positional arguments", expr.token)
+        self.positional(expr, C_ATOMIC[name], f"c.{name} takes {C_ATOMIC[name]} positional arguments")
         address = self.type_of(expr.args[1])
         target = address.target
         if (address.kind != "pointer" or not isinstance(target, Type)
@@ -1317,8 +1345,7 @@ class Body:
             typ = self.foreign_zero_type(expr)
             return Value(f"({self.b.ctype(typ)}){{0}}", typ)
         if path == "sys\\c\\callback":
-            if len(expr.args) != 3 or any(arg.kind == "named" for arg in expr.args[1:]):
-                raise BootstrapError("sys\\c\\callback takes a typed method reference and one explicit pointer argument", expr.token)
+            self.positional(expr, 2, "sys\\c\\callback takes a typed method reference and one explicit pointer argument")
             target = self.saved(self.expression(expr.args[1]))
             signature = pointer_signature(target.type)
             if signature is None:
@@ -1340,8 +1367,7 @@ class Body:
             return Value(f"lm_callback_create(e, {target.code}, (void *)({argument.code}), invoke_callback_{self.b.name(signature)})",
                          Type("pointer", "", Type("c", "LmxCallback")))
         if self.is_builtin(expr.args[0], "length"):
-            if len(expr.args) != 2 or expr.args[1].kind == "named":
-                raise BootstrapError("bootstrap length takes one Array value", expr.token)
+            self.positional(expr, 1, "bootstrap length takes one Array value")
             value = self.saved(self.expression(expr.args[1]))
             if value.type.kind != "array":
                 raise BootstrapError("bootstrap length takes an Array value", expr.token)
@@ -1398,9 +1424,7 @@ class Body:
             if typ is None:
                 raise BootstrapError(f"C function c.{name} needs an explicit bootstrap ABI description", expr.token)
             arguments = []
-            for actual in expr.args[1:]:
-                if actual.kind == "named":
-                    raise BootstrapError("the C door takes positional arguments", actual.token)
+            for actual in self.positional(expr, None, "the C door takes positional arguments"):
                 hint = Type("pointer", "", Type("scalar", "wchar_t") if actual.kind == "string" and actual.value.startswith("L") else CHAR) if actual.kind == "string" else None
                 value = self.saved(self.expression(actual, hint))
                 if value.type.kind == "array":
@@ -1440,34 +1464,10 @@ class Body:
             if any(a.type != b.type for a, b in zip(labels, fields)):
                 raise BootstrapError("signature and actual DATA have different argument types", expr.token)
         mapping = []
-        supplied = set()
-        position = 0
-        positional_enabled = True
-        for actual in expr.args[1:]:
-            if actual.kind == "named":
-                indices = [i for i, field in enumerate(labels) if field.name == actual.value]
-                if not indices:
-                    raise BootstrapError(f"unknown named argument {actual.value!r}", actual.token)
-                index = indices[0]
-                value_expr = actual.args[0]
-                if index != position:
-                    positional_enabled = False
-                else:
-                    position += 1
-            else:
-                if not positional_enabled:
-                    raise BootstrapError("positional actual follows a named actual outside the current position", actual.token)
-                index = position
-                position += 1
-                value_expr = actual
-            if index >= len(fields):
-                raise BootstrapError("too many actual arguments", actual.token)
-            if index in supplied:
-                raise BootstrapError("argument supplied twice", actual.token)
+        for index, value_expr, token in match_actuals([field.name for field in labels], len(fields), expr.args[1:]):
             if fields[index].type.kind == "record":
-                raise BootstrapError("record DATA actuals are outside the bootstrap subset; use a typed pointer", actual.token)
-            mapping.append((index, value_expr, actual.token))
-            supplied.add(index)
+                raise BootstrapError("record DATA actuals are outside the bootstrap subset; use a typed pointer", token)
+            mapping.append((index, value_expr, token))
 
         # DATA places exist before actuals are demanded. Each obtained actual
         # updates its place immediately, so a later actual sees that update.

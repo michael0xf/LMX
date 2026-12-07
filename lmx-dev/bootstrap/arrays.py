@@ -141,10 +141,11 @@ def string_length(spelling: str, wide: bool = False, abi: NumericABI | None = No
     trailing NUL; include_nul=True is only for a C-door representation. No
     source expression is evaluated. See L2_spec_en.md#method-array.
     """
-    abi = abi or NumericABI.for_model()
     if spelling.startswith('L"'):
         wide = True
         spelling = spelling[1:]
+    if wide and abi is None:
+        raise BootstrapError("a wide string literal needs the target data model")
     if len(spelling) < 2 or spelling[0] != '"' or spelling[-1] != '"':
         raise BootstrapError("string_length needs one C99 string literal")
     contents = spelling[1:-1]

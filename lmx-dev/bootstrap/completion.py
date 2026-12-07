@@ -28,7 +28,7 @@ def end_frame(stmt: Statement) -> bool:
 
 def prepare_roles(program, entry: str | None) -> None:
     from model import (CONTROL, FOREIGN_TYPES, Field, Scope, Type, _expr_path, _mark_calls, _record_scope,
-                       _reject_receiver, _split_path, _top_index, declaration, parse_type, resolve)
+                       _reject_receiver, _split_path, _top_index, declaration, match_actuals, parse_type, resolve)
 
     if entry is not None:
         for root in program.roots:
@@ -151,17 +151,12 @@ def prepare_roles(program, entry: str | None) -> None:
                         continue
                     if item is not None:
                         fields.append(item)
-                position = 0
-                for actual in expr.args[1:]:
-                    if actual.kind == "named":
-                        field = next((field for field in fields if field.name == actual.value), None)
-                        if field is not None:
-                            reference(actual.args[0], scope, field.type)
-                        if position < len(fields) and fields[position] is field:
-                            position += 1
-                    elif position < len(fields):
-                        reference(actual, scope, fields[position].type)
-                        position += 1
+                try:
+                    pairs = match_actuals([field.name for field in fields], len(fields), expr.args[1:])
+                except BootstrapError:
+                    pairs = []   # the translator and the flow analysis report the unpaired actual with the same function
+                for index, value, _ in pairs:
+                    reference(value, scope, fields[index].type)
         for argument in expr.args:
             expression(argument, scope)
 

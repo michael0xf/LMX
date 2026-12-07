@@ -8,7 +8,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from compiler import Backend
 from model import Type, analyze, resolve
+from numeric import NumericABI
 from syntax import BootstrapError
+
+ABI = NumericABI.for_model("llp64" if sys.platform == "win32" else "lp64")  # the model these checks compile for
 
 
 class LexicalVisibility(unittest.TestCase):
@@ -129,7 +132,7 @@ class CompletionContracts(unittest.TestCase):
         self.assertEqual([stmt.tokens[0].text for stmt in owner.statements], ["return", "run", "return"])
         self.assertEqual([stmt.tokens[0].text for stmt in method.statements], ["int"])
         self.assertEqual(method.node.children, method.statements)
-        self.assertEqual(Backend(program).method_result(method), Type("scalar", "int"))
+        self.assertEqual(Backend(program, ABI).method_result(method), Type("scalar", "int"))
         self.assertIs(owner.statements[-1], owner.node.children[-1])
 
     def test_enclosing_code_return_is_not_an_else_completion(self):
@@ -221,10 +224,10 @@ class CompletionContracts(unittest.TestCase):
         program = analyze([("references.lm2", source)], entry="P\\run")
         entry = resolve(program.roots[0], "P\\run", program)
         validate_entry(program, entry)
-        first_c = Backend(program).compile(entry, [])
+        first_c = Backend(program, ABI).compile(entry, [])
         facts = list(program.resolutions)
         validate_entry(program, entry)
-        self.assertEqual(Backend(program).compile(entry, []), first_c)
+        self.assertEqual(Backend(program, ABI).compile(entry, []), first_c)
         self.assertEqual(program.resolutions, facts)
         field = program.roots[0].children["shared"].fields["x"]
         occurrences = [(token.line, token.column) for token, name, target in facts

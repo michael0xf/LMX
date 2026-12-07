@@ -82,7 +82,7 @@ class NumericTypes(unittest.TestCase):
             self.result("<<", "int", "float")
 
     def test_native_model_and_generated_guard(self):
-        native = NumericABI.for_model()
+        native = NumericABI.for_model("llp64" if sys.platform == "win32" else "lp64")
         self.assertIn(native.name, ("lp64", "llp64", "ilp32"))
         text = guard_c(native)
         self.assertIn("lm_abi_pointer_width", text)

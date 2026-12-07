@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 import re
 from typing import Any
 
-from syntax import BootstrapError, Expr, Statement, Token, parse_expression, parse_source
+from syntax import BootstrapError, Expr, Statement, Token, parse_expression, parse_source, split_top_level
 
 
 @dataclass(frozen=True)
@@ -242,15 +242,58 @@ def _split_path(pathstr: str) -> list[str]:
     return parts
 
 
-def _integer(token: Token) -> int:
-    text = re.sub(r"[uUlL]+$", "", token.text)
-    if token.kind != "number" or not re.fullmatch(r"(?:0[xX][0-9a-fA-F]+|[0-9]+)", text):
-        raise BootstrapError("bootstrap TYPE dimensions must be integer literals", token)
-    if text.lower().startswith("0x"):
-        return int(text, 16)
-    if len(text) > 1 and text.startswith("0"):
-        return int(text, 8)
-    return int(text)
+class SizeError(BootstrapError):
+    """A TYPE size that is not a static non-negative integer expression.
+
+    A DATA head whose TYPE does not parse is an uninterpreted Frame, but a size written inside an otherwise valid TYPE
+    is always an explicit refusal; parse_type raises this error only after the whole TYPE was read.
+    """
+
+
+def _fold(expr: Expr, where: Token) -> int:
+    """Value of a static integer expression; the translator folds it and never runs program code."""
+    if expr.kind == "number":
+        number = expr.token.number if expr.token is not None else None
+        if number is None or number.floating:
+            raise SizeError("a TYPE size is an integer expression", expr.token or where)
+        return number.value
+    if expr.kind == "group" and len(expr.args) == 1:
+        return _fold(expr.args[0], where)
+    if expr.kind == "unary" and expr.value in ("+", "-", "~", "!"):
+        operand = _fold(expr.args[0], where)
+        return {"+": operand, "-": -operand, "~": ~operand, "!": int(not operand)}[expr.value]
+    if expr.kind == "binary" and expr.value in _FOLD_BINARY:
+        left, right = _fold(expr.args[0], where), _fold(expr.args[1], where)
+        if expr.value in ("/", "%") and right == 0:
+            raise SizeError("a TYPE size divides by zero", expr.token or where)
+        if expr.value in ("<<", ">>") and right < 0:
+            raise SizeError("a TYPE size shifts by a negative count", expr.token or where)
+        return _FOLD_BINARY[expr.value](left, right)
+    raise SizeError("a TYPE size must be a static integer expression in the bootstrap set; a size that depends on a "
+                         "run-time value is outside it", expr.token or where)
+
+
+def _truncating_divide(left: int, right: int) -> int:
+    quotient = abs(left) // abs(right)
+    return quotient if (left < 0) == (right < 0) else -quotient
+
+
+_FOLD_BINARY = {
+    "+": lambda a, b: a + b, "-": lambda a, b: a - b, "*": lambda a, b: a * b,
+    "/": _truncating_divide, "%": lambda a, b: a - _truncating_divide(a, b) * b,
+    "<<": lambda a, b: a << b, ">>": lambda a, b: a >> b,
+    "&": lambda a, b: a & b, "|": lambda a, b: a | b, "^": lambda a, b: a ^ b,
+}
+
+
+def _integer(tokens: list[Token], what: str = "TYPE size") -> int:
+    """One size of a TYPE: any written expression, parsed by the common expression parser and folded when static."""
+    if not tokens:
+        raise SizeError(f"a {what} needs a value")
+    value = _fold(parse_expression(tokens), tokens[0])
+    if value < 0:
+        raise SizeError(f"a {what} cannot be negative", tokens[0])
+    return value
 
 
 def parse_type(tokens: list[Token], scope: Scope, program: Program | None = None) -> Type:
@@ -258,6 +301,14 @@ def parse_type(tokens: list[Token], scope: Scope, program: Program | None = None
     program = program or scope.program
     if not tokens:
         raise BootstrapError("empty TYPE", _token(scope))
+    deferred: list[SizeError] = []
+
+    def size(part: list[Token], what: str) -> int:
+        try:
+            return _integer(part, what)
+        except SizeError as error:
+            deferred.append(error)
+            return 1
 
     def matching(start: int, opening: str, closing: str) -> int:
         depth = 0
@@ -278,9 +329,9 @@ def parse_type(tokens: list[Token], scope: Scope, program: Program | None = None
             pos, rank = start + 1, 1
             if pos < len(tokens) and tokens[pos].text == "(":
                 end = matching(pos, "(", ")")
-                if end != pos + 2:
-                    raise BootstrapError("pointer depth needs one integer literal", tokens[pos])
-                rank = _integer(tokens[pos + 1])
+                if end == pos + 1:
+                    raise BootstrapError("pointer depth needs a value", tokens[pos])
+                rank = size(tokens[pos + 1:end], "pointer depth")
                 if rank < 1:
                     raise BootstrapError("pointer depth must be positive", tokens[pos + 1])
                 pos = end + 1
@@ -295,23 +346,22 @@ def parse_type(tokens: list[Token], scope: Scope, program: Program | None = None
                 end = matching(pos, "[", "]")
                 if end == pos + 1:
                     axis: list[int | None] = [None]
-                elif end == pos + 2:
-                    axis = [_integer(tokens[pos + 1])]
                 else:
-                    raise BootstrapError("Array axis needs one integer literal or []", tokens[pos])
+                    axis = [size(tokens[pos + 1:end], "Array size")]
                 pos = end + 1
                 if axis == [None] and pos < len(tokens) and tokens[pos].text == "(":
                     end = matching(pos, "(", ")")
                     contents = tokens[pos + 1:end]
-                    if len(contents) == 1:
-                        rank = _integer(contents[0])
+                    if contents and contents[0].text == "[" and contents[-1].text == "]":
+                        sizes = [part for part in split_top_level(contents[1:-1], {";", ","}) if part]
+                        axis = [size(part, "Array size") for part in sizes]
+                        if not axis:
+                            raise BootstrapError("Array shape cannot be empty", contents[0])
+                    elif contents:
+                        rank = size(contents, "Array rank")
                         if rank < 1:
                             raise BootstrapError("Array rank must be positive", contents[0])
                         axis = [None] * rank
-                    elif len(contents) >= 2 and contents[0].text == "[" and contents[-1].text == "]":
-                        axis = [_integer(t) for t in contents[1:-1] if t.text not in (";", ",")]
-                        if not axis:
-                            raise BootstrapError("Array shape cannot be empty", contents[0])
                     else:
                         raise BootstrapError("unsupported Array TYPE shape", tokens[pos])
                     pos = end + 1
@@ -350,7 +400,40 @@ def parse_type(tokens: list[Token], scope: Scope, program: Program | None = None
     result, consumed = read(0)
     if consumed != len(tokens):
         raise BootstrapError("unexpected tokens after TYPE", tokens[consumed])
+    if deferred:
+        raise deferred[0]
     return result
+
+
+def match_actuals(labels: list[str], count: int, actuals: list[Expr]) -> list[tuple[int, Expr, Token]]:
+    """The one pairing of written actuals with formals; the translator, the flow analysis and DATA completion share it.
+
+    A positional actual takes the next position; a named actual takes the position of its label and, when that is the
+    next position, advances it, otherwise later positional actuals are refused. Returns (index, value, token) in the
+    written order; no actual is evaluated here.
+    """
+    pairs: list[tuple[int, Expr, Token]] = []
+    used: set[int] = set()
+    position: int | None = 0
+    for actual in actuals:
+        if actual.kind == "named":
+            if actual.value not in labels:
+                raise BootstrapError(f"unknown named argument {actual.value!r}", actual.token)
+            index = labels.index(str(actual.value))
+            value = actual.args[0]
+            position = position + 1 if position == index else None
+        else:
+            if position is None:
+                raise BootstrapError("positional actual follows a named actual outside the current position", actual.token)
+            index, value = position, actual
+            position += 1
+        if index >= count:
+            raise BootstrapError("too many actual arguments", actual.token)
+        if index in used:
+            raise BootstrapError("argument supplied twice", actual.token)
+        used.add(index)
+        pairs.append((index, value, actual.token))
+    return pairs
 
 
 def method_parameters(method: Scope) -> list[Field]:
@@ -581,7 +664,43 @@ def _validate_block(statements: list[Statement], scope: Scope, program: Program,
             _validate_block(stmt.children, scope, program, direct=False)
 
 
-def analyze(sources: list[tuple[str, str]], *, entry: str | None = None) -> Program:
+def _os_branch_name(branch: Statement) -> str:
+    tokens = branch.tokens
+    if len(tokens) != 2 or tokens[1].text != ":" or tokens[0].kind != "name" or branch.trailers:
+        raise BootstrapError("an os branch is a platform name followed by a colon", tokens[0] if tokens else None)
+    return tokens[0].text
+
+
+def select_os(statements: list[Statement], target_os: str | None, source: str) -> list[Statement]:
+    """Replace every `os:` receiver by the contents of the one branch chosen for the target.
+
+    The branch named like the target platform wins, otherwise `default`. Branches that are not chosen are
+    dropped here, before binding, type checking, dependency collection and C emission, so their names,
+    headers and bodies need nothing from the chosen variant. The target is an explicit input of the
+    translation; the host that runs this translator never decides it.
+    """.replace('\"', '"')
+    selected: list[Statement] = []
+    for stmt in statements:
+        tokens = stmt.tokens
+        if len(tokens) == 2 and tokens[0].text == "os" and tokens[1].text == ":":
+            if target_os is None:
+                raise BootstrapError("os needs an explicit target platform (targetOs)", tokens[0])
+            branches: dict[str, Statement] = {}
+            for branch in stmt.children:
+                name = _os_branch_name(branch)
+                if name in branches:
+                    raise BootstrapError(f"duplicate os branch {name!r}", branch.tokens[0])
+                branches[name] = branch
+            chosen = branches.get(target_os) or branches.get("default")
+            if chosen is not None:
+                selected.extend(select_os(chosen.children, target_os, source))
+            continue
+        stmt.children = select_os(stmt.children, target_os, source)
+        selected.append(stmt)
+    return selected
+
+
+def analyze(sources: list[tuple[str, str]], *, entry: str | None = None, target_os: str | None = None) -> Program:
     program = Program()
     roots_by_name: dict[str, Scope] = {}
     for path, text in sources:
@@ -590,7 +709,7 @@ def analyze(sources: list[tuple[str, str]], *, entry: str | None = None) -> Prog
             raise BootstrapError(f"duplicate source input {path!r}", source=path)
         program.files.append(path)
         program.source_texts[path] = text
-        statements = parse_source(text, path)
+        statements = select_os(parse_source(text, path), target_os, path)
         program.source_statements[path] = statements
         receivers = [stmt for stmt in statements if _c_layout_receiver(stmt)]
         tls_receivers = [stmt for stmt in statements if _c_tls_receiver(stmt)]
@@ -696,6 +815,8 @@ def analyze(sources: list[tuple[str, str]], *, entry: str | None = None) -> Prog
                     continue
                 try:
                     result = parse_type(stmt.tokens[2:], scope, program)
+                except SizeError:
+                    raise
                 except BootstrapError:
                     program.data_forms.add(id(stmt))
                 else:
@@ -710,6 +831,8 @@ def analyze(sources: list[tuple[str, str]], *, entry: str | None = None) -> Prog
             if not scope.is_method and colon is not None:
                 try:
                     parse_type(stmt.tokens[:colon], scope, program)
+                except SizeError:
+                    raise
                 except BootstrapError:
                     # An uninterpreted DATA Frame has no declaration contract.
                     # Once its head is a supported TYPE, every declaration

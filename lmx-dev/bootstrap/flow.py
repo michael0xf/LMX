@@ -12,7 +12,8 @@ import json
 import os
 import time
 
-from model import Field, Program, Scope, Signature, Type, FOREIGN_MEMBERS, method_parameters, parse_type, resolve
+from model import (Field, Program, Scope, Signature, Type, FOREIGN_MEMBERS, match_actuals, method_parameters, parse_type,
+                   resolve)
 from syntax import BootstrapError, Expr, Statement, parse_expression
 
 
@@ -729,32 +730,8 @@ class _Analysis:
 
     def actual_mapping(self, target: Scope, actuals: list[Expr], labels: list[str] | None) -> list[tuple[Field, Expr]]:
         parameters = method_parameters(target)
-        labels = labels if labels is not None else [p.name for p in parameters]
-        mapping: list[tuple[Field, Expr]] = []
-        used: set[int] = set()
-        position: int | None = 0
-        for actual in actuals:
-            if actual.kind == "named":
-                if actual.value not in labels:
-                    raise BootstrapError(f"unknown explicit formal {actual.value!r}", actual.token)
-                index = labels.index(str(actual.value))
-                value = actual.args[0]
-                if position == index:
-                    position += 1
-                else:
-                    position = None
-            else:
-                if position is None:
-                    raise BootstrapError("positional actual after an out-of-order named actual", actual.token)
-                index, value = position, actual
-                position += 1
-            if index >= len(parameters):
-                raise BootstrapError("excess actual argument", actual.token)
-            if index in used:
-                raise BootstrapError("duplicate actual argument", actual.token)
-            used.add(index)
-            mapping.append((parameters[index], value))
-        return mapping
+        names = labels if labels is not None else [p.name for p in parameters]
+        return [(parameters[index], value) for index, value, _ in match_actuals(names, len(parameters), actuals)]
 
     def call(self, target: Scope, actuals: list[Expr], labels: list[str] | None,
              caller: Context, state: State, supplied: list[Value] | None = None) -> Value:

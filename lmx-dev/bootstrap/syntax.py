@@ -13,12 +13,25 @@ from typing import Any, Iterable
 
 
 @dataclass(frozen=True)
+class Number:
+    """One numeric literal, read once while lexing (C99 6.4.4); every later stage reads these facts."""
+    spelling: str
+    floating: bool
+    hexadecimal: bool
+    octal: bool
+    suffix: str          # integer suffix, lower case, canonical order: "", "u", "l", "ul", "ll", "ull"
+    float_suffix: str    # "", "f" or "l" for a floating literal
+    value: int | None    # the integer value; None for a floating literal
+
+
+@dataclass(frozen=True)
 class Token:
     kind: str
     text: str
     line: int
     column: int
     source: str = "<input>"
+    number: Number | None = None
 
 
 @dataclass(frozen=True)
@@ -62,6 +75,32 @@ class BootstrapError(Exception):
         self.line = token.line if token else line
         self.column = token.column if token else column
         super().__init__(f"{self.source}:{self.line}:{self.column}: {message}")
+
+
+_DECIMAL_FLOAT = re.compile(r"(?:(?:[0-9]+\.[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?|[0-9]+[eE][+-]?[0-9]+)([fFlL]?)\Z")
+_HEX_FLOAT = re.compile(r"0[xX](?:[0-9a-fA-F]+(?:\.[0-9a-fA-F]*)?|\.[0-9a-fA-F]+)[pP][+-]?[0-9]+([fFlL]?)\Z")
+_INTEGER = re.compile(r"(0[xX][0-9a-fA-F]+|[0-9]+)([uUlL]*)\Z")
+
+
+def read_number(spelling: str) -> Number:
+    """The only reader of a numeric spelling; the lexer calls it once per literal."""
+    floating = _HEX_FLOAT.fullmatch(spelling) or _DECIMAL_FLOAT.fullmatch(spelling)
+    if floating:
+        return Number(spelling, True, spelling.lower().startswith("0x"), False, "", floating.group(1).lower(), None)
+    match = _INTEGER.fullmatch(spelling)
+    if match is None:
+        raise BootstrapError(f"invalid C99 numeric literal {spelling!r}")
+    digits, suffix = match.groups()
+    suffix = suffix.lower()
+    if suffix not in ("", "u", "l", "ul", "lu", "ll", "ull", "llu"):
+        raise BootstrapError(f"invalid C99 integer suffix in {spelling!r}")
+    suffix = {"lu": "ul", "llu": "ull"}.get(suffix, suffix)
+    hexadecimal = digits.lower().startswith("0x")
+    octal = not hexadecimal and len(digits) > 1 and digits.startswith("0")
+    if octal and any(c in "89" for c in digits):
+        raise BootstrapError(f"invalid C99 octal literal {spelling!r}")
+    value = int(digits, 16 if hexadecimal else 8 if octal else 10)
+    return Number(spelling, False, hexadecimal, octal, suffix, "", value)
 
 
 _NUMBER = re.compile(
@@ -184,9 +223,11 @@ def lex(text: str, source: str = "<input>", *,
             end = pos + len(piece)
             if end < len(text) and (text[end].isalnum() or text[end] == "_"):
                 raise BootstrapError("invalid C99 numeric literal or missing field boundary", location)
-            if re.fullmatch(r"0[0-9]+(?:[uUlL]*)", piece) and any(c in "89" for c in piece):
-                raise BootstrapError("invalid octal integer literal", location)
-            result.append(Token("number", piece, line, column, source))
+            try:
+                fact = read_number(piece)
+            except BootstrapError as error:
+                raise BootstrapError(error.message, location) from None
+            result.append(Token("number", piece, line, column, source, fact))
             advance(piece)
             continue
         if ch.isalpha() or ch == "_":

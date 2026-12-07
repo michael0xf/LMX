@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -23,6 +24,7 @@ FIXTURES = Path(__file__).resolve().parent / "fixtures"
 PROBES = ROOT / "lmx-dev/redesign/fable/bootstrap-probe"
 AUTHOR_C_CALL = ROOT / "tests/l2/current/cdoor/c_call_one_actual.lm2"
 ENTRY = "probe\\run"
+DATA_MODEL = "llp64" if sys.platform == "win32" else "lp64"  # the model of the machine these checks compile for
 MARKER = "LMX_BOOTSTRAP_MUST_NOT_EXECUTE"
 
 PROBE_EXPECTATIONS = {
@@ -116,8 +118,8 @@ class BootstrapTests(unittest.TestCase):
             timeout=timeout, check=False, env=env,
         )
 
-    def translate(self, inputs, output, *, entry=ENTRY, observe=()):
-        argv = [sys.executable, "-B", BOOTSTRAP, *inputs, "--entry", entry, "-o", output]
+    def translate(self, inputs, output, *, entry=ENTRY, observe=(), data_model=DATA_MODEL):
+        argv = [sys.executable, "-B", BOOTSTRAP, *inputs, "--entry", entry, "--data-model", data_model, "-o", output]
         for path in observe:
             argv.extend(["--observe", path])
         return self.run_process(argv)
@@ -243,7 +245,7 @@ class BootstrapTests(unittest.TestCase):
         observed = self.work / "observed.c"
         self.require_success(self.translate([source], plain), "plain translation")
         environment = dict(os.environ, LMX_BOOTSTRAP_FLOW_DIAGNOSTICS="1")
-        argv = [sys.executable, "-B", BOOTSTRAP, source, "--entry", ENTRY, "-o", observed]
+        argv = [sys.executable, "-B", BOOTSTRAP, source, "--entry", ENTRY, "--data-model", DATA_MODEL, "-o", observed]
         diagnostic = self.run_process(argv, env=environment)
         self.require_success(diagnostic, "observed translation")
         self.assertEqual(observed.read_bytes(), plain.read_bytes())
@@ -253,7 +255,7 @@ class BootstrapTests(unittest.TestCase):
         self.assertGreater(events[-1]["callbackComplete"], 0)
         refused = self.work / "refused.c"
         argv = [sys.executable, "-B", BOOTSTRAP, FIXTURES / "branch_uninitialized.lm2",
-                "--entry", ENTRY, "-o", refused]
+                "--entry", ENTRY, "--data-model", DATA_MODEL, "-o", refused]
         failure = self.run_process(argv, env=environment)
         self.assertNotEqual(failure.returncode, 0)
         self.assertIn("uninitialized place", failure.stderr)
@@ -419,7 +421,7 @@ class BootstrapTests(unittest.TestCase):
             inputs.append(path)
         output, manifest = self.work / "manifest.c", self.work / "manifest.json"
         translated = self.run_process([
-            sys.executable, "-B", BOOTSTRAP, *inputs, "--entry", "A\\run",
+            sys.executable, "-B", BOOTSTRAP, *inputs, "--entry", "A\\run", "--data-model", DATA_MODEL,
             "-o", output, "--manifest", manifest,
         ])
         self.require_success(translated, "Manifest publication")
@@ -438,7 +440,7 @@ class BootstrapTests(unittest.TestCase):
             source.write_text(source_text, encoding="utf-8")
             output, manifest = checkout / "output.c", checkout / "closure.json"
             translated = self.run_process([
-                sys.executable, "-B", BOOTSTRAP, source, "--entry", ENTRY,
+                sys.executable, "-B", BOOTSTRAP, source, "--entry", ENTRY, "--data-model", DATA_MODEL,
                 "-o", output, "--manifest", manifest,
             ])
             self.require_success(translated, "Relocated source translation")
@@ -483,6 +485,50 @@ class BootstrapTests(unittest.TestCase):
 
     def test_original_p16_remains_outside_initial_closure(self):
         self.assert_rejected(PROBES / "p16_author_frame_autofill.lm2")
+
+    def index_c(self, name, declaration, subscript):
+        source = self.work / f"index_{name}.lm2"
+        source.write_text(
+            "probe:\n    Seen:\n        int: value 0\n    run:\n"
+            "        [4]int: a [1 2 3 4]\n"
+            f"        {declaration}\n"
+            f"        Seen\\value := {subscript}\n", encoding="utf-8",
+        )
+        output = self.work / f"index_{name}.c"
+        translated = self.translate([source], output, data_model="lp64")
+        self.require_success(translated, f"LMX to C translation of index case {name}")
+        return output.read_text(encoding="utf-8")
+
+    def assert_size_t_index(self, c, index_type):
+        """Some size_t temp converts an index local of index_type, and that temp is the subscript used."""
+        for conversion, source in re.findall(r"\bsize_t (v_\d+) = (\w+);", c):
+            if re.search(rf"\b{index_type} {source} = ", c):
+                self.assertIn(f"[{conversion}]", c, "the converted index is not the subscript")
+                return
+        self.fail(f"no size_t conversion of an {index_type} index in the generated C")
+
+    def test_index_int_array_converts_to_size_t(self):
+        c = self.index_c("array_int", "int: i 2", "a[i]")
+        self.assert_size_t_index(c, "int")
+
+    def test_index_int_pointer_converts_to_size_t(self):
+        c = self.index_c("pointer_int", "int: i 2\n        @int: p @a[0]", "p[i]")
+        self.assert_size_t_index(c, "int")
+
+    def test_index_uint_and_long_convert_to_size_t(self):
+        self.assert_size_t_index(self.index_c("array_uint", "uint: i 2U", "a[i]"), "unsigned int")
+        self.assert_size_t_index(self.index_c("array_long", "long: i 2L", "a[i]"), "long")
+
+    def test_index_float_is_still_refused(self):
+        source = self.work / "index_float.lm2"
+        source.write_text(
+            "probe:\n    Seen:\n        int: value 0\n    run:\n"
+            "        [4]int: a [1 2 3 4]\n        float: i 2.0\n        Seen\\value := a[i]\n",
+            encoding="utf-8",
+        )
+        refused = self.translate([source], self.work / "index_float.c", data_model="lp64")
+        self.assertNotEqual(refused.returncode, 0, "float index was accepted")
+        self.assertIn("Array indices must be integers", refused.stderr)
 
 
 def probe_test(stem, expected):

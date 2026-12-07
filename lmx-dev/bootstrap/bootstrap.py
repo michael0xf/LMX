@@ -58,8 +58,10 @@ def main(argv=None) -> int:
                         help="print a ready scalar graph field after entry, for bootstrap checks")
     parser.add_argument("--manifest", type=Path, help="write deterministic source/closure information as JSON")
     parser.add_argument("--catalogue-output", type=Path, help="export the source graph and completed analysis for development tooling")
-    parser.add_argument("--data-model", choices=("auto", "lp64", "llp64", "ilp32"), default="auto",
-                        help="target C data model; generated C checks it before compilation")
+    parser.add_argument("--data-model", required=True, choices=("lp64", "llp64", "ilp32"),
+                        help="target C data model, always explicit; generated C checks it before compilation")
+    parser.add_argument("--target-os", choices=("linux", "win"),
+                        help="target platform for os: branches, always explicit; the translator host never decides it")
     args = parser.parse_args(argv)
     try:
         files = input_files(args.inputs)
@@ -72,7 +74,7 @@ def main(argv=None) -> int:
             raise ValueError("Outputs must have distinct paths and must not replace inputs")
         common_parent = Path(os.path.commonpath([path.parent for path in files]))
         sources = [(path.relative_to(common_parent).as_posix(), path.read_text(encoding="utf-8-sig")) for path in files]
-        program = analyze(sources, entry=args.entry)
+        program = analyze(sources, entry=args.entry, target_os=args.target_os)
         entries = []
         for root in program.roots:
             try:
@@ -95,6 +97,7 @@ def main(argv=None) -> int:
             "format": "lmx-bootstrap-closure-1",
             "entry": "\\".join(entry.path),
             "data_model": abi.name,
+            "target_os": args.target_os,
             "sources": [{"path": path.relative_to(common_parent).as_posix(), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
                         for path in files],
             "c_headers": sorted(set(program.includes)),

@@ -300,8 +300,8 @@ Until the first build is accepted, `src/` uses only the forms that the bootstrap
 
 The draft adds the existing C-declaration receiver pattern to the implemented subset: a `layout:` data
 registry consumed by `sys\c\layout`. Field facts generate C declarations, including recursive pointer
-fields and alignment wrappers. A layout record is an LMX type, `@Name`; `sizeof(Name)` and the offset
-operator over C `offsetof` provide physical layout facts. The records move no semantic table out of the
+fields and alignment wrappers. A layout record is an LMX type, `@Name`; `sizeof(Name)`, `sys\alignof(Name)`
+and `sys\offsetof(Name field)` provide physical layout facts. The records move no semantic table out of the
 graph.
 No authored C header is added to the draft.
 
@@ -331,6 +331,11 @@ operator, and other code calls that method. The size of a type is the operator `
 as in the former code; its core in L2 is C `sizeof`. C library calls, atomic builtins and platform types
 live inside such methods. The reason is L3: it has no `c.*`, and it needs the same methods. The author,
 7 December 2026: «а скажи какой смысл в бесконечных "@c.*" (к примеру "@c.DeliverServiceFields") если все они и в частности DeliverServiceFields объявлены как lmx структуры? "lmx" в языке это тип (структура lmx) и "@lmx" -- ссылка на него, уберите пожалуста все эти "@c.*" отовсюду где в них нет крайней необходимости» and «Вообще, "c.*" существует _только как ядро какого-то переиспользуемого метода или оператора lmx а не как оснвоная конструкция языка_. Посмотри старый код -- там уже были все эти sizeof в lmx-виде, используйте их также. Причина -- все этим методы нужны в L3 потому что в L3 нет c.*».
+
+**New operators live in `sys\`.** An operator added for the kernel's needs is a member of `sys\`, not a new
+reserved word: `sys\alignof(T)` gives the alignment of a type, `sys\offsetof(T field)` the offset of a field.
+Their core in L2 is the C operator; in L3 they read the TYPE description. `sizeof` stays a bare operator, as in
+the former code. The author, 7 December 2026: «Вы можете добавлять любые операторы, кладите их в sys\ и хоть миллион сколько вам надо».
 
 **Actuals are separated by spaces.** `f(a b)` and `f(a, b)` give `f` two fields; `f(a; b)` gives it two
 anonymous Structures ([separators](../../html/LMX_grammar.en.md#separators)). That form is correct and works,

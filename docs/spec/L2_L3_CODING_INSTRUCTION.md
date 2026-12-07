@@ -292,17 +292,17 @@ Until the first build is accepted, `src/` uses only the forms that the bootstrap
   A fence of 3–80 dashes retains its structural role. `return` and `end` are ordinary parser nodes:
   `return` acts at its written position and `end` is interpreted by the semantic consumer. Written
   parentheses, blank lines and fences retain their independent structural effects;
-- calls by path with positional and named actuals, separated by `;`: a semicolon closes a named actual, a comma
-  would leave it open ([separators](../../html/LMX_grammar.en.md#separators)); the C door `c.name(args)`, with
-  `c.sizeof` on an expression or prefix TYPE; `cast: (T) value` as an ordinary Frame
+- calls by path: positional actuals are separated by spaces or commas; a semicolon closes a named actual, a
+  comma would leave it open ([separators](../../html/LMX_grammar.en.md#separators)); the C door `c.name(args)` only
+  inside a reusable LMX method; `sizeof` on an expression or a TYPE; `cast: (T) value` as an ordinary Frame
   ([basic operators](../../html/operators/basic.en.md));
 - typed references and `Name :: DATA`.
 
 The draft adds the existing C-declaration receiver pattern to the implemented subset: a `layout:` data
 registry consumed by `sys\c\layout`. Field facts generate C declarations, including recursive pointer
-fields and alignment wrappers. A native record is addressed as `@c.Name`;
-`c.sizeof(c.Name)` and `c.offsetof(c.Name; field)` provide physical layout facts. These records describe
-the native boundary; they do not replace LMX Structures or move semantic tables out of the graph.
+fields and alignment wrappers. A layout record is an LMX type, `@Name`; `sizeof(Name)` and the offset
+operator over C `offsetof` provide physical layout facts. The records move no semantic table out of the
+graph.
 No authored C header is added to the draft.
 
 Five more forms are listed with their [bootstrap translation](../../lmx-dev/bootstrap/README.md):
@@ -322,6 +322,23 @@ author, 6 December 2026: «путь через c.* и py.* точно такой
 dot after an LMX name is not a path: the parser of the language refuses `item.length`
 ([check](../../lmx-dev/redesign/fable/dot-path-probe/RESULT.md)). The Python bootstrap still reads that form
 as a field of a native record, and the draft uses it; both are to be brought to `p\field`.
+
+**A type declared in LMX is named in LMX; `c.` stands only inside reusable LMX methods.** A Structure declared
+in LMX, every record of the kernel's layout among them, is a type of the language: a place that holds it is
+written `@Name`, never `@c.Name`. `lmx` is the language's Structure type and `@lmx` a pointer to it. A `c.*`
+name is never a basic construct of the language: it appears only as the core of a reusable LMX method or
+operator, and other code calls that method. The size of a type is the operator `sizeof(T)` with an LMX type,
+as in the former code; its core in L2 is C `sizeof`. C library calls, atomic builtins and platform types
+live inside such methods. The reason is L3: it has no `c.*`, and it needs the same methods. The author,
+7 December 2026: «а скажи какой смысл в бесконечных "@c.*" (к примеру "@c.DeliverServiceFields") если все они и в частности DeliverServiceFields объявлены как lmx структуры? "lmx" в языке это тип (структура lmx) и "@lmx" -- ссылка на него, уберите пожалуста все эти "@c.*" отовсюду где в них нет крайней необходимости» and «Вообще, "c.*" существует _только как ядро какого-то переиспользуемого метода или оператора lmx а не как оснвоная конструкция языка_. Посмотри старый код -- там уже были все эти sizeof в lmx-виде, используйте их также. Причина -- все этим методы нужны в L3 потому что в L3 нет c.*».
+
+**Actuals are separated by spaces.** `f(a b)` and `f(a, b)` give `f` two fields; `f(a; b)` gives it two
+anonymous Structures ([separators](../../html/LMX_grammar.en.md#separators)). That form is correct and works,
+because the grouper unwraps a Structure that holds one atom; it is only pointless, like `(((1))) + (((1)))`.
+It stays in the tests, and code does not use it. Code writes `f(a b c)`; a comma may set off a complex
+actual, as in `f(a, 1 + 1, c)`. Without the commas that call is the same, because an operator takes only its
+immediate neighbours; the comma is for reading and as a safeguard. A semicolon is written only to close a
+short form such as a named actual `x := 1`. The author, 7 December 2026: «"int: outcome Thread\execution\turn(child; 0; reading)" -- точка с запятой принимаются только поотому что группировщик раскрывает безымянные структуры с одним только атомом внутри, на самом деле ты записал три безымянные структуры. Оставь такие примеры как тест, но в кодепиши нормально через пробелы (разрешена запятая для читаемости и длястраховки от присоединения к выражению если вдруг случайно оператор выражения в аргументы попадет и съест чего-нибудь», «Эта запись сама по себе --не ошибка и должна работать, просто она бессмысленна как писать (((1))) + (((1)))» and «то есть записывайте нормально f(a b c) или если хотите явно разделить какие-то то сложные аргументы то f(a, 1 + 1, c) (Запись без запятых в последнем случае тоже корректна так как "+" съедает только непосредственны соседей».
 
 The same parser/checker boundary applies to the Python checks and the new kernel. The author's unfenced
 `if/else/return` example parses, translates and runs with the return in the enclosing block
